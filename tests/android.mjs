@@ -48,7 +48,7 @@ await part('files',async()=>{
   await page.evaluate(()=>control('export'));await nap(3000);screen('saving');await tap(/^(SAVE|Save|保存)$|action_button|button1$/);await nap(2500);
   const names=sh('ls','/sdcard/Download','/sdcard/Documents').split('\n').filter(f=>/^Road-to-IMO.*json/.test(f));check(names.length===1,'导出存档：'+names);
   const want=await saved(page);await page.evaluate(()=>{localStorage.removeItem(saveName(0))});
-  await page.evaluate(()=>control('home'));await nap(600);await page.evaluate(()=>control('saves'));await nap(600);await page.locator('#modal [data-act=import]').tap();await nap(3000);screen('opening');
+  await page.evaluate(()=>control('home'));await nap(600);await page.evaluate(()=>control('saves'));await nap(600);await page.locator('#modal [data-act=import]').click();await nap(3000);screen('opening');
   await tap(/^Road-to-IMO/);await page.waitForSelector('#modal [data-act=importNow]');await act(page,'importNow');await page.waitForFunction(()=>game?.phase==='report');
   check(JSON.parse(await saved(page)).player.grade===JSON.parse(want).player.grade,'读入刚才导出的存档')
 });
