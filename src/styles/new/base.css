@@ -59,3 +59,5 @@ a.rowAct{display:flex;align-items:center;gap:8px;color:var(--v-ink);text-decorat
 .v4 .r-warning{position:fixed;z-index:30;left:12px;right:12px;bottom:12px}
 @media (prefers-reduced-motion:reduce){.v4 *{animation:none!important;transition:none!important}}
 body:has(#app>.v4) #toast{top:12px;bottom:auto;border:0;border-radius:var(--v-r);padding:12px 20px;background:var(--v-ink);font:500 16px/1.5 var(--v-font)}
+/* Windows 上的滚动条默认又粗又灰。 */
+.v4,.v4 *{scrollbar-width:thin;scrollbar-color:#b4c3de transparent}

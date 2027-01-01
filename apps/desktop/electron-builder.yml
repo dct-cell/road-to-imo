@@ -10,7 +10,7 @@ files:
   - preload.js
   - from: ../../dist/web
     to: web
-    filter: ['**/*', '!share.jpg', '!download.html', '!.nojekyll']
+    filter: ['**/*', '!share.jpg', '!download.*', '!.nojekyll']
 electronLanguages: [zh_CN, zh_TW, en, zh-CN, zh-TW, en-US]
 publish: null
 # 关掉用不到的调试入口。

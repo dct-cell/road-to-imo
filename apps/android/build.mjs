@@ -14,7 +14,7 @@ const run=(cmd,...args)=>execFileSync(cmd,args,{stdio:['ignore','inherit','inher
 const out=path.join(root,'dist/apps'),tmp=path.join(root,'dist/android-'+(check?'check':'release')),at=(...p)=>path.join(tmp,...p);
 fs.rmSync(tmp,{recursive:true,force:true});fs.mkdirSync(at('assets'),{recursive:true});fs.mkdirSync(out,{recursive:true});
 fs.cpSync(path.join(root,'dist/web'),at('assets/web'),{recursive:true});
-for(const f of ['share.jpg','download.html','.nojekyll'])fs.rmSync(at('assets/web',f),{force:true});
+for(const f of ['share.jpg','download.html','download.js','.nojekyll'])fs.rmSync(at('assets/web',f),{force:true});
 fs.copyFileSync(path.join(here,'shell/shell.js'),at('assets/shell.js'));
 const {version}=JSON.parse(fs.readFileSync(path.join(root,'dist/web/version.json'),'utf8')),[a,b,c]=num(version),code=a*10000+b*100+c;
 tool('aapt2','compile','--dir',path.join(here,'res'),'-o',at('res.zip'));

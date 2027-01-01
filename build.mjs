@@ -112,6 +112,9 @@ function buildWeb(){
   archive().packs.forEach((s,i)=>put(`archive/${i}.bin`,Buffer.from(s,'base64')));
   put('titles.json',JSON.stringify(titles));
   for(const f of fs.readdirSync(at('src/web-files')))put(f,fs.readFileSync(at('src/web-files',f)));
+  // 下载页上的安装包大小，发布后按实际大小改。
+  const sizes={windows:'280 MB',mac:'380 MB',android:'175 MB'};
+  put('download.html',text('web-files/download.html').replace(/\{\{(\w+)\}\}/g,(_,k)=>sizes[k]));
   put('loader.js',text('ui/loader.js'));put('.nojekyll','');
   const parts={site:SITE,stamp:stamp(text('ui/loader.js')),files:Object.entries(files).map(([p,s])=>`${p}?v=${stamp(s)}|${Buffer.byteLength(s)}`).join(' ')};
   put('index.html',text('web.html').replace(/\{\{(\w+)\}\}/g,(_,k)=>parts[k]));

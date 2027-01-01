@@ -15,7 +15,7 @@ export async function contest(page,check,tag=''){
   for(let n=0;n<120;n++){
     const s=await page.evaluate(()=>{const b=currentPaper(),i=b.qs.findIndex(a=>!a.stuck&&(a.path<0||nextItem(a)));if(i<0)return null;const a=b.qs[i];if(currentQ()!==a)return {go:'jump:'+i};
       if(a.path<0)return {go:'route:'+currentText(a).routes.findIndex(x=>!x.dead)};
-      const s=nextItem(a),k=s.ok.find(k=>!paperDraft.includes(k));if(k!=null&&!s.digits)return {go:'opt:'+k};
+      const s=nextItem(a),k=s.ok.find(k=>!paperDraft.includes(k));if(k!=null&&!s.digits)return {go:'opt:'+layoutStep(a,s,a.path,written(a).length).indexOf(k)};
       if(document.querySelector('#app [data-act=confirmChoice]:not(:disabled)'))return {go:'confirmChoice'};a.stuck=true;return {}});
     if(!s)break;if(s.go){await page.locator(`#app [data-act="${s.go}"]`).first().click();await nap(120)}
   }
