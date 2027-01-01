@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="name">走向IMO</string>
+  <string name="old_title">手机的网页组件太旧</string>
+  <string name="old_text">游戏需要「Android System WebView」%1$d 以上，这台手机是 %2$d。请在应用商店更新「Android System WebView」或「Chrome」，也可以用浏览器玩网页版。</string>
+  <string name="old_open">用浏览器玩</string>
+  <string name="old_try">还是试试</string>
+  <string name="saved">已保存</string>
+  <string name="save_failed">没保存成功</string>
+</resources>

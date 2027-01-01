@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="navy">#15213b</color>
+  <string name="name">Road to the IMO</string>
+  <string name="old_title">Your system browser component is too old</string>
+  <string name="old_text">The game needs Android System WebView %1$d or newer; this phone has %2$d. Update “Android System WebView” or “Chrome” in your app store, or play in a browser.</string>
+  <string name="old_open">Play in a browser</string>
+  <string name="old_try">Try anyway</string>
+  <string name="saved">Saved</string>
+  <string name="save_failed">Could not save the file</string>
+  <style name="App" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@color/navy</item>
+    <item name="android:statusBarColor">@color/navy</item>
+    <item name="android:navigationBarColor">@color/navy</item>
+  </style>
+</resources>

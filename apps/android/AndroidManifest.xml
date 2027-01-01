@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 包名定了就不能改：改了会被当成另一个 App，旧存档读不到。版本号由 build.mjs 填。 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.dct_cell.roadtoimo">
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <application android:label="@string/name" android:icon="@mipmap/icon" android:theme="@style/App" android:allowBackup="true" android:fullBackupContent="@xml/backup_old" android:dataExtractionRules="@xml/backup" android:hardwareAccelerated="true" android:largeHeap="true" android:appCategory="game" android:networkSecurityConfig="@xml/network">
+    <activity android:name=".Main" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+      android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+  </application>
+</manifest>

@@ -125,3 +125,65 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v7
         with: {name: 'shots-${{ matrix.os }}', path: shots, retention-days: 3}
+
+  android:
+    needs: web
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: {node-version: 24}
+      - uses: actions/download-artifact@v8
+        with: {name: web, path: in}
+      - run: mkdir -p dist && tar -xf in/web.tar -C dist && node apps/android/build.mjs check
+      - name: 正式版
+        env:
+          ANDROID_KEY: ${{ secrets.ANDROID_KEY }}
+          ROAD_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
+          ROAD_KEY: ${{ runner.temp }}/road.p12
+        run: |
+          echo "$ANDROID_KEY" | base64 -d > "$ROAD_KEY"
+          node apps/android/build.mjs; rm -f "$ROAD_KEY"
+      - uses: actions/upload-artifact@v7
+        with: {name: android, path: dist/apps/road-to-imo-android.apk, compression-level: 0, retention-days: 3}
+      - uses: actions/upload-artifact@v7
+        with: {name: android-check, path: dist/apps/road-to-imo-android-check.apk, compression-level: 0, retention-days: 3}
+
+  # 手机、平板各玩一遍；再用一个组件很旧的系统，确认有提示而不是白屏。
+  android-try:
+    needs: android
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: phone, api: 35, profile: pixel_7, old: ''}
+          - {name: tablet, api: 34, profile: pixel_tablet, old: ''}
+          - {name: old, api: 28, profile: pixel_2, old: old}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: {node-version: 24}
+      - uses: actions/download-artifact@v8
+        with: {path: in}
+      - run: mkdir -p dist shots && tar -xf in/web/web.tar -C dist && npm ci
+      - name: 打开模拟器加速
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        env: {SHOTS: shots}
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          profile: ${{ matrix.profile }}
+          ram-size: 4096M
+          disk-size: 6000M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: node tests/android.mjs ${{ matrix.old }} in/android-check/road-to-imo-android-check.apk in/android/road-to-imo-android.apk
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: {name: 'shots-${{ matrix.name }}', path: shots, retention-days: 3}

@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 换手机时只带上存档，不带下载的更新。 -->
+<full-backup-content><include domain="root" path="app_webview"/></full-backup-content>
