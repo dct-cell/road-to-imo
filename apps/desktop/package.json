@@ -8,8 +8,8 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "win": "electron-builder --win --x64 --publish never",
-    "mac": "electron-builder --mac --universal --publish never"
+    "win": "electron-builder --config electron-builder.config.cjs --win --x64 --publish never",
+    "mac": "electron-builder --config electron-builder.config.cjs --mac --universal --publish never"
   },
   "devDependencies": {
     "electron": "45.8.3",

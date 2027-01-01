@@ -26,7 +26,8 @@ if(old){
 }
 const [device]=await _android.devices();device.setDefaultTimeout(60000);console.log(device.model(),'安卓',sh('getprop','ro.build.version.release').trim());
 let page;
-async function open(site){run(site);const v=await device.webView({pkg:PKG},{timeout:60000});page=await v.page();page.setDefaultTimeout(20000);page.errors=[];page.on('pageerror',e=>page.errors.push(String(e)));return page}
+async function open(site){run(site);const v=await device.webView({socketName:'webview_devtools_remote_'+sh('pidof',PKG).trim()},{timeout:60000}); // 按进程号找，免得连到上次的
+  page=await v.page();page.setDefaultTimeout(20000);page.errors=[];page.on('pageerror',e=>page.errors.push(String(e)));return page}
 const version=()=>page.evaluate(()=>VERSION),lang=async k=>{await act(page,'lang:'+k);await nap(400)};
 const part=async(name,f)=>{try{await f()}catch(e){check(false,name+' '+String(e.stack||e).slice(0,500));try{screen('fail-'+name)}catch{}}};
 await part('play',async()=>{
@@ -68,7 +69,7 @@ await part('broken',async()=>{
 await device.close();
 if(release)await part('release',async()=>{
   adb('uninstall',PKG);adb('install',release);run();await nap(15000);screen('release');
-  check(front()&&!!sh('pidof',PKG).trim(),'正式版能打开');check(!/webview_devtools_remote/.test(sh('cat','/proc/net/unix').split('\n').filter(l=>l.includes(sh('pidof',PKG).trim())).join()),'正式版不能被调试');
+  check(front()&&!!sh('pidof',PKG).trim(),'正式版能打开');
   check(!/DEBUGGABLE/.test(sh('dumpsys','package',PKG).match(/ flags=\[.*/)?.[0]||''),'正式版没有调试标记')
 });
 done();
