@@ -1,5 +1,13 @@
 # 更新记录
 
+## v3.3.0（2027-01-01）
+
+- 有了 Windows、Mac、安卓版，装好后断网也能玩：<https://dct-cell.github.io/road-to-imo/download.html>
+- App 里有新版时，「更多」上会亮一个红点，点进去就能更新，不用重新安装。
+- Windows 上的滚动条变细了。
+
+Windows 版和安卓版在云端机器上测过，还没有在真机上试过。
+
 ## v3.2.0（2027-01-01）
 
 - 有了网页版，点开就能玩：<https://dct-cell.github.io/road-to-imo/>

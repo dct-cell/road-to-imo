@@ -20,4 +20,5 @@ Contest problems belong to their organizers or authors and appear here for study
 |---|---|---|---|
 | [KaTeX](https://katex.org) 0.16.25（含字体） | 显示公式 | MIT，© Khan Academy and other contributors | `src/lib/fflate.js` 开头 |
 | [pako](https://github.com/nodeca/pako) | 解压题包 | MIT，© Vitaly Puzrin and Andrei Tuputcyn | `src/lib/fflate.js` 开头 |
+| [Electron](https://www.electronjs.org)（含 Chromium） | Windows、Mac 版的外壳 | MIT，© Electron contributors、GitHub Inc.；Chromium 各组件见其许可 | 随安装包附带 |
 | Unicode `kMandarin` 数据 | 中文名转拼音 | Unicode License V3，© Unicode, Inc. | `src/data/unicode-notice.js` |

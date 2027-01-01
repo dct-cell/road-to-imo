@@ -4,7 +4,7 @@
 
 从校队一路考到国际数学奥林匹克。选一个角色，安排训练，参加比赛，一步一步把题写出来。
 
-**[点这里直接玩](https://dct-cell.github.io/road-to-imo/)** · 中英双语 · 电脑、平板、手机都可以
+**[点这里直接玩](https://dct-cell.github.io/road-to-imo/)** · **[下载 Windows、Mac、安卓版](https://dct-cell.github.io/road-to-imo/download.html)** · 中英双语
 
 ![首页](docs/home.jpg)
 
@@ -12,11 +12,11 @@
 |---|---|---|
 | ![日常](docs/day.jpg) | ![做题](docs/question.jpg) | ![结算](docs/result.jpg) |
 
-*A maths olympiad career game. [Play it in your browser](https://dct-cell.github.io/road-to-imo/), in English or Chinese. Found a mistake? [Tell us](https://github.com/dct-cell/road-to-imo/issues/new/choose).*
+*A maths olympiad career game. [Play it in your browser](https://dct-cell.github.io/road-to-imo/) or [get the app](https://dct-cell.github.io/road-to-imo/download.html), in English or Chinese. Found a mistake? [Tell us](https://github.com/dct-cell/road-to-imo/issues/new/choose).*
 
 - **反馈**：[在这里留言](https://github.com/dct-cell/road-to-imo/issues/new/choose)，需要 GitHub 账号。
-- **打不开网页**：到 [Releases](https://github.com/dct-cell/road-to-imo/releases) 下载离线版（约 214 MB），双击就能玩。
-- **存档**：只存在你当前的浏览器里。换设备、清理浏览器之前，先到「更多 → 存档」导出。
+- **打不开网页**：装 [App](https://dct-cell.github.io/road-to-imo/download.html)，或者到 [Releases](https://github.com/dct-cell/road-to-imo/releases/latest) 下载单文件版（约 214 MB），双击就能玩。
+- **存档**：网页版、App、单文件版各存各的。换设备、清理浏览器、卸载安卓版之前，先到「更多 → 存档」导出，再到另一边读入。
 - **版权**：非官方、非商业。题目版权归各主办方，见 [NOTICE.md](NOTICE.md)。
 
 ---
@@ -44,10 +44,31 @@ node build.mjs web    # dist/web/，网页版，图片和题目用到才下载
 node build.mjs web && npm test
 ```
 
-发新版本时：
+## 发新版本
 
-1. 改 `src/boot.js` 里的 `VERSION` 和 `package.json` 里的 `version`，在 `CHANGELOG.md` 写一条。
-2. 导出几份当前版本的存档，放进 `tests/saves/`。以后每次检查都会确认它们还能读。
+1. 改 `src/boot.js` 里的 `VERSION` 和 `package.json` 里的 `version`，两处要一样。在 `CHANGELOG.md` 写一条。
+2. 导出几份上一版的存档，放进 `tests/saves/`。以后每次检查都会确认它们还能读。
+3. 推送到 `main`。网页版上线后，已经装了 App 的人会看到更新，只下载变动的文件。
+4. 想让新下载的安装包也是最新版，再打标签：`git tag v3.4.0 && git push origin v3.4.0`。GitHub 会打包、安装、试玩三个平台，全过才放到 Releases。下载链接不用改。
+
+平时小改不用改版本号：网页版照常更新，App 不提示。
+
+## App
+
+`apps/` 里只有外壳，游戏内容就是 `dist/web`，和网页版是同一份。
+
+| 位置 | 内容 |
+|---|---|
+| `apps/desktop/` | Windows、Mac 外壳（Electron）。`main.js` 开窗口，`content.js` 读文件和更新 |
+| `apps/android/` | 安卓外壳（系统自带的网页组件）。`Main.java` 和 `Content.java` 做同样的事 |
+| `tests/desktop.mjs`、`tests/android.mjs` | 装好后真的打开来玩，并检查更新中断、文件损坏、新版打不开这些情况 |
+
+本机试电脑版：`node build.mjs web`，再到 `apps/desktop` 运行 `npm install && npm start`。
+
+- 只改游戏，不用动 `apps/`。
+- 游戏要用到外壳的新功能时，把 `build.mjs`、`content.js`、`Content.java` 里的 `SHELL` 一起加 1。旧外壳会提示玩家重新下载安装包。
+- 存档跟着这几个名字走，不要改：`app://road-to-imo`、`road-to-imo` 数据文件夹、安卓包名 `io.github.dct_cell.roadtoimo` 和 `appassets.androidplatform.net`。
+- 安卓的签名密钥不在仓库里。丢了就发不了更新。
 
 ## 目录
 
@@ -68,6 +89,7 @@ node build.mjs web && npm test
 | `problems/packs/` | 原有题包 |
 | `problems/curated/` | 精选题，一题一个 JSON |
 | `art/` | 人物、场景、题图 |
+| `apps/` | Windows、Mac、安卓的外壳 |
 | `tools/` | 维护用的小脚本 |
 | `tests/` | 自动检查：像玩家一样点、断网、旧存档、精选题、排版、整段生涯 |
 
@@ -87,6 +109,7 @@ node build.mjs web && npm test
 ## 维护脚本
 
 - `node tools/mark-filler.mjs`：换了 `problems/packs/` 后重跑，重新标出凑数题。
+- `node tools/app-icons.mjs`：改了图标后重跑，重新生成 App 图标和 Mac 安装窗口的背景。
 - `node tools/prune-css.mjs`：查看旧样式里还有多少没人用的规则，加 `--write` 才会删。
 
 ## 不要动的地方

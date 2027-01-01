@@ -24,9 +24,10 @@ public final class Main extends Activity {
   static final int NEED = 111, PICK = 1, KEEP = 2;
   private final Handler main = new Handler(Looper.getMainLooper());
   private final ExecutorService work = Executors.newCachedThreadPool();
-  private final Runnable late = () -> { content.drop(true); home(); };
   private FrameLayout root; private WebView web; private Content content;
   private ValueCallback<Uri[]> picking; private byte[] keeping;
+  // 新内容迟迟进不了首页，就退回自带的。
+  private final Runnable late = () -> { content.drop(true); home(); };
 
   private boolean debug() { return (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0; }
 

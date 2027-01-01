@@ -187,3 +187,28 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v7
         with: {name: 'shots-${{ matrix.name }}', path: shots, retention-days: 3}
+
+  # 全部通过才发布。先存成草稿，四个文件都传好了再公开。
+  release:
+    if: github.ref_type == 'tag'
+    needs: [check, windows, mac-try, android-try]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {path: in}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          grep -q "VERSION=\"${TAG#v}\"" src/boot.js || { echo "标签 $TAG 和 src/boot.js 里的版本号不一样"; exit 1; }
+          mkdir out && cp in/windows/road-to-imo-windows.exe in/mac/road-to-imo-mac.dmg in/android/road-to-imo-android.apk in/offline/road-to-imo-offline.html out/
+          { echo "**[下载和安装说明](https://dct-cell.github.io/road-to-imo/download.html)** · [直接在网页玩](https://dct-cell.github.io/road-to-imo/)"; echo
+            awk -v v="## $TAG" 'index($0,v)==1{on=1;next} /^## /{on=0} on' CHANGELOG.md
+            echo; echo '<details><summary>文件校验值（SHA-256）</summary>'; echo; echo '```'; (cd out && sha256sum *); echo '```'; echo '</details>'; } > notes.md
+          gh release create "$TAG" --draft --verify-tag --title "$TAG" --notes-file notes.md
+          gh release upload "$TAG" out/*
+          gh release edit "$TAG" --draft=false --latest
