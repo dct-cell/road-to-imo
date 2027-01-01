@@ -11,6 +11,16 @@ const PKG='io.github.dct_cell.roadtoimo',old=process.argv[2]==='old',[apk,releas
 const fails=[],check=(ok,what)=>{if(!ok)fails.push(what);console.log((ok?'  ✓ ':'  ✗ ')+what);return ok};
 const adb=(...a)=>execFileSync('adb',a,{maxBuffer:1<<28}).toString(),sh=(...a)=>adb('shell',...a),key=k=>sh('input','keyevent',String(k));
 const screen=n=>fs.writeFileSync(`${shots}/android-${n}.png`,execFileSync('adb',['exec-out','screencap','-p'],{maxBuffer:1<<28}));
+// 屏幕上最宽的一段按钮黄色有多宽（像素）。
+export function yellow(w,h,px,at=0){let best=0;for(let y=0;y<h;y+=6)for(let x=0;x<w;x++){const s=x;for(;x<w;x++){const i=at+(y*w+x)*4;if(!(px[i]>235&&px[i+1]>185&&px[i+1]<225&&px[i+2]>50&&px[i+2]<130))break}best=Math.max(best,x-s)}return best}
+// 看真实画面，不只问网页：主按钮画出来的宽度要和网页里的一致。返回用了几秒，一直不对就返回 null。
+async function drawn(limit=20){
+  for(const t=Date.now();;){
+    const want=await page.evaluate(()=>{const b=document.querySelector('#app .mainAct');b.scrollIntoView({block:'center'});return b.getBoundingClientRect().width*devicePixelRatio});await nap(300);
+    const raw=execFileSync('adb',['exec-out','screencap'],{maxBuffer:1<<28}),w=raw.readUInt32LE(0),h=raw.readUInt32LE(4),s=(Date.now()-t)/1e3;
+    if(Math.abs(yellow(w,h,raw,raw.length-w*h*4)-want)<want*.06)return s.toFixed(1);if(s>limit)return null;await nap(500)
+  }
+}
 // 读系统界面上的文字和位置，用来点系统的保存、选文件窗口。
 function look(){for(let k=0;k<4;k++)try{sh('uiautomator','dump','/sdcard/ui.xml');return [...adb('exec-out','cat','/sdcard/ui.xml').matchAll(/<node [^>]*>/g)].map(([s])=>{const g=n=>(s.match(new RegExp(' '+n+'="([^"]*)"'))||[])[1]||'',b=g('bounds').match(/\d+/g)?.map(Number)||[0,0,0,0];return {text:g('text')||g('content-desc'),id:g('resource-id'),on:g('enabled')!=='false',x:(b[0]+b[2])>>1,y:(b[1]+b[3])>>1}})}catch{}return []}
 // 模拟器自带的程序偶尔会卡死，弹出系统窗口挡在前面。是别人的就先点「等待」，还弹就关掉它；是我们自己的就算没通过。
@@ -49,7 +59,8 @@ await part('play',async()=>{
   // 手机常在后台把 App 结束掉。
   stop();await open();await ready(page);check(await saved(page)===s,'退到后台后被系统结束，存档还在');await act(page,'resume');await page.waitForFunction(()=>game?.phase==='report');check(true,'能接着玩');
   sh('settings','put','system','accelerometer_rotation','0');const turn=await page.evaluate(()=>innerWidth<innerHeight);sh('settings','put','system','user_rotation','1');await nap(2500);
-  check(await page.evaluate(()=>game?.phase==='report')&&await page.evaluate(()=>innerWidth<innerHeight)!==turn,'转屏后还在原处');screen('turned');sh('settings','put','system','user_rotation','0');await nap(2000);
+  check(await page.evaluate(()=>game?.phase==='report')&&await page.evaluate(()=>innerWidth<innerHeight)!==turn,'转屏后还在原处');
+  const a=await drawn();screen('turned');check(a,`转屏后画面正常，用了 ${a} 秒`);sh('settings','put','system','user_rotation','0');await nap(2000);const b=await drawn();check(b,`转回来画面正常，用了 ${b} 秒`);
   check(!page.errors.length,'没有报错 '+page.errors.join(' | '))
 });
 await part('files',async()=>{
@@ -57,7 +68,9 @@ await part('files',async()=>{
   const names=sh('ls','/sdcard/Download','/sdcard/Documents').split('\n').filter(f=>/^Road-to-IMO.*json/.test(f));check(names.length===1,'导出存档：'+names);
   const want=await saved(page);await page.evaluate(()=>{localStorage.removeItem(saveName(0))});
   await page.evaluate(()=>control('home'));await nap(600);await page.evaluate(()=>control('saves'));await nap(600);await page.locator('#modal [data-act=import]').click();await nap(3000);screen('opening');
-  await tap(/^Road-to-IMO/);await page.waitForSelector('#modal [data-act=importNow]');await act(page,'importNow');await page.waitForFunction(()=>game?.phase==='report');
+  // 文件名可能被任务栏压住，先往上滑；没点中（选文件窗口还在）就再点。
+  for(let k=0;k<4&&!front();k++){const all=look(),x=Math.max(500,...all.map(n=>n.x)),y=Math.max(500,...all.map(n=>n.y));sh('input','swipe',...[x/2,y*.7,x/2,y*.35,400].map(v=>String(Math.round(v))));await nap(900);await tap(/^Road-to-IMO/);await nap(2500)}
+  await page.waitForSelector('#modal [data-act=importNow]');await act(page,'importNow');await page.waitForFunction(()=>game?.phase==='report');
   check(JSON.parse(await saved(page)).player.grade===JSON.parse(want).player.grade,'读入刚才导出的存档')
 });
 sh('cmd','connectivity','airplane-mode','disable');
