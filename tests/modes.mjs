@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import {start,act,nap,until,up,career} from './lib.mjs';
 const {open,check,finish}=await start();
 // 第 j 张方法卡：want 选对的或选错的
-const card=(page,want)=>page.evaluate(want=>{const a=currentQ(),q=currentText(a),o=tileIndices(a);return 'route:'+o.findIndex(i=>!q.routes[i].dead===want)},want);
+const card=(page,want)=>page.waitForFunction(()=>!locked&&game?.phase==='exam').then(()=>page.evaluate(want=>{const a=currentQ(),q=currentText(a),o=tileIndices(a);return 'route:'+o.findIndex(i=>!q.routes[i].dead===want)},want));
 const clean=(page,tag)=>check(!page.errors.length&&!page.missing.length,tag+'没有报错 '+[...page.errors,...page.missing].slice(0,3).join(' '));
 await Promise.all([[1440,900,false],[390,844,true]].flatMap(([w,h,en])=>{const tag=`${w}×${h} ${en?'英文':'中文'} `;return [
  async()=>{ // 简单模式的生涯
@@ -41,7 +41,7 @@ await Promise.all([[1440,900,false],[390,844,true]].flatMap(([w,h,en])=>{const t
    await act(page,await card(page,want));right+=want;await nap(50);
    const st=await page.evaluate(()=>[Rush.level(),document.querySelectorAll('#app .hearts .gone').length]);if(st[0]!==right)check(false,tag+'过关数不对 '+st);
    check(await page.locator('#app .options button:not(:disabled)').count()===0,tag+(want?'答对':'答错')+`后不能再改，过了 ${st[0]} 关，丢了 ${st[1]} 颗心`);
-   await act(page,'rushNext');if(st[1]<3)await page.waitForFunction(()=>currentQ()?.path<0);else break
+   await act(page,'rushNext');if(st[1]<3)await page.waitForFunction(()=>!locked&&currentQ()?.path<0);else break
   }
   await nap(300);check(await page.locator('#modal .bigScore').innerText().then(x=>/^5/.test(x.trim()))&&await page.evaluate(()=>Rush.best())===5,tag+'三颗心用完，结算 5 关，记下最好成绩');
   await act(page,'rush');await nap(600);check(await page.evaluate(()=>Rush.level()===0&&game.phase==='exam'&&currentQ().path<0),tag+'能再闯一次');

@@ -1,6 +1,6 @@
 // 随机乱点：几页同时点看得见的按钮，中英文、两种模式都有。再把 20 个地区各打一遍。只要报错、卡死、显示异常就算没过。
 import {start,career} from './lib.mjs';
-const {open,check,finish}=await start(),secs=Number(process.env.SECS||40),seed=Number(process.env.SEED||Date.now()%1e6);
+const {open,check,finish}=await start(),secs=Number(process.env.SECS||40),seed=Number(process.env.SEED||(process.env.CI?1:Date.now()%1e6));
 console.log('  种子 '+seed);
 const skip=/^(fullscreen|reload|export|posterSave|shareDaily|rushShare|tex|errataTex|ai|mentor)/;
 await Promise.all([

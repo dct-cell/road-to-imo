@@ -3,14 +3,16 @@
 import {start,up} from './lib.mjs';
 import {cpus} from 'node:os';
 const {open,check,finish}=await start(),n=Math.max(2,Math.min(4,cpus().length>>1));
-const parts=await Promise.all(Array.from({length:n},async(_,k)=>{
-  const page=await open();
+const done=await Promise.all(Array.from({length:n},async(_,k)=>{
+  const page=await open({reducedMotion:'reduce'});await page.evaluate(()=>Sound.toggle()); // 不然每道题都撒一次花、响一次
   const r=await page.evaluate(async([k,n])=>{
+    // 同一段公式只排一次，免得同一道题的题面每走一步都重排。
+    const draw=katex.renderToString,memo=new Map();katex.renderToString=(x,o)=>{const k=JSON.stringify(o)+x;let h=memo.get(k);if(h===undefined)memo.set(k,h=draw(x,o));return h};
     const bad=[],packs=[...new Set(CATALOG.map(x=>x.b))].filter((_,i)=>i%n===k);let seen=0,odd=0;
     const by=new Map();for(const x of CATALOG){if(!by.has(x.b))by.set(x.b,[]);by.get(x.b).push(x)}
     initSetup(false);initLab();ui='lab';lab.grade=10;const base=[false,true].map(easy=>{lab.easy=easy;return labProfile()});
     for(const b of packs){
-      const list=by.get(b);await Files.hold(list.map(x=>x.id));
+      const list=by.get(b);memo.clear();await Files.hold(list.map(x=>x.id));
       for(const m of list)for(const easy of [0,1]){
         seen++;const at=m.id+(easy?' 简单':' 标准');
         try{
@@ -44,7 +46,7 @@ const parts=await Promise.all(Array.from({length:n},async(_,k)=>{
   },[k,n]);
   return {...r,errors:page.errors}
 }));
-const bad=parts.flatMap(x=>x.bad),seen=parts.reduce((s,x)=>s+x.seen,0),kinds={};for(const b of bad){const k=b.replace(/^\S+ /,'').slice(0,90);(kinds[k]??=[]).push(b.split(' ')[0])}
+const bad=done.flatMap(x=>x.bad),seen=done.reduce((s,x)=>s+x.seen,0),kinds={};for(const b of bad){const k=b.replace(/^\S+ /,'').slice(0,90);(kinds[k]??=[]).push(b.split(' ')[0])}
 for(const [k,v] of Object.entries(kinds).sort((a,b)=>b[1].length-a[1].length).slice(0,20))console.log('   ',v.length,k,v.slice(0,3).join(' '));
-check(!bad.length,`发了 ${seen} 次题，中英文各显示一遍，${bad.length} 处有问题`);check(!parts.some(x=>x.errors.length),'页面没有报错 '+parts.flatMap(x=>x.errors).slice(0,3));
+check(!bad.length,`发了 ${seen} 次题，中英文各显示一遍，${bad.length} 处有问题`);check(!done.some(x=>x.errors.length),'页面没有报错 '+done.flatMap(x=>x.errors).slice(0,3));
 await finish();
