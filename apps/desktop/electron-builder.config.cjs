@@ -19,7 +19,7 @@ module.exports={
     identity:'-',hardenedRuntime:false,extendInfo:{CFBundleDevelopmentRegion:'zh_CN'}
   },
   dmg:{
-    title:'走向IMO',background:'build/background.png',iconSize:104,window:{width:660,height:508},artifactName:'road-to-imo-mac.dmg',
+    title:'走向IMO',background:'build/background.png',iconSize:104,window:{width:660,height:496},artifactName:'road-to-imo-mac.dmg',
     contents:[{x:180,y:134,type:'file'},{x:480,y:134,type:'link',path:'/Applications'}]
   }
 };
