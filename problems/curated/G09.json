@@ -1,0 +1,145 @@
+{
+ "key": "G09",
+ "sub": "G",
+ "kind": "p",
+ "d": 2,
+ "r": 0,
+ "min": 9,
+ "tags": [
+  "COORD",
+  "FUNC"
+ ],
+ "source": {
+  "series": "Saint Petersburg",
+  "year": 2008,
+  "no": ""
+ },
+ "bank": "intake:506ddfcef72f1b52139dcc1fee5c8c51b91a04be496185b0cbaba54cec71b545",
+ "text": [
+  "抛物线 $y=x^2+ax+b$ 和坐标轴交于三个不同的点。过这三点的圆，圆心在直线 $y=x$ 上。证明 $a+b+1=0$。",
+  "The parabola $y=x^2+ax+b$ meets the axes at three distinct points. The circle through them has its centre on the line $y=x$. Prove that $a+b+1=0$."
+ ],
+ "hint": [
+  "圆和 $y$ 轴还有一个交点，把它找出来。",
+  "The circle meets the $y$-axis once more. Find that point."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "圆心的横坐标是？",
+    "What is the $x$-coordinate of the centre?"
+   ],
+   "ok": "$-\\frac a2$",
+   "why": [
+    "圆心在 $x$ 轴上两个交点的正中间，两根之和是 $-a$。",
+    "The centre is midway between the two $x$-intercepts, whose sum is $-a$."
+   ],
+   "no": [
+    [
+     "$\\frac a2$",
+     [
+      "两根之和是 $-a$。",
+      "The roots add up to $-a$."
+     ]
+    ],
+    [
+     "$-a$",
+     [
+      "中点要除以 2。",
+      "A midpoint needs dividing by 2."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "圆过 $(0,b)$。它和 $y$ 轴的另一个交点是？",
+    "The circle passes through $(0,b)$. Where else does it meet the $y$-axis?"
+   ],
+   "ok": "$(0,1)$",
+   "why": [
+    "由圆幂定理，$b\\cdot y=x_1x_2=b$，而 $b\\ne0$。",
+    "By the power of the origin, $b\\cdot y=x_1x_2=b$, and $b\\ne0$."
+   ],
+   "no": [
+    [
+     "$(0,-b)$",
+     [
+      "圆不一定关于 $x$ 轴对称。",
+      "The circle need not be symmetric in the $x$-axis."
+     ]
+    ],
+    [
+     "$(0,-1)$",
+     [
+      "两边都是有向长度的乘积，符号相同。",
+      "Both sides are products of signed lengths with the same sign."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "圆心的纵坐标是？",
+    "What is the $y$-coordinate of the centre?"
+   ],
+   "ok": "$\\frac{b+1}2$",
+   "why": [
+    "圆心在这两个交点的正中间。",
+    "It is midway between the two $y$-intercepts."
+   ],
+   "no": [
+    [
+     "$\\frac{b-1}2$",
+     [
+      "另一个交点是 $(0,1)$，不是 $(0,-1)$。",
+      "The other point is $(0,1)$, not $(0,-1)$."
+     ]
+    ],
+    [
+     "$\\frac b2$",
+     [
+      "另一个交点不是原点。",
+      "The other point is not the origin."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "圆心在 $y=x$ 上，所以？",
+    "The centre lies on $y=x$, so?"
+   ],
+   "ok": [
+    "$-\\frac a2=\\frac{b+1}2$，即 $a+b+1=0$",
+    "$-\\frac a2=\\frac{b+1}2$, that is $a+b+1=0$"
+   ],
+   "why": [
+    "横纵坐标相等。",
+    "The two coordinates are equal."
+   ],
+   "no": [
+    [
+     [
+      "$-\\frac a2=-\\frac{b+1}2$，即 $a=b+1$",
+      "$-\\frac a2=-\\frac{b+1}2$, that is $a=b+1$"
+     ],
+     [
+      "那是直线 $y=-x$。",
+      "That would be the line $y=-x$."
+     ]
+    ],
+    [
+     [
+      "$-\\frac a2\\cdot\\frac{b+1}2=-1$",
+      "$-\\frac a2\\cdot\\frac{b+1}2=-1$"
+     ],
+     [
+      "那是两条直线垂直的条件。",
+      "That is the condition for perpendicular slopes."
+     ]
+    ]
+   ]
+  }
+ ]
+}

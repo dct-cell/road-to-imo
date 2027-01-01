@@ -1,0 +1,143 @@
+{
+ "key": "A07",
+ "sub": "A",
+ "kind": "q",
+ "d": 1.7,
+ "r": 1550,
+ "min": 9,
+ "tags": [
+  "EQ",
+  "SEQ"
+ ],
+ "source": {
+  "series": "Czech Republic",
+  "year": 2011,
+  "no": "S1"
+ },
+ "bank": "intake:a8c407ecf555d08a1774b8b1814e87b484d5abcb1cd44c7d56e828acea74ff98",
+ "text": [
+  "方程 $x^2+\\frac52x+c=0$ 的两个实根和数 $c$，按某种顺序排成三项等差数列。求所有可能的 $c$。",
+  "The two real roots of $x^2+\\frac52x+c=0$ and the number $c$, in some order, form a three-term arithmetic progression. Find every possible $c$."
+ ],
+ "hint": [
+  "分两种情况：中间那项是 $c$，或者是一个根。",
+  "Two cases: the middle term is $c$, or it is a root."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "如果中间那项是 $c$，$c$ 等于多少？",
+    "If $c$ is the middle term, what is $c$?"
+   ],
+   "ok": "$-\\frac54$",
+   "why": [
+    "$2c$ 等于两根之和 $-\\frac52$。",
+    "$2c$ equals the sum of the roots, $-\\frac52$."
+   ],
+   "no": [
+    [
+     "$-\\frac52$",
+     [
+      "中项是和的一半。",
+      "The middle term is half the sum."
+     ]
+    ],
+    [
+     "$\\frac54$",
+     [
+      "两根之和是 $-\\frac52$，带负号。",
+      "The roots add to $-\\frac52$, which is negative."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "如果中间那项是根 $r$，另一根是 $s$，则 $2r=s+c$。用 $c$ 表示 $r$。",
+    "If a root $r$ is in the middle and $s$ is the other root, then $2r=s+c$. Write $r$ in terms of $c$."
+   ],
+   "ok": "$r=\\frac{2c-5}6$",
+   "why": [
+    "$s=-\\frac52-r$，代入得 $3r=c-\\frac52$。",
+    "$s=-\\frac52-r$, so $3r=c-\\frac52$."
+   ],
+   "no": [
+    [
+     "$r=\\frac{2c+5}6$",
+     [
+      "$s=-\\frac52-r$，常数项是负的。",
+      "$s=-\\frac52-r$ has a negative constant."
+     ]
+    ],
+    [
+     "$r=\\frac{2c-5}2$",
+     [
+      "移项后左边是 $3r$，不是 $r$。",
+      "After moving terms the left side is $3r$, not $r$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "再用 $rs=c$，得到？",
+    "Now use $rs=c$."
+   ],
+   "ok": "$(c-1)(2c+25)=0$",
+   "why": [
+    "$s=-\\frac{c+5}3$，代入得 $2c^2+23c-25=0$。",
+    "$s=-\\frac{c+5}3$, which gives $2c^2+23c-25=0$."
+   ],
+   "no": [
+    [
+     "$(c+1)(2c-25)=0$",
+     [
+      "展开看一次项：应当是 $+23c$。",
+      "Expand and check the linear term: it should be $+23c$."
+     ]
+    ],
+    [
+     "$(c-1)(2c-25)=0$",
+     [
+      "常数项应当是 $-25$。",
+      "The constant term should be $-25$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "所有可能的 $c$ 是？",
+    "All possible values of $c$ are?"
+   ],
+   "ok": "$1,\\ -\\frac54,\\ -\\frac{25}2$",
+   "why": [
+    "$c=1$ 时三项是 $-2,-\\frac12,1$；$c=-\\frac{25}2$ 时是 $-\\frac{25}2,-5,\\frac52$。都成立。",
+    "$c=1$ gives $-2,-\\frac12,1$. $c=-\\frac{25}2$ gives $-\\frac{25}2,-5,\\frac52$. All work."
+   ],
+   "no": [
+    [
+     "$1,\\ -\\frac{25}2$",
+     [
+      "漏了 $c$ 在中间的情况。",
+      "The case with $c$ in the middle is missing."
+     ]
+    ],
+    [
+     "$-\\frac54$",
+     [
+      "漏了根在中间的情况。",
+      "The cases with a root in the middle are missing."
+     ]
+    ],
+    [
+     "$1,\\ -\\frac54$",
+     [
+      "$c=-\\frac{25}2$ 时两根是 $-5$ 和 $\\frac52$，也成立。",
+      "$c=-\\frac{25}2$ has roots $-5$ and $\\frac52$, which also works."
+     ]
+    ]
+   ]
+  }
+ ]
+}

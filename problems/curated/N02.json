@@ -1,0 +1,144 @@
+{
+ "key": "N02",
+ "sub": "N",
+ "kind": "p",
+ "d": 2.1,
+ "r": 0,
+ "min": 8,
+ "tags": [
+  "MOD"
+ ],
+ "source": {
+  "series": "JBMO Shortlist",
+  "year": 2020,
+  "no": "N1"
+ },
+ "bank": "intake:330f6ece543bdb68c8256782d6dcaf0f7ff582e6c160b3773c677b78d49cfbbe",
+ "text": [
+  "有没有正整数 $n$，使 $8^n+47$ 是质数？",
+  "Is there a positive integer $n$ for which $8^n+47$ is prime?"
+ ],
+ "hint": [
+  "按 $n$ 除以 4 的余数分类，每类找一个固定的因数。",
+  "Split by $n$ modulo 4 and find a fixed divisor for each class."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "$n$ 是偶数时，$8^n+47$ 总能被谁整除？",
+    "If $n$ is even, what always divides $8^n+47$?"
+   ],
+   "ok": "$3$",
+   "why": [
+    "$8\\equiv-1\\pmod3$，所以 $8^n+47\\equiv1+2\\equiv0$。",
+    "$8\\equiv-1\\pmod3$, so $8^n+47\\equiv1+2\\equiv0$."
+   ],
+   "no": [
+    [
+     "$5$",
+     [
+      "$n=2$ 时是 111，不是 5 的倍数。",
+      "$n=2$ gives 111, not a multiple of 5."
+     ]
+    ],
+    [
+     "$13$",
+     [
+      "$n=2$ 时是 $111=3\\times37$。",
+      "$n=2$ gives $111=3\\times37$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$n$ 除以 4 余 1 时呢？",
+    "And when $n$ leaves remainder 1 modulo 4?"
+   ],
+   "ok": "$5$",
+   "why": [
+    "$8^4\\equiv1\\pmod5$，所以 $8^n+47\\equiv3+2\\equiv0$。",
+    "$8^4\\equiv1\\pmod5$, so $8^n+47\\equiv3+2\\equiv0$."
+   ],
+   "no": [
+    [
+     "$3$",
+     [
+      "$n=1$ 时是 55，不是 3 的倍数。",
+      "$n=1$ gives 55, not a multiple of 3."
+     ]
+    ],
+    [
+     "$11$",
+     [
+      "55 碰巧是 11 的倍数，但 $n=5$ 就不行了。",
+      "55 happens to be a multiple of 11, but $n=5$ fails."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$n$ 除以 4 余 3 时呢？",
+    "And remainder 3?"
+   ],
+   "ok": "$13$",
+   "why": [
+    "$8^2\\equiv-1\\pmod{13}$，所以 $8^n+47\\equiv5+8\\equiv0$。",
+    "$8^2\\equiv-1\\pmod{13}$, so $8^n+47\\equiv5+8\\equiv0$."
+   ],
+   "no": [
+    [
+     "$5$",
+     [
+      "$n=3$ 时是 559，不是 5 的倍数。",
+      "$n=3$ gives 559, not a multiple of 5."
+     ]
+    ],
+    [
+     "$43$",
+     [
+      "$559=13\\times43$，但 $n=7$ 时 43 就不行了。",
+      "$559=13\\times43$, but 43 fails at $n=7$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "结论是？",
+    "So the answer is?"
+   ],
+   "ok": [
+    "没有。它总有这三个质因数之一，而且比它们都大",
+    "No. One of these primes always divides it, and it is larger than all three"
+   ],
+   "why": [
+    "$8^n+47\\ge55$，所以一定是合数。",
+    "$8^n+47\\ge55$, so it is always composite."
+   ],
+   "no": [
+    [
+     [
+      "没有。验证到 $n=12$ 都是合数就够了",
+      "No. Checking up to $n=12$ is enough"
+     ],
+     [
+      "有限次验证不能代替证明，按余数分类才行。",
+      "Finite checks are not a proof. The remainder classes are."
+     ]
+    ],
+    [
+     [
+      "有，只是数太大还没找到",
+      "Yes, it is just too large to find"
+     ],
+     [
+      "每个 $n$ 都落在上面三类里。",
+      "Every $n$ falls into one of the classes above."
+     ]
+    ]
+   ]
+  }
+ ]
+}

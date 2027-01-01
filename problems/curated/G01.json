@@ -1,0 +1,124 @@
+{
+ "key": "G01",
+ "sub": "G",
+ "kind": "q",
+ "d": 1.5,
+ "r": 1450,
+ "min": 8,
+ "tags": [
+  "EUCLID"
+ ],
+ "source": {
+  "series": "Russia",
+  "year": 2014,
+  "no": "8.5"
+ },
+ "bank": "intake:72437022c0f827462ac88e5c93ecaa9c5e1aea67594833562d31f21d23c6be49",
+ "text": [
+  "三角形 $ABC$ 中，$\\angle B=120^\\circ$，$AB=2BC$。$AB$ 的垂直平分线交 $AC$ 于 $D$。求 $AD:DC$。",
+  "In triangle $ABC$, $\\angle B=120^\\circ$ and $AB=2BC$. The perpendicular bisector of $AB$ meets $AC$ at $D$. Find $AD:DC$."
+ ],
+ "hint": [
+  "从 $C$ 作直线 $AB$ 的垂线，和垂直平分线平行。",
+  "Drop a perpendicular from $C$ to line $AB$. It is parallel to the bisector."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "设 $BC=2$，$AB=4$。从 $C$ 作直线 $AB$ 的垂线，垂足 $H$ 在哪？",
+    "Let $BC=2$ and $AB=4$. Where is the foot $H$ of the perpendicular from $C$ to line $AB$?"
+   ],
+   "ok": [
+    "在 $AB$ 延长线上，$BH=1$",
+    "On $AB$ extended past $B$, with $BH=1$"
+   ],
+   "why": [
+    "$\\angle CBH=60^\\circ$，$BH=BC\\cos60^\\circ$。",
+    "$\\angle CBH=60^\\circ$ and $BH=BC\\cos60^\\circ$."
+   ],
+   "no": [
+    [
+     [
+      "在线段 $AB$ 上，$BH=1$",
+      "On segment $AB$, with $BH=1$"
+     ],
+     [
+      "$\\angle B$ 是钝角，垂足在外面。",
+      "Angle $B$ is obtuse, so the foot falls outside."
+     ]
+    ],
+    [
+     [
+      "在 $AB$ 延长线上，$BH=\\sqrt3$",
+      "On $AB$ extended past $B$, with $BH=\\sqrt3$"
+     ],
+     [
+      "$\\sqrt3$ 是 $CH$ 的长。",
+      "$\\sqrt3$ is the length of $CH$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "设 $M$ 是 $AB$ 中点。$MD$ 平行 $CH$，所以？",
+    "Let $M$ be the midpoint of $AB$. Since $MD$ is parallel to $CH$,"
+   ],
+   "ok": "$AD:DC=AM:MH$",
+   "why": [
+    "平行线截出的线段成比例。",
+    "Parallel lines cut proportional segments."
+   ],
+   "no": [
+    [
+     "$AD:DC=AM:AH$",
+     [
+      "那是 $AD:AC$。",
+      "That equals $AD:AC$."
+     ]
+    ],
+    [
+     "$AD:DC=AB:BH$",
+     [
+      "和 $D$ 对应的是 $M$，不是 $B$。",
+      "$D$ corresponds to $M$, not $B$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$AD:DC$ 是？",
+    "So $AD:DC$ is?"
+   ],
+   "ok": "$2:3$",
+   "why": [
+    "$AM=2$，$MH=2+1=3$。",
+    "$AM=2$ and $MH=2+1=3$."
+   ],
+   "no": [
+    [
+     "$2:5$",
+     [
+      "那是 $AD:AC$。",
+      "That is $AD:AC$."
+     ]
+    ],
+    [
+     "$1:2$",
+     [
+      "$MH=MB+BH=3$，不是 4。",
+      "$MH=MB+BH=3$, not 4."
+     ]
+    ],
+    [
+     "$2:1$",
+     [
+      "垂足在外面，$MH$ 比 $AM$ 长。",
+      "The foot is outside, so $MH$ is longer than $AM$."
+     ]
+    ]
+   ]
+  }
+ ]
+}

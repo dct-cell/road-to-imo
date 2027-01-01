@@ -1,0 +1,118 @@
+{
+ "key": "G07",
+ "sub": "G",
+ "kind": "p",
+ "d": 2.2,
+ "r": 0,
+ "min": 10,
+ "tags": [
+  "SOLID",
+  "VECTOR"
+ ],
+ "source": {
+  "series": "Kvant",
+  "year": 1996,
+  "no": "M1559"
+ },
+ "bank": "intake:41ec5f51527165b8ddc42dd3d52bb5e489e3fc027191fbe73e994f365614cc73",
+ "text": [
+  "空间里有没有一个正方体，它的八个顶点到某个平面的距离恰好是 $0,1,2,3,4,5,6,7$？",
+  "Is there a cube in space whose eight vertices lie at distances $0,1,2,3,4,5,6,7$ from some plane?"
+ ],
+ "hint": [
+  "从一个顶点出发，看三条棱各升高多少。",
+  "Start at one vertex and see how much each of its three edges rises."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "一个顶点在平面上，它的三条棱另一端的高度是 $a,b,c$。八个顶点的高度是？",
+    "One vertex is on the plane, and the other ends of its three edges have heights $a,b,c$. The eight heights are?"
+   ],
+   "ok": "$0,a,b,c,a+b,b+c,c+a,a+b+c$",
+   "why": [
+    "沿平行的棱走，升高一样多。",
+    "Parallel edges rise by the same amount."
+   ],
+   "no": [
+    [
+     "$0,a,b,c,ab,bc,ca,abc$",
+     [
+      "走两条棱，高度是相加。",
+      "Along two edges the heights add."
+     ]
+    ],
+    [
+     "$0,a,b,c,2a,2b,2c,a+b+c$",
+     [
+      "每个方向最多走一条棱。",
+      "Each direction is used at most once."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$a,b,c$ 取什么，高度正好是 0 到 7？",
+    "Which $a,b,c$ give exactly the heights 0 to 7?"
+   ],
+   "ok": "$1,2,4$",
+   "why": [
+    "0 到 7 的二进制，正好每个数出现一次。",
+    "Binary: each number from 0 to 7 appears exactly once."
+   ],
+   "no": [
+    [
+     "$1,2,3$",
+     [
+      "$1+2=3$，重复了。",
+      "$1+2=3$ repeats."
+     ]
+    ],
+    [
+     "$1,3,5$",
+     [
+      "凑不出 2。",
+      "2 is missing."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "三条互相垂直的棱长都是 $L$，升高 $1,2,4$。$L$ 是？",
+    "Three perpendicular edges of length $L$ rise by $1,2,4$. What is $L$?"
+   ],
+   "ok": [
+    "$\\sqrt{21}$，这样的正方体存在",
+    "$\\sqrt{21}$, and such a cube exists"
+   ],
+   "why": [
+    "平面的单位法向量在三条棱方向上的分量是 $\\frac1L,\\frac2L,\\frac4L$，平方和是 1。",
+    "The unit normal has components $\\frac1L,\\frac2L,\\frac4L$ along the edges, whose squares add up to 1."
+   ],
+   "no": [
+    [
+     [
+      "$7$，这样的正方体存在",
+      "$7$, and such a cube exists"
+     ],
+     [
+      "要加的是平方：$1+4+16$。",
+      "Add the squares: $1+4+16$."
+     ]
+    ],
+    [
+     [
+      "没有这样的 $L$",
+      "No such $L$ exists"
+     ],
+     [
+      "$1^2+2^2+4^2=21$，取 $L=\\sqrt{21}$ 就行。",
+      "$1^2+2^2+4^2=21$, so $L=\\sqrt{21}$ works."
+     ]
+    ]
+   ]
+  }
+ ]
+}

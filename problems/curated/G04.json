@@ -1,0 +1,115 @@
+{
+ "key": "G04",
+ "sub": "G",
+ "kind": "q",
+ "d": 2,
+ "r": 1700,
+ "min": 8,
+ "tags": [
+  "EUCLID"
+ ],
+ "source": {
+  "series": "Saint Petersburg",
+  "year": 2013,
+  "no": ""
+ },
+ "bank": "intake:d8f44d33dcf1c52f13fac09ce9b81bf2f35bb0489a25786fb84688cf722214f3",
+ "text": [
+  "$D$ 是三角形 $ABC$ 的边 $AC$ 上一点。三角形 $ABD$ 的外接圆经过三角形 $BCD$ 的内心。已知 $\\angle ABC=40^\\circ$，求 $\\angle ACB$。",
+  "Point $D$ lies on side $AC$ of triangle $ABC$. The circumcircle of $ABD$ passes through the incentre of $BCD$. Given $\\angle ABC=40^\\circ$, find $\\angle ACB$."
+ ],
+ "hint": [
+  "设内心是 $I$，$\\angle ACB=\\gamma$，先算 $\\angle BID$。",
+  "Call the incentre $I$, let $\\angle ACB=\\gamma$, and find $\\angle BID$."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "$I$ 是三角形 $BCD$ 的内心。$\\angle BID$ 是？",
+    "$I$ is the incentre of $BCD$. What is $\\angle BID$?"
+   ],
+   "ok": "$90^\\circ+\\frac\\gamma2$",
+   "why": [
+    "$180^\\circ$ 减去 $B,D$ 两个半角，而两个角之和是 $180^\\circ-\\gamma$。",
+    "Subtract the half-angles at $B$ and $D$ from $180^\\circ$. Those angles add up to $180^\\circ-\\gamma$."
+   ],
+   "no": [
+    [
+     "$90^\\circ-\\frac\\gamma2$",
+     [
+      "内心看一边的角总是钝角。",
+      "From the incentre a side is always seen at an obtuse angle."
+     ]
+    ],
+    [
+     "$180^\\circ-\\gamma$",
+     [
+      "减去的是半角，不是整个角。",
+      "Subtract half-angles, not full ones."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$A,B,D,I$ 共圆，$A$ 和 $I$ 在 $BD$ 两侧。所以？",
+    "$A,B,D,I$ lie on a circle, with $A$ and $I$ on opposite sides of $BD$. So?"
+   ],
+   "ok": "$\\angle A+\\angle BID=180^\\circ$",
+   "why": [
+    "圆内接四边形对角互补。",
+    "Opposite angles of a cyclic quadrilateral add up to 180°."
+   ],
+   "no": [
+    [
+     "$\\angle A=\\angle BID$",
+     [
+      "在同侧才相等，这里在两侧。",
+      "They are equal only on the same side."
+     ]
+    ],
+    [
+     "$\\angle A+\\angle BID=90^\\circ$",
+     [
+      "对角之和是 $180^\\circ$。",
+      "Opposite angles add up to $180^\\circ$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$\\angle A=140^\\circ-\\gamma$。$\\gamma$ 是？",
+    "$\\angle A=140^\\circ-\\gamma$. So $\\gamma$ is?"
+   ],
+   "ok": "$100^\\circ$",
+   "why": [
+    "$140^\\circ-\\gamma+90^\\circ+\\frac\\gamma2=180^\\circ$，所以 $\\frac\\gamma2=50^\\circ$。",
+    "$140^\\circ-\\gamma+90^\\circ+\\frac\\gamma2=180^\\circ$, so $\\frac\\gamma2=50^\\circ$."
+   ],
+   "no": [
+    [
+     "$50^\\circ$",
+     [
+      "那是 $\\gamma$ 的一半。",
+      "That is half of $\\gamma$."
+     ]
+    ],
+    [
+     "$80^\\circ$",
+     [
+      "代回去，左边是 $190^\\circ$。",
+      "The left side becomes $190^\\circ$."
+     ]
+    ],
+    [
+     "$70^\\circ$",
+     [
+      "代回去，左边是 $195^\\circ$。",
+      "The left side becomes $195^\\circ$."
+     ]
+    ]
+   ]
+  }
+ ]
+}

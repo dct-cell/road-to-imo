@@ -1,0 +1,125 @@
+{
+ "key": "N04",
+ "sub": "N",
+ "kind": "q",
+ "d": 1.6,
+ "r": 1450,
+ "min": 7,
+ "tags": [
+  "NT",
+  "DIO"
+ ],
+ "source": {
+  "series": "KöMaL",
+  "year": 2014,
+  "no": "K407"
+ },
+ "bank": "intake:018e9193fb7c2a3c85a02427803edf332da8667518f5a3eccbef910801266397",
+ "text": [
+  "$n$ 和 $n+200$ 都是完全平方数，$n+100$ 比某个完全平方数大 1。求正整数 $n$。",
+  "Both $n$ and $n+200$ are perfect squares, and $n+100$ is one more than a perfect square. Find the positive integer $n$."
+ ],
+ "hint": [
+  "设 $n=a^2$，$n+200=b^2$，再相减。",
+  "Let $n=a^2$ and $n+200=b^2$, then subtract."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "$(b-a)(b+a)=200$。两个因数的奇偶性？",
+    "$(b-a)(b+a)=200$. What about the parity of the factors?"
+   ],
+   "ok": [
+    "都是偶数",
+    "Both even"
+   ],
+   "why": [
+    "它们相差 $2a$，奇偶相同；乘积是偶数，所以都是偶数。",
+    "They differ by $2a$, so they share parity, and the product is even."
+   ],
+   "no": [
+    [
+     [
+      "都是奇数",
+      "Both odd"
+     ],
+     [
+      "两个奇数相乘得不到 200。",
+      "Two odd numbers cannot multiply to 200."
+     ]
+    ],
+    [
+     [
+      "一奇一偶",
+      "One odd, one even"
+     ],
+     [
+      "它们相差 $2a$，奇偶必相同。",
+      "They differ by $2a$, so parity must match."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$a$ 可能是哪些数？",
+    "Which values can $a$ take?"
+   ],
+   "ok": "$49,\\ 23,\\ 5$",
+   "why": [
+    "$200=2\\times100=4\\times50=10\\times20$，$a$ 是两因数之差的一半。",
+    "$200=2\\times100=4\\times50=10\\times20$, and $a$ is half the difference."
+   ],
+   "no": [
+    [
+     "$49,\\ 23$",
+     [
+      "漏了 $10\\times20$。",
+      "$10\\times20$ is missing."
+     ]
+    ],
+    [
+     "$98,\\ 46,\\ 10$",
+     [
+      "差是 $2a$，还要除以 2。",
+      "The difference is $2a$, so halve it."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "还要 $n+99$ 是平方数。$n$ 是？",
+    "We also need $n+99$ to be a square. So $n$ is?"
+   ],
+   "ok": "$2401$",
+   "why": [
+    "$2401+99=2500=50^2$。另外两个给出 628 和 124，都不是平方数。",
+    "$2401+99=2500=50^2$. The others give 628 and 124, not squares."
+   ],
+   "no": [
+    [
+     "$529$",
+     [
+      "$529+99=628$，不是平方数。",
+      "$529+99=628$ is not a square."
+     ]
+    ],
+    [
+     "$25$",
+     [
+      "$25+99=124$，不是平方数。",
+      "$25+99=124$ is not a square."
+     ]
+    ],
+    [
+     "$49$",
+     [
+      "49 是 $a$，$n=a^2$。",
+      "49 is $a$, and $n=a^2$."
+     ]
+    ]
+   ]
+  }
+ ]
+}

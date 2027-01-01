@@ -1,0 +1,13 @@
+/* Timed work and review use an illustrated writing desk. No height or text clipping. */
+html[data-window=paper] body{overflow:auto;min-height:100vh}
+html[data-window=paper] #app{width:100%}
+button.maybeMark,button.flagTarget{background:#eee8fb;color:#4c346c;border:1px solid #ad94cf;padding:7px 14px;box-shadow:none;font-size:14px;margin:7px 0;min-height:29px}
+button.maybeMark.marked,button.maybeMark:hover{background:#5f3982;color:white}
+button.maybeMark em{font:600 12px/1.25 var(--sans);opacity:.89}
+button.flagTarget{display:flex;flex-direction:column;justify-content:center;width:100%;gap:3px}
+.zeroValue{color:var(--dim);font-size:12px;line-height:1.5}
+.doubtRule summary{color:#674187}
+@media(max-width:520px){
+ .duet.solo{height:160px}
+}
+

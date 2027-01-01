@@ -1,0 +1,162 @@
+{
+ "key": "A02",
+ "sub": "A",
+ "kind": "q",
+ "d": 2,
+ "r": 1750,
+ "min": 9,
+ "tags": [
+  "POLY",
+  "FE"
+ ],
+ "source": {
+  "series": "KöMaL",
+  "year": 1998,
+  "no": "Gy3209"
+ },
+ "bank": "intake:656de4969ab60f86afce9101ec76693fa17eb9ea9f1c3539abb5e1c7a3f442bd",
+ "text": [
+  "求所有非零多项式 $p(x)$，使 $$(x-16)\\,p(2x)=16(x-1)\\,p(x)$$ 对一切实数 $x$ 成立。",
+  "Find all nonzero polynomials $p(x)$ with $$(x-16)\\,p(2x)=16(x-1)\\,p(x)$$ for every real $x$."
+ ],
+ "hint": [
+  "先看最高次项，再代入让一边变成 0 的 $x$。",
+  "Look at the leading term, then plug in values that make one side 0."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "设 $p$ 的次数为 $n$。比较两边最高次项，$n$ 是多少？",
+    "Let $p$ have degree $n$. Compare leading terms. What is $n$?"
+   ],
+   "ok": "$4$",
+   "why": [
+    "$p(2x)$ 的首项系数多了 $2^n$，所以 $2^n=16$。",
+    "The leading coefficient of $p(2x)$ gains a factor $2^n$, so $2^n=16$."
+   ],
+   "no": [
+    [
+     "$16$",
+     [
+      "要解的是 $2^n=16$，不是 $n=16$。",
+      "Solve $2^n=16$, not $n=16$."
+     ]
+    ],
+    [
+     "$8$",
+     [
+      "$2^8=256$，太大了。",
+      "$2^8=256$ is too large."
+     ]
+    ],
+    [
+     "$5$",
+     [
+      "5 是两边乘上一次因式后的次数。",
+      "5 is the degree of each side, including the linear factor."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "令 $x=1$，能得到 $p$ 的哪个根？",
+    "Put $x=1$. Which root of $p$ appears?"
+   ],
+   "ok": "$2$",
+   "why": [
+    "右边为 0，左边是 $-15\\,p(2)$，所以 $p(2)=0$。",
+    "The right side is 0 and the left is $-15\\,p(2)$, so $p(2)=0$."
+   ],
+   "no": [
+    [
+     "$1$",
+     [
+      "左边出现的是 $p(2x)$，代入后是 $p(2)$。",
+      "The left side has $p(2x)$, which becomes $p(2)$."
+     ]
+    ],
+    [
+     "$16$",
+     [
+      "那是令 $x=16$ 得到的。",
+      "That comes from $x=16$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "接着依次令 $x=2,4,8$，还能得到哪些根？",
+    "Now put $x=2,4,8$ in turn. Which other roots appear?"
+   ],
+   "ok": "$4,\\ 8,\\ 16$",
+   "why": [
+    "$p(2)=0$ 推出 $p(4)=0$，再推出 $p(8)=0$、$p(16)=0$。到 $x=16$ 时左边系数为 0，就停住了。",
+    "$p(2)=0$ gives $p(4)=0$, then $p(8)=0$ and $p(16)=0$. At $x=16$ the left factor is 0, so the chain stops."
+   ],
+   "no": [
+    [
+     "$1,\\ 2,\\ 4$",
+     [
+      "根是往大的方向传的：$x$ 是根，则 $2x$ 也是。",
+      "Roots pass upward: if $x$ is a root, so is $2x$."
+     ]
+    ],
+    [
+     "$4,\\ 8,\\ 16,\\ 32$",
+     [
+      "令 $x=16$ 时左边系数为 0，得不到 $p(32)=0$。",
+      "At $x=16$ the left factor is 0, so $p(32)=0$ does not follow."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "所以 $p(x)$ 是？",
+    "So $p(x)$ is?"
+   ],
+   "ok": [
+    "$c(x-2)(x-4)(x-8)(x-16)$，$c\\ne0$",
+    "$c(x-2)(x-4)(x-8)(x-16)$ with $c\\ne0$"
+   ],
+   "why": [
+    "四次多项式已经有四个不同的根。代回原式，任意常数 $c$ 都成立。",
+    "A quartic with four distinct roots is fixed up to a constant, and every $c$ works."
+   ],
+   "no": [
+    [
+     [
+      "$c(x-1)(x-2)(x-4)(x-8)$，$c\\ne0$",
+      "$c(x-1)(x-2)(x-4)(x-8)$ with $c\\ne0$"
+     ],
+     [
+      "1 不是根，16 才是。",
+      "1 is not a root. 16 is."
+     ]
+    ],
+    [
+     [
+      "只有 $(x-2)(x-4)(x-8)(x-16)$",
+      "Only $(x-2)(x-4)(x-8)(x-16)$"
+     ],
+     [
+      "两边同乘一个常数，等式仍然成立。",
+      "Multiplying by a constant keeps the identity true."
+     ]
+    ],
+    [
+     [
+      "$c(x-2)(x-4)(x-8)$，$c\\ne0$",
+      "$c(x-2)(x-4)(x-8)$ with $c\\ne0$"
+     ],
+     [
+      "次数应当是 4，少了一个根。",
+      "The degree must be 4. One root is missing."
+     ]
+    ]
+   ]
+  }
+ ]
+}

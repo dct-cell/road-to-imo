@@ -1,0 +1,136 @@
+{
+ "key": "A05",
+ "sub": "A",
+ "kind": "q",
+ "d": 1.8,
+ "r": 1500,
+ "min": 8,
+ "tags": [
+  "EQ"
+ ],
+ "source": {
+  "series": "Germany",
+  "year": 2002,
+  "no": "411141"
+ },
+ "bank": "intake:1d393adfbc4c7d9174a7974f09877954f416bd27f17d5a68fb1cca034329f6ec",
+ "text": [
+  "求所有实数对 $(a,b)$，满足 $$2a^2-2ab+b^2=a,\\qquad 4a^2-5ab+2b^2=b.$$",
+  "Find all real pairs $(a,b)$ with $$2a^2-2ab+b^2=a,\\qquad 4a^2-5ab+2b^2=b.$$"
+ ],
+ "hint": [
+  "两式相减，左边能分解。",
+  "Subtract. The left side factors."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "第二式减第一式，整理成乘积。",
+    "Subtract the first from the second and factor."
+   ],
+   "ok": "$(a-b)(2a-b+1)=0$",
+   "why": [
+    "$2a^2-3ab+b^2=b-a$，即 $(a-b)(2a-b)+(a-b)=0$。",
+    "$2a^2-3ab+b^2=b-a$, so $(a-b)(2a-b)+(a-b)=0$."
+   ],
+   "no": [
+    [
+     "$(a-b)(2a-b-1)=0$",
+     [
+      "右边是 $b-a=-(a-b)$，移项后是加 1。",
+      "The right side is $-(a-b)$, which becomes $+1$."
+     ]
+    ],
+    [
+     "$(a-b)(2a-b)=0$",
+     [
+      "右边不是 0，是 $b-a$。",
+      "The right side is $b-a$, not 0."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "若 $b=2a+1$，代回第一式会怎样？",
+    "If $b=2a+1$, what does the first equation say?"
+   ],
+   "ok": [
+    "$2a^2+a+1=0$，没有实数解",
+    "$2a^2+a+1=0$, no real solution"
+   ],
+   "why": [
+    "判别式 $1-8<0$。",
+    "The discriminant is $1-8<0$."
+   ],
+   "no": [
+    [
+     [
+      "$2a^2+a+1=0$，有两个实数解",
+      "$2a^2+a+1=0$, two real solutions"
+     ],
+     [
+      "算一下判别式：$1-8$ 是负数。",
+      "Check the discriminant: $1-8$ is negative."
+     ]
+    ],
+    [
+     [
+      "$2a^2+a-1=0$，有两个实数解",
+      "$2a^2+a-1=0$, two real solutions"
+     ],
+     [
+      "$(2a+1)^2$ 展开的常数项是 $+1$。",
+      "The constant term of $(2a+1)^2$ is $+1$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "所有解是？",
+    "All solutions are?"
+   ],
+   "ok": [
+    "$(0,0)$ 和 $(1,1)$",
+    "$(0,0)$ and $(1,1)$"
+   ],
+   "why": [
+    "只剩 $a=b$，代入得 $a^2=a$。",
+    "Only $a=b$ remains, giving $a^2=a$."
+   ],
+   "no": [
+    [
+     [
+      "只有 $(1,1)$",
+      "Only $(1,1)$"
+     ],
+     [
+      "别把 $a=0$ 除掉了。",
+      "Do not divide away $a=0$."
+     ]
+    ],
+    [
+     [
+      "$(0,0)$、$(1,1)$ 和 $(0,1)$",
+      "$(0,0)$, $(1,1)$ and $(0,1)$"
+     ],
+     [
+      "$(0,1)$ 代入第一式得 $1=0$。",
+      "$(0,1)$ gives $1=0$ in the first equation."
+     ]
+    ],
+    [
+     [
+      "$(0,0)$、$(1,1)$ 和 $(1,2)$",
+      "$(0,0)$, $(1,1)$ and $(1,2)$"
+     ],
+     [
+      "$(1,2)$ 代入第一式得 $2=1$。",
+      "$(1,2)$ gives $2=1$ in the first equation."
+     ]
+    ]
+   ]
+  }
+ ]
+}

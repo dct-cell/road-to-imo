@@ -1,0 +1,127 @@
+{
+ "key": "N07",
+ "sub": "N",
+ "kind": "p",
+ "d": 2,
+ "r": 0,
+ "min": 9,
+ "tags": [
+  "MOD",
+  "SEQ"
+ ],
+ "source": {
+  "series": "Kvant",
+  "year": 1981,
+  "no": "M672"
+ },
+ "bank": "intake:85dd5eb871cc4e17bccb690c6847c70f764bceb609cfcfeeddcdf9c739a72949",
+ "text": [
+  "正整数 $a$ 整除 $2^a-2$。令 $x_1=a$，$x_{k+1}=2^{x_k}-1$。证明：对每个 $k$，$x_k$ 整除 $2^{x_k}-2$。",
+  "A positive integer $a$ divides $2^a-2$. Put $x_1=a$ and $x_{k+1}=2^{x_k}-1$. Prove that $x_k$ divides $2^{x_k}-2$ for every $k$."
+ ],
+ "hint": [
+  "只要证明：$x$ 有这个性质，$y=2^x-1$ 也有。",
+  "It is enough to show that if $x$ has the property, so does $y=2^x-1$."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "设 $x$ 整除 $2^x-2$，$y=2^x-1$。能直接看出什么？",
+    "Suppose $x$ divides $2^x-2$ and $y=2^x-1$. What is immediate?"
+   ],
+   "ok": [
+    "$y-1$ 是 $x$ 的倍数",
+    "$y-1$ is a multiple of $x$"
+   ],
+   "why": [
+    "$y-1=2^x-2$，记成 $xt$。",
+    "$y-1=2^x-2$. Write it as $xt$."
+   ],
+   "no": [
+    [
+     [
+      "$y$ 是 $x$ 的倍数",
+      "$y$ is a multiple of $x$"
+     ],
+     [
+      "$y=(2^x-2)+1$，除以 $x$ 余 1。",
+      "$y=(2^x-2)+1$ leaves remainder 1."
+     ]
+    ],
+    [
+     [
+      "$y+1$ 是 $x$ 的倍数",
+      "$y+1$ is a multiple of $x$"
+     ],
+     [
+      "$y+1=2^x$，除以 $x$ 余 2。",
+      "$y+1=2^x$ leaves remainder 2."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$2^x$ 除以 $y$ 余几？",
+    "What is $2^x$ modulo $y$?"
+   ],
+   "ok": "$1$",
+   "why": [
+    "$2^x=y+1$。",
+    "$2^x=y+1$."
+   ],
+   "no": [
+    [
+     "$2$",
+     [
+      "除以 $x$ 余 2，除以 $y$ 不是。",
+      "That is modulo $x$, not $y$."
+     ]
+    ],
+    [
+     "$-1$",
+     [
+      "$2^x$ 比 $y$ 大 1。",
+      "$2^x$ is one more than $y$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "怎么得到 $y$ 整除 $2^y-2$？",
+    "How do you get that $y$ divides $2^y-2$?"
+   ],
+   "ok": [
+    "$2^{y-1}=(2^x)^t\\equiv1\\pmod y$，再乘 2",
+    "$2^{y-1}=(2^x)^t\\equiv1\\pmod y$, then double"
+   ],
+   "why": [
+    "于是性质从 $x_k$ 传给 $x_{k+1}$，由归纳法证完。",
+    "So the property passes from $x_k$ to $x_{k+1}$, and induction finishes."
+   ],
+   "no": [
+    [
+     [
+      "$y$ 是质数，用费马小定理",
+      "$y$ is prime, so use Fermat"
+     ],
+     [
+      "$y$ 不一定是质数，例如 $2^{11}-1=23\\times89$。",
+      "$y$ need not be prime: $2^{11}-1=23\\times89$."
+     ]
+    ],
+    [
+     [
+      "$2^{y-1}=(2^t)^x\\equiv t\\pmod y$",
+      "$2^{y-1}=(2^t)^x\\equiv t\\pmod y$"
+     ],
+     [
+      "要用的是 $2^x\\equiv1$，所以把 $2^x$ 放在里面。",
+      "We know $2^x\\equiv1$, so keep $2^x$ as the base."
+     ]
+    ]
+   ]
+  }
+ ]
+}

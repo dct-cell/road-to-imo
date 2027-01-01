@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hans" translate="no" class="notranslate"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src data:; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="google" content="notranslate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#15213b"><meta name="referrer" content="no-referrer">
+<title>走向IMO · Road to the IMO</title>
+<meta name="description" content="从校队一路考到国际数学奥林匹克。点开就能玩，中英双语。 A maths olympiad career game you can play in the browser.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="走向IMO">
+<meta property="og:title" content="走向IMO · Road to the IMO"><meta property="og:description" content="从校队一路考到国际数学奥林匹克。点开就能玩，中英双语。">
+<meta property="og:url" content="{{site}}"><meta property="og:image" content="{{site}}share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" as="image" href="art/cover.avif">
+<style>
+body{margin:0;background:#20386b}
+.splash{position:fixed;inset:0;background:#20386b url(art/cover.avif) 62% 40%/cover no-repeat;color:#fff;font:600 17px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+.splash>div{position:absolute;left:clamp(24px,6vw,104px);top:50%;transform:translateY(-50%);width:min(376px,calc(100vw - 48px))}
+.splash h1{margin:0 0 26px;font-size:54px;font-weight:900;line-height:1;letter-spacing:.06em;transform:skewY(-4deg);filter:drop-shadow(0 4px 0 #15213b)}
+.splash h1 svg{display:block;width:330px;max-width:78vw;margin-top:4px;color:#ffd15b}
+.splash .bar{height:12px;border-radius:6px;background:#15213b99;overflow:hidden}
+.splash .bar i{display:block;height:100%;width:100%;border-radius:6px;background:#ffd15b;transform-origin:0 50%;transform:scaleX(0);transition:transform .25s}
+.splash p{margin:12px 0 0;text-shadow:0 1px 3px #15213b}
+.splash button{font:inherit;font-weight:700;min-height:52px;margin:12px 10px 0 0;padding:0 22px;border:0;border-radius:12px;background:#ffd15b;color:#15213b;cursor:pointer}
+.splash button+button{background:#fff}
+@media (max-width:760px){.splash{background-position:72% 30%}.splash>div{left:22px;top:auto;bottom:calc(48px + env(safe-area-inset-bottom));transform:none}.splash h1{position:fixed;top:36px;left:22px;font-size:38px}.splash h1 svg{width:212px}.splash{box-shadow:inset 0 -40vh 30vh -10vh #15213bd9}}
+</style></head>
+<body><div id="app"><div class="splash"><div><h1 aria-label="走向IMO"><span>走向</span><svg viewBox="0 0 320 115" fill="currentColor" aria-hidden="true"><path d="M6 4h30v107H6ZM47 4h35l24 56 24-56h35v107h-27V48l-21 50H95L74 48v63H47Z"/><path fill-rule="evenodd" d="M230 2a55 55 0 1 1-.01 0m0 26a29 29 0 1 0 .01 0"/><path d="m226 61 86-57-36 76-6-34-7-5z"/></svg></h1>
+<div id="loading" role="status"><div class="bar"><i></i></div><p>正在打开…</p></div><noscript>请打开 JavaScript 再玩。 Please turn on JavaScript to play.</noscript></div></div></div>
+<dialog id="modal" aria-label="Dialog"></dialog><div id="toast" role="status"></div><input type="file" id="readsave" hidden accept=".json">
+<script src="loader.js?v={{stamp}}" data-files="{{files}}"></script>
+</body></html>

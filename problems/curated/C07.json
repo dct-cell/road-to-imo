@@ -1,0 +1,172 @@
+{
+ "key": "C07",
+ "sub": "C",
+ "kind": "p",
+ "d": 3.1,
+ "r": 0,
+ "min": 9,
+ "tags": [
+  "COMB",
+  "DIV"
+ ],
+ "source": {
+  "series": "Kvant",
+  "year": 1987,
+  "no": "M1043"
+ },
+ "bank": "intake:1ba5e0d99d19fbe6c8f484e9e95bfe0927c23df79ac1cd0f6c5861ce0931e868",
+ "text": [
+  "能不能把全体整数分成三组，使得对每个整数 $n$，$n$、$n-50$、$n+1987$ 总是分在三个不同的组里？",
+  "Can all integers be split into three groups so that for every integer $n$, the numbers $n$, $n-50$ and $n+1987$ always lie in three different groups?"
+ ],
+ "hint": [
+  "差 50、1987、2037 的两个数都不同组。找出必定同组的数。",
+  "Numbers that differ by 50, 1987 or 2037 are in different groups. Find numbers forced together."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "$n$、$n+50$、$n+2037$ 三个数，分组情况是？",
+    "How are $n$, $n+50$ and $n+2037$ grouped?"
+   ],
+   "ok": [
+    "三个都不同组",
+    "All in different groups"
+   ],
+   "why": [
+    "它们的差是 50、1987、2037，任意两个都不能同组。",
+    "Their gaps are 50, 1987 and 2037, and none of these may share a group."
+   ],
+   "no": [
+    [
+     [
+      "$n$ 和 $n+2037$ 同组",
+      "$n$ and $n+2037$ share a group"
+     ],
+     [
+      "$n-50$ 和 $n+1987$ 就差 2037，它们不同组。",
+      "$n-50$ and $n+1987$ differ by 2037 and are in different groups."
+     ]
+    ],
+    [
+     [
+      "说不准",
+      "Impossible to tell"
+     ],
+     [
+      "三个差都是题目禁止同组的。",
+      "All three gaps are forbidden by the condition."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$n$、$n+1987$、$n+2037$ 也都不同组。比较两组，得到？",
+    "Likewise $n$, $n+1987$, $n+2037$ all differ. Compare the two triples."
+   ],
+   "ok": [
+    "$n+50$ 和 $n+1987$ 同组，所以差 1937 的数同组",
+    "$n+50$ and $n+1987$ share a group, so a gap of 1937 means the same group"
+   ],
+   "why": [
+    "只有三组，去掉 $n$ 和 $n+2037$ 占的两组，剩下的一样。",
+    "There are only three groups. Two are used by $n$ and $n+2037$."
+   ],
+   "no": [
+    [
+     [
+      "$n$ 和 $n+1987$ 同组，所以差 1987 的数同组",
+      "$n$ and $n+1987$ share a group, so a gap of 1987 means the same group"
+     ],
+     [
+      "题目说它们不同组。",
+      "The condition says they differ."
+     ]
+    ],
+    [
+     [
+      "$n+50$ 和 $n+1987$ 不同组",
+      "$n+50$ and $n+1987$ are in different groups"
+     ],
+     [
+      "另外两组已经被占了，它们只能同组。",
+      "The other two groups are taken, so they must match."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$2037=1937+100$，所以 $n,n+50,n+100$ 都不同组。由此得到？",
+    "Since $2037=1937+100$, the numbers $n,n+50,n+100$ all differ. So?"
+   ],
+   "ok": [
+    "差 150 的数同组",
+    "A gap of 150 means the same group"
+   ],
+   "why": [
+    "$n+50,n+100,n+150$ 也都不同组，和前一组比较。",
+    "$n+50,n+100,n+150$ all differ too. Compare."
+   ],
+   "no": [
+    [
+     [
+      "差 100 的数同组",
+      "A gap of 100 means the same group"
+     ],
+     [
+      "刚说了 $n$ 和 $n+100$ 不同组。",
+      "We just said $n$ and $n+100$ differ."
+     ]
+    ],
+    [
+     [
+      "差 50 的数同组",
+      "A gap of 50 means the same group"
+     ],
+     [
+      "题目说差 50 的数不同组。",
+      "The condition forbids that."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "结论是？",
+    "So the answer is?"
+   ],
+   "ok": [
+    "不能。1937 和 150 互质，全体整数会挤在同一组",
+    "No. 1937 and 150 are coprime, so all integers land in one group"
+   ],
+   "why": [
+    "$1937=13\\times149$。能凑出差 1，于是所有整数同组，矛盾。",
+    "$1937=13\\times149$. A gap of 1 can be built, so all integers share a group, a contradiction."
+   ],
+   "no": [
+    [
+     [
+      "能。按除以 3 的余数分",
+      "Yes. Use remainders modulo 3"
+     ],
+     [
+      "$n-50$ 和 $n+1987$ 除以 3 余数相同。",
+      "$n-50$ and $n+1987$ have the same remainder modulo 3."
+     ]
+    ],
+    [
+     [
+      "不能。1937 和 150 都不是质数",
+      "No. Neither 1937 nor 150 is prime"
+     ],
+     [
+      "用到的是它们互质。",
+      "What matters is that they are coprime."
+     ]
+    ]
+   ]
+  }
+ ]
+}

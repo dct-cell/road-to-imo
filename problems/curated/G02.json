@@ -1,0 +1,140 @@
+{
+ "key": "G02",
+ "sub": "G",
+ "kind": "q",
+ "d": 1.9,
+ "r": 1650,
+ "min": 9,
+ "tags": [
+  "EUCLID",
+  "TRIG"
+ ],
+ "source": {
+  "series": "Leningrad",
+  "year": 1983,
+  "no": "25"
+ },
+ "bank": "intake:015be8ec179f3f625bff2941d06a3ad9e0a7d7de8b96bd8bc39970dd86027c5f",
+ "text": [
+  "三角形 $ABC$ 的高是 $AH$ 和 $CP$，且 $AC=2PH$。求 $\\angle B$ 的所有可能值。",
+  "In triangle $ABC$ the altitudes are $AH$ and $CP$, and $AC=2PH$. Find all possible values of $\\angle B$."
+ ],
+ "hint": [
+  "三角形 $PBH$ 和 $CBA$ 相似。",
+  "Triangles $PBH$ and $CBA$ are similar."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "$BP=BC\\cdot|\\cos B|$，$BH=BA\\cdot|\\cos B|$。由此得到？",
+    "$BP=BC\\cdot|\\cos B|$ and $BH=BA\\cdot|\\cos B|$. So?"
+   ],
+   "ok": [
+    "三角形 $PBH$ 和 $CBA$ 相似，比是 $|\\cos B|$",
+    "Triangles $PBH$ and $CBA$ are similar with ratio $|\\cos B|$"
+   ],
+   "why": [
+    "夹角相等，两边成比例。",
+    "Equal angle with proportional sides."
+   ],
+   "no": [
+    [
+     [
+      "三角形 $PBH$ 和 $CBA$ 相似，比是 $\\sin B$",
+      "Triangles $PBH$ and $CBA$ are similar with ratio $\\sin B$"
+     ],
+     [
+      "$BP$ 是邻边，用余弦。",
+      "$BP$ is the adjacent side, so use cosine."
+     ]
+    ],
+    [
+     [
+      "$PH$ 平行 $AC$",
+      "$PH$ is parallel to $AC$"
+     ],
+     [
+      "对应的是 $P$ 和 $C$、$H$ 和 $A$，方向是反的。",
+      "$P$ matches $C$ and $H$ matches $A$, so the direction is reversed."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "所以 $PH$ 和 $AC$ 的关系是？",
+    "How are $PH$ and $AC$ related?"
+   ],
+   "ok": [
+    "$PH=AC\\cdot|\\cos B|$",
+    "$PH=AC\\cdot|\\cos B|$"
+   ],
+   "why": [
+    "由 $AC=2PH$ 得 $|\\cos B|=\\frac12$。",
+    "With $AC=2PH$ this gives $|\\cos B|=\\frac12$."
+   ],
+   "no": [
+    [
+     "$AC=PH\\cdot|\\cos B|$",
+     [
+      "$PH$ 是较短的那条。",
+      "$PH$ is the shorter one."
+     ]
+    ],
+    [
+     "$PH=\\frac12AC\\cdot|\\cos B|$",
+     [
+      "相似比就是 $|\\cos B|$，没有 $\\frac12$。",
+      "The ratio is $|\\cos B|$ with no extra $\\frac12$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$\\angle B$ 是？",
+    "So $\\angle B$ is?"
+   ],
+   "ok": [
+    "$60^\\circ$ 或 $120^\\circ$",
+    "$60^\\circ$ or $120^\\circ$"
+   ],
+   "why": [
+    "钝角时垂足落在延长线上，推导一样成立。",
+    "For an obtuse angle the feet lie on the extensions, and the argument still works."
+   ],
+   "no": [
+    [
+     [
+      "只有 $60^\\circ$",
+      "Only $60^\\circ$"
+     ],
+     [
+      "余弦可以是负的。",
+      "The cosine may be negative."
+     ]
+    ],
+    [
+     [
+      "$30^\\circ$ 或 $150^\\circ$",
+      "$30^\\circ$ or $150^\\circ$"
+     ],
+     [
+      "那是正弦等于 $\\frac12$。",
+      "That is where sine equals $\\frac12$."
+     ]
+    ],
+    [
+     [
+      "$45^\\circ$ 或 $135^\\circ$",
+      "$45^\\circ$ or $135^\\circ$"
+     ],
+     [
+      "$\\cos45^\\circ=\\frac{\\sqrt2}2$。",
+      "$\\cos45^\\circ=\\frac{\\sqrt2}2$."
+     ]
+    ]
+   ]
+  }
+ ]
+}

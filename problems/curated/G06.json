@@ -1,0 +1,128 @@
+{
+ "key": "G06",
+ "sub": "G",
+ "kind": "q",
+ "d": 2.3,
+ "r": 1750,
+ "min": 8,
+ "tags": [
+  "EUCLID",
+  "TRANS"
+ ],
+ "source": {
+  "series": "Bulgaria Spring",
+  "year": 2001,
+  "no": "2"
+ },
+ "bank": "intake:31cbfff9c71f812eeffa30ac7c62c14a8d577bb8c3b103b07fd5760757b062ef",
+ "text": [
+  "边长为 1 的正方形 $ABCD$ 中，$M$ 在 $BC$ 上，$N$ 在 $CD$ 上，三角形 $MCN$ 的周长是 2。求 $\\angle MAN$。",
+  "In a unit square $ABCD$, $M$ lies on $BC$ and $N$ on $CD$ so that triangle $MCN$ has perimeter 2. Find $\\angle MAN$."
+ ],
+ "hint": [
+  "把三角形 $ADN$ 绕 $A$ 转 $90^\\circ$。",
+  "Rotate triangle $ADN$ by $90^\\circ$ about $A$."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "设 $BM=s$，$DN=t$。$MN$ 等于？",
+    "Let $BM=s$ and $DN=t$. What is $MN$?"
+   ],
+   "ok": "$s+t$",
+   "why": [
+    "$MC+CN=2-s-t$，周长是 2。",
+    "$MC+CN=2-s-t$ and the perimeter is 2."
+   ],
+   "no": [
+    [
+     "$2-s-t$",
+     [
+      "那是 $MC+CN$。",
+      "That is $MC+CN$."
+     ]
+    ],
+    [
+     "$\\sqrt{s^2+t^2}$",
+     [
+      "直角边是 $1-s$ 和 $1-t$，不是 $s$ 和 $t$。",
+      "The legs are $1-s$ and $1-t$, not $s$ and $t$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "把三角形 $ADN$ 绕 $A$ 转 $90^\\circ$，让 $D$ 落到 $B$，$N$ 落到 $N'$。这时？",
+    "Rotate $ADN$ by $90^\\circ$ about $A$ so that $D$ lands on $B$ and $N$ on $N'$. Then?"
+   ],
+   "ok": [
+    "$N'$ 在 $CB$ 的延长线上，$MN'=s+t=MN$",
+    "$N'$ is on $CB$ extended, and $MN'=s+t=MN$"
+   ],
+   "why": [
+    "$\\angle ABN'=\\angle ADN=90^\\circ$，所以 $N',B,M$ 共线。",
+    "$\\angle ABN'=\\angle ADN=90^\\circ$, so $N',B,M$ are collinear."
+   ],
+   "no": [
+    [
+     [
+      "$N'$ 在线段 $BC$ 上，$MN'=s-t$",
+      "$N'$ is on segment $BC$, and $MN'=s-t$"
+     ],
+     [
+      "旋转后 $N'$ 落到正方形外面。",
+      "After the rotation $N'$ is outside the square."
+     ]
+    ],
+    [
+     [
+      "$N'$ 和 $M$ 重合",
+      "$N'$ coincides with $M$"
+     ],
+     [
+      "$N'$ 在 $B$ 的另一侧。",
+      "$N'$ is on the other side of $B$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "三角形 $AMN$ 和 $AMN'$ 全等，而 $\\angle NAN'=90^\\circ$。$\\angle MAN$ 是？",
+    "Triangles $AMN$ and $AMN'$ are congruent and $\\angle NAN'=90^\\circ$. So $\\angle MAN$ is?"
+   ],
+   "ok": "$45^\\circ$",
+   "why": [
+    "三边相等，$AM$ 平分 $\\angle NAN'$。",
+    "All sides match, so $AM$ bisects $\\angle NAN'$."
+   ],
+   "no": [
+    [
+     "$60^\\circ$",
+     [
+      "$AM$ 把 $90^\\circ$ 分成相等的两半。",
+      "$AM$ splits $90^\\circ$ into equal halves."
+     ]
+    ],
+    [
+     "$30^\\circ$",
+     [
+      "$AM$ 把 $90^\\circ$ 分成相等的两半。",
+      "$AM$ splits $90^\\circ$ into equal halves."
+     ]
+    ],
+    [
+     [
+      "随 $M$ 的位置变化",
+      "It depends on $M$"
+     ],
+     [
+      "推导里 $s,t$ 是任意的。",
+      "The argument works for any $s,t$."
+     ]
+    ]
+   ]
+  }
+ ]
+}

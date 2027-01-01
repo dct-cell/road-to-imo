@@ -1,0 +1,142 @@
+{
+ "key": "N01",
+ "sub": "N",
+ "kind": "q",
+ "d": 2.5,
+ "r": 1900,
+ "min": 8,
+ "tags": [
+  "DIO"
+ ],
+ "source": {
+  "series": "Argentina",
+  "year": 2000,
+  "no": "3"
+ },
+ "bank": "intake:1e2a6d63ed77ec1beca11daa3e40ff2bc72e2f10392f769983c0a86b8d3f123b",
+ "text": [
+  "方程 $x+2y+2z=xyz$ 一共有多少组正整数解 $(x,y,z)$？",
+  "How many triples of positive integers $(x,y,z)$ satisfy $x+2y+2z=xyz$?"
+ ],
+ "hint": [
+  "$y$ 和 $z$ 地位相同，先设 $y\\le z$，再解出 $x$。",
+  "$y$ and $z$ play the same role. Assume $y\\le z$ and solve for $x$."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "用 $y,z$ 表示 $x$。",
+    "Write $x$ in terms of $y,z$."
+   ],
+   "ok": "$x=\\dfrac{2(y+z)}{yz-1}$",
+   "why": [
+    "$x(yz-1)=2(y+z)$。",
+    "$x(yz-1)=2(y+z)$."
+   ],
+   "no": [
+    [
+     "$x=\\dfrac{2(y+z)}{yz+1}$",
+     [
+      "$x$ 移到右边要变号。",
+      "$x$ changes sign when moved to the right."
+     ]
+    ],
+    [
+     "$x=\\dfrac{y+z}{yz-1}$",
+     [
+      "系数 2 丢了。",
+      "The factor 2 is missing."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$x\\ge1$ 限制了 $y,z$。整理后是？",
+    "$x\\ge1$ limits $y$ and $z$. This simplifies to?"
+   ],
+   "ok": "$(y-2)(z-2)\\le5$",
+   "why": [
+    "$yz-1\\le2y+2z$，两边加 5 配成乘积。",
+    "$yz-1\\le2y+2z$. Add 5 to complete the product."
+   ],
+   "no": [
+    [
+     "$(y-2)(z-2)\\le1$",
+     [
+      "配成乘积时还要加上 $2\\times2=4$。",
+      "Completing the product adds $2\\times2=4$."
+     ]
+    ],
+    [
+     "$(y-2)(z-2)\\ge5$",
+     [
+      "分母不能太大，所以是上界。",
+      "The denominator cannot be too large, so this is an upper bound."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "设 $y\\le z$，则 $y\\le4$。$y=1$ 时 $x=2+\\frac4{z-1}$，有哪些解？",
+    "With $y\\le z$ we need $y\\le4$. For $y=1$, $x=2+\\frac4{z-1}$. Which solutions appear?"
+   ],
+   "ok": "$(6,1,2),\\ (4,1,3),\\ (3,1,5)$",
+   "why": [
+    "$z-1$ 是 4 的因数：1、2、4。",
+    "$z-1$ divides 4: it is 1, 2 or 4."
+   ],
+   "no": [
+    [
+     "$(6,1,2),\\ (4,1,3)$",
+     [
+      "漏了 $z-1=4$。",
+      "$z-1=4$ is missing."
+     ]
+    ],
+    [
+     "$(6,1,2),\\ (4,1,3),\\ (3,1,4)$",
+     [
+      "$z-1=4$ 时 $z=5$。",
+      "If $z-1=4$ then $z=5$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$y=2$ 给出 $(2,2,3)$，$y=3$ 给出 $(1,3,7)$，$y=4$ 没有解。总共有几组？",
+    "$y=2$ gives $(2,2,3)$, $y=3$ gives $(1,3,7)$, and $y=4$ gives none. How many in total?"
+   ],
+   "ok": "$10$",
+   "why": [
+    "5 组里 $y\\ne z$，交换 $y,z$ 又得 5 组。",
+    "All five have $y\\ne z$, so swapping gives five more."
+   ],
+   "no": [
+    [
+     "$5$",
+     [
+      "别忘了 $y>z$ 的情形。",
+      "Do not forget the cases with $y>z$."
+     ]
+    ],
+    [
+     "$8$",
+     [
+      "五组都满足 $y\\ne z$，每组都能交换。",
+      "All five have $y\\ne z$, so each one swaps."
+     ]
+    ],
+    [
+     "$30$",
+     [
+      "只有 $y,z$ 能交换，$x$ 不能。",
+      "Only $y$ and $z$ may be swapped."
+     ]
+    ]
+   ]
+  }
+ ]
+}

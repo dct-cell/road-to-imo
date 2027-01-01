@@ -1,0 +1,124 @@
+{
+ "key": "C09",
+ "sub": "C",
+ "kind": "q",
+ "d": 2.8,
+ "r": 2000,
+ "min": 9,
+ "tags": [
+  "COMB"
+ ],
+ "source": {
+  "series": "Crux",
+  "year": 2017,
+  "no": "CC287"
+ },
+ "bank": "intake:d8ee6191960bb7650395f80e6c9b2fbebd3c71f20aa72c6b523a19dc99d24693",
+ "text": [
+  "一次竞赛里，每道题恰有 3 名学生做对，任意两道题恰有 1 名学生都做对，而且没有人做对全部题目。最多有几道题？",
+  "In a contest each problem is solved by exactly 3 students, each pair of problems by exactly 1 common student, and nobody solves every problem. At most how many problems are there?"
+ ],
+ "hint": [
+  "先看一个学生最多做对几道。",
+  "First bound how many problems one student can solve."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "学生甲没做对题 $T$。甲做对的每道题，都和 $T$ 有一个共同的做对者。这些人会重复吗？",
+    "Student X missed problem $T$. Each problem X solved shares one solver with $T$. Can these solvers repeat?"
+   ],
+   "ok": [
+    "不会，所以甲最多做对 3 道",
+    "No, so X solved at most 3"
+   ],
+   "why": [
+    "重复的话，有两道题会有甲和另一人两个共同做对者。$T$ 只有 3 人做对。",
+    "A repeat would give two problems two common solvers. And $T$ has only 3 solvers."
+   ],
+   "no": [
+    [
+     [
+      "会，所以甲做对几道没有限制",
+      "Yes, so there is no limit"
+     ],
+     [
+      "重复就有两道题有两个共同做对者，不允许。",
+      "A repeat would give two problems two common solvers."
+     ]
+    ],
+    [
+     [
+      "不会，所以甲最多做对 2 道",
+      "No, so X solved at most 2"
+     ],
+     [
+      "$T$ 有 3 名做对者，最多对应 3 道。",
+      "$T$ has 3 solvers, which allows 3 problems."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "固定一道题，它有 3 名做对者。其余的题最多几道？",
+    "Fix one problem with its 3 solvers. At most how many other problems are there?"
+   ],
+   "ok": "$6$",
+   "why": [
+    "其余每道题都和它共有一人，而每人最多再做对 2 道。",
+    "Every other problem shares a solver with it, and each solver has at most 2 more."
+   ],
+   "no": [
+    [
+     "$9$",
+     [
+      "每人做对的 3 道里，已经包含这一道。",
+      "Each solver’s 3 problems already include this one."
+     ]
+    ],
+    [
+     "$3$",
+     [
+      "每人还能再做对 2 道，不是 1 道。",
+      "Each solver may have 2 more, not 1."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "最多有几道题？",
+    "The maximum is?"
+   ],
+   "ok": "$7$",
+   "why": [
+    "7 名学生可以做到：$123,145,167,246,257,347,356$。",
+    "Seven students achieve it: $123,145,167,246,257,347,356$."
+   ],
+   "no": [
+    [
+     "$6$",
+     [
+      "还要加上固定的那一道。",
+      "Add the fixed problem itself."
+     ]
+    ],
+    [
+     "$9$",
+     [
+      "上界已经证到 7。",
+      "We proved the bound 7."
+     ]
+    ],
+    [
+     "$10$",
+     [
+      "上界已经证到 7。",
+      "We proved the bound 7."
+     ]
+    ]
+   ]
+  }
+ ]
+}

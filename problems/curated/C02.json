@@ -1,0 +1,121 @@
+{
+ "key": "C02",
+ "sub": "C",
+ "kind": "q",
+ "d": 2,
+ "r": 1750,
+ "min": 8,
+ "tags": [
+  "COMB"
+ ],
+ "source": {
+  "series": "Czech Republic",
+  "year": 2003,
+  "no": "S1"
+ },
+ "bank": "intake:3137126362b9c88e441de9f650d3996cd35e5acdc2e1763ea29bec2cd5a1abe7",
+ "text": [
+  "三个互不相同的正整数，如果其中两个的和等于第三个，就叫一个好组。20 个不同的正整数里，最多有多少个好组？",
+  "Three distinct positive integers form a good triple if two of them add up to the third. At most how many good triples can 20 distinct positive integers contain?"
+ ],
+ "hint": [
+  "按好组里最大的那个数来数。",
+  "Count by the largest number in each triple."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "从小到大排好。以第 $k$ 个数为最大数的好组，最多几个？",
+    "Sort them. At most how many good triples have the $k$-th number as the largest?"
+   ],
+   "ok": "$\\left\\lfloor\\frac{k-1}2\\right\\rfloor$",
+   "why": [
+    "前面 $k-1$ 个数，每个最多用在一对里：定了一个，另一个就定了。",
+    "Each of the $k-1$ smaller numbers lies in at most one pair, since one partner fixes the other."
+   ],
+   "no": [
+    [
+     "$k-1$",
+     [
+      "每对要用掉两个数。",
+      "Each pair uses two numbers."
+     ]
+    ],
+    [
+     "$\\binom{k-1}2$",
+     [
+      "不是每一对加起来都等于第 $k$ 个数。",
+      "Not every pair adds up to the $k$-th number."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "哪 20 个数能让每个 $k$ 都达到上限？",
+    "Which 20 numbers reach this bound for every $k$?"
+   ],
+   "ok": "$1,2,\\dots,20$",
+   "why": [
+    "最大数是 $k$ 时，$1+(k-1),\\ 2+(k-2),\\dots$ 都在里面。",
+    "For largest $k$, the pairs $1+(k-1),\\ 2+(k-2),\\dots$ are all there."
+   ],
+   "no": [
+    [
+     [
+      "前 20 个奇数",
+      "The first 20 odd numbers"
+     ],
+     [
+      "奇数加奇数是偶数，一个好组都没有。",
+      "Odd plus odd is even, so there are no good triples."
+     ]
+    ],
+    [
+     [
+      "前 20 个 2 的幂",
+      "The first 20 powers of 2"
+     ],
+     [
+      "不同的 2 的幂相加，不会又是 2 的幂。",
+      "Two different powers of 2 never add up to a power of 2."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "最多有几个好组？",
+    "The maximum is?"
+   ],
+   "ok": "$90$",
+   "why": [
+    "$2(0+1+\\dots+9)=90$。",
+    "$2(0+1+\\dots+9)=90$."
+   ],
+   "no": [
+    [
+     "$100$",
+     [
+      "$k=1,2$ 时都是 0，别多算。",
+      "For $k=1,2$ the count is 0."
+     ]
+    ],
+    [
+     "$95$",
+     [
+      "$k=20$ 时是 9，不是 9.5。",
+      "For $k=20$ it is 9, not 9.5."
+     ]
+    ],
+    [
+     "$190$",
+     [
+      "190 是所有数对的个数。",
+      "190 counts all pairs."
+     ]
+    ]
+   ]
+  }
+ ]
+}

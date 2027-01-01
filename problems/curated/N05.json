@@ -1,0 +1,169 @@
+{
+ "key": "N05",
+ "sub": "N",
+ "kind": "q",
+ "d": 2.1,
+ "r": 1800,
+ "min": 8,
+ "tags": [
+  "DIO"
+ ],
+ "source": {
+  "series": "Slovakia",
+  "year": 2007,
+  "no": "6"
+ },
+ "bank": "intake:eb120e811fca67697b36a90d3c890eb1aa7cc6fb61f9d4c6493664994216ed37",
+ "text": [
+  "求所有正整数 $n$，使 $n+200$ 和 $n-269$ 都是整数的立方。",
+  "Find all positive integers $n$ such that $n+200$ and $n-269$ are both cubes of integers."
+ ],
+ "hint": [
+  "两个立方数相差 469。",
+  "The two cubes differ by 469."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "设 $x^3-y^3=469=7\\times67$。$x-y$ 可能是？",
+    "Let $x^3-y^3=469=7\\times67$. What can $x-y$ be?"
+   ],
+   "ok": [
+    "$1$ 或 $7$",
+    "$1$ or $7$"
+   ],
+   "why": [
+    "$d=x-y$ 整除 469，且 $x^2+xy+y^2\\ge\\frac{d^2}4$，所以 $d^3\\le1876$。",
+    "$d=x-y$ divides 469 and $x^2+xy+y^2\\ge\\frac{d^2}4$, so $d^3\\le1876$."
+   ],
+   "no": [
+    [
+     [
+      "$1,7,67,469$ 都行",
+      "Any of $1,7,67,469$"
+     ],
+     [
+      "差太大时，立方差会远远超过 469。",
+      "If the gap is large, the cubes differ by far more than 469."
+     ]
+    ],
+    [
+     [
+      "只能是 $1$",
+      "Only $1$"
+     ],
+     [
+      "7 也整除 469，要单独检查。",
+      "7 also divides 469 and needs checking."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$x-y=1$ 时，$y$ 是？",
+    "If $x-y=1$, what is $y$?"
+   ],
+   "ok": [
+    "$12$ 或 $-13$",
+    "$12$ or $-13$"
+   ],
+   "why": [
+    "$3y^2+3y+1=469$，即 $y^2+y-156=0$。",
+    "$3y^2+3y+1=469$, so $y^2+y-156=0$."
+   ],
+   "no": [
+    [
+     [
+      "$13$ 或 $-12$",
+      "$13$ or $-12$"
+     ],
+     [
+      "那是 $x$ 的值。",
+      "Those are the values of $x$."
+     ]
+    ],
+    [
+     [
+      "只有 $12$",
+      "Only $12$"
+     ],
+     [
+      "二次方程还有一个负根，题目没说立方数是正的。",
+      "The quadratic has a negative root too, and the cube may be negative."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$x-y=7$ 时呢？",
+    "And if $x-y=7$?"
+   ],
+   "ok": [
+    "没有整数解",
+    "No integer solution"
+   ],
+   "why": [
+    "$y^2+7y-6=0$，判别式 73 不是平方数。",
+    "$y^2+7y-6=0$ has discriminant 73, not a square."
+   ],
+   "no": [
+    [
+     [
+      "$y=-1$ 或 $6$",
+      "$y=-1$ or $6$"
+     ],
+     [
+      "代回去，和应当是 $-7$。",
+      "The roots should add to $-7$."
+     ]
+    ],
+    [
+     [
+      "$y=1$ 或 $-6$",
+      "$y=1$ or $-6$"
+     ],
+     [
+      "$1+7-6=2$，不是 0。",
+      "$1+7-6=2$, not 0."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$n$ 是？",
+    "So $n$ is?"
+   ],
+   "ok": "$1997$",
+   "why": [
+    "$12^3+269=1997$，$13^3-200=1997$。另一个根给出负数。",
+    "$12^3+269=1997$ and $13^3-200=1997$. The other root gives a negative $n$."
+   ],
+   "no": [
+    [
+     "$1928$",
+     [
+      "$-13$ 给出的是 $-1928$，不是正数。",
+      "$-13$ gives $-1928$, which is not positive."
+     ]
+    ],
+    [
+     "$1728$",
+     [
+      "还要加上 269。",
+      "Add 269."
+     ]
+    ],
+    [
+     "$2197$",
+     [
+      "还要减去 200。",
+      "Subtract 200."
+     ]
+    ]
+   ]
+  }
+ ]
+}

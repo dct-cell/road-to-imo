@@ -1,0 +1,145 @@
+{
+ "key": "C04",
+ "sub": "C",
+ "kind": "p",
+ "d": 2.4,
+ "r": 0,
+ "min": 8,
+ "tags": [
+  "COMB",
+  "EUCLID"
+ ],
+ "source": {
+  "series": "Crux",
+  "year": 2026,
+  "no": "MA354"
+ },
+ "bank": "intake:e1490158756af309a0a52568da251b869d033ef2eea06829c5629571a9de7b7f",
+ "text": [
+  "平面上有五个点，任意三点不共线。证明：以其中四点为顶点的凸四边形，个数一定是奇数。",
+  "Five points lie in the plane, no three on a line. Prove that the number of convex quadrilaterals with vertices among them is odd."
+ ],
+ "hint": [
+  "按最外圈有几个点来分类。",
+  "Split by how many points lie on the outer boundary."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "四个点什么时候围不成凸四边形？",
+    "When do four points fail to form a convex quadrilateral?"
+   ],
+   "ok": [
+    "有一点在另外三点围成的三角形里",
+    "One point lies inside the triangle of the other three"
+   ],
+   "why": [
+    "否则四个点都在最外圈，正好是凸四边形。",
+    "Otherwise all four are on the boundary and form one."
+   ],
+   "no": [
+    [
+     [
+      "有两点离得特别近",
+      "Two of them are very close"
+     ],
+     [
+      "距离远近不影响凸不凸。",
+      "Distance does not affect convexity."
+     ]
+    ],
+    [
+     [
+      "有三点几乎共线",
+      "Three are nearly on a line"
+     ],
+     [
+      "只要不共线，就不算。",
+      "Nearly is not enough."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "五个点都在最外圈时，有几个？",
+    "If all five are on the boundary, how many are there?"
+   ],
+   "ok": "$5$",
+   "why": [
+    "任选四点都行，去掉一个点有 5 种去法。",
+    "Any four work, and there are 5 ways to leave one out."
+   ],
+   "no": [
+    [
+     "$1$",
+     [
+      "每去掉一个点都得到一个。",
+      "Each point left out gives one."
+     ]
+    ],
+    [
+     "$10$",
+     [
+      "10 是选两点或三点的种数。",
+      "10 counts pairs or triples."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "最外圈有四个点，里面一个点 $P$ 时，有几个？",
+    "With four on the boundary and one point $P$ inside?"
+   ],
+   "ok": "$3$",
+   "why": [
+    "外圈自己一个。含 $P$ 的四组里，恰有两组让 $P$ 落进三角形，剩两组是凸的。",
+    "The outer four give one. Of the four sets with $P$, exactly two put $P$ inside a triangle, leaving two."
+   ],
+   "no": [
+    [
+     "$1$",
+     [
+      "含 $P$ 的也有能成的。",
+      "Some sets containing $P$ also work."
+     ]
+    ],
+    [
+     "$5$",
+     [
+      "$P$ 总会落进两个三角形。",
+      "$P$ always lies inside two of the triangles."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "最外圈是三角形，里面有两点 $P,Q$ 时，有几个？",
+    "With a triangle outside and two points $P,Q$ inside?"
+   ],
+   "ok": "$1$",
+   "why": [
+    "直线 $PQ$ 的一侧恰有两个外点，只有它们和 $P,Q$ 能围成。5、3、1 都是奇数，证完。",
+    "Line $PQ$ has exactly two outer points on one side. Only they work with $P,Q$. And 5, 3, 1 are all odd."
+   ],
+   "no": [
+    [
+     "$0$",
+     [
+      "直线 $PQ$ 一侧总有两个外点，它们可以。",
+      "One side of line $PQ$ has two outer points, and these work."
+     ]
+    ],
+    [
+     "$3$",
+     [
+      "另外两对外点分在直线 $PQ$ 两侧，不行。",
+      "The other two pairs are split by line $PQ$ and fail."
+     ]
+    ]
+   ]
+  }
+ ]
+}

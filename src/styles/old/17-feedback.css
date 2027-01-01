@@ -1,0 +1,26 @@
+/* Visual feedback and subject shortcuts. */
+.poseNames{display:flex;gap:5px;flex-wrap:wrap;align-items:center;justify-content:center;margin:0 0 10px}
+.poseNames button.mini{padding:5px 10px;font-size:13px;min-height:30px}
+.poseNames button.inkBtn{background:var(--navy);color:#fff}
+.showcase[class*="vn-gold"],.showcase[class*="vn-fish"],.portrait:is([class*="vn-gold"],[class*="vn-fish"]){background-position:50% 86%}
+.wardShade{background:linear-gradient(0,#17204659,transparent 72%)}
+.lookBook .lookActor{width:100%;max-width:100%;height:90%;align-self:flex-end}
+.detailLook .lookActor{width:83%;height:96%;max-height:96%}
+.novel .traitDetails{margin-top:7px;padding:0}
+.novel .traitRows>div>span{display:block}
+.coachChoice{display:flex;flex-direction:column;gap:6px;padding:12px 12px 13px;margin-top:18px;position:relative;background:#fff6d4ef;color:#182039;box-shadow:0 4px 13px #07163334;transform:rotate(-1.2deg);border-top:2px solid #f4c161}
+.coachChoice:before{content:'';display:block;position:absolute;top:-7px;right:12%;height:14px;transform:rotate(6deg);width:60px;background:#ffdfa5cc}
+.coachChoice>small{font-size:12px;font-weight:800;line-height:1.35;color:#6b491f}
+.novel .coachChoice button{font-size:13px;text-align:left;white-space:normal;line-height:1.38;padding:7px 9px;margin:0;color:#1b325b;border-radius:2px;background:#fffdf6;border-color:#ead7aa;min-height:35px;display:block}
+.novel .coachChoice button:hover{background:#ffe78f;box-shadow:3px 2px 0 #d1593b}
+.novel .coachChoice button strong{margin:0 5px 0 0;color:#9c362a}
+.coachMilestone{display:block;color:var(--foil);font-weight:800;font-size:14px;line-height:1.45}
+.novel .coachChoice button small{display:block;font-size:12px;margin:2px 0 0}
+html[data-window=locked] .coachChoice button{font-size:calc(var(--frameW)*.0097)}
+html[data-window=locked] .reaction{padding:13px 23px;margin:0 19px 18px}
+html[data-window=locked] .reaction p{font-size:calc(var(--frameW)*.0114);line-height:1.48}
+@media(max-width:700px){
+ .poseNames button.mini{flex:1 1 27%;min-height:24px;padding:3px;font-size:12px}
+ .detailLook .lookPhoto{height:min(49vh,460px)}
+}
+

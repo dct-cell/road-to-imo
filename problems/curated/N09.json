@@ -1,0 +1,161 @@
+{
+ "key": "N09",
+ "sub": "N",
+ "kind": "q",
+ "d": 1.5,
+ "r": 1350,
+ "min": 7,
+ "tags": [
+  "DIV",
+  "MOD"
+ ],
+ "source": {
+  "series": "Spain",
+  "year": 1995,
+  "no": "4"
+ },
+ "bank": "intake:3b9393b578c8dbc3f63f75d62472224d9567fefe42f5c45e69e00e5aa7034e6b",
+ "text": [
+  "求最小的正整数 $m$，使每个不小于 $m$ 的整数都能写成 $5a+11b$，其中 $a,b$ 是非负整数。",
+  "Find the least positive integer $m$ such that every integer $n\\ge m$ can be written as $5a+11b$ with nonnegative integers $a,b$."
+ ],
+ "hint": [
+  "看除以 5 的余数。",
+  "Look at remainders modulo 5."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "若 $39=5a+11b$，看除以 5 的余数，$b$ 至少是？",
+    "If $39=5a+11b$, work modulo 5. What is the least $b$?"
+   ],
+   "ok": [
+    "$4$，所以 39 写不出来",
+    "$4$, so 39 is impossible"
+   ],
+   "why": [
+    "$11b\\equiv b\\equiv4\\pmod5$，而 $11\\times4=44>39$。",
+    "$11b\\equiv b\\equiv4\\pmod5$, but $11\\times4=44>39$."
+   ],
+   "no": [
+    [
+     [
+      "$1$，所以 $39=5a+11$",
+      "$1$, so $39=5a+11$"
+     ],
+     [
+      "$39-11=28$，不是 5 的倍数。",
+      "$39-11=28$ is not a multiple of 5."
+     ]
+    ],
+    [
+     [
+      "$3$，所以 $39=5a+33$",
+      "$3$, so $39=5a+33$"
+     ],
+     [
+      "$39-33=6$，不是 5 的倍数。",
+      "$39-33=6$ is not a multiple of 5."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "要证明 40 以后全都行，只需检查几个连续的数？",
+    "To show that everything from 40 on works, how many consecutive numbers must you check?"
+   ],
+   "ok": [
+    "5 个",
+    "5"
+   ],
+   "why": [
+    "后面的数都可以靠多加几个 5 得到。",
+    "Every later number comes from adding more 5s."
+   ],
+   "no": [
+    [
+     [
+      "11 个",
+      "11"
+     ],
+     [
+      "也对，但不用这么多，加 5 就能接上。",
+      "That works but is more than needed. Adding 5s is enough."
+     ]
+    ],
+    [
+     [
+      "1 个",
+      "1"
+     ],
+     [
+      "只有 40 的话，加 5 只能得到 45、50……",
+      "From 40 alone, adding 5s reaches only 45, 50, and so on."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "43 怎么写？",
+    "How do you write 43?"
+   ],
+   "ok": "$5\\times2+11\\times3$",
+   "why": [
+    "另外 $40=5\\times8$，$41=5\\times6+11$，$42=5\\times4+22$，$44=11\\times4$。",
+    "Also $40=5\\times8$, $41=5\\times6+11$, $42=5\\times4+22$, $44=11\\times4$."
+   ],
+   "no": [
+    [
+     "$5\\times4+11\\times2$",
+     [
+      "这是 42。",
+      "That is 42."
+     ]
+    ],
+    [
+     "$5\\times6+11\\times1$",
+     [
+      "这是 41。",
+      "That is 41."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$m$ 是？",
+    "So $m$ is?"
+   ],
+   "ok": "$40$",
+   "why": [
+    "39 不行，40 到 44 都行。",
+    "39 fails, while 40 through 44 all work."
+   ],
+   "no": [
+    [
+     "$39$",
+     [
+      "39 写不出来。",
+      "39 cannot be written."
+     ]
+    ],
+    [
+     "$44$",
+     [
+      "40 到 43 也都行，可以更小。",
+      "40 to 43 also work, so it can be smaller."
+     ]
+    ],
+    [
+     "$55$",
+     [
+      "那是 5 和 11 的最小公倍数。",
+      "That is the least common multiple of 5 and 11."
+     ]
+    ]
+   ]
+  }
+ ]
+}

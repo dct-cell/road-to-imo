@@ -1,0 +1,61 @@
+/* 新界面的颜色、字号和通用部件。一套颜色、一种圆角，正文 16px 起，辅助 14px 起。 */
+:root{
+ --v-ink:#15213b;--v-soft:#566583;--v-sky:#1f5fd0;--v-tint:#dfeafb;--v-chalk:#ffd15b;--v-chalk-edge:#d39a1a;
+ --v-ok:#17805a;--v-ok-bg:#e3f4ec;--v-no:#c5301f;--v-no-bg:#fdebe8;--v-line:#cfd9e8;--v-page:#e8eef7;--v-r:12px;
+ --v-font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif
+}
+html:has(#app>.v4){scroll-padding-top:0}
+body:has(#app>.v4){background:var(--v-page)}
+.v4{color:var(--v-ink);font:400 16px/1.65 var(--v-font);font-variant-numeric:tabular-nums}
+:is(#app,.ghost)>.v4{position:relative;min-height:100vh;min-height:100dvh;background:var(--v-page);isolation:isolate}
+.v4.latin{--v-font:system-ui,-apple-system,"Segoe UI",sans-serif}
+.v4 :is(h1,h2,h3){font-family:inherit;color:inherit;font-weight:700;line-height:1.3;letter-spacing:0;text-wrap:balance}
+.v4 h1{font-size:24px}.v4 h2{font-size:22px}.v4 h3{font-size:17px}
+.v4 p{line-height:1.65;font-size:16px}
+.v4 small{font-size:14px;font-weight:400}
+.v4 .num{white-space:nowrap;font-family:KaTeX_Main,Georgia,serif;font-weight:400;letter-spacing:0}
+.v4 .mat{font-size:inherit;line-height:inherit;color:inherit}
+.v4 .illustration.backdrop{z-index:0}
+.v4 :is(button,summary){touch-action:manipulation}
+
+/* 按钮 */
+.v4 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 16px;border:1.5px solid var(--v-line);border-radius:var(--v-r);background:#fff;color:var(--v-ink);font:600 16px/1.35 var(--v-font);box-shadow:none;cursor:pointer}
+.v4 button:disabled{opacity:1;color:#8592aa;background:#f3f6fb;cursor:default}
+.v4 button:focus-visible,.v4 summary:focus-visible{outline:3px solid var(--v-sky);outline-offset:2px}
+.v4 button .ic{width:22px;height:22px;stroke-width:2}
+@media (hover:hover){.v4 button:enabled:hover{border-color:var(--v-sky)}}
+.v4 .mainAct{min-height:58px;padding:10px 28px;border:0;background:var(--v-chalk);box-shadow:0 4px 0 var(--v-chalk-edge);font-size:19px;font-weight:700}
+.v4 .mainAct small{font-size:15px;font-weight:500}
+.v4 .mainAct:enabled:active{transform:translateY(3px);box-shadow:0 1px 0 var(--v-chalk-edge)}
+.v4 .mainAct:disabled{background:#dde4ef;color:#73809a;box-shadow:0 4px 0 #c5cfde}
+@media (hover:hover){.v4 .mainAct:enabled:hover{background:#ffd974}}
+.v4 .sideAct{white-space:nowrap}
+.v4 .iconAct:is([data-act$="Menu"],[data-act="more"]) .ic{stroke-width:4}
+.v4 .iconAct{width:48px;padding:0;border-color:transparent;background:transparent;flex:none}
+.v4 .textAct{min-height:44px;padding:4px 0;border:0;background:none;color:var(--v-sky);font-weight:600}
+
+/* 菜单行 */
+.v4 .rows{display:grid;gap:0}
+.v4 .rowAct{justify-content:flex-start;text-align:left;min-height:56px;padding:8px 6px;border:0;border-radius:8px;background:none;font-size:17px;font-weight:600}
+a.rowAct{display:flex;align-items:center;gap:8px;color:var(--v-ink);text-decoration:none}
+.v4 .rowAct+.rowAct{border-top:1px solid #e6ecf5;border-radius:0}
+.v4 .rowAct>.ic{color:var(--v-sky)}
+.v4 .rowAct em{margin-left:auto;font-style:normal;font-weight:400;color:var(--v-soft)}
+@media (hover:hover){.v4 .rowAct:enabled:hover{background:#f0f5fd}}
+
+/* 进度图形：每写完一步连一条边 */
+.v4 .ring{width:48px;height:48px;flex:none;fill:none;stroke-linecap:round;overflow:visible}
+.v4 .ring>circle:first-child{stroke:var(--v-line);stroke-width:1.5}
+.v4 .ring .dot{fill:#a9b7cd;stroke:none}
+.v4 .ring path{stroke-width:3.4;stroke:var(--v-sky)}
+.v4 .ring .e-ok{stroke:var(--v-ok)}.v4 .ring .e-no{stroke:var(--v-no)}
+.v4 .ring .fresh{stroke-dasharray:1;animation:drawEdge .36s ease-out both}
+@keyframes drawEdge{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+.v4 .gains{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:15px;font-weight:500;color:var(--v-soft)}
+.v4 .gains .up{color:var(--v-ok)}.v4 .gains .down{color:var(--v-no)}
+.v4 .gains .num{font-size:1.08em}
+.v4 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.v4 .r-warning{position:fixed;z-index:30;left:12px;right:12px;bottom:12px}
+@media (prefers-reduced-motion:reduce){.v4 *{animation:none!important;transition:none!important}}
+body:has(#app>.v4) #toast{top:12px;bottom:auto;border:0;border-radius:var(--v-r);padding:12px 20px;background:var(--v-ink);font:500 16px/1.5 var(--v-font)}

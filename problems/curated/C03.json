@@ -1,0 +1,143 @@
+{
+ "key": "C03",
+ "sub": "C",
+ "kind": "q",
+ "d": 2,
+ "r": 1650,
+ "min": 7,
+ "tags": [
+  "PATTERN",
+  "DIV"
+ ],
+ "source": {
+  "series": "Czechoslovakia",
+  "year": 1990,
+  "no": "I-3"
+ },
+ "bank": "intake:9d8c1f21f70837206f9bf9ce3b34524f67e110c713b2a61e3d65e23fac0747e3",
+ "text": [
+  "圆周上写着 108 个正整数，任意连续 20 个的和都是 1990。第 37 个数是 158，第 66 个是 1，第 83 个是 200。第 40 个数是多少？",
+  "Around a circle stand 108 positive integers, and any 20 consecutive ones add up to 1990. The 37th is 158, the 66th is 1 and the 83rd is 200. What is the 40th?"
+ ],
+ "hint": [
+  "比较相邻的两组连续 20 个数。",
+  "Compare two neighbouring blocks of 20."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "把连续 20 个数往后挪一位，和不变。这说明？",
+    "Shift a block of 20 by one place. The sum stays the same, so?"
+   ],
+   "ok": "$a_{i+20}=a_i$",
+   "why": [
+    "去掉的 $a_i$ 和加进来的 $a_{i+20}$ 相等。",
+    "The number removed, $a_i$, equals the one added, $a_{i+20}$."
+   ],
+   "no": [
+    [
+     "$a_{i+19}=a_i$",
+     [
+      "新加进来的是第 $i+20$ 个。",
+      "The one added is number $i+20$."
+     ]
+    ],
+    [
+     "$a_{i+1}=a_i$",
+     [
+      "两组里中间的 19 个是共有的。",
+      "The two blocks share the 19 in between."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "圆周有 108 个数，每次跳 20 步。由此能推出？",
+    "The circle has 108 places and we jump by 20. So?"
+   ],
+   "ok": "$a_{i+4}=a_i$",
+   "why": [
+    "$11\\times20=220=2\\times108+4$，绕两圈后正好前进 4。",
+    "$11\\times20=220=2\\times108+4$, so eleven jumps move 4 places."
+   ],
+   "no": [
+    [
+     "$a_{i+2}=a_i$",
+     [
+      "20 和 108 都是 4 的倍数，跳不出差 2。",
+      "20 and 108 are multiples of 4, so a shift of 2 is impossible."
+     ]
+    ],
+    [
+     "$a_{i+5}=a_i$",
+     [
+      "跳出来的差总是 4 的倍数。",
+      "Every shift you can build is a multiple of 4."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "连续 4 个数的和是？",
+    "Four consecutive numbers add up to?"
+   ],
+   "ok": "$398$",
+   "why": [
+    "20 个数是 5 段同样的 4 个：$1990\\div5$。",
+    "Twenty numbers are five copies of the same four: $1990\\div5$."
+   ],
+   "no": [
+    [
+     "$497.5$",
+     [
+      "20 个数里有 5 段，不是 4 段。",
+      "Twenty numbers contain 5 blocks, not 4."
+     ]
+    ],
+    [
+     "$199$",
+     [
+      "那是 $1990\\div10$。",
+      "That is $1990\\div10$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "第 40 个数是？",
+    "The 40th number is?"
+   ],
+   "ok": "$39$",
+   "why": [
+    "37、66、83 除以 4 余 1、2、3，40 正好是剩下的那个：$398-158-1-200$。",
+    "37, 66, 83 leave remainders 1, 2, 3 modulo 4. So 40 is the fourth: $398-158-1-200$."
+   ],
+   "no": [
+    [
+     "$158$",
+     [
+      "37 和 40 除以 4 的余数不同。",
+      "37 and 40 differ modulo 4."
+     ]
+    ],
+    [
+     "$200$",
+     [
+      "83 和 40 除以 4 的余数不同。",
+      "83 and 40 differ modulo 4."
+     ]
+    ],
+    [
+     "$359$",
+     [
+      "还要减去 158、1、200 三个数。",
+      "Subtract all three: 158, 1 and 200."
+     ]
+    ]
+   ]
+  }
+ ]
+}

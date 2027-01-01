@@ -1,0 +1,34 @@
+/* Readable paper and ink for problem sheets, full-width scenes for the story. */
+:root{--paper:#faf7ef;--navy:#101c39;--ink:#182744;--graphite:#192947;--pri:#183774;--primary:#244697;--indigo:#244697;--blue:#214aae;--verm:#dc342c;--accent:#cb2829;--foil:#ffd15b;--dim:#485875;--faint:#556681;--tint:#e7edfd;--line:#d0d5df;--green:#116c56;--gold:#995009;--amber:#ffbe3f;--shadow:0 3px 0 #19294a13;--radius:5px;--gap:16px;--paperedge:polygon(0 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%);--sans:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;--display:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif;--mono:Consolas,"SFMono-Regular",monospace;--headline:Impact,"Arial Black","Microsoft YaHei","PingFang SC",sans-serif;--serif:"Songti SC","Noto Serif CJK SC",STSong,SimSun,Georgia,serif;--navh:61px}
+html,body{margin:0;color:var(--ink);font-family:var(--sans)}
+html{scroll-padding-top:calc(var(--navh) + 6px)}
+body{background-color:#eeefe9;background-image:linear-gradient(90deg,#3645640b 1px,transparent 1px),linear-gradient(#3645640b 1px,transparent 1px);background-size:27px 27px}
+button,select,input,textarea{font-family:inherit}
+button{border-radius:5px;font-weight:700;transition:color .14s,opacity .14s,box-shadow .14s,background-color .14s,transform .14s,border-color .14s}
+button:not(:disabled){cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e59611;outline-offset:2px}
+button.pri,button.pri:hover{background:var(--accent);border-color:transparent;color:#fff;box-shadow:none}
+button.pri:not(:disabled):hover{background:#a61821;transform:translateY(-1px)}
+button.inkBtn,.novel .inkBtn{background:var(--navy);border:0;color:#fff;border-radius:4px;padding:8px 13px;line-height:1.45}
+button.inkBtn:hover{background:var(--primary)}
+button.plainBtn,.novel .plainBtn{background:none;color:inherit;border:0;box-shadow:none;padding:5px 7px;min-height:26px;border-radius:2px;font-size:13px}
+button.plainBtn:hover,.novel .plainBtn:hover{background:#193d8d13;color:#183e99}
+.novel .page{width:min(1440px,94vw);padding:22px 0 14px;margin:0 auto;max-width:none}
+.novel nav{position:relative;inset:auto;top:0;height:var(--navh);z-index:20;background:var(--navy);border:0;backdrop-filter:none;box-shadow:none;color:#fff}
+.illustration,.portrait{display:block;pointer-events:none;background-image:var(--picture);background-repeat:no-repeat;background-position:50% 50%;background-size:cover;user-select:none}
+.illustration.backdrop,.shade{position:absolute;inset:0;z-index:-2;width:100%;height:100%;pointer-events:none}
+.shade{z-index:-1}.portrait{background-size:contain;aspect-ratio:var(--ratio);background-position:center bottom}
+.enroll{isolation:isolate;position:relative;background:var(--navy);min-height:calc(100svh - var(--navh));display:flex;align-items:center}
+.novel .field{font-size:14px;min-width:0;display:grid;gap:5px;margin:0;color:var(--dim);font-weight:600;line-height:1.4}
+.novel :is(input,select),dialog :is(input,select){margin:0;min-width:0;width:100%;height:auto;min-height:38px;box-sizing:border-box;padding:7px 10px;border-radius:3px;border:1px solid #aebad0;background:#fff;color:var(--ink);font-size:15px;font-weight:700;line-height:1.35}
+.novel .field select:disabled{color:#66758e;opacity:.75}
+.traitRows{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;line-height:1.3;margin-top:7px}
+.traitRows b{font-size:15px;font-weight:800;display:inline-flex;align-items:center;gap:6px;color:#973424}
+.traitRows b i{display:inline-block;flex:none;color:var(--verm);font-size:19px;line-height:1;font-style:normal}
+.traitRows span{color:var(--ink);display:block;font-size:13px;line-height:1.5;margin-top:3px}
+.traitRows.compact{display:flex;color:#fff;gap:12px;flex-wrap:wrap}
+.traitRows.compact b,.traitRows.compact b i{color:var(--foil);font-weight:600;font-size:14px}
+.eligibility{font-size:13px;line-height:1.5;font-weight:500;color:#344864}
+.late{color:#972125}
+.novel .launch{border:0;box-shadow:none;padding:13px 24px;border-radius:0;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);font-size:clamp(16px,1.15vw,22px);font-weight:900;gap:10px;line-height:1.35}
+

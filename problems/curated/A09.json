@@ -1,0 +1,117 @@
+{
+ "key": "A09",
+ "sub": "A",
+ "kind": "p",
+ "d": 2.7,
+ "r": 0,
+ "min": 9,
+ "tags": [
+  "INEQ"
+ ],
+ "source": {
+  "series": "Russia",
+  "year": 2005,
+  "no": "715"
+ },
+ "bank": "intake:bd055833f346b6e2a754f2ece993148061ef91caf6a7f8e63bc78dddcadb1bc9",
+ "text": [
+  "三个大于 1 的数 $a,b,c$ 之和为 $S$，且 $$\\frac{a^2}{a-1}>S,\\quad\\frac{b^2}{b-1}>S,\\quad\\frac{c^2}{c-1}>S.$$ 证明 $$\\frac1{a+b}+\\frac1{b+c}+\\frac1{c+a}>1.$$",
+  "Numbers $a,b,c>1$ have sum $S$ and $$\\frac{a^2}{a-1}>S,\\quad\\frac{b^2}{b-1}>S,\\quad\\frac{c^2}{c-1}>S.$$ Prove that $$\\frac1{a+b}+\\frac1{b+c}+\\frac1{c+a}>1.$$"
+ ],
+ "hint": [
+  "把第一个条件去分母，找 $b+c$。",
+  "Clear the denominator and look for $b+c$."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "第一个条件可以化成？",
+    "The first condition becomes?"
+   ],
+   "ok": "$a(b+c)<S$",
+   "why": [
+    "$a^2>aS-S$，所以 $S>a(S-a)=a(b+c)$。",
+    "$a^2>aS-S$, so $S>a(S-a)=a(b+c)$."
+   ],
+   "no": [
+    [
+     "$a(b+c)>S$",
+     [
+      "移项时方向弄反了。",
+      "The direction flipped while moving terms."
+     ]
+    ],
+    [
+     "$a(b+c)<S-1$",
+     [
+      "展开 $(a-1)S=aS-S$，没有多出来的 1。",
+      "Expand $(a-1)S=aS-S$. There is no extra 1."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "由此怎么估计 $\\dfrac1{b+c}$？",
+    "What does this say about $\\dfrac1{b+c}$?"
+   ],
+   "ok": "$\\dfrac1{b+c}>\\dfrac aS$",
+   "why": [
+    "两边都是正数，同除以 $S(b+c)$。",
+    "Everything is positive, so divide by $S(b+c)$."
+   ],
+   "no": [
+    [
+     "$\\dfrac1{b+c}<\\dfrac aS$",
+     [
+      "除以正数，不等号不变向。",
+      "Dividing by a positive number keeps the direction."
+     ]
+    ],
+    [
+     "$\\dfrac1{b+c}>\\dfrac Sa$",
+     [
+      "$S$ 应当落在分母上。",
+      "$S$ belongs in the denominator."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "三个式子相加，就得到？",
+    "Add all three. You get?"
+   ],
+   "ok": [
+    "大于 $\\dfrac{a+b+c}S=1$，证完",
+    "More than $\\dfrac{a+b+c}S=1$. Done"
+   ],
+   "why": [
+    "分子加起来正好是 $S$。",
+    "The numerators add up to exactly $S$."
+   ],
+   "no": [
+    [
+     [
+      "大于 $\\dfrac3S$，因为 $S>3$ 所以大于 1",
+      "More than $\\dfrac3S$, which exceeds 1 because $S>3$"
+     ],
+     [
+      "$S>3$ 时 $\\frac3S$ 反而小于 1。",
+      "If $S>3$ then $\\frac3S<1$."
+     ]
+    ],
+    [
+     [
+      "不小于 $\\dfrac9{2S}$，因为 $S>3$ 所以大于 1",
+      "At least $\\dfrac9{2S}$, which exceeds 1 because $S>3$"
+     ],
+     [
+      "这需要 $S<\\frac92$，只知道 $S>3$ 不够。",
+      "That needs $S<\\frac92$. Knowing $S>3$ is not enough."
+     ]
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "key": "N06",
+ "sub": "N",
+ "kind": "q",
+ "d": 2.8,
+ "r": 2100,
+ "min": 9,
+ "tags": [
+  "NT"
+ ],
+ "source": {
+  "series": "Czechoslovakia",
+  "year": 1992,
+  "no": "I-4"
+ },
+ "bank": "intake:5c4686d96975fd77f2a4467f28265e1ecd523f2ae2646732a10bca6451fd05c9",
+ "text": [
+  "用 $\\tau(m)$ 表示 $m$ 的正因数个数。哪些 $n$ 满足 $\\tau(n)+33=\\tau(n^2)$？下面 $p,q,r$ 是不同的质数。",
+  "Let $\\tau(m)$ be the number of positive divisors of $m$. Which $n$ satisfy $\\tau(n)+33=\\tau(n^2)$? Here $p,q,r$ are distinct primes."
+ ],
+ "hint": [
+  "写成质因数分解，按质因数的个数分类。",
+  "Factor $n$ and split by the number of primes."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "$n$ 最多有几个不同的质因数？",
+    "At most how many distinct primes divide $n$?"
+   ],
+   "ok": "$3$",
+   "why": [
+    "有 $s$ 个时，差至少是 $3^s-2^s$。$s=4$ 就已经是 65。",
+    "With $s$ primes the gap is at least $3^s-2^s$. For $s=4$ that is already 65."
+   ],
+   "no": [
+    [
+     "$2$",
+     [
+      "3 个时差可以只有 $27-8=19$，还有机会。",
+      "With 3 primes the gap can be as small as $27-8=19$."
+     ]
+    ],
+    [
+     "$4$",
+     [
+      "4 个时差至少是 $81-16=65$。",
+      "With 4 primes the gap is at least $81-16=65$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$n=p^aq^b$ 时，条件化为？",
+    "If $n=p^aq^b$, the condition becomes?"
+   ],
+   "ok": "$(3a+1)(3b+1)=100$",
+   "why": [
+    "$(2a+1)(2b+1)-(a+1)(b+1)=3ab+a+b=33$，乘 3 加 1。",
+    "$(2a+1)(2b+1)-(a+1)(b+1)=3ab+a+b=33$. Multiply by 3 and add 1."
+   ],
+   "no": [
+    [
+     "$(3a+1)(3b+1)=33$",
+     [
+      "要先乘 3 再加 1。",
+      "Multiply by 3, then add 1."
+     ]
+    ],
+    [
+     "$(a+1)(b+1)=33$",
+     [
+      "那是 $\\tau(n)=33$。",
+      "That says $\\tau(n)=33$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "两个因数都不小于 4。$\\{a,b\\}$ 是？",
+    "Both factors are at least 4. So $\\{a,b\\}$ is?"
+   ],
+   "ok": [
+    "$\\{8,1\\}$ 或 $\\{3,3\\}$",
+    "$\\{8,1\\}$ or $\\{3,3\\}$"
+   ],
+   "why": [
+    "$100=25\\times4=10\\times10$。",
+    "$100=25\\times4=10\\times10$."
+   ],
+   "no": [
+    [
+     [
+      "只有 $\\{8,1\\}$",
+      "Only $\\{8,1\\}$"
+     ],
+     [
+      "还有 $10\\times10$。",
+      "$10\\times10$ works too."
+     ]
+    ],
+    [
+     [
+      "$\\{8,1\\}$ 或 $\\{6,1\\}$",
+      "$\\{8,1\\}$ or $\\{6,1\\}$"
+     ],
+     [
+      "$19\\times4=76$，不是 100。",
+      "$19\\times4=76$, not 100."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "再算一个和三个质因数的情形。$n$ 的全部形式是？",
+    "Add the cases of one and three primes. All forms of $n$ are?"
+   ],
+   "ok": "$p^{33},\\ p^8q,\\ p^3q^3,\\ p^2qr$",
+   "why": [
+    "一个：$a=33$。三个：指数 $2,1,1$ 给出 $45-12=33$。",
+    "One prime: $a=33$. Three primes: exponents $2,1,1$ give $45-12=33$."
+   ],
+   "no": [
+    [
+     "$p^8q,\\ p^3q^3,\\ p^2qr$",
+     [
+      "只有一个质因数时 $(2a+1)-(a+1)=33$ 也有解。",
+      "With one prime, $(2a+1)-(a+1)=33$ also has a solution."
+     ]
+    ],
+    [
+     "$p^{33},\\ p^8q,\\ p^3q^3$",
+     [
+      "三个质因数时指数 $2,1,1$ 也可以。",
+      "With three primes the exponents $2,1,1$ work."
+     ]
+    ],
+    [
+     "$p^{33},\\ p^8q,\\ p^3q^3,\\ pqr$",
+     [
+      "$pqr$ 给出 $27-8=19$。",
+      "$pqr$ gives $27-8=19$."
+     ]
+    ]
+   ]
+  }
+ ]
+}

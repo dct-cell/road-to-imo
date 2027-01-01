@@ -1,0 +1,163 @@
+{
+ "key": "A04",
+ "sub": "A",
+ "kind": "p",
+ "d": 1.9,
+ "r": 0,
+ "min": 7,
+ "tags": [
+  "EQ",
+  "LOGIC"
+ ],
+ "source": {
+  "series": "Saint Petersburg",
+  "year": 2022,
+  "no": ""
+ },
+ "bank": "intake:33c239f9a3ca358869daffd9d0bc97132af90483c66441597f3c75b9410560c0",
+ "text": [
+  "圆周上依次放着互不相同的数 $y_1,y_2,\\dots,y_{2021}$。能不能让 $$y_1+|y_2|=3,\\ y_2+|y_3|=3,\\ \\dots,\\ y_{2021}+|y_1|=3$$ 全部成立？",
+  "Distinct numbers $y_1,y_2,\\dots,y_{2021}$ stand in a circle. Can all of $$y_1+|y_2|=3,\\ y_2+|y_3|=3,\\ \\dots,\\ y_{2021}+|y_1|=3$$ hold?"
+ ],
+ "hint": [
+  "假设有负数，看它的下一个数。",
+  "Suppose one number is negative and look at the next one."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "假设某个 $y_i<0$。下一个数是多少？",
+    "Suppose some $y_i<0$. What is the next number?"
+   ],
+   "ok": [
+    "$y_{i+1}=y_i-3$，还是负数",
+    "$y_{i+1}=y_i-3$, negative again"
+   ],
+   "why": [
+    "$|y_{i+1}|=3-y_i>3$。可是每个数都不超过 3，所以 $y_{i+1}$ 只能是负的。",
+    "$|y_{i+1}|=3-y_i>3$. Every number is at most 3, so $y_{i+1}$ must be negative."
+   ],
+   "no": [
+    [
+     [
+      "$y_{i+1}=3-y_i$，变成正数",
+      "$y_{i+1}=3-y_i$, now positive"
+     ],
+     [
+      "$3-y_i>3$，但由 $y_{i+1}=3-|y_{i+2}|$，它不能超过 3。",
+      "$3-y_i>3$, yet $y_{i+1}=3-|y_{i+2}|$ cannot exceed 3."
+     ]
+    ],
+    [
+     [
+      "$y_{i+1}=y_i+3$",
+      "$y_{i+1}=y_i+3$"
+     ],
+     [
+      "它的绝对值是 $3-y_i$，不是 $|y_i+3|$。",
+      "Its absolute value is $3-y_i$, not $|y_i+3|$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "沿着圆周一直走下去，会怎样？",
+    "Keep walking round the circle. What happens?"
+   ],
+   "ok": [
+    "每步减 3，绕回来对不上，所以没有负数",
+    "It drops by 3 each time and never matches up, so no number is negative"
+   ],
+   "why": [
+    "绕一圈得到 $y_i=y_i-3\\cdot2021$，矛盾。",
+    "One full turn gives $y_i=y_i-3\\cdot2021$, a contradiction."
+   ],
+   "no": [
+    [
+     [
+      "正负交替出现",
+      "Signs alternate"
+     ],
+     [
+      "刚刚说明了负数后面还是负数。",
+      "We just saw that a negative is followed by a negative."
+     ]
+    ],
+    [
+     [
+      "恰好有一半是负数",
+      "Exactly half are negative"
+     ],
+     [
+      "只要有一个负数，后面就全是负数。",
+      "One negative makes all later ones negative."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "现在都有 $y_i\\ge0$，于是 $y_i+y_{i+1}=3$。相邻两式相减得到？",
+    "Now every $y_i\\ge0$, so $y_i+y_{i+1}=3$. Subtract neighbouring equations."
+   ],
+   "ok": "$y_{i+2}=y_i$",
+   "why": [
+    "隔一个位置的两个数相等。",
+    "Numbers two places apart are equal."
+   ],
+   "no": [
+    [
+     "$y_{i+1}=y_i$",
+     [
+      "直接相减得到的是隔一位相等。",
+      "Subtracting links numbers two places apart."
+     ]
+    ],
+    [
+     "$y_{i+2}=3-y_i$",
+     [
+      "那是相邻两数的关系。",
+      "That relates adjacent numbers."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "结论是？",
+    "So the answer is?"
+   ],
+   "ok": [
+    "不能。2021 是奇数，隔一位跳能走遍全圈，所有数都相等",
+    "No. 2021 is odd, so steps of two visit every place and all numbers are equal"
+   ],
+   "why": [
+    "全都等于 $\\frac32$，和互不相同矛盾。",
+    "They would all equal $\\frac32$, yet they must be distinct."
+   ],
+   "no": [
+    [
+     [
+      "能。让 1 和 2 交替出现",
+      "Yes. Alternate 1 and 2"
+     ],
+     [
+      "数必须互不相同，而且 2021 是奇数，交替也接不上。",
+      "The numbers must be distinct, and an odd circle cannot alternate."
+     ]
+    ],
+    [
+     [
+      "不能。因为 2021 是质数",
+      "No, because 2021 is prime"
+     ],
+     [
+      "$2021=43\\times47$ 不是质数，用到的是它是奇数。",
+      "$2021=43\\times47$ is not prime. What matters is that it is odd."
+     ]
+    ]
+   ]
+  }
+ ]
+}

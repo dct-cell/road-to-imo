@@ -1,0 +1,68 @@
+// 结算：人物、大分数、每题对错、继续。点题号才展开讲解。
+const Result=(()=>{
+ let open=false;
+ const marks=q=>{
+  const r=currentText(q)?.routes?.[q.path];
+  if(!r)return [''];
+  return r.steps.map((s,j)=>{const x=q.answers[q.path]?.[j];return x?right(s,x)?'ok':'no':''})
+ };
+ function title(ex){
+  const rv=ex.result,e=ex.event;
+  if(!rv)return t('这一卷交了','Paper submitted');
+  if(e.mixed)return currentPaper().score===currentPaper().total?t('五题全对！','All five right!'):t('五题练完了','Five problems done');
+  return rv.status==='direct'&&e.n==='全国高中数学联赛'?t('凭女奥成绩保留冬令营席位','CMO place secured through CGMO'):resultName(rv.status)
+ }
+ function scene(p,e){
+  const line=p.lab||e.drill?null:ContestLines.after(p,e),cg=p.lab?null:Memories.scene(p,e,line);
+  const quote=(who,text,extra='')=>`<div class="quote"><b>${esc(who)}</b><p>${esc(text)}</p>${extra}</div>`;
+  if(cg)return `${cg.art}${quote(cg.who,cg.text,`<div class="frames">${btn('picture:'+cg.id+':0',esc(cg.title),'textAct')}${cg.index?Kit.icon('frame:'+(cg.index-1),'back',t('上一幕','Previous')):''}${cg.index<cg.count-1?Kit.icon('frame:'+(cg.index+1),'next',t('下一幕','Next')):''}</div>`)}`;
+  const s=Theatre.mood(p),room=line?.place||'library';
+  return `${Theatre.bg(room)}<div class="actor">${Theatre.avatar(Theatre.portrait(p,line?.speaker||'hero',s,p.lab?currentPaper().score*2>currentPaper().total?'team':'rest':Memories.mood(p)))}</div>${Theatre.foreground(room,s)}${line?quote(Theatre.speaker(p,line.speaker||'hero'),phrase(line.line,p)):''}`
+ }
+ function panel(){
+  const ex=game.ex,b=currentPaper(),n=b.qs.length,rv=ex.result,e=ex.event;
+  const tiles=`<div class="marks${n>6?' dense':''}">${b.qs.map((q,i)=>btn('jump:'+i,`${Kit.ring(marks(q))}<span>${n>1?Kit.num(i+1):t('看讲解','Review')}</span><em>${Kit.num(q.mark+'/'+q.points)}</em>`,open&&i===b.focus?'on':'',false,`aria-label="${t(`第 ${i+1} 题，${q.mark} 分，满分 ${q.points}`,`Problem ${i+1}, ${q.mark} of ${q.points}`)}"`)).join('')}</div>`;
+  const extra=rv&&(rv.rank||rv.weights?.length>1||e.line&&!game.lab||WorldStage.detail(e,ex)||ex.homeBonus!=null||ex.papers.length>1);
+  return `<div class="score"><h1>${esc(title(ex))}</h1><p class="bigScore"><b class="num" data-count="${b.score}">${b.score}</b><span>${Kit.num('/ '+b.total)}</span></p></div>
+   ${tiles}${open?review(currentQ()):''}
+   <div class="resultActs">${extra?Kit.side('resultInfo',t('详情','Details')):''}${game.lab&&e.mixed?Kit.side('nextPaper',t('不练了','Done'))+Kit.main('mix:'+game.grade,t('再来五题','Five more')):Kit.main('nextPaper',afterText())}</div>`
+ }
+ function steps(r,xs){
+  return `<ol class="draft">${r.steps.map((s,j)=>{
+   const x=xs?.[j],ok=x&&right(s,x),show=k=>s.digits?Kit.num(String(k).padStart(s.digits,'0')):math(s.options[k]);
+   return `<li class="${x?ok?'ok':'no':''}"><div class="mat">${math(s.ask)}</div>${x&&!ok?`<p class="mat mine">${x.map(show).join('<br>')}</p>`:''}<p class="mat good">${s.ok.map(show).join(t(' 或 ',' or '))}</p><div class="mat why">${DecisionCards.feedback(s,x)}</div></li>`
+  }).join('')}</ol>`
+ }
+ function review(a){
+  const ex=game.ex,q=currentText(a),c=currentRecord(a),list=reviewRoutes(a,q);
+  const body=list.map(({r,i})=>{
+   const mine=i===a.path;
+   return `<details ${mine||a.path<0&&!i||list.length===1?'open':''}><summary>${r.dead?t('走不通的起点','A false start'):mine&&written(a).length?t('我的解法','My solution'):mine||a.path<0?t('解法','Solution'):t('另一种解法','Another solution')}${list.length>1&&r.title?`<small>${esc(r.title)}</small>`:''}</summary>${steps(r,a.answers[i])}</details>`
+  }).join('');
+  return `<section class="review">${Sheet.statement(a)}
+   ${!written(a).length?`<p>${t('这题没有作答。','You left this one blank.')}</p>`:''}
+   ${a.learnedTag?`<p class="won">${t('学会了新考点：','New topic mastered: ')}${esc(tagTitle(a.learnedTag))}</p>`:''}${retryNotice(game,ex,a)}
+   ${body}${q.derivation?`<details><summary>${t('完整过程','Full argument')}</summary><div class="mat">${math(q.derivation)}</div></details>`:''}
+   ${entryReport(a,q)?`<details><summary>${t('起点对照','Compare the starts')}</summary>${entryReport(a,q)}</details>`:''}
+   ${closedCareerReview(ex)||game.lab||a.mark===a.points?'':`<details><summary>${t('请教练批改','Ask the coach')}</summary>${reviewMentor(a)}</details>`}
+   <details><summary>${t('题目出处','Source')}</summary><p>${link(L(c.source),c.url)}</p>${calibrationView(a)}</details>
+   ${Kit.side('reviewClose',t('收起讲解','Close review'))}</section>`
+ }
+ function info(){
+  const ex=game.ex,rv=ex.result,e=ex.event,b=currentPaper();if(!rv)return;
+  const line=(k,v)=>`<div class="pairRow"><span>${k}</span><b>${v}</b></div>`;
+  Kit.sheet(titleOf(e),`${ex.papers.length>1?line(t('全场总分','Total'),Kit.num(ex.score+' / '+ex.max)):''}
+   ${e.line&&!game.lab?line(t('综合得分','Overall'),Kit.num(dec(rv.val)+'%'))+line(t('晋级线（游戏模拟）','Cutoff (simulated)'),Kit.num(dec(e.line)+'%')):''}
+   ${WorldStage.detail(e,ex)?`<p>${esc(WorldStage.detail(e,ex))}</p>`:''}${ex.homeBonus!=null?`<p>${esc(HomeCourt.line(ex))}</p>`:''}
+   ${rv.weights?.length>1?`<h3>${t('各场成绩','Weighted scores')}</h3>`+rv.weights.map(z=>line(esc(EN?z.enName:z.n),Kit.num(`${dec(z.pct)}% × ${z.w}`))).join(''):''}
+   ${rv.rank?`<h3>${t('入选名单（游戏模拟）','Team list (simulated)')}</h3>`+rv.rank.map((v,i)=>line(`${Kit.num(i+1)} ${esc(L(v.who))}${v.me?t('（我）',' (you)'):''}`,Kit.num(v.percent+'%'))).join(''):''}
+   ${optionalRewardNotice(game,ex)}${HalfCredit.status(b,true)}`)
+ }
+ let cheered=null;
+ const view=()=>{
+  const ex=game.ex,b=currentPaper(),good=ex.result&&['direct','team','next','egmo','imoPerfect','imoGold','imoSilver','imoBronze','mpInvite'].includes(ex.result.status)||b.total&&b.score===b.total;
+  if(good&&cheered!==b){cheered=b;setTimeout(Motion.cheer,420)}
+  return {scene:scene(game,ex.event),panel:panel()}
+ };
+ return {view,info,show:x=>{open=x},isOpen:()=>open}
+})();

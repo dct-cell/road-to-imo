@@ -1,0 +1,161 @@
+{
+ "key": "A01",
+ "sub": "A",
+ "kind": "q",
+ "d": 1.9,
+ "r": 1650,
+ "min": 8,
+ "tags": [
+  "EQ"
+ ],
+ "source": {
+  "series": "KöMaL",
+  "year": 2003,
+  "no": "B3673"
+ },
+ "bank": "intake:774981d139c3d46011697699b684ffff6a9fef386beb7a8d5c74545577dccc7d",
+ "text": [
+  "正实数 $x,y,z$ 满足 $$x^2+y^2+xy=7,\\quad x^2+z^2+xz=13,\\quad y^2+z^2+yz=19.$$ 求 $(x,y,z)$。",
+  "Positive reals $x,y,z$ satisfy $$x^2+y^2+xy=7,\\quad x^2+z^2+xz=13,\\quad y^2+z^2+yz=19.$$ Find $(x,y,z)$."
+ ],
+ "hint": [
+  "三个式子两两相减，右边都是 6。",
+  "Subtract the equations in pairs. The right side is 6 each time."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "第二式减第一式，得到什么？",
+    "Subtract the first equation from the second. What do you get?"
+   ],
+   "ok": "$(z-y)(x+y+z)=6$",
+   "why": [
+    "$z^2-y^2+x(z-y)=(z-y)(z+y+x)=6$。",
+    "$z^2-y^2+x(z-y)=(z-y)(z+y+x)=6$."
+   ],
+   "no": [
+    [
+     "$(z-y)(y+z)=6$",
+     [
+      "还有一项 $xz-xy$，别漏掉。",
+      "The term $xz-xy$ is missing."
+     ]
+    ],
+    [
+     "$(z-y)(x+y+z)=20$",
+     [
+      "20 是两式相加，这里是相减。",
+      "20 comes from adding, not subtracting."
+     ]
+    ],
+    [
+     "$(z-x)(x+y+z)=6$",
+     [
+      "相减后消掉的是 $x^2$，留下 $z$ 和 $y$。",
+      "Subtracting cancels $x^2$ and leaves $z$ and $y$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "同理 $(y-x)(x+y+z)=6$。三个数有什么关系？",
+    "Likewise $(y-x)(x+y+z)=6$. How are the three numbers related?"
+   ],
+   "ok": [
+    "成等差数列，$x+z=2y$",
+    "Arithmetic: $x+z=2y$"
+   ],
+   "why": [
+    "两个差乘同一个正数都得 6，所以 $z-y=y-x$。",
+    "Both differences times the same positive number give 6, so $z-y=y-x$."
+   ],
+   "no": [
+    [
+     [
+      "成等比数列，$xz=y^2$",
+      "Geometric: $xz=y^2$"
+     ],
+     [
+      "相等的是差，不是比。",
+      "The differences are equal, not the ratios."
+     ]
+    ],
+    [
+     [
+      "$x+y=z$",
+      "$x+y=z$"
+     ],
+     [
+      "这只是碰巧对某个解成立，推不出来。",
+      "This may hold for one solution, but it does not follow."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "设公差为 $d$，则 $x+y+z=3y$，$yd=2$。代入第一式，$y$ 满足什么？",
+    "Let the difference be $d$. Then $x+y+z=3y$ and $yd=2$. What does the first equation become?"
+   ],
+   "ok": "$3y^4-13y^2+4=0$",
+   "why": [
+    "$3y^2-3yd+d^2=7$，即 $3y^2+d^2=13$，再代入 $d=\\frac2y$。",
+    "$3y^2-3yd+d^2=7$, so $3y^2+d^2=13$. Then put $d=\\frac2y$."
+   ],
+   "no": [
+    [
+     "$3y^4-7y^2+4=0$",
+     [
+      "中间项 $-3yd=-6$ 要移到右边。",
+      "The middle term $-3yd=-6$ moves to the right."
+     ]
+    ],
+    [
+     "$3y^4+13y^2+4=0$",
+     [
+      "13 移到左边要变号。",
+      "13 changes sign when moved to the left."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$(y^2-4)(3y^2-1)=0$，且三个数都是正数。答案是？",
+    "$(y^2-4)(3y^2-1)=0$ and all three are positive. The answer is?"
+   ],
+   "ok": "$(1,2,3)$",
+   "why": [
+    "$y=2,\\ d=1$ 给出 $(1,2,3)$。$y=\\frac1{\\sqrt3}$ 时 $d=2\\sqrt3>y$，$x$ 成了负数。",
+    "$y=2,\\ d=1$ gives $(1,2,3)$. With $y=\\frac1{\\sqrt3}$ we get $d=2\\sqrt3>y$, so $x$ is negative."
+   ],
+   "no": [
+    [
+     "$(3,2,1)$",
+     [
+      "$d>0$，所以 $x<y<z$。",
+      "$d>0$ forces $x<y<z$."
+     ]
+    ],
+    [
+     [
+      "$(1,2,3)$ 和 $(3,2,1)$",
+      "$(1,2,3)$ and $(3,2,1)$"
+     ],
+     [
+      "把 $(3,2,1)$ 代回第一式，左边是 19。",
+      "Put $(3,2,1)$ into the first equation and the left side is 19."
+     ]
+    ],
+    [
+     "$(2,3,4)$",
+     [
+      "代回第一式，左边是 19，不是 7。",
+      "The first equation gives 19, not 7."
+     ]
+    ]
+   ]
+  }
+ ]
+}

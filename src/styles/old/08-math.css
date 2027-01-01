@@ -1,0 +1,141 @@
+/* Keep each letter with its value. Only oversized math, never its parent page, pans sideways. */
+.imoStatementText,.imoStatementChoices,.imoStatementValue{
+  display:block;
+  min-width:0;
+  max-width:100%;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.imoStatementChoices{
+  margin-top:.55em;
+  white-space:normal;
+}
+.imoStatementLine{
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  column-gap:1.1em;
+  row-gap:.22em;
+  min-width:0;
+  max-width:100%;
+}
+.imoStatementLine+.imoStatementLine{margin-top:.22em}
+.imoStatementOption{
+  display:inline-flex;
+  flex:0 1 auto;
+  align-items:baseline;
+  gap:.38em;
+  min-width:0;
+  max-width:100%;
+  line-height:1.75;
+  break-inside:avoid;
+}
+.imoStatementLetter{
+  flex:none;
+  white-space:nowrap;
+  font-weight:650;
+  color:inherit;
+}
+.imoStatementValue{
+  flex:1 1 auto;
+}
+.imoStatementText>.katex,.imoStatementValue>.katex,.imoStatementText .katex-display,.imoStatementValue .katex-display{
+  max-width:100%;
+  min-width:0;
+  overflow-x:auto;
+  overflow-y:hidden;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+  padding-block:.12em;
+}
+.imoStatementText>.katex,.imoStatementValue>.katex{
+  display:inline-block;
+  vertical-align:middle;
+  margin-block:-.12em;
+  white-space:nowrap;
+  overflow-wrap:normal;
+}
+.imoStatementText .katex-display,.imoStatementValue .katex-display{
+  display:block;
+  white-space:normal;
+  line-height:normal;
+  margin-block:.32em;
+}
+.imoStatementText .katex-display>.katex,.imoStatementValue .katex-display>.katex{
+  display:block;
+  min-width:100%;
+  width:max-content;
+  max-width:none;
+  overflow:visible;
+  white-space:nowrap;
+  text-align:center;
+}
+@media(max-width:480px){
+ .imoStatementLine{column-gap:.9em}
+ .imoStatementOption{gap:.28em}
+}
+
+/* Original card sequence only. Both hue and text identify a drum card. */
+.numStrip{
+  box-sizing:border-box;max-width:100%;min-width:0;margin:12px 0;
+  padding:10px 12px;border:1px solid #cbd8e7;border-radius:14px;
+  background:#f5f8fc;color:#203653;line-height:1.4;text-align:left;
+}
+.numStripHeading{font-size:14px;font-weight:650;color:#384f70;margin:0 0 8px}
+.numStripRow{
+  list-style:none;display:flex;flex-flow:row wrap;gap:8px;
+  padding:0;margin:0;min-width:0;align-items:stretch;justify-content:flex-start;
+}
+.numStripCard{
+  display:flex;flex:0 1 68px;box-sizing:border-box;max-width:100%;min-width:0;
+  flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  margin:0;padding:6px 3px;border:1px solid #b7c8dc;border-radius:9px;
+  background:#fff;color:#173659;box-shadow:0 2px 0 #dfe8f2;
+  font-family:var(--ui,system-ui,sans-serif);font-variant-numeric:tabular-nums;
+}
+.numStripIndex{display:block;color:#465877;font-size:12px;font-weight:550;line-height:1.4;overflow-wrap:anywhere}
+.numStripValue{display:block;text-align:center;line-height:1.25;font-size:22px;font-weight:750;overflow-wrap:anywhere}
+.numStripRed{background:#fff3f3;border-color:#d9acb1;color:#9d2638}
+.numStripBlue{background:#eef6ff;border-color:#94bbdf;color:#104a94}
+.numStripRed .numStripValue,.numStripBlue .numStripValue{font-size:18px}
+@media(max-width:520px){
+  .numStrip{padding:9px}
+  .numStripRow{gap:7px}
+  .numStripCard{flex-basis:60px}
+  .numStripValue{font-size:20px}
+}
+
+/* Keep prose in page flow. Each formula provides its own small overhang allowance. */
+.problem .txt,.txt{
+ height:auto; max-height:none; overflow:visible; min-width:0; max-width:100%;
+}
+.imoStatementText>.katex,.imoStatementValue>.katex,.mat>.katex,.why>.katex,.txt>.katex,.path>.katex,.opt>.katex{
+ position:relative;display:inline-block;box-sizing:border-box;
+ vertical-align:middle;width:max-content;max-width:100%;margin:0;padding:.14em 0;
+ overflow-x:auto;overflow-y:hidden;overflow-wrap:normal;word-break:normal;
+ white-space:normal;scrollbar-width:thin;overscroll-behavior-x:contain;
+}
+:is(.imoStatementText,.imoStatementValue,.mat,.txt,.why,.path,.opt)>.katex>.katex-html{
+ display:inline-block;box-sizing:border-box;vertical-align:baseline;
+ padding-inline-end:3px;max-width:100%;white-space:normal;
+}
+
+.katex-display{position:relative}
+:is(.txt,.mat,.opt,.why,.path,.imoStatementText,.imoStatementValue) .katex-display{
+ overflow-x:auto;overflow-y:hidden;margin-inline:-2px;max-width:calc(100% + 4px);padding:.28em 0
+}
+:is(.txt,.mat,.opt,.why,.path,.imoStatementText,.imoStatementValue) .katex-display>.katex{
+ display:block;max-width:100%;width:auto;min-width:0;
+ white-space:normal;overflow:visible;text-align:center;padding-inline:0
+}
+:is(.txt,.mat,.opt,.why,.path,.imoStatementText,.imoStatementValue) .katex-display>.katex>.katex-html{
+ max-width:100%;display:block;white-space:normal
+}
+:is(.txt,.mat,.opt,.why,.path,.imoStatementText,.imoStatementValue) .katex-display>.katex>.katex-html>.tag{
+ position:static;display:inline-block;padding-inline-start:.55em;white-space:nowrap
+}
+.opt>.mat{min-width:0;max-width:100%}
+
+.openingNotation{background:#f3f8f7;border-left:3px solid #38887c;border-radius:4px 10px 10px 4px;padding:9px 12px;margin:12px 0 5px;color:#153a4d}
+

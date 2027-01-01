@@ -1,0 +1,152 @@
+{
+ "key": "A10",
+ "sub": "A",
+ "kind": "q",
+ "d": 1.9,
+ "r": 1600,
+ "min": 8,
+ "tags": [
+  "EQ",
+  "FUNC"
+ ],
+ "source": {
+  "series": "Bulgaria Autumn",
+  "year": 2016,
+  "no": "1"
+ },
+ "bank": "intake:f9c422d27fed90a9918b558f46d6c7a502ea20e40b53a5b6825b1100d37b42a0",
+ "text": [
+  "求所有实数 $a$，使方程 $ax^2+|x-1|=0$ 至少有两个正数解。",
+  "Find all real $a$ for which $ax^2+|x-1|=0$ has at least two positive solutions."
+ ],
+ "hint": [
+  "令 $m=-a$，分 $x<1$ 和 $x>1$ 数根。",
+  "Let $m=-a$ and count roots for $x<1$ and $x>1$."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "$a$ 的符号应当是？",
+    "What sign must $a$ have?"
+   ],
+   "ok": "$a<0$",
+   "why": [
+    "$a>0$ 时左边恒正；$a=0$ 时只有 $x=1$。",
+    "If $a>0$ the left side is positive. If $a=0$ only $x=1$ works."
+   ],
+   "no": [
+    [
+     "$a\\le0$",
+     [
+      "$a=0$ 时只有一个解 $x=1$。",
+      "$a=0$ gives the single solution $x=1$."
+     ]
+    ],
+    [
+     "$a>0$",
+     [
+      "那样左边永远大于 0。",
+      "Then the left side is always positive."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "令 $m=-a>0$。$0<x<1$ 时 $mx^2+x-1=0$ 有几个根？",
+    "Let $m=-a>0$. How many roots has $mx^2+x-1=0$ with $0<x<1$?"
+   ],
+   "ok": [
+    "恰好 1 个",
+    "Exactly 1"
+   ],
+   "why": [
+    "左边递增，从 $-1$ 升到 $m>0$。",
+    "The left side increases from $-1$ to $m>0$."
+   ],
+   "no": [
+    [
+     [
+      "0 个",
+      "0"
+     ],
+     [
+      "$x=0$ 时是负的，$x=1$ 时是正的，中间一定有根。",
+      "It is negative at 0 and positive at 1, so a root lies between."
+     ]
+    ],
+    [
+     [
+      "可能有 2 个",
+      "Possibly 2"
+     ],
+     [
+      "在这段上它一直递增，最多一个。",
+      "It is increasing here, so at most one."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$x>1$ 时要解 $mx^2-x+1=0$。它有实根的条件是？",
+    "For $x>1$ we need $mx^2-x+1=0$. When does it have real roots?"
+   ],
+   "ok": "$m\\le\\frac14$",
+   "why": [
+    "判别式 $1-4m\\ge0$，而且这时的根都大于 1。",
+    "The discriminant is $1-4m\\ge0$, and the roots then exceed 1."
+   ],
+   "no": [
+    [
+     "$m<\\frac14$",
+     [
+      "$m=\\frac14$ 时有根 $x=2$，也算。",
+      "$m=\\frac14$ gives the root $x=2$, which counts."
+     ]
+    ],
+    [
+     "$m\\ge\\frac14$",
+     [
+      "判别式要非负，$m$ 不能太大。",
+      "The discriminant must be nonnegative, so $m$ cannot be large."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$a$ 的范围是？",
+    "The range of $a$ is?"
+   ],
+   "ok": "$-\\frac14\\le a<0$",
+   "why": [
+    "$(0,1)$ 里总有一个根，只要 $x>1$ 再有一个就够。",
+    "There is always one root in $(0,1)$. One more with $x>1$ is enough."
+   ],
+   "no": [
+    [
+     "$-\\frac14<a<0$",
+     [
+      "$a=-\\frac14$ 时恰好有两个正解，要包含。",
+      "$a=-\\frac14$ gives exactly two positive solutions, so include it."
+     ]
+    ],
+    [
+     "$a\\le-\\frac14$",
+     [
+      "换回 $a=-m$ 时方向弄反了。",
+      "The direction flipped when returning to $a=-m$."
+     ]
+    ],
+    [
+     "$a<0$",
+     [
+      "$a$ 太小时，$x>1$ 那边没有根。",
+      "For very negative $a$ there is no root beyond 1."
+     ]
+    ]
+   ]
+  }
+ ]
+}

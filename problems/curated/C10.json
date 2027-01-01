@@ -1,0 +1,117 @@
+{
+ "key": "C10",
+ "sub": "C",
+ "kind": "p",
+ "d": 2.2,
+ "r": 0,
+ "min": 8,
+ "tags": [
+  "COMB"
+ ],
+ "source": {
+  "series": "Leningrad",
+  "year": 1982,
+  "no": "3"
+ },
+ "bank": "intake:44aa4e5d3768d41884284ac5e13414cb89538259b3ec48c0d95f2b539857efb4",
+ "text": [
+  "$5\\times5$ 的方格表，每格涂成红色或蓝色。证明：一定能找到两行两列，它们相交的 4 格颜色相同。",
+  "Each cell of a $5\\times5$ grid is red or blue. Prove that some two rows and two columns cross in 4 cells of the same colour."
+ ],
+ "hint": [
+  "盯住格子多的那种颜色，数同一行里的两格。",
+  "Take the more common colour and count pairs within a row."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "某种颜色至少有几格？",
+    "One colour covers at least how many cells?"
+   ],
+   "ok": "$13$",
+   "why": [
+    "一共 25 格，两种颜色。不妨设是红色。",
+    "There are 25 cells and two colours. Say it is red."
+   ],
+   "no": [
+    [
+     "$12$",
+     [
+      "两种颜色都只有 12 格的话，总共才 24 格。",
+      "If both had 12, the total would be 24."
+     ]
+    ],
+    [
+     "$15$",
+     [
+      "可能是 13 和 12。",
+      "It may be 13 and 12."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "同一行里的两个红格算一对。至少有几对？",
+    "Count pairs of red cells in the same row. At least how many?"
+   ],
+   "ok": "$11$",
+   "why": [
+    "分得越平均越少：$3,3,3,2,2$ 给出 $3+3+3+1+1$。",
+    "An even spread gives the fewest: $3,3,3,2,2$ gives $3+3+3+1+1$."
+   ],
+   "no": [
+    [
+     "$13$",
+     [
+      "一行 2 格只有 1 对，3 格才有 3 对。",
+      "Two cells give 1 pair and three give 3."
+     ]
+    ],
+    [
+     "$5$",
+     [
+      "不可能每行都只有 2 个红格，那样只有 10 格。",
+      "Two per row would give only 10 red cells."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "为什么一定有两行满足要求？",
+    "Why must two rows work?"
+   ],
+   "ok": [
+    "5 列只能选出 10 对列，11 对里有两对用了相同的两列",
+    "Five columns make only 10 column pairs, so two of the 11 use the same pair"
+   ],
+   "why": [
+    "这两对在不同的行，4 格全红。",
+    "Those two pairs lie in different rows, and all 4 cells are red."
+   ],
+   "no": [
+    [
+     [
+      "5 列能选出 25 对列，足够分",
+      "Five columns make 25 column pairs, which is plenty"
+     ],
+     [
+      "$\\binom52=10$，而且要的是不够分。",
+      "$\\binom52=10$, and we need too few, not enough."
+     ]
+    ],
+    [
+     [
+      "有两行的红格数相同",
+      "Two rows have the same number of red cells"
+     ],
+     [
+      "个数相同，位置不一定对齐。",
+      "Equal counts need not line up."
+     ]
+    ]
+   ]
+  }
+ ]
+}

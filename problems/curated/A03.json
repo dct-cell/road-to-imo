@@ -1,0 +1,152 @@
+{
+ "key": "A03",
+ "sub": "A",
+ "kind": "q",
+ "d": 2.1,
+ "r": 1800,
+ "min": 9,
+ "tags": [
+  "EQ",
+  "FUNC"
+ ],
+ "source": {
+  "series": "Bulgaria Spring",
+  "year": 2002,
+  "no": "1"
+ },
+ "bank": "intake:2240b5002c042210f431cee86a55a037c4ddd227bc3a349cbc808ac538803f94",
+ "text": [
+  "求所有实数 $a$，使方程 $$a\\sqrt{x^2-2x+4}-\\sqrt{x^2-2x+5}=1$$ 有实数解。",
+  "Find all real $a$ for which $$a\\sqrt{x^2-2x+4}-\\sqrt{x^2-2x+5}=1$$ has a real solution."
+ ],
+ "hint": [
+  "两个根号只差 1，把第一个看成整体。",
+  "The two radicands differ by 1. Treat the first root as one variable."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "令 $t=\\sqrt{x^2-2x+4}$。$t$ 能取哪些值？",
+    "Let $t=\\sqrt{x^2-2x+4}$. Which values can $t$ take?"
+   ],
+   "ok": "$t\\ge\\sqrt3$",
+   "why": [
+    "$x^2-2x+4=(x-1)^2+3\\ge3$，并且都能取到。",
+    "$x^2-2x+4=(x-1)^2+3\\ge3$, and every such value occurs."
+   ],
+   "no": [
+    [
+     "$t\\ge2$",
+     [
+      "$x=0$ 时 $t=2$，但 $x=1$ 时更小。",
+      "$x=0$ gives $t=2$, but $x=1$ gives less."
+     ]
+    ],
+    [
+     "$t\\ge0$",
+     [
+      "$t$ 到不了 0，配方看看最小值。",
+      "$t$ never reaches 0. Complete the square."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "用 $t$ 表示 $a$。",
+    "Write $a$ in terms of $t$."
+   ],
+   "ok": "$a=\\frac1t+\\sqrt{1+\\frac1{t^2}}$",
+   "why": [
+    "$at-\\sqrt{t^2+1}=1$，两边除以 $t$。",
+    "$at-\\sqrt{t^2+1}=1$. Divide by $t$."
+   ],
+   "no": [
+    [
+     "$a=\\frac1t+\\sqrt{1+t^2}$",
+     [
+      "除以 $t$ 时，根号里要除以 $t^2$。",
+      "Dividing by $t$ divides the radicand by $t^2$."
+     ]
+    ],
+    [
+     "$a=\\frac1t+\\sqrt{1-\\frac1{t^2}}$",
+     [
+      "第二个根号是 $t^2+1$，不是 $t^2-1$。",
+      "The second radicand is $t^2+1$, not $t^2-1$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$t$ 变大时，$a$ 怎么变？",
+    "As $t$ grows, what does $a$ do?"
+   ],
+   "ok": [
+    "一直变小，趋近 1 但到不了",
+    "It decreases toward 1 without reaching it"
+   ],
+   "why": [
+    "$\\frac1t$ 变小，两项都变小；$t\\to\\infty$ 时 $a\\to1$，但始终大于 1。",
+    "$\\frac1t$ shrinks, so both terms shrink. As $t\\to\\infty$, $a\\to1$ but stays above 1."
+   ],
+   "no": [
+    [
+     [
+      "一直变大",
+      "It increases"
+     ],
+     [
+      "$\\frac1t$ 随 $t$ 变大而变小。",
+      "$\\frac1t$ gets smaller as $t$ grows."
+     ]
+    ],
+    [
+     [
+      "先变小再变大",
+      "It falls, then rises"
+     ],
+     [
+      "两项都在变小，没有回头。",
+      "Both terms shrink, so it never turns back."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$a$ 的范围是？",
+    "The range of $a$ is?"
+   ],
+   "ok": "$1<a\\le\\sqrt3$",
+   "why": [
+    "$t=\\sqrt3$ 时 $a=\\frac{1+2}{\\sqrt3}=\\sqrt3$，这是最大值。",
+    "At $t=\\sqrt3$, $a=\\frac{1+2}{\\sqrt3}=\\sqrt3$, the maximum."
+   ],
+   "no": [
+    [
+     "$1\\le a\\le\\sqrt3$",
+     [
+      "$a=1$ 取不到，两项里总有一项多出来。",
+      "$a=1$ is never reached."
+     ]
+    ],
+    [
+     "$a\\ge\\sqrt3$",
+     [
+      "$\\sqrt3$ 是最大值，不是最小值。",
+      "$\\sqrt3$ is the maximum, not the minimum."
+     ]
+    ],
+    [
+     "$0<a\\le\\sqrt3$",
+     [
+      "第二项总大于 1，所以 $a>1$。",
+      "The second term exceeds 1, so $a>1$."
+     ]
+    ]
+   ]
+  }
+ ]
+}

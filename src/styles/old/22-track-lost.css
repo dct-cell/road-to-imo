@@ -1,0 +1,27 @@
+/* Taishi's only loss scene. Lettering scales with the art, not the window. */
+.vn-cg-taishiGold-14{container-type:inline-size;isolation:isolate}
+.vn-cg-taishiGold-14:is(.cgPrint,.fullPrint){position:relative}
+
+.vn-cg-taishiGold-14>.trackLost{display:block;position:absolute;z-index:1;top:1.5%;left:.9%;width:73.9%;height:auto;transform-origin:top left;transform:scaleY(1.07);overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 1px #170a34ba)}
+.trackLost :is(.tlBurst,.tlType){transform-origin:center center;transform-box:fill-box}
+@media(prefers-reduced-motion:no-preference){
+ .fullPrint .trackLost .tlType{animation:tlBounce .76s both cubic-bezier(.21,.66,.36,1.1)}
+ .fullPrint .trackLost .tlBurst{animation:tlPop .72s both}
+ .fullPrint .tlStar{animation:tlGlint .48s var(--tl-delay) alternate 3}
+}
+@keyframes tlBounce{0%{transform:translate(0,-95%) scale(.38) rotate(7deg);opacity:.05}38%{transform:scale(1.05,1.18) rotate(-2.5deg);opacity:1}56%{transform:scale(1.05,.85) rotate(1.7deg)}79%{transform:scale(.99,1.04) rotate(-.6deg)}100%{transform:none}}
+@keyframes tlPop{0%,22%{opacity:0;transform:scale(.3)}46%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes tlGlint{0%{opacity:.1}100%{opacity:1}}
+.printImage:has(.vn-cg-taishiGold-14){max-width:144svh;margin:auto}
+.cgThumb .cgPrint.vn-cg-taishiGold-14{background-position:65% 25%;aspect-ratio:2}
+
+.reasonMiss{font-weight:700;padding:2px 0 8px;margin-bottom:8px;border-bottom:1px solid #cf878755}
+.mat .katex,.opt .katex,.why .katex{font-size:1.115em;line-height:1.25;letter-spacing:normal;font-weight:normal}
+.mat .katex .base,.why .katex .base,.opt .katex .base{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.mat .katex-display,.why .katex-display,.opt .katex-display,.txt .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.3em 0;scrollbar-width:thin}
+.opt .mat{min-width:0;line-height:1.72}
+.illustration:is(.fullPrint,.cgPrint):has(.perfectBadge){position:relative}
+.perfectBadge{position:absolute;right:4%;top:6.5%;display:grid;color:#ffe07c;font:bold italic clamp(16px,2vw,33px)/1 var(--display);transform:rotate(-5deg);background:linear-gradient(129deg,#2b254b,#0b193c);padding:.25em .53em .35em;box-shadow:.13em .13em #f7be42;border:1px solid #fff2bb}
+.perfectBadge i{letter-spacing:.18em;font-size:.51em;line-height:1.3;color:#fff6d4}
+.cgPrint .perfectBadge{font-size:14px}
+

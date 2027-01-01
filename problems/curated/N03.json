@@ -1,0 +1,129 @@
+{
+ "key": "N03",
+ "sub": "N",
+ "kind": "q",
+ "d": 1.6,
+ "r": 1400,
+ "min": 7,
+ "tags": [
+  "NT",
+  "DIO"
+ ],
+ "source": {
+  "series": "Bulgaria Spring",
+  "year": 2021,
+  "no": "4"
+ },
+ "bank": "intake:1d74129c78b27d5092a96a1854da3ea694f2f57af5011e1865fed18f731078e4",
+ "text": [
+  "求所有质数 $p$，使 $21p+4$ 是完全平方数。",
+  "Find all primes $p$ such that $21p+4$ is a perfect square."
+ ],
+ "hint": [
+  "把 4 移过去，用平方差。",
+  "Move the 4 across and factor a difference of squares."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "设 $21p+4=k^2$，则？",
+    "Let $21p+4=k^2$. Then?"
+   ],
+   "ok": "$21p=(k-2)(k+2)$",
+   "why": [
+    "$k^2-4$ 是平方差。",
+    "$k^2-4$ is a difference of squares."
+   ],
+   "no": [
+    [
+     "$21p=(k-4)(k+4)$",
+     [
+      "那是 $k^2-16$。",
+      "That is $k^2-16$."
+     ]
+    ],
+    [
+     "$21p=(k-2)^2$",
+     [
+      "$(k-2)^2=k^2-4k+4$。",
+      "$(k-2)^2=k^2-4k+4$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "把 $21p$ 拆成两个相差 4 的因数，哪种拆法能成？",
+    "Split $21p$ into two factors that differ by 4. Which split works?"
+   ],
+   "ok": [
+    "$17\\times21$",
+    "$17\\times21$"
+   ],
+   "why": [
+    "其余拆法要求 $p$ 是 1、25 或分数。",
+    "The other splits need $p$ to be 1, 25 or a fraction."
+   ],
+   "no": [
+    [
+     "$21\\times25$",
+     [
+      "这时 $p=25$，不是质数。",
+      "Then $p=25$, which is not prime."
+     ]
+    ],
+    [
+     "$3\\times7$",
+     [
+      "这时 $p=1$，不是质数。",
+      "Then $p=1$, which is not prime."
+     ]
+    ],
+    [
+     "$7\\times11$",
+     [
+      "$77$ 不是 21 的倍数。",
+      "$77$ is not a multiple of 21."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "所以 $p$ 是？",
+    "So $p$ is?"
+   ],
+   "ok": "$17$",
+   "why": [
+    "$21\\times17+4=361=19^2$。",
+    "$21\\times17+4=361=19^2$."
+   ],
+   "no": [
+    [
+     [
+      "$17$ 和 $25$",
+      "$17$ and $25$"
+     ],
+     [
+      "25 不是质数。",
+      "25 is not prime."
+     ]
+    ],
+    [
+     "$19$",
+     [
+      "19 是 $k$，不是 $p$。",
+      "19 is $k$, not $p$."
+     ]
+    ],
+    [
+     "$5$",
+     [
+      "$21\\times5+4=109$，不是平方数。",
+      "$21\\times5+4=109$ is not a square."
+     ]
+    ]
+   ]
+  }
+ ]
+}

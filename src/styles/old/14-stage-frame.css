@@ -1,0 +1,17 @@
+/* The game has a stable 16:9 virtual stage. Exams deliberately use the full document. */
+html[data-window]{background:#080f23;color-scheme:light}
+html[data-window] body{margin:0;background:#0b142b;min-height:100dvh}
+html:not([data-window=paper]) body{overflow:hidden}
+html:not([data-window=paper]) #app{position:fixed;inset:0;margin:auto;width:var(--physicalW,100vw);height:var(--physicalH,100dvh);overflow:hidden}
+.novel{isolation:isolate;background:#eef0eb;background-image:linear-gradient(90deg,#3645640b 1px,transparent 1px),linear-gradient(#3645640b 1px,transparent 1px);background-size:27px 27px}
+html:not([data-window=paper]) .novel{display:flex;flex-flow:column;position:absolute;inset:0 auto auto 0;width:var(--frameW,100vw);height:var(--frameH,100dvh);transform-origin:0 0;transform:scale(var(--fitScale,1));overflow:hidden}
+html:not([data-window=paper]) .novel nav{flex:none}
+html:not([data-window=paper]) .novel .page{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#77849a7d #c2cae005;scroll-padding-block:12px}
+html[data-window=locked] .novel .page:not(.fullStage){width:96%;max-width:none}
+html[data-window=locked] .enroll{height:100%;max-height:100%;min-height:0}
+html[data-window=locked] .practiceAct{min-height:75px;font-size:calc(var(--frameW)*.012);padding:9px 13px}
+html[data-window=locked] .spoken{margin:0 0 19px 3%;padding:23px 26px 12px;max-width:calc(100% - 12px)}
+html[data-window=locked] .spoken p{line-height:1.55;overflow-wrap:anywhere}
+html[data-window=locked] .spoken .says{font-size:calc(var(--frameW)*.0135)}
+html[data-window=locked] .spoken h3{font-size:17px;top:-19px}
+

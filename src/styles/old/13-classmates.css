@@ -1,0 +1,37 @@
+/* Scenes with classmates and optional after-school plans. */
+.duet{isolation:isolate;position:relative;display:flex;justify-content:center;align-items:flex-end;height:clamp(195px,35vh,440px);min-height:0;overflow:hidden;background:var(--navy)}
+.duet.solo{height:clamp(128px,25vh,305px)}
+.duet .portrait{height:94%;flex-shrink:0;max-width:50%}
+.duet.solo .portrait{height:95%;max-width:96%}
+.duet .duetRight{height:92%}
+.duet .duetLeft{margin-right:2.5%}
+.duetShade{background:linear-gradient(0deg,#a45f3d3b,transparent 50%)}
+.duet:after{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(28deg,#081a3c52,transparent 30%,#ffde8c17 87%,#fff0c766)}
+.palCards{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding-bottom:5px}
+.palCard{min-width:0;border:1px solid #cdd1d9;background:#fffefa;box-shadow:0 4px 0 #1a316a16;position:relative}
+.palWords{padding:14px 15px}
+.palWords .btw{gap:4px}.palWords .btw h3{font:900 20px/1.3 var(--display);margin:0}
+.palWords>p,.palAnswers,.palActs{margin:8px 0}
+.palActs{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.palActs button{font-size:13px;line-height:1.32;min-height:34px}
+.picHours{display:flex;gap:6px;transform:skew(-12deg);margin-bottom:14px}
+.picHours i{height:5px;background:#dfe5ee;flex:1}
+.picHours i.met{background:#ee775c}
+.palSpeech{font-weight:700;margin:10px 0;background:#172744;color:#fffef7;padding:14px 18px;line-height:1.56;font-size:17px;border-left:5px solid #ffc64d}
+.palKeepsake{margin:10px 0 14px;color:#354563;background:#f5f0e4;padding:10px 15px;border-left:4px solid #dd9d49}
+.palKeepsake summary{cursor:pointer;font-size:14px;font-weight:700}.palKeepsake p{margin:6px 0 0}
+.palAnswers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button.palOption{border:2px solid var(--navy);border-radius:3px;color:var(--navy);background:#fffef7}
+button.palOption:hover{background:#ffdc7e;color:var(--navy)}
+button.palHeart{background:#992a43;color:white;border:0}
+.tinyHeart{color:#c72544}
+.palMemory{display:grid;grid-template-columns:minmax(85px,29%) 1fr;align-items:center;gap:18px;border-bottom:1px dashed #b2bac6;padding:10px 0}
+.memoPic{width:100%;aspect-ratio:5/4}.palMemory p{margin:4px 0}
+@media(max-width:530px){
+ .palWords{padding:9px}.palWords .btw h3{font-size:16px}
+ .palActs button{min-height:32px;padding:6px 9px}
+ .palWords>p{font-size:13px}.palAnswers{grid-template-columns:1fr;gap:7px}
+ .palCards{gap:9px}.duet .portrait{max-width:53%}
+ .palMemory{gap:7px;grid-template-columns:25% 1fr}
+ .palMemory p,.palMemory b{font-size:13px}
+}

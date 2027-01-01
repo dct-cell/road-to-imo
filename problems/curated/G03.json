@@ -1,0 +1,124 @@
+{
+ "key": "G03",
+ "sub": "G",
+ "kind": "q",
+ "d": 1.8,
+ "r": 1450,
+ "min": 7,
+ "tags": [
+  "EUCLID"
+ ],
+ "source": {
+  "series": "Estonia",
+  "year": 2001,
+  "no": "2"
+ },
+ "bank": "intake:0f9276398c64d744aebd36c6c80aa5b208221939e52d1327467b890f1b8494f3",
+ "text": [
+  "三角形 $ABC$ 的三边长是连续的正整数。从 $A$ 出发的中线垂直于 $\\angle B$ 的平分线。求三边长。",
+  "The sides of triangle $ABC$ are consecutive integers. The median from $A$ is perpendicular to the bisector of $\\angle B$. Find the sides."
+ ],
+ "hint": [
+  "设 $M$ 是 $BC$ 中点，看三角形 $ABM$。",
+  "Let $M$ be the midpoint of $BC$ and look at triangle $ABM$."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "$\\angle B$ 的平分线垂直于 $AM$。三角形 $ABM$ 是？",
+    "The bisector of $\\angle B$ is perpendicular to $AM$. So triangle $ABM$ is?"
+   ],
+   "ok": [
+    "等腰的，$AB=BM$",
+    "Isosceles with $AB=BM$"
+   ],
+   "why": [
+    "角平分线也是高，两边就相等。",
+    "An angle bisector that is also an altitude makes the sides equal."
+   ],
+   "no": [
+    [
+     [
+      "等腰的，$AB=AM$",
+      "Isosceles with $AB=AM$"
+     ],
+     [
+      "平分的是 $B$，相等的是 $B$ 的两条边。",
+      "The bisector is at $B$, so the sides at $B$ are equal."
+     ]
+    ],
+    [
+     [
+      "直角的，$\\angle A=90^\\circ$",
+      "Right-angled at $A$"
+     ],
+     [
+      "垂直的是平分线和 $AM$。",
+      "The bisector is perpendicular to $AM$, not a side."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "所以 $BC=2AB$。三边是连续整数，$AB$ 最大是？",
+    "So $BC=2AB$. The sides are consecutive, so $AB$ is at most?"
+   ],
+   "ok": "$2$",
+   "why": [
+    "任两边最多差 2，$BC-AB=AB\\le2$。",
+    "Any two sides differ by at most 2, and $BC-AB=AB$."
+   ],
+   "no": [
+    [
+     "$1$",
+     [
+      "差 2 也可以，第三边夹在中间。",
+      "A gap of 2 is fine, with the third side in between."
+     ]
+    ],
+    [
+     "$3$",
+     [
+      "那样 $BC=6$，差了 3。",
+      "Then $BC=6$, a gap of 3."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "三边长是？",
+    "The sides are?"
+   ],
+   "ok": "$2,3,4$",
+   "why": [
+    "$AB=1$ 给出 $1,2,3$，围不成三角形。",
+    "$AB=1$ gives $1,2,3$, which is not a triangle."
+   ],
+   "no": [
+    [
+     "$1,2,3$",
+     [
+      "$1+2=3$，围不成三角形。",
+      "$1+2=3$ is not a triangle."
+     ]
+    ],
+    [
+     "$3,4,5$",
+     [
+      "里面没有一边是另一边的 2 倍。",
+      "No side is twice another."
+     ]
+    ],
+    [
+     "$4,5,6$",
+     [
+      "里面没有一边是另一边的 2 倍。",
+      "No side is twice another."
+     ]
+    ]
+   ]
+  }
+ ]
+}

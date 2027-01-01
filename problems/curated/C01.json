@@ -1,0 +1,151 @@
+{
+ "key": "C01",
+ "sub": "C",
+ "kind": "q",
+ "d": 2.4,
+ "r": 1950,
+ "min": 10,
+ "tags": [
+  "PROB"
+ ],
+ "source": {
+  "series": "Crux",
+  "year": 2021,
+  "no": ""
+ },
+ "bank": "intake:bf98834643c9c3709c0cbab0c507cb858ff28b89f2a091f30889c3abfeef780f",
+ "text": [
+  "三个朋友在 12 点到 1 点之间各自随机到达同一地点，每人只等 15 分钟。三人能同时碰面的概率是多少？",
+  "Three friends arrive at the same place at independent random times between 12 and 1. Each waits 15 minutes. What is the probability that all three meet?"
+ ],
+ "hint": [
+  "看最早和最晚到的两个人。",
+  "Look at the first and the last to arrive."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "三人同时在场的条件是？",
+    "When are all three present together?"
+   ],
+   "ok": [
+    "最晚到的比最早到的晚不超过 15 分钟",
+    "The last arrives within 15 minutes of the first"
+   ],
+   "why": [
+    "最晚的人到时，最早的人还没走。",
+    "The first friend must still be there when the last arrives."
+   ],
+   "no": [
+    [
+     [
+      "相邻两人到达都相差不超过 15 分钟",
+      "Each arrival is within 15 minutes of the previous one"
+     ],
+     [
+      "12:00、12:14、12:28 这样到，第一个人已经走了。",
+      "At 12:00, 12:14, 12:28 the first has already left."
+     ]
+    ],
+    [
+     [
+      "最早的人在 12:45 之前到",
+      "The first arrives before 12:45"
+     ],
+     [
+      "还要看另外两人什么时候来。",
+      "It also depends on the other two."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "以小时为单位。指定一人最早，在时刻 $t\\le\\frac34$ 到。另外两人都来得及的概率是？",
+    "Measure in hours. A given friend comes first at time $t\\le\\frac34$. The chance that both others make it is?"
+   ],
+   "ok": "$\\left(\\frac14\\right)^2$",
+   "why": [
+    "两人各自落在 $[t,t+\\frac14]$ 里，相互独立。",
+    "Each must land in $[t,t+\\frac14]$, independently."
+   ],
+   "no": [
+    [
+     "$\\frac14$",
+     [
+      "要两个人都来得及。",
+      "Both others must make it."
+     ]
+    ],
+    [
+     "$2\\cdot\\frac14$",
+     [
+      "两件事同时发生要相乘。",
+      "Multiply when both must happen."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "最早者在最后 15 分钟才到时，这部分概率是 $\\frac13\\left(\\frac14\\right)^3$。总概率怎么算？",
+    "If the first comes in the last 15 minutes, that part contributes $\\frac13\\left(\\frac14\\right)^3$. What is the total?"
+   ],
+   "ok": "$3\\left(\\frac34\\cdot\\frac1{16}+\\frac1{192}\\right)$",
+   "why": [
+    "三个人都可能最早到，乘 3。",
+    "Any of the three may be first, so multiply by 3."
+   ],
+   "no": [
+    [
+     "$\\frac34\\cdot\\frac1{16}+\\frac1{192}$",
+     [
+      "最早的人有三种可能。",
+      "There are three choices for who is first."
+     ]
+    ],
+    [
+     "$3\\cdot\\frac34\\cdot\\frac1{16}$",
+     [
+      "漏了最后 15 分钟那一段。",
+      "The last 15 minutes are missing."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "概率是？",
+    "The probability is?"
+   ],
+   "ok": "$\\frac5{32}$",
+   "why": [
+    "$\\frac9{64}+\\frac1{64}=\\frac{10}{64}$。",
+    "$\\frac9{64}+\\frac1{64}=\\frac{10}{64}$."
+   ],
+   "no": [
+    [
+     "$\\frac9{64}$",
+     [
+      "漏了最后 15 分钟那一段。",
+      "The last 15 minutes are missing."
+     ]
+    ],
+    [
+     "$\\frac1{16}$",
+     [
+      "还要考虑谁最早、什么时候到。",
+      "Account for who is first and when."
+     ]
+    ],
+    [
+     "$\\frac5{96}$",
+     [
+      "忘了乘 3。",
+      "The factor 3 is missing."
+     ]
+    ]
+   ]
+  }
+ ]
+}

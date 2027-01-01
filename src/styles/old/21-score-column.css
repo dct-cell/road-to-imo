@@ -1,0 +1,11 @@
+/* Keep points in their own column with an unobstructed portrait. */
+
+.galleryFilters,.cgPager{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.galleryFilters{position:sticky;top:0;z-index:6;background:var(--paper);padding:5px 0 9px}
+.galleryFilters label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;max-width:100%}
+.galleryFilters select{min-width:100px;max-width:min(62vw,290px);width:auto;padding:7px 13px;color:var(--ink);background:white;border:1px solid #9dacbd}
+.cgPager{padding-block:12px;position:sticky;bottom:-1px;z-index:5;background:var(--paper);border-top:1px solid #c9c6ba}
+.cgBlank{padding:22px;background:#fffaf1;border:1px dashed #c59e61;margin-block:18px}
+.cgBlank p{font-size:15px;line-height:1.7}
+@media(max-width:560px){.galleryFilters{gap:6px}.galleryFilters select{padding:5px;width:100%}.galleryFilters label{width:100%;justify-content:space-between}.cgBlank{padding:14px}.cgPager{gap:5px}.cgPager .mini{padding:5px 7px}}
+

@@ -1,0 +1,161 @@
+{
+ "key": "C06",
+ "sub": "C",
+ "kind": "q",
+ "d": 2.3,
+ "r": 1850,
+ "min": 8,
+ "tags": [
+  "COMB",
+  "GAME"
+ ],
+ "source": {
+  "series": "USSR",
+  "year": 1990,
+  "no": "18"
+ },
+ "bank": "intake:21389cf2bfad6a963b2d5cc919d17d61b9c3ade8d4ecbabbc96d7da5133e8659",
+ "text": [
+  "有 1990 堆石子，分别有 $1,2,3,\\dots,1990$ 颗。每次可以选一些堆，从每堆里拿走同样多的石子。最少几次能拿完？",
+  "There are 1990 piles with $1,2,3,\\dots,1990$ stones. A move takes the same number of stones from each of the piles you choose. What is the least number of moves to clear them all?"
+ ],
+ "hint": [
+  "看每堆参加了哪几次操作。",
+  "Record which moves each pile takes part in."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "一堆原来有多少石子，由什么决定？",
+    "What determines how many stones a pile had?"
+   ],
+   "ok": [
+    "它参加了哪几次操作",
+    "Which moves it took part in"
+   ],
+   "why": [
+    "把那几次拿走的数加起来就是。",
+    "Add up the amounts taken in those moves."
+   ],
+   "no": [
+    [
+     [
+      "它参加了几次操作",
+      "How many moves it took part in"
+     ],
+     [
+      "每次拿的数量可以不同，次数一样总数也会不同。",
+      "Amounts vary between moves, so the count alone is not enough."
+     ]
+    ],
+    [
+     [
+      "操作的先后顺序",
+      "The order of the moves"
+     ],
+     [
+      "加法不在乎顺序。",
+      "Order does not matter in a sum."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$k$ 次操作最多能清掉几种大小的堆？",
+    "At most how many different sizes can $k$ moves clear?"
+   ],
+   "ok": "$2^k-1$",
+   "why": [
+    "每种大小对应一组不同的操作，不能一次都不参加。",
+    "Each size needs its own nonempty set of moves."
+   ],
+   "no": [
+    [
+     "$2^k$",
+     [
+      "一次都不参加的堆是空的。",
+      "A pile in no move has no stones."
+     ]
+    ],
+    [
+     "$2k$",
+     [
+      "每次操作都有参加和不参加两种选择，要相乘。",
+      "Each move doubles the options, so multiply."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "11 次怎么拿完？",
+    "How do you finish in 11 moves?"
+   ],
+   "ok": [
+    "依次拿 $1024,512,\\dots,2,1$，够拿的堆都拿",
+    "Take $1024,512,\\dots,2,1$ in turn from every pile that has enough"
+   ],
+   "why": [
+    "这就是把每个数写成二进制。",
+    "This writes each number in binary."
+   ],
+   "no": [
+    [
+     [
+      "每次从所有非空的堆拿 1 颗",
+      "Take 1 from every nonempty pile each time"
+     ],
+     [
+      "这样要 1990 次。",
+      "That takes 1990 moves."
+     ]
+    ],
+    [
+     [
+      "每次清掉最大的 181 堆",
+      "Clear the 181 largest piles each time"
+     ],
+     [
+      "大小不同的堆，一次不能同时清空。",
+      "Piles of different sizes cannot be cleared at once."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "最少几次？",
+    "The least number of moves is?"
+   ],
+   "ok": "$11$",
+   "why": [
+    "$2^{10}-1=1023<1990\\le2^{11}-1$。",
+    "$2^{10}-1=1023<1990\\le2^{11}-1$."
+   ],
+   "no": [
+    [
+     "$10$",
+     [
+      "10 次最多清掉 1023 种。",
+      "Ten moves clear at most 1023 sizes."
+     ]
+    ],
+    [
+     "$12$",
+     [
+      "11 次已经够了。",
+      "Eleven moves are enough."
+     ]
+    ],
+    [
+     "$995$",
+     [
+      "可以同时处理很多堆，快得多。",
+      "Handling many piles at once is far faster."
+     ]
+    ]
+   ]
+  }
+ ]
+}

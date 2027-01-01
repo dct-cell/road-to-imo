@@ -1,0 +1,152 @@
+{
+ "key": "G05",
+ "sub": "G",
+ "kind": "q",
+ "d": 2.2,
+ "r": 1850,
+ "min": 9,
+ "tags": [
+  "EUCLID",
+  "TRIG"
+ ],
+ "source": {
+  "series": "Croatia",
+  "year": 2024,
+  "no": "3"
+ },
+ "bank": "intake:55aa7154f3ab3da5ac9160d23e4213d9ecaf7b70b682cee78a1a1f79ee740cf0",
+ "text": [
+  "三角形 $ABC$ 中 $AB=11$，$BC=13$，$CA=14$。内部一点 $K$ 满足 $\\angle KBA=\\angle KCB=30^\\circ$。$K$ 关于直线 $AB$、$BC$ 的对称点是 $M$、$N$。求 $MN$。",
+  "In triangle $ABC$, $AB=11$, $BC=13$ and $CA=14$. A point $K$ inside satisfies $\\angle KBA=\\angle KCB=30^\\circ$. Its reflections in lines $AB$ and $BC$ are $M$ and $N$. Find $MN$."
+ ],
+ "hint": [
+  "对称点到 $B$ 的距离都等于 $BK$。",
+  "Both reflections are at distance $BK$ from $B$."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "三角形 $BMN$ 有什么特点？",
+    "What is special about triangle $BMN$?"
+   ],
+   "ok": [
+    "$BM=BN=BK$，顶角是 $2\\angle B$",
+    "$BM=BN=BK$, and the apex angle is $2\\angle B$"
+   ],
+   "why": [
+    "两次对称，把 $\\angle KBA$ 和 $\\angle KBC$ 各翻了一倍。",
+    "The two reflections double $\\angle KBA$ and $\\angle KBC$."
+   ],
+   "no": [
+    [
+     [
+      "$BM=BN=BK$，顶角是 $\\angle B$",
+      "$BM=BN=BK$, and the apex angle is $\\angle B$"
+     ],
+     [
+      "每次对称都让角翻倍。",
+      "Each reflection doubles an angle."
+     ]
+    ],
+    [
+     [
+      "是等边三角形",
+      "It is equilateral"
+     ],
+     [
+      "只有 $2\\angle B$ 合适时才会这样。",
+      "That would need a special value of $\\angle B$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "所以 $MN$ 等于？",
+    "So $MN$ equals?"
+   ],
+   "ok": "$2BK\\sin B$",
+   "why": [
+    "等腰三角形，底是 $2\\times$ 腰 $\\times$ 半顶角的正弦。",
+    "In an isosceles triangle the base is $2\\times$ leg $\\times$ sine of half the apex angle."
+   ],
+   "no": [
+    [
+     "$BK\\sin B$",
+     [
+      "底边有两个一半。",
+      "The base has two halves."
+     ]
+    ],
+    [
+     "$2BK\\cos B$",
+     [
+      "半条底边是半顶角的对边，用正弦。",
+      "Half the base is opposite the half-angle, so use sine."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "在三角形 $BKC$ 中，$\\angle BKC=180^\\circ-\\angle B$。$BK$ 是？",
+    "In triangle $BKC$, $\\angle BKC=180^\\circ-\\angle B$. What is $BK$?"
+   ],
+   "ok": "$\\dfrac{13}{2\\sin B}$",
+   "why": [
+    "正弦定理：$\\dfrac{BK}{\\sin30^\\circ}=\\dfrac{13}{\\sin B}$。",
+    "Law of sines: $\\dfrac{BK}{\\sin30^\\circ}=\\dfrac{13}{\\sin B}$."
+   ],
+   "no": [
+    [
+     "$\\dfrac{13}{\\sin B}$",
+     [
+      "还要乘 $\\sin30^\\circ$。",
+      "Multiply by $\\sin30^\\circ$."
+     ]
+    ],
+    [
+     "$\\dfrac{11}{2\\sin B}$",
+     [
+      "三角形 $BKC$ 里的边是 $BC=13$。",
+      "The side in triangle $BKC$ is $BC=13$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$MN$ 是？",
+    "So $MN$ is?"
+   ],
+   "ok": "$13$",
+   "why": [
+    "$\\sin B$ 约掉了，正好等于 $BC$。11 和 14 用不到。",
+    "$\\sin B$ cancels and $MN=BC$. The 11 and 14 are not needed."
+   ],
+   "no": [
+    [
+     "$11$",
+     [
+      "约掉后剩下的是 $BC$。",
+      "What remains is $BC$."
+     ]
+    ],
+    [
+     "$26$",
+     [
+      "$2\\times\\frac{13}2=13$。",
+      "$2\\times\\frac{13}2=13$."
+     ]
+    ],
+    [
+     "$13\\sqrt3$",
+     [
+      "用到的是 $\\sin30^\\circ$，没有 $\\sqrt3$。",
+      "Only $\\sin30^\\circ$ appears, so no $\\sqrt3$."
+     ]
+    ]
+   ]
+  }
+ ]
+}

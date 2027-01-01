@@ -1,0 +1,134 @@
+{
+ "key": "C08",
+ "sub": "C",
+ "kind": "q",
+ "d": 1.5,
+ "r": 1400,
+ "min": 7,
+ "tags": [
+  "COUNT",
+  "COMB"
+ ],
+ "source": {
+  "series": "KöMaL",
+  "year": 2023,
+  "no": "K787"
+ },
+ "bank": "intake:dd8bd2b94e9886fe319c606f7735020cb4b70ae5dc793af6f343388fb16f0fca",
+ "text": [
+  "凸十六边形的对角线中，任意三条都不在内部交于一点。它们在内部一共有多少个交点？",
+  "In a convex 16-gon no three diagonals meet at one interior point. How many interior intersection points do the diagonals have?"
+ ],
+ "hint": [
+  "一个交点对应几个顶点？",
+  "How many vertices does one intersection use?"
+ ],
+ "steps": [
+  {
+   "ask": [
+    "一个交点由几个顶点决定？",
+    "How many vertices determine one intersection?"
+   ],
+   "ok": [
+    "4 个",
+    "4"
+   ],
+   "why": [
+    "两条相交的对角线，四个端点各不相同。",
+    "Two crossing diagonals have four different endpoints."
+   ],
+   "no": [
+    [
+     [
+      "2 个",
+      "2"
+     ],
+     [
+      "两个顶点只能定一条对角线。",
+      "Two vertices give a single diagonal."
+     ]
+    ],
+    [
+     [
+      "3 个",
+      "3"
+     ],
+     [
+      "三个顶点的连线只在顶点处相交。",
+      "Lines through three vertices meet only at the vertices."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "反过来，任选 4 个顶点，给出几个交点？",
+    "Conversely, how many intersections do 4 vertices give?"
+   ],
+   "ok": [
+    "1 个",
+    "1"
+   ],
+   "why": [
+    "四点围成凸四边形，只有两条对角线在内部相交。",
+    "They form a convex quadrilateral, whose two diagonals cross once."
+   ],
+   "no": [
+    [
+     [
+      "3 个",
+      "3"
+     ],
+     [
+      "四点配成两对有 3 种，只有一种在内部相交。",
+      "There are 3 ways to pair them, but only one pair crosses inside."
+     ]
+    ],
+    [
+     [
+      "2 个",
+      "2"
+     ],
+     [
+      "四边形的两条对角线只交一次。",
+      "The two diagonals of a quadrilateral cross once."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "一共有几个交点？",
+    "How many in total?"
+   ],
+   "ok": "$1820$",
+   "why": [
+    "$\\binom{16}4=\\frac{16\\cdot15\\cdot14\\cdot13}{24}$。",
+    "$\\binom{16}4=\\frac{16\\cdot15\\cdot14\\cdot13}{24}$."
+   ],
+   "no": [
+    [
+     "$104$",
+     [
+      "那是对角线的条数。",
+      "That is the number of diagonals."
+     ]
+    ],
+    [
+     "$5356$",
+     [
+      "不是任意两条对角线都在内部相交。",
+      "Not every pair of diagonals crosses inside."
+     ]
+    ],
+    [
+     "$43680$",
+     [
+      "选顶点不分先后，还要除以 24。",
+      "Order does not matter, so divide by 24."
+     ]
+    ]
+   ]
+  }
+ ]
+}

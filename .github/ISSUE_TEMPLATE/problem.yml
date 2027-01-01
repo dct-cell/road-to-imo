@@ -1,0 +1,18 @@
+name: 题目有误 · Problem error
+description: 题目、选项、讲解或翻译不对。 A mistake in a problem, an option, a solution or a translation.
+title: "[题目] "
+labels: [problem]
+body:
+  - type: input
+    id: problem
+    attributes:
+      label: 哪道题 · Which problem
+      description: 在做题页点「⋯ → 这道题有误」会自动填好。 Filled in for you if you come from ⋯ → Report this problem.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 哪里不对，应该是什么 · What is wrong, and what it should be
+    validations:
+      required: true

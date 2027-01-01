@@ -1,0 +1,22 @@
+name: 游戏出错 · Something broke
+description: 卡住、报错、显示不对。 Stuck, an error, or something looks wrong.
+title: "[出错] "
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么 · What happened
+      description: 做了哪一步，看到了什么。截图可以直接贴进来。 What you did and what you saw. You can paste screenshots here.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 设备和浏览器 · Device and browser
+      placeholder: iPhone 15，Safari
+  - type: textarea
+    id: save
+    attributes:
+      label: 存档（可不填） · Save file (optional)
+      description: 「更多 → 存档 → 导出」得到的文件，拖进来就行。里面有角色名和答题记录，这里的内容所有人可见。 Drag in the file from More → Saves → Export. It contains your character name and answers, and everyone can see it here.

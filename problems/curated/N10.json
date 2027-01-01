@@ -1,0 +1,145 @@
+{
+ "key": "N10",
+ "sub": "N",
+ "kind": "p",
+ "d": 2.3,
+ "r": 0,
+ "min": 9,
+ "tags": [
+  "NT",
+  "DIV"
+ ],
+ "source": {
+  "series": "Saint Petersburg",
+  "year": 2009,
+  "no": ""
+ },
+ "bank": "intake:f574e17df972d53fad3a62cc615024f39fcfcc9063fc8f5f23bfd883f381eb79",
+ "text": [
+  "正整数 $x,y$ 满足 $$\\gcd(x^7,y^4)\\cdot\\gcd(x^8,y^5)=xy.$$ 证明 $xy$ 是完全立方数。",
+  "Positive integers $x,y$ satisfy $$\\gcd(x^7,y^4)\\cdot\\gcd(x^8,y^5)=xy.$$ Prove that $xy$ is a perfect cube."
+ ],
+ "hint": [
+  "盯住一个质数，看它在两边的指数。",
+  "Fix one prime and compare its exponents."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "设质数 $p$ 在 $x,y$ 中的指数是 $a,b$。条件变成？",
+    "Let $p$ have exponents $a,b$ in $x,y$. The condition becomes?"
+   ],
+   "ok": "$\\min(7a,4b)+\\min(8a,5b)=a+b$",
+   "why": [
+    "最大公因数取较小的指数，相乘时指数相加。",
+    "A gcd takes the smaller exponent, and multiplying adds exponents."
+   ],
+   "no": [
+    [
+     "$\\max(7a,4b)+\\max(8a,5b)=a+b$",
+     [
+      "取较大指数的是最小公倍数。",
+      "The larger exponent belongs to the least common multiple."
+     ]
+    ],
+    [
+     "$\\min(7a,4b)\\cdot\\min(8a,5b)=ab$",
+     [
+      "数相乘，指数是相加。",
+      "When numbers multiply, exponents add."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "若 $a\\ge b>0$，能推出？",
+    "If $a\\ge b>0$, what follows?"
+   ],
+   "ok": "$a=8b$",
+   "why": [
+    "两个最小值是 $4b$ 和 $5b$，所以 $9b=a+b$。",
+    "The minima are $4b$ and $5b$, so $9b=a+b$."
+   ],
+   "no": [
+    [
+     "$a=9b$",
+     [
+      "还要从 $9b$ 里减去 $b$。",
+      "Subtract $b$ from $9b$."
+     ]
+    ],
+    [
+     "$b=14a$",
+     [
+      "那是 $a<b$ 时的情形。",
+      "That is the case $a<b$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "若 $0<a<b$，能推出？",
+    "If $0<a<b$, what follows?"
+   ],
+   "ok": "$b=14a$",
+   "why": [
+    "左边至少是 $4a+5a$，所以 $b\\ge8a$。于是两个最小值是 $7a$ 和 $8a$，$15a=a+b$。",
+    "The left side is at least $4a+5a$, so $b\\ge8a$. Then the minima are $7a$ and $8a$, and $15a=a+b$."
+   ],
+   "no": [
+    [
+     "$b=15a$",
+     [
+      "还要从 $15a$ 里减去 $a$。",
+      "Subtract $a$ from $15a$."
+     ]
+    ],
+    [
+     "$b=8a$",
+     [
+      "$8a$ 只是下界。",
+      "$8a$ is only a lower bound."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "为什么 $xy$ 是立方数？",
+    "Why is $xy$ a cube?"
+   ],
+   "ok": [
+    "$a+b$ 是 $9b$ 或 $15a$，都是 3 的倍数",
+    "$a+b$ is $9b$ or $15a$, always a multiple of 3"
+   ],
+   "why": [
+    "每个质数在 $xy$ 中的指数都是 3 的倍数。",
+    "Every prime in $xy$ has an exponent divisible by 3."
+   ],
+   "no": [
+    [
+     [
+      "$a+b$ 总是 9 的倍数",
+      "$a+b$ is always a multiple of 9"
+     ],
+     [
+      "$15a$ 不一定是 9 的倍数，3 就够了。",
+      "$15a$ need not be a multiple of 9. A factor 3 is enough."
+     ]
+    ],
+    [
+     [
+      "$a+b$ 总是奇数",
+      "$a+b$ is always odd"
+     ],
+     [
+      "立方数要看指数能不能被 3 整除。",
+      "For a cube, exponents must be divisible by 3."
+     ]
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+name: 建议 · Idea
+description: 想要的玩法、题目或改进。 A feature, a problem or an improvement you would like.
+title: "[建议] "
+labels: [idea]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 你的想法 · Your idea
+    validations:
+      required: true

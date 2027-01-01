@@ -1,0 +1,142 @@
+{
+ "key": "A08",
+ "sub": "A",
+ "kind": "q",
+ "d": 3,
+ "r": 2150,
+ "min": 9,
+ "tags": [
+  "INEQ"
+ ],
+ "source": {
+  "series": "Singapore TST",
+  "year": 2004,
+  "no": "2"
+ },
+ "bank": "intake:71b8c38fd4fe74e79156800d84c1c5f0a3f0c5155df49b74dfc3e51850110858",
+ "text": [
+  "求最小的常数 $k$，使 $$\\frac{ab}{a+b+2c}+\\frac{bc}{b+c+2a}+\\frac{ca}{c+a+2b}\\le k(a+b+c)$$ 对所有正数 $a,b,c$ 成立。",
+  "Find the least constant $k$ such that $$\\frac{ab}{a+b+2c}+\\frac{bc}{b+c+2a}+\\frac{ca}{c+a+2b}\\le k(a+b+c)$$ for all positive $a,b,c$."
+ ],
+ "hint": [
+  "先代 $a=b=c$ 猜答案，再把分母拆成两部分。",
+  "Guess with $a=b=c$, then split each denominator in two."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "取 $a=b=c$，$k$ 至少是多少？",
+    "Take $a=b=c$. What is the least $k$ could be?"
+   ],
+   "ok": "$\\frac14$",
+   "why": [
+    "左边是 $\\frac{3a}4$，右边是 $3ka$。",
+    "The left side is $\\frac{3a}4$ and the right is $3ka$."
+   ],
+   "no": [
+    [
+     "$\\frac34$",
+     [
+      "右边还有 $a+b+c=3a$。",
+      "The right side also has $a+b+c=3a$."
+     ]
+    ],
+    [
+     "$\\frac13$",
+     [
+      "分母是 $4a$，不是 $3a$。",
+      "Each denominator is $4a$, not $3a$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "注意 $a+b+2c=(a+c)+(b+c)$。哪个估计是对的？",
+    "Note $a+b+2c=(a+c)+(b+c)$. Which estimate is true?"
+   ],
+   "ok": "$\\dfrac1{a+b+2c}\\le\\dfrac14\\left(\\dfrac1{a+c}+\\dfrac1{b+c}\\right)$",
+   "why": [
+    "对正数 $u,v$，$(u+v)\\left(\\frac1u+\\frac1v\\right)\\ge4$。",
+    "For positive $u,v$, $(u+v)\\left(\\frac1u+\\frac1v\\right)\\ge4$."
+   ],
+   "no": [
+    [
+     "$\\dfrac1{a+b+2c}\\ge\\dfrac14\\left(\\dfrac1{a+c}+\\dfrac1{b+c}\\right)$",
+     [
+      "方向反了。取 $a+c=1,\\ b+c=3$ 试试。",
+      "Reversed. Try $a+c=1,\\ b+c=3$."
+     ]
+    ],
+    [
+     "$\\dfrac1{a+b+2c}=\\dfrac1{a+c}+\\dfrac1{b+c}$",
+     [
+      "分母相加不等于分数相加。",
+      "Adding denominators is not adding fractions."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "三项都这样估计，再相加。分母是 $a+c$ 的两项合起来是？",
+    "Do this to all three terms and add. The two pieces over $a+c$ combine to?"
+   ],
+   "ok": "$\\dfrac14\\cdot\\dfrac{ab+bc}{a+c}=\\dfrac b4$",
+   "why": [
+    "$ab+bc=b(a+c)$，正好约掉。",
+    "$ab+bc=b(a+c)$ cancels exactly."
+   ],
+   "no": [
+    [
+     "$\\dfrac14\\cdot\\dfrac{ab+bc}{a+c}=\\dfrac{a+c}4$",
+     [
+      "约掉的是 $a+c$，留下的是 $b$。",
+      "$a+c$ cancels and $b$ stays."
+     ]
+    ],
+    [
+     "$\\dfrac14\\cdot\\dfrac{ab+ca}{a+c}=\\dfrac a4$",
+     [
+      "分母 $a+c$ 来自含 $ab$ 和 $bc$ 的两项。",
+      "The pieces over $a+c$ come from the $ab$ and $bc$ terms."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "最小的 $k$ 是？",
+    "The least $k$ is?"
+   ],
+   "ok": "$\\frac14$",
+   "why": [
+    "相加得 $\\frac{a+b+c}4$，和第一步的下界吻合。",
+    "The total is $\\frac{a+b+c}4$, matching the lower bound from the first step."
+   ],
+   "no": [
+    [
+     "$\\frac13$",
+     [
+      "还能更小，上界已经证到更好。",
+      "It can be smaller. Our upper bound is better."
+     ]
+    ],
+    [
+     "$\\frac12$",
+     [
+      "别忘了估计里有系数 $\\frac14$。",
+      "Remember the factor $\\frac14$."
+     ]
+    ],
+    [
+     "$\\frac34$",
+     [
+      "那是 $a=b=c=1$ 时左边的值。",
+      "That is the left side at $a=b=c=1$."
+     ]
+    ]
+   ]
+  }
+ ]
+}

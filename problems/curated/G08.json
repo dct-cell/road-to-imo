@@ -1,0 +1,126 @@
+{
+ "key": "G08",
+ "sub": "G",
+ "kind": "p",
+ "d": 2.2,
+ "r": 0,
+ "min": 9,
+ "tags": [
+  "EUCLID"
+ ],
+ "source": {
+  "series": "Czech Republic",
+  "year": 2022,
+  "no": "S2"
+ },
+ "bank": "intake:2edcc9dd1bb2d4ee085fba76a0b18982b4f79da77573e5bc91ec377a4e039452",
+ "text": [
+  "三角形 $ABC$ 的内心是 $I$。直线 $BI,CI$ 分别再交外接圆于 $S,T$。线段 $ST$ 交 $AB,AC$ 于 $K,L$。证明 $AKIL$ 是菱形。",
+  "Triangle $ABC$ has incentre $I$. Lines $BI,CI$ meet the circumcircle again at $S,T$. Segment $ST$ meets $AB,AC$ at $K,L$. Prove that $AKIL$ is a rhombus."
+ ],
+ "hint": [
+  "$S$ 到 $A$ 和到 $I$ 的距离相等。",
+  "$S$ is equally far from $A$ and from $I$."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "关于 $S$，哪条成立？",
+    "What is true about $S$?"
+   ],
+   "ok": "$SA=SI=SC$",
+   "why": [
+    "$\\angle SAI=\\angle SIA=\\frac{A+B}2$，所以 $SA=SI$；$S$ 是弧 $AC$ 的中点，所以 $SA=SC$。",
+    "$\\angle SAI=\\angle SIA=\\frac{A+B}2$, so $SA=SI$. Since $S$ is the midpoint of arc $AC$, $SA=SC$."
+   ],
+   "no": [
+    [
+     "$SA=SB=SC$",
+     [
+      "那是外心的性质。",
+      "That describes the circumcentre."
+     ]
+    ],
+    [
+     "$SI=IB$",
+     [
+      "$I$ 一般不是 $BS$ 的中点。",
+      "$I$ is usually not the midpoint of $BS$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "同理 $TA=TI$。所以直线 $ST$ 是？",
+    "Likewise $TA=TI$. So line $ST$ is?"
+   ],
+   "ok": [
+    "$AI$ 的垂直平分线",
+    "The perpendicular bisector of $AI$"
+   ],
+   "why": [
+    "$S,T$ 到 $A,I$ 的距离都相等。",
+    "Both $S$ and $T$ are equidistant from $A$ and $I$."
+   ],
+   "no": [
+    [
+     [
+      "$BC$ 的平行线",
+      "Parallel to $BC$"
+     ],
+     [
+      "只有 $AB=AC$ 时才这样。",
+      "That happens only if $AB=AC$."
+     ]
+    ],
+    [
+     [
+      "$\\angle A$ 的平分线",
+      "The bisector of $\\angle A$"
+     ],
+     [
+      "那是 $AI$，和 $ST$ 垂直。",
+      "That is $AI$, which is perpendicular to $ST$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "怎么得到菱形？",
+    "How do you get the rhombus?"
+   ],
+   "ok": [
+    "$KA=KI$，$LA=LI$；$AI$ 又平分 $\\angle A$，所以 $AK=AL$",
+    "$KA=KI$ and $LA=LI$. Also $AI$ bisects $\\angle A$, so $AK=AL$"
+   ],
+   "why": [
+    "四条边全相等。",
+    "All four sides are equal."
+   ],
+   "no": [
+    [
+     [
+      "$KL=AI$，对角线相等",
+      "$KL=AI$, so the diagonals are equal"
+     ],
+     [
+      "对角线相等说明不了是菱形，而且一般也不相等。",
+      "Equal diagonals do not give a rhombus, and they usually differ."
+     ]
+    ],
+    [
+     [
+      "只要 $KA=KI$ 就够了",
+      "$KA=KI$ alone is enough"
+     ],
+     [
+      "还要说明另外两边也相等。",
+      "The other two sides must match as well."
+     ]
+    ]
+   ]
+  }
+ ]
+}

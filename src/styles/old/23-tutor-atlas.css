@@ -1,0 +1,98 @@
+/* The course board is a paper timetable inside the game's standard dialog. */
+dialog#modal:has(.taBoard){width:min(998px,96vw);max-width:min(998px,96vw);max-height:92dvh}
+dialog#modal:has(.taBoard) .modalBody{padding:0;overscroll-behavior:contain;scroll-padding-top:112px}
+#modal .taBoard{--ta-muted:#465774;--ta-rule:#ced3dd;--ta-green:#146753;background:var(--paper);font-size:14px;line-height:1.47;overflow-wrap:anywhere}
+#modal .taBoard *{box-sizing:border-box}
+#modal .taBoard .taNav{background:var(--paper);position:sticky;top:0;z-index:4;padding:12px 20px 10px;border-bottom:1px solid var(--ta-rule);box-shadow:0 3px 0 #141e3408}
+#modal .taSummary,#modal .taFilters,#modal .taFilters>div,#modal .taCaption,#modal .taRow{display:flex;flex-wrap:wrap;align-items:center}
+#modal .taSummary{gap:4px 19px;color:var(--ta-muted);font-size:13px}
+#modal .taSummary strong{margin-right:auto;color:var(--ink);font-size:15px}
+#modal .taSummary b{padding-left:2px;color:var(--ink);font:800 16px/1 var(--mono)}
+#modal .taFilters{margin-top:9px;gap:7px 10px;justify-content:space-between}
+#modal .taFilters>div{gap:3px}
+#modal .taBoard button.taTab,#modal .taBoard button.taEnroll{line-height:1.3;font-size:13px;min-height:32px;padding:6px 11px;border:1px solid transparent;border-radius:3px;box-shadow:none;white-space:normal;height:auto;text-transform:none}
+#modal .taBoard button.taTab{color:var(--ta-muted);background:transparent}
+#modal .taBoard button.taTab:hover{color:var(--ink);background:#e3e8f4}
+#modal .taBoard button.taTab[aria-pressed=true]{color:#fff;background:var(--navy)}
+#modal .taBoard .taFilters>div+div button[aria-pressed=true]{color:var(--ink);background:var(--foil)}
+#modal .taCaption{gap:5px 12px;align-items:baseline;margin:12px 20px 0;font-size:13px}
+#modal .taCaption strong{font-size:14px;color:var(--ta-green)}
+#modal .taCaption span{flex:1 1 285px}
+#modal .taNote{margin:3px 20px 12px;color:var(--ta-muted);font-size:12px}
+#modal .taEmpty{padding:26px 22px;color:var(--ta-muted);border-top:1px dashed var(--ta-rule)}
+#modal .taCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 20px 20px}
+#modal .taCard{min-width:0;background:#fffefa;border:1px solid var(--ta-rule);border-top:3px solid #8c96a8;padding:13px 15px 10px;display:flex;flex-direction:column;box-shadow:0 2px 0 #1524410f}
+#modal .taCard.taReady{border-top-color:var(--ta-green)}
+#modal .taRow{font-size:12px;gap:2px 8px;justify-content:space-between;color:var(--ta-muted)}
+#modal .taReady .taRow b{color:var(--ta-green)}
+#modal .taCard h4{font:800 19px/1.27 var(--display);margin:5px 0;color:var(--ink);text-wrap:balance}
+#modal .taCard .taRange{font-size:13px;color:var(--ta-muted)}
+#modal .taDetail{font-size:14px;margin:6px 0 12px;line-height:1.56;color:var(--ink)}
+#modal .taBottom{margin-top:auto}
+#modal .taModes{display:grid;gap:6px}
+#modal .taOffer{border-top:1px dashed #a5afbf;padding-top:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;align-items:center}
+#modal .taOffer strong,#modal .taOffer small{display:block;font-size:13px;line-height:1.5}
+#modal .taOffer small,#modal .taBottom>small,#modal .taBottom .programSource{color:var(--ta-muted);font-size:12px}
+#modal .taBoard button.taEnroll{border-color:#182849;color:#fff;background:#192947;min-height:36px;min-width:78px}
+#modal .taBoard button.taEnroll:not(:disabled):hover{background:var(--accent);border-color:var(--accent)}
+#modal .taBoard button.taEnroll:disabled{background:#eff0f2;border-color:#e0e2e5;color:#5e6779;opacity:1}
+#modal .taOffer p{margin:0;grid-column:1/-1;font-size:12px;color:var(--ta-green);font-weight:700;line-height:1.45}
+#modal .taLocked p{color:#8d4c0a}
+#modal .taBottom .programSource,#modal .taBottom>small{display:block;margin-top:5px;overflow-wrap:anywhere}
+#modal .taBottom .programSource details,#modal .taBottom .programSource summary{margin:0;padding:0;font-size:12px;background:none;border:none;color:var(--ta-muted)}
+#modal .taBottom .programSource summary{cursor:pointer}
+@media(max-width:810px){
+ #modal .taBoard .taNav{padding:10px 12px 9px}
+ #modal .taCaption,#modal .taNote{margin-left:12px;margin-right:12px}
+ #modal .taCards{padding:0 12px 14px;gap:10px}
+ #modal .taCard{padding:12px}
+ #modal .taBoard button.taTab{padding-inline:8px}
+ #modal .taFilters{gap:5px}
+}
+@media(max-width:700px){
+ #modal .taCards{grid-template-columns:minmax(0,1fr)}
+ #modal .taSummary{font-size:12px;gap:4px 12px}
+ #modal .taSummary strong{font-size:13px}
+ #modal .taSummary b{font-size:14px}
+ #modal .taFilters>div{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ #modal .taFilters>div+div{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #modal .taBoard button.taTab{padding:5px 3px;font-size:13px}
+ html:lang(en) #modal .taBoard button.taTab{font-size:12px;padding:5px}
+ html:lang(en) #modal .taFilters>div+div{display:flex;flex-wrap:wrap}
+ html:lang(en) #modal .taFilters>div+div .taTab{flex:1 0 auto}
+ #modal .taCaption{margin-top:9px}
+ #modal .taCard h4{font-size:18px}
+ dialog#modal:has(.taBoard) .modalBody{scroll-padding-top:162px}
+}
+@media(max-width:490px){
+ html:lang(en) #modal .taSummary{justify-content:space-between}
+ html:lang(en) #modal .taSummary strong{width:100%;margin:0}
+ html:lang(en) #modal .taFilters>div+div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ html:lang(en) #modal .taFilters>div+div .taTab{grid-column:span 2;min-width:0;overflow-wrap:anywhere}
+ html:lang(en) #modal .taFilters>div+div .taTab:nth-child(n+4){grid-column:span 3}
+ html:lang(en) #modal:has(.taBoard) .modalBody{scroll-padding-top:192px}
+}
+@media(max-height:570px){
+ #modal .taBoard .taNav{position:static}
+ dialog#modal:has(.taBoard) .modalBody{scroll-padding-top:0}
+}
+
+.szmThread{max-width:760px;margin:auto;padding:0 0 6px;color:var(--navy,#1f2c51)}
+.szmRibbon{background:#222f5b;color:white;padding:14px 21px;box-shadow:inset 6px 0 #f6c84e;display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:space-between}
+.szmRibbon strong{font:italic 900 24px/1.3 var(--display)}
+.szmRibbon span{font-weight:700;color:#ffe9a4}
+.szmPost{margin:16px 0;display:grid;justify-items:start;gap:5px}
+.szmPost small{font-size:14px;font-weight:750}
+.szmPost p{max-width:89%;margin:0;padding:14px 19px;line-height:1.65;background:#eef2fa;border-radius:0 20px 20px;color:#1c2b4d}
+.szmPost.szmMine{justify-items:end}
+.szmMine p{background:#246059;color:white;border-radius:20px 0 20px 20px}
+.szmActions{border-top:2px solid #e7dec6;margin:16px 0 10px;padding:14px 0 5px;display:grid;gap:8px}
+.szmActions .szmChoice{font-size:16px;line-height:1.4;text-align:left;background:#fffaf1;color:#203156;border:1px solid #d2c8b7;border-left:5px solid #c54436;justify-content:start;padding:13px 16px}
+.szmActions .szmChoice:not(:disabled):hover{background:#ffdd75}
+.szmHint,.szmHistory{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.szmHint{justify-content:space-between}
+.szmHint span,.szmThread>small{color:#526677;font-size:14px}
+.szmHistory{padding-top:12px;border-top:1px dashed #c8ced6;margin:12px 0}
+.szmReply{font-size:15px;background:#fff4cd;color:#5a4522;padding:10px 14px;margin-top:12px}
+.szmThread .inkBtn{background:#22315c;color:white}
+.szmThread .plainBtn{background:#f0f4f9;color:#24355e}

@@ -1,0 +1,12 @@
+/* Illustrated memories and clean, full-frame art view. */
+.playback.paintedAlbum{height:auto;aspect-ratio:2/1;background:#0d1b38}
+.playback.paintedAlbum .backdrop{background-size:contain;filter:none}
+.paintedLine{border-inline-start:4px solid var(--foil);margin:0 0 10px;padding:10px 15px;background:var(--navy);color:white}
+.paintedLine b{display:block;color:var(--foil)}
+.paintedLine p{margin:3px 0 0;color:white;font-weight:600;line-height:1.5}
+dialog#modal:has(.printGallery){max-width:min(1620px,96vw);width:min(148svh,96vw);background:#111b39}
+dialog#modal:has(.printGallery) .modalBody{padding:5px 10px 10px}
+.printImage{display:flex;justify-content:center;align-items:center}
+.fullPrint{width:100%;height:auto;aspect-ratio:var(--ratio);max-height:72svh;background-size:contain}
+.printGallery .actions{justify-content:center;margin:10px 0 0}
+

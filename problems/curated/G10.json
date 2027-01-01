@@ -1,0 +1,151 @@
+{
+ "key": "G10",
+ "sub": "G",
+ "kind": "q",
+ "d": 2.1,
+ "r": 1700,
+ "min": 8,
+ "tags": [
+  "EUCLID"
+ ],
+ "source": {
+  "series": "KöMaL",
+  "year": 2016,
+  "no": "C1374"
+ },
+ "bank": "intake:2414e547079318cfaf9f5fbd854151c6ad174262ba7d2cc6f7bed83406cbc05c",
+ "text": [
+  "一个筝形的边长是 6、6、8、8，长度不同的两边互相垂直。求它的内切圆圆心和外接圆圆心的距离。",
+  "A kite has sides 6, 6, 8, 8, and sides of different length are perpendicular. Find the distance between the centres of its inscribed and circumscribed circles."
+ ],
+ "hint": [
+  "两个圆心都在对称轴上。",
+  "Both centres lie on the axis of symmetry."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "对称轴是 $AC$，$AB=6$，$BC=8$。外接圆圆心在哪？",
+    "The axis is $AC$, with $AB=6$ and $BC=8$. Where is the circumcentre?"
+   ],
+   "ok": [
+    "$AC$ 中点，离 $A$ 是 5",
+    "The midpoint of $AC$, 5 from $A$"
+   ],
+   "why": [
+    "$\\angle B=\\angle D=90^\\circ$，$AC=10$ 是直径。",
+    "$\\angle B=\\angle D=90^\\circ$, so $AC=10$ is a diameter."
+   ],
+   "no": [
+    [
+     [
+      "两条对角线的交点",
+      "The intersection of the diagonals"
+     ],
+     [
+      "那一点到 $A$ 和到 $C$ 不一样远。",
+      "That point is not equally far from $A$ and $C$."
+     ]
+    ],
+    [
+     [
+      "$AC$ 上离 $A$ 是 7 的点",
+      "The point of $AC$ that is 7 from $A$"
+     ],
+     [
+      "直径是斜边 10，不是边长之和的一半。",
+      "The diameter is the hypotenuse, 10."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "内切圆半径是？",
+    "What is the inradius?"
+   ],
+   "ok": "$\\dfrac{24}7$",
+   "why": [
+    "面积 $6\\times8=48$，半周长 14。",
+    "The area is $6\\times8=48$ and the semiperimeter is 14."
+   ],
+   "no": [
+    [
+     "$\\dfrac{12}7$",
+     [
+      "要除以半周长 14，不是周长 28。",
+      "Divide by the semiperimeter 14, not the perimeter 28."
+     ]
+    ],
+    [
+     "$2$",
+     [
+      "那是一个 6、8、10 直角三角形的内切圆半径。",
+      "That is the inradius of a single 6, 8, 10 triangle."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "内心 $I$ 在 $AC$ 上，$\\sin\\angle BAC=\\frac45$。$AI$ 是？",
+    "The incentre $I$ is on $AC$, and $\\sin\\angle BAC=\\frac45$. What is $AI$?"
+   ],
+   "ok": "$\\dfrac{30}7$",
+   "why": [
+    "$I$ 到 $AB$ 的距离是 $AI\\cdot\\frac45=\\frac{24}7$。",
+    "The distance from $I$ to $AB$ is $AI\\cdot\\frac45=\\frac{24}7$."
+   ],
+   "no": [
+    [
+     "$\\dfrac{40}7$",
+     [
+      "那是 $CI$。",
+      "That is $CI$."
+     ]
+    ],
+    [
+     "$\\dfrac{96}{35}$",
+     [
+      "要除以 $\\frac45$，不是乘。",
+      "Divide by $\\frac45$, do not multiply."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "两圆心的距离是？",
+    "The distance between the centres is?"
+   ],
+   "ok": "$\\dfrac57$",
+   "why": [
+    "$5-\\frac{30}7$。",
+    "$5-\\frac{30}7$."
+   ],
+   "no": [
+    [
+     "$0$",
+     [
+      "只有菱形或正方形这类图形才可能重合。",
+      "They coincide only for shapes such as a square."
+     ]
+    ],
+    [
+     "$\\dfrac{10}7$",
+     [
+      "$CI-AI$ 是它的两倍。",
+      "$CI-AI$ is twice the distance."
+     ]
+    ],
+    [
+     "$1$",
+     [
+      "$\\frac{30}7$ 不是 4。",
+      "$\\frac{30}7$ is not 4."
+     ]
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "key": "C05",
+ "sub": "C",
+ "kind": "p",
+ "d": 1.7,
+ "r": 0,
+ "min": 7,
+ "tags": [
+  "COMB",
+  "SOLID"
+ ],
+ "source": {
+  "series": "Australia",
+  "year": 2005,
+  "no": "2"
+ },
+ "bank": "intake:e98e05987942b1eee4874838911d8a19de888f33786a44a5ce3e5fb166fa21e8",
+ "text": [
+  "一个凸多面体的每个面都是凸多边形。证明：至少有两个面的边数相同。",
+  "Every face of a convex polyhedron is a convex polygon. Prove that at least two faces have the same number of edges."
+ ],
+ "hint": [
+  "从边数最多的那个面看起。",
+  "Start from the face with the most edges."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "取边数最多的面，设它有 $m$ 条边。它周围有几个面？",
+    "Take the face with the most edges, say $m$. How many faces surround it?"
+   ],
+   "ok": [
+    "$m$ 个不同的面",
+    "$m$ different faces"
+   ],
+   "why": [
+    "每条边的另一侧有一个面，两个面最多共一条边。",
+    "There is a face across each edge, and two faces share at most one edge."
+   ],
+   "no": [
+    [
+     [
+      "可能少于 $m$ 个",
+      "Possibly fewer than $m$"
+     ],
+     [
+      "同一个面不能和它共两条边。",
+      "The same face cannot share two edges with it."
+     ]
+    ],
+    [
+     [
+      "恰好 3 个",
+      "Exactly 3"
+     ],
+     [
+      "那只有三角形才对。",
+      "That is true only for a triangle."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "面的总数和边数的种类，怎么比？",
+    "Compare the number of faces with the number of possible edge counts."
+   ],
+   "ok": [
+    "至少 $m+1$ 个面，边数只有 3 到 $m$ 共 $m-2$ 种",
+    "At least $m+1$ faces, but only $m-2$ counts from 3 to $m$"
+   ],
+   "why": [
+    "面比种类多。",
+    "There are more faces than counts."
+   ],
+   "no": [
+    [
+     [
+      "至少 $m$ 个面，边数有 $m$ 种",
+      "At least $m$ faces and $m$ counts"
+     ],
+     [
+      "最小的边数是 3，还要把中间的面算上。",
+      "Edge counts start at 3, and the central face counts too."
+     ]
+    ],
+    [
+     [
+      "至少 $m+1$ 个面，边数有 $m+1$ 种",
+      "At least $m+1$ faces and $m+1$ counts"
+     ],
+     [
+      "边数不超过 $m$，也不少于 3。",
+      "Edge counts run only from 3 to $m$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "最后用什么？",
+    "What finishes the proof?"
+   ],
+   "ok": [
+    "抽屉原理：两个面落进同一种边数",
+    "Pigeonhole: two faces share an edge count"
+   ],
+   "why": [
+    "$m+1>m-2$，证完。",
+    "$m+1>m-2$. Done."
+   ],
+   "no": [
+    [
+     [
+      "欧拉公式算出面数",
+      "Euler’s formula for the number of faces"
+     ],
+     [
+      "面数不必算出来，够多就行。",
+      "The exact number is not needed, only that there are enough."
+     ]
+    ],
+    [
+     [
+      "归纳法，每次去掉一个面",
+      "Induction, removing a face each time"
+     ],
+     [
+      "去掉一个面以后，别的面的边数会变。",
+      "Removing a face changes the other edge counts."
+     ]
+    ]
+   ]
+  }
+ ]
+}

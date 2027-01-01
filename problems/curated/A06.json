@@ -1,0 +1,118 @@
+{
+ "key": "A06",
+ "sub": "A",
+ "kind": "p",
+ "d": 2.1,
+ "r": 0,
+ "min": 10,
+ "tags": [
+  "TRIG",
+  "POLY"
+ ],
+ "source": {
+  "series": "Leningrad",
+  "year": 1961,
+  "no": "28"
+ },
+ "bank": "intake:56768e64e68f92d52be3e0e3f4a028b94a37e62ec08051cd42b703b08260580a",
+ "text": [
+  "证明 $\\tan20^\\circ-\\tan40^\\circ+\\tan80^\\circ=3\\sqrt3$。",
+  "Prove that $\\tan20^\\circ-\\tan40^\\circ+\\tan80^\\circ=3\\sqrt3$."
+ ],
+ "hint": [
+  "$20^\\circ$、$80^\\circ$、$140^\\circ$ 乘 3 以后，正切值都一样。",
+  "Triple $20^\\circ$, $80^\\circ$ and $140^\\circ$. Their tangents agree."
+ ],
+ "steps": [
+  {
+   "ask": [
+    "令 $t=\\tan\\theta$。$\\theta=20^\\circ,80^\\circ,140^\\circ$ 都满足哪个方程？",
+    "Let $t=\\tan\\theta$. Which equation holds for $\\theta=20^\\circ,80^\\circ,140^\\circ$?"
+   ],
+   "ok": "$\\dfrac{3t-t^3}{1-3t^2}=\\sqrt3$",
+   "why": [
+    "三倍角是 $60^\\circ,240^\\circ,420^\\circ$，正切都是 $\\sqrt3$。",
+    "Tripling gives $60^\\circ,240^\\circ,420^\\circ$, all with tangent $\\sqrt3$."
+   ],
+   "no": [
+    [
+     "$\\dfrac{3t+t^3}{1-3t^2}=\\sqrt3$",
+     [
+      "三倍角公式的分子是 $3t-t^3$。",
+      "The numerator in the triple-angle formula is $3t-t^3$."
+     ]
+    ],
+    [
+     "$\\dfrac{3t-t^3}{1-3t^2}=-\\sqrt3$",
+     [
+      "$\\tan240^\\circ=\\tan60^\\circ$，是正的。",
+      "$\\tan240^\\circ=\\tan60^\\circ$ is positive."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "去掉分母，得到哪个三次方程？",
+    "Clear the denominator. Which cubic appears?"
+   ],
+   "ok": "$t^3-3\\sqrt3\\,t^2-3t+\\sqrt3=0$",
+   "why": [
+    "$3t-t^3=\\sqrt3-3\\sqrt3\\,t^2$，全部移到一边。",
+    "$3t-t^3=\\sqrt3-3\\sqrt3\\,t^2$. Move everything to one side."
+   ],
+   "no": [
+    [
+     "$t^3+3\\sqrt3\\,t^2-3t+\\sqrt3=0$",
+     [
+      "$t^2$ 项移过去要变号。",
+      "The $t^2$ term changes sign when moved."
+     ]
+    ],
+    [
+     "$t^3-3\\sqrt3\\,t^2+3t-\\sqrt3=0$",
+     [
+      "一次项和常数项的符号反了。",
+      "The last two signs are reversed."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "怎么收尾？",
+    "How do you finish?"
+   ],
+   "ok": [
+    "三根之和是 $3\\sqrt3$，而 $\\tan140^\\circ=-\\tan40^\\circ$",
+    "The roots add to $3\\sqrt3$, and $\\tan140^\\circ=-\\tan40^\\circ$"
+   ],
+   "why": [
+    "三个正切值互不相同，正好是三个根，用韦达定理。",
+    "The three tangents are distinct, so they are exactly the roots. Use Vieta."
+   ],
+   "no": [
+    [
+     [
+      "三根之积是 $3\\sqrt3$，而 $\\tan140^\\circ=-\\tan40^\\circ$",
+      "The roots multiply to $3\\sqrt3$, and $\\tan140^\\circ=-\\tan40^\\circ$"
+     ],
+     [
+      "要的是和，看 $t^2$ 的系数。",
+      "We need the sum. Look at the $t^2$ coefficient."
+     ]
+    ],
+    [
+     [
+      "三根之和是 $3\\sqrt3$，而 $\\tan140^\\circ=\\tan40^\\circ$",
+      "The roots add to $3\\sqrt3$, and $\\tan140^\\circ=\\tan40^\\circ$"
+     ],
+     [
+      "$140^\\circ$ 在第二象限，正切是负的。",
+      "$140^\\circ$ is in the second quadrant, where tangent is negative."
+     ]
+    ]
+   ]
+  }
+ ]
+}

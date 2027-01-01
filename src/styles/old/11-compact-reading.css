@@ -1,0 +1,46 @@
+/* Compact reading layout. Keep the chapter, actors and choices in a natural flow. */
+@media(max-width:760px){
+ :root{--navh:54px;--gap:11px}
+ body{font-size:14px}
+ .novel .page{width:94%;padding:14px 0}
+ .enroll{display:block}
+ .novel .field{gap:4px;font-size:13px}
+ .novel :is(select,input){padding:6px;font-size:15px;min-height:36px}
+ .novel .legacyActions{padding:4px;flex-wrap:wrap;gap:2px}
+ .novel .legacyActions button{font-size:12px;padding:5px 6px;min-height:27px}
+ .spoken{order:2;margin:-24px 0 0;padding:15px 15px 10px;background:#0d1936f7;box-shadow:none}
+ .spoken h3{font-size:15px;padding:5px 18px;top:-17px;left:12px}
+ .spoken .says{font-size:14px;line-height:1.59;margin:4px 0}
+ .spoken .says{font-size:16px}
+ .novel button.locate{font-size:12px;padding:6px 8px}
+ .reaction{margin:0;padding:10px 12px}
+ .reaction p{font-size:13px}
+ .novel button.practiceAct{font-size:15px;padding:10px 9px;min-height:78px}
+ .actionGrid{gap:8px}
+ .albumGrid{grid-template-columns:repeat(2,1fr)}.novel .foot{font-size:11px}
+}
+@media(max-width:404px){
+ .traitRows{gap:5px}.traitRows span{font-size:12px}
+ .latin .novel .slot{gap:2px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes introArt{0%{opacity:.2;transform:translateY(5px)}100%{opacity:1;transform:translateY(0)}}
+ @keyframes lensIn{from{opacity:.3}to{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.lookTabs{background:var(--navy);display:flex;align-items:stretch;margin:0 0 14px}
+.lookBook{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.lookBook .lookFrame{border:0;position:relative;display:block;min-width:0;padding:0;margin:0;border-radius:2px;box-shadow:1px 3px 0 #111e3e66}
+.lookBook .lookFrame:hover{transform:translateY(-3px);box-shadow:0 4px var(--foil)}
+.lookPhoto{isolation:isolate;position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;width:100%;aspect-ratio:3/5;background:var(--navy)}
+.wardShade{background:linear-gradient(transparent 40%,#19244755)}
+.lookActor{height:88%;max-width:99%;filter:drop-shadow(0 4px 5px #081a3944)}
+.lookActor[class*="vn-fish"]{height:84%;margin-bottom:6%}
+
+.weatherTag{position:absolute;top:0;left:0;padding:5px 11px;font-size:13px;background:var(--navy);color:#fff;font-weight:bold}
+.detailLook .lookPhoto{height:min(60vh,600px);aspect-ratio:auto}.detailLook .lookActor{height:95%}
+.detailLook .lookActor[class*="vn-fish"]{height:90%;margin-bottom:3%}
+@media(max-width:760px){
+ .lookBook{grid-template-columns:1fr 1fr}.lookPhoto{aspect-ratio:3/4}.weatherTag{font-size:11px}
+}
+
