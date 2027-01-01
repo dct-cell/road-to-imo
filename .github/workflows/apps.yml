@@ -161,7 +161,7 @@ jobs:
       matrix:
         include:
           - {name: phone, api: 35, profile: pixel_7, old: ''}
-          - {name: tablet, api: 34, profile: pixel_tablet, old: ''}
+          - {name: tablet, api: 35, profile: pixel_tablet, old: ''}
           - {name: old, api: 28, profile: pixel_2, old: old}
     runs-on: ubuntu-latest
     timeout-minutes: 45

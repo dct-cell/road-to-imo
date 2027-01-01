@@ -18,7 +18,7 @@ async function drawn(limit=20){
   for(const t=Date.now();;){
     const want=await page.evaluate(()=>{const b=document.querySelector('#app .mainAct');b.scrollIntoView({block:'center'});return b.getBoundingClientRect().width*devicePixelRatio});await nap(300);
     const raw=execFileSync('adb',['exec-out','screencap'],{maxBuffer:1<<28}),w=raw.readUInt32LE(0),h=raw.readUInt32LE(4),s=(Date.now()-t)/1e3;
-    if(Math.abs(yellow(w,h,raw,raw.length-w*h*4)-want)<want*.06)return s.toFixed(1);if(s>limit)return null;await nap(500)
+    if(Math.abs(yellow(w,h,raw,raw.length-w*h*4)-want)<want*.06)return s.toFixed(1);if(s>limit)return null;await clear();await nap(300)
   }
 }
 // 读系统界面上的文字和位置，用来点系统的保存、选文件窗口。
@@ -36,7 +36,10 @@ const front=()=>new RegExp(PKG).test(sh('dumpsys','activity','activities').split
 const run=site=>sh('am','start','-W','-n',PKG+'/.Main',...(site?['--es','site',site]:[]));
 const stop=()=>sh('am','force-stop',PKG);
 const done=()=>{console.log(fails.length?`没通过 ${fails.length} 项`:'全部通过');process.exit(fails.length?1:0)};
-adb('wait-for-device');adb('logcat','-c');adb('install','-r','-g',apk);
+adb('wait-for-device');adb('logcat','-c');
+// 云端模拟器自带的桌面常常卡死。让系统不弹窗口、直接重启它；换一次深浅色，设置才会生效。
+sh('settings','put','global','hide_error_dialogs','1');sh('cmd','uimode','night','yes');await nap(1500);sh('cmd','uimode','night','no');await nap(1500);
+adb('install','-r','-g',apk);
 
 if(old){
   run();await nap(6000);const words=look().map(x=>x.text).filter(Boolean).join(' / ');screen('old');
