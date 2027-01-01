@@ -50,7 +50,8 @@ await Promise.all([
  async()=>{ // 题包换成了别的内容
   const page=await open();await career(page,9);await nap(900);let other;
   await page.route('**/packs/**',async r=>{other??=await(await r.fetch({url:r.request().url().replace(/packs\/\d+/,'packs/3')})).body();await r.fulfill({body:other})});
-  await page.evaluate(()=>{game.misses=[CURATED[0].id];refresh()});await page.evaluate(()=>control('notebook'));await page.click('#modal [data-act^="redo:"]');await nap(900);
+  await page.evaluate(()=>{game.misses=[CURATED[0].id];refresh()});await page.evaluate(()=>control('notebook'));await page.click('#modal [data-act^="redo:"]');
+  await page.waitForFunction(()=>/刷新/.test(document.querySelector('#modal').innerText)||game.ex,null,{timeout:20000}).catch(()=>{});
   check(/刷新/.test(await box(page))&&await page.evaluate(()=>game.phase==='plan'&&!game.ex),'中途发了新版：提示刷新，不显示错题')
  },
  async()=>{ // 图片缺失不影响玩

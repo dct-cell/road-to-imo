@@ -2,6 +2,7 @@
 name: 检查并发布
 on:
   push:
+    branches: ['**']
   pull_request:
   workflow_dispatch:
 permissions:
