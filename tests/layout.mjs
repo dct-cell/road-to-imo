@@ -15,8 +15,11 @@ const look=async n=>{await page.waitForTimeout(220);const r=await page.evaluate(
  const bar=root.querySelector('.nextUp'),panel=bar?.closest('.r-panel');if(bar&&bar.getBoundingClientRect().bottom<Math.min(innerHeight,panel.getBoundingClientRect().bottom)-1)o.add('底栏下面露出内容');
  return [...o]});if(r.length)bad.push(n+': '+r.slice(0,6).join(' | '))};
 const go=c=>page.evaluate(c=>control(c),c),shut=()=>page.evaluate(()=>modal.close());
-await look('首页');for(const c of ['practice','more'])await go(c),await look(c),await shut();
+await look('首页');for(const c of ['daily','practice','more'])await go(c),await look(c),await shut();
 await go('new');await look('选角色');await go('profile:talents');await look('天赋');await go('profile:more');await look('设置');
+await go('difficulty:easy');await look('选角色，简单');
+await go('home');await go('rush');await page.waitForFunction(()=>game?.phase==='exam');await look('闯关');await page.evaluate(()=>{const a=currentQ();Sheet.pickMethod(a,currentText(a).routes.findIndex(r=>r.dead))});await look('闯关答错');await page.evaluate(()=>Rush.end());await look('闯关结束');await shut();await go('quitNow');
+await page.evaluate(()=>{Easy.setPref(true);return Daily.start()});await look('每日五题');await page.evaluate(()=>{const a=currentQ();Sheet.pickMethod(a,currentText(a).routes.findIndex(r=>!r.dead))});await go('seal');await look('每日结算');await go('jump:0');await look('每日讲评');await go('nextPaper');await go('daily');await look('每日完成');await shut();await page.evaluate(()=>Easy.setPref(false));
 await go('lab');await look('整卷');await go('shelf');await look('挑题');
 await page.evaluate(()=>{initSetup();setup.grade=10;return start(setup)});await look('剧情');
 await page.evaluate(()=>{while(game.pending)decide(0)});await look('日常');for(const c of ['dayMenu','moreTraining','drill'])await go(c),await look(c),await shut();
@@ -25,7 +28,7 @@ await page.evaluate(()=>{const a=currentQ(),s=nextItem(a);return control('opt:'+
 await go('seal');await look('练习结算');await go('jump:0');await look('讲解');await go('nextPaper');
 for(let i=0;i<40&&await page.evaluate(()=>game.phase!=='event');i++)await page.evaluate(()=>game.pending?decide(0):control('forward'));
 await look('赛前');await go('play');await page.waitForFunction(()=>game.phase==='exam');await look('考试');await go('examMenu');await look('考试菜单');await shut();await go('submit');await look('交卷');await shut();await go('seal');await look('考试结算');
-await page.evaluate(()=>{game.ex=null;game.phase='year';refresh()});await look('学年');await page.evaluate(()=>{game.phase='end';refresh()});await look('结局');
+await page.evaluate(()=>{game.ex=null;game.phase='year';refresh()});await look('学年');await page.evaluate(()=>{game.phase='end';refresh()});await look('结局');await go('poster');await look('战报');await shut();await go('saves');await look('存档');await shut();await go('home');await look('首页，有存档');
 check(!bad.length,name+' '+bad.join('；'));
 check(!page.errors.length&&!page.missing.length,name+'：没有报错 '+[...page.errors,...page.missing].slice(0,3).join(' '))
 }));

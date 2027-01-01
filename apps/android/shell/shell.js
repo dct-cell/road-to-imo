@@ -6,7 +6,7 @@
  // 返回键：有弹窗就关弹窗，没有就把 App 放到后台，不丢正在做的事。
  window.RoadBack=()=>{const m=document.getElementById('modal');if(!m?.open)return false;m.close();return true};
  window.RoadApp={
-  kind:'android',booted:()=>N.booted(),check:()=>ask('check'),update:step=>ask('update',step),
+  kind:'android',images:true,booted:()=>N.booted(),check:()=>ask('check'),update:step=>ask('update',step),
   save:(name,data,mime)=>N.save(name,String(data),mime||'application/octet-stream')
  };
 })();

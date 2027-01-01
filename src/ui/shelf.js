@@ -46,7 +46,7 @@ function shelfControls(){
  ${lab.search.group==='young'?shelfSelect('grade',t('小学年级','School grade'),any().concat(numbers(6).map(i=>[i+1,gradeName(i+1)]))):shelfSelect('year',t('年份','Year'),any().concat(values.map(z=>[z,z])))}
  ${shelfSelect('topic',t('考点','Topic'),any().concat(opts.map(z=>[z,tagTitle(z)])))}
  ${lab.search.group==='young'?hint(t('先选年级与考点，系统会优先避开最近见过的题型。','Pick a grade and topic. Recent activities appear less often.')):shelfSelect('band',t('证明题难度','Proof difficulty'),any().concat([1,2,3,4].map(k=>[k,`${k}.0–${k}.9 ★`]),[['5+',t('5.0 星及以上','5.0 stars and up')]]))}
- ${shelfSelect('entry',t('起手卡','Starting plans'),any().concat([['authored',t('专题思路辨析','Strategy choices')],['derived',t('推理起点辨析','Starting claims')],['original',t('原题作答','Contest response')]]))}
+ ${shelfSelect('entry',t('起手卡','Starting plans'),any().concat([['synthetic',t('含纯几何路线','With a synthetic route')],['authored',t('专题思路辨析','Strategy choices')],['derived',t('推理起点辨析','Starting claims')],['original',t('原题作答','Contest response')]]))}
  ${abilitySelect()}`
 }
 
@@ -114,10 +114,10 @@ const Practice={view(){
   filters:`<details class="filters"${window.innerWidth>820?' open':''}><summary>${t('筛选','Filters')}</summary><div>${filters}</div></details>`,body,foot}
 }};
 function shelf(){
- const all=filterShelf(),hits=[...all.filter(x=>x.curated),...all.filter(x=>!x.curated)],n=hits.length,pages=Math.ceil(n/shelfSize),i=lab.pg;
+ const all=filterShelf(),rank=x=>x.curated?0:x.checked&&!x.filler?1:x.filler?3:2,hits=[0,1,2,3].flatMap(k=>all.filter(x=>rank(x)===k)),n=hits.length,pages=Math.ceil(n/shelfSize),i=lab.pg;
  const items=hits.slice(i*shelfSize,(i+1)*shelfSize).map(a=>{
   const label=a.kind==='p'&&a.d?t('证明题 ','Proof ')+Kit.num(a.d.toFixed(1)+'★'):a.form==='choice'?t('选择题','Multiple choice'):typeName(a.kind);
-  return btn('single:'+a.id,`<span><strong>${esc(questionListTitle(a))}</strong><small>${[a.curated?t('精选','Curated'):'',label,...a.tags.slice(0,2).map(k=>esc(tagTitle(k)))].filter(Boolean).join('　')}</small></span>${ic('next')}`,'taskRow')
+  return btn('single:'+a.id,`<span><strong>${esc(questionListTitle(a))}</strong><small>${[a.curated?t('精选','Curated'):a.checked?t('逐题核对','Checked'):'',lab.search.entry==='synthetic'?t('纯几何','Synthetic'):'',label,...a.tags.slice(0,2).map(k=>esc(tagTitle(k)))].filter(Boolean).join('　')}</small></span>${ic('next')}`,'taskRow')
  }).join('');
  return {filters:shelfControls(),
   body:n?`<div class="tasks">${items}</div><div class="pager">${btn('sheetPage:-1',ic('back'),'iconAct',!i,`aria-label="${t('上一页','Previous page')}"`)}<span>${Kit.num(`${i+1} / ${pages}`)}</span>${btn('sheetPage:1',ic('next'),'iconAct',i+1>=pages,`aria-label="${t('下一页','Next page')}"`)}</div>`:`<p>${t('没有符合的题，放宽一个条件试试。','Nothing matches. Loosen a filter.')}</p>`,

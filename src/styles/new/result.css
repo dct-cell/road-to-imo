@@ -32,3 +32,12 @@
  .v4 .marks{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
  .v4 .resultActs{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
 }
+
+/* 每日五题、闯关、战报 */
+.v4 .today{text-align:center}.v4 .today h3{margin:0 0 4px;font-size:20px}.v4 .today p{margin:4px 0 0}.v4 .today .bigScore{justify-content:center}.v4 .today.left{text-align:left}.v4 .left .five{justify-content:flex-start;margin:14px 0 6px}
+.v4 .five{display:flex;justify-content:center;gap:8px;margin:6px 0 14px}
+.v4 .five i{width:44px;height:44px;border-radius:10px;background:var(--v-ok);animation:bump .42s calc(var(--i)*90ms) backwards cubic-bezier(.3,1.6,.5,1)}
+.v4 .five .fix{background:var(--v-chalk)}.v4 .five .no{background:#d8412f}
+.v4 .hearts{display:flex;gap:4px}.v4 .hearts svg{width:30px;height:30px;fill:#ff5d5d;stroke:#fff;stroke-width:1.5}
+.v4 .hearts .gone{fill:#ffffff24;stroke:#ffffff80;animation:bump .4s cubic-bezier(.3,1.6,.5,1)}
+.v4 .poster{display:block;max-width:100%;max-height:62vh;margin:0 auto;border-radius:12px}

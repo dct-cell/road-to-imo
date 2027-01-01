@@ -104,6 +104,16 @@ async function control(raw){if(!/^(new|language|cast|intro|home|close|edition|la
  case 'practice':return Home.practice();
  case 'practiceWay':if(['easy','standard'].includes(arg)){Easy.setPref(arg==='easy');Home.practice()}return;
  case 'mix':return Home.mix(idx);
+ case 'daily':return Daily.open();
+ case 'dailyWay':if(['easy','standard'].includes(arg)){Easy.setPref(arg==='easy');Daily.open()}return;
+ case 'dailyGo':return Daily.start();
+ case 'shareDaily':return Daily.share();
+ case 'rush':return Rush.start();
+ case 'rushNext':if(Rush.live()&&a.path>=0)return Rush.go();return;
+ case 'rushShare':return Rush.share();
+ case 'poster':return Poster.open();
+ case 'posterSave':return Poster.save();
+ case 'sound':Sound.toggle();return Kit.more();
  case 'quickOne':return Home.one();
  case 'briefInfo':if(beforeCompetition(p))Brief.info();return;
  case 'campSubject':if(beforeCompetition(p)&&curr().side==='camp'&&FIELDS.includes(arg)){p.subject=arg;refresh(false)}return;
@@ -314,7 +324,7 @@ async function examControl(raw){
   }break;
  case 'quitPaper':if(!game.lab&&!ex.event.drill)return;Kit.confirm(t('退出练习？','Leave practice?'),t('没交的答案不会保存。','Unfinished answers will not be saved.'),'quitNow',t('退出','Leave'));break;
  case 'quitNow':if(!game.lab&&!ex.event.drill)return;if(!closedCareerReview(ex))invalidateTrainingPlan();if(game.lab)resetLocalNotes();activeCards.clear();paperDraft=[];
-  if(game.lab){game=null;ui='lab'}else{game.phase=ex.returnPhase;game.ex=null}refresh();break;
+  if(game.lab){const e=ex.event;game=null;ui=e.mixed||e.daily||e.rush?'start':'lab'}else{game.phase=ex.returnPhase;game.ex=null}refresh();break;
  case 'submit':return checkSubmission(b);
  case 'seal':if(!b.closed){cancelAI();Sheet.reset();Result.show(false);return feedbackReview()}break;
  case 'nextPaper':if(b.closed)return advancePaper();break

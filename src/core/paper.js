@@ -163,7 +163,7 @@ function pickSeat(c,e,profile,scope,used,history,prefer,subjects,yearUse,random,
   const sourceCount=yearUse[x.series+':'+x.year]||0;
   let rank=Number(x.top||0)/10;
   let variety=(subjects[x.sub]||0)*(e.mixed?6:.31);
-  return d+subPenalty+variety+Math.min(.9,sourceCount*.35)-(same?(localSeries&&d<=.4?1.2:.52):0)-rank*.3+(history.has(x.id)?3.1:0)+(x.filler&&!ContestPool.official(e)?2.4:0)-random()*1.6;
+  return d+subPenalty+variety+Math.min(.9,sourceCount*.35)-(same?(localSeries&&d<=.4?1.2:.52):0)-rank*.3+(history.has(x.id)?3.1:0)+(x.filler&&!ContestPool.official(e)?2.4:0)-(x.checked?.4:0)-random()*1.6;
  };
  if(profile.sub&&valid.some(x=>x.sub===profile.sub))valid=valid.filter(x=>x.sub===profile.sub);
  else if(prefer&&e.drill&&valid.some(x=>x.sub===prefer))valid=valid.filter(x=>x.sub===prefer);
@@ -244,14 +244,15 @@ function rollPaper(player,e,seed,history=[]){
  const papers=plan.map((spec,p)=>{
   let subjects={},league=leagueSubjects(c,e,p,rng),reserved=joint?.[p]??reserveDiagrams(c,e,p,spec,past,used,rng);
   const qs=spec.items.map(({kind,points,seat},i)=>{
-    let pr=e.revisit?{quality:'school',code:'',kind,slot:1,target:0,n:0,years:0,subjects:[]}:seatProfile(c,e,p,seat);
+    const only=e.revisit||e.set?.[i];
+    let pr=only?{quality:'school',code:'',kind,slot:1,target:0,n:0,years:0,subjects:[]}:seatProfile(c,e,p,seat);
     if(league)pr={...pr,sub:league[seat]};
     if(e.drill)pr.target=e.drillTarget??pr.target;
     const scope=scopeAt(c,e,p,seat);
     let prefer=pr.sub||e.drillSub||(pr.subjects?.length?pr.subjects[Math.floor(rng()*pr.subjects.length)]:null);
-    let {pick:meta,match}=e.revisit?{pick:registry.get(e.revisit),match:'review'}:pickSeat(c,e,pr,scope,used,past,prefer,subjects,series,rng,reserved,i);
+    let {pick:meta,match}=only?{pick:registry.get(only),match:'review'}:pickSeat(c,e,pr,scope,used,past,prefer,subjects,series,rng,reserved,i);
     if(!meta)throw Error(t('当前版本找不到这道题。','This question is unavailable in this edition.'));
-    if(e.revisit)pr.code=reviewKeypadCode(meta);
+    if(only)pr.code=reviewKeypadCode(meta);
     const lens=readinessFor(player,meta,kind,rng);
     // Only newly seated, timed proofs use the practice adjustment.
     // Keep the original question draw, score, answer cards and paper clock.
@@ -487,7 +488,7 @@ async function advancePaper(){
   ex.pi++;p.phase='exam';paperDraft=[];p.aid={};await hydrate();refresh();return
  }
  activeCards.clear();p.ex=null;
- if(p.lab){ui='lab';game=null;lab.preview=null;refresh();return}
+ if(p.lab){ui=ex.event.mixed||ex.event.daily?'start':'lab';game=null;lab.preview=null;refresh();return}
  if(ex.event.drill){p.phase=ex.returnPhase;refresh();return}
  nextEvent(ex.result.status)
 }

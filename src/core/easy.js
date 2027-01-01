@@ -152,7 +152,7 @@ const MethodChoices=(()=>{
 const Easy=(()=>{
  // 练习里用哪种方式作答，记在本机。生涯的方式在开局时定。
  const prefKey=STORE+':practice-easy',pref=()=>readLocal(prefKey)==='1',setPref=on=>storeLocal(prefKey,on?'1':'0');
- const ways=()=>[[false,t('标准','Standard'),t('一步一步把题写出来','Write out each step')],[true,t('简单','Easy'),t('每题只选用什么方法','Just pick the method')]];
+ const ways=()=>[[false,t('标准','Standard'),t('一步一步把题写出来','Write out each step')],[true,t('简单','Easy'),t('每题只选一个方法','Just pick the method')]];
  const picker=(act,on)=>`<div class="modePick" role="group" aria-label="${t('作答方式','How you answer')}">${ways().map(([easy,zh,z])=>btn(act+':'+(easy?'easy':'standard'),`<strong>${zh}</strong><small>${z}</small>`,easy===!!on?'on':'',false,`aria-pressed="${easy===!!on}"`)).join('')}</div>`;
  const name=easy=>easy?t('简单模式','Easy mode'):t('标准模式','Standard mode');
  const rules=train=>t('每题只选一个方法，选对就得满分。可行的方法可能不止一个。','Pick one method per problem. A valid one earns full marks. More than one may work.')+' '+

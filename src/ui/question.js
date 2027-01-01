@@ -5,8 +5,10 @@ const Streak=(()=>{
  const key=STORE+':streak';let n=0;
  const best=()=>Number(readLocal(key))||0;
  function mark(ok,again){
+  if(!again)n=ok?n+1:0;
+  if(ok)Sound.ok(Math.max(1,n));else Sound.no();
   if(again)return;
-  n=ok?n+1:0;if(n>best())storeLocal(key,String(n))
+  if(n>best())storeLocal(key,String(n))
  }
  return {mark,best,now:()=>n}
 })();
@@ -30,6 +32,7 @@ const Sheet=(()=>{
  // ---------- 顶栏
  function top(a){
   const b=currentPaper(),ex=game.ex,leave=game.lab||ex.event.drill,left=b.mins-b.spent;
+  if(ex.event.rush)return `${Kit.icon('quitPaper','close',t('退出','Leave'))}${Rush.bar()}<div class="qTools">${Kit.icon('examMenu','more',t('更多','More'))}</div>`;
   const tabs=b.qs.length>1?`<div class="qTabs">${b.qs.map((q,j)=>btn('jump:'+j,Kit.num(j+1),(j===b.focus?'on ':'')+(finished(q)?'full':written(q).length?'half':''),false,`aria-label="${t('第 '+(j+1)+' 题','Problem '+(j+1))}" ${j===b.focus?'aria-current="true"':''}`)).join('')}</div>`:`<strong class="qName">${esc(titleOf(ex.event))}</strong>`;
   const tricks=!train()||game.ex?Object.values(trickState(a)).some(Boolean):false;
   return `${leave?Kit.icon('quitPaper','close',t('退出练习','Leave')):''}${tabs}
@@ -49,8 +52,8 @@ const Sheet=(()=>{
   return `<div class="statement">${renderStatementText(rec,lang(),currentMeta(a))}</div>${figure(rec)}${cardStrip(rec,lang(),currentMeta(a))}`
  }
  function problem(a){
-  const b=currentPaper(),m=currentMeta(a),aid=train()&&m.aid&&!a.easy?playAid(m.aid,lang(),game.aid||{}):'';
-  return `<div class="qHead"><div><h1>${b.qs.length>1?t(`第 ${b.focus+1} 题`,`Problem ${b.focus+1}`):kind(a)}</h1><span>${b.qs.length>1?kind(a)+t('，',', '):''}${Kit.num(a.points)}${t(' 分',a.points===1?' pt':' pts')}</span></div>${ring(a)}
+  const rush=game.ex.event.rush,b=currentPaper(),m=currentMeta(a),aid=train()&&m.aid&&!a.easy?playAid(m.aid,lang(),game.aid||{}):'';
+  return `<div class="qHead"><div><h1>${rush||b.qs.length>1?t(`第 ${rush?Rush.round():b.focus+1} 题`,`Problem ${rush?Rush.round():b.focus+1}`):kind(a)}</h1><span>${rush?topicName(m.sub):`${b.qs.length>1?kind(a)+t('，',', '):''}${Kit.num(a.points)}${t(' 分',a.points===1?' pt':' pts')}`}</span></div>${ring(a)}
     ${Kit.icon('foldProblem','next',t('收起或展开题面','Show or hide the problem'),`aria-expanded="${!folded}"`)}</div>
    <div class="qBody">${statement(a)}${aid?`<details class="aid"><summary>${t('动手试试','Try it by hand')}</summary><div id="aidSpace">${aid}</div></details>`:''}</div>`
  }
@@ -62,24 +65,25 @@ const Sheet=(()=>{
  // ---------- 简单模式：每题选一个方法
  const draftOf=a=>draft?.id===a.id&&draft.i!==a.path?draft.i:-1;
  function methods(a){
-  const q=currentText(a),order=tileIndices(a),mine=draftOf(a),won=train()&&a.path>=0&&!q.routes[a.path].dead;
+  const q=currentText(a),order=tileIndices(a),mine=draftOf(a),rush=game.ex.event.rush,won=train()&&a.path>=0&&(rush||!q.routes[a.path].dead);
   return `<h2>${t('用哪个方法？','Which method works?')}</h2>${Easy.prompt(a)}
    <div class="options${train()&&a.path>=0?' judged':a.path<0&&mine<0?' deal':''}">${order.map((i,j)=>{
-    const r=q.routes[i],on=i===a.path,state=on&&train()?r.dead?'no':'ok':mine>=0?i===mine?'on':'':on?'on':'';
-    return btn('route:'+j,`<span class="mat">${math(r.move)}</span>${state==='ok'?ic('check'):state==='no'?ic('close'):''}`,'option '+state,won||on&&train(),`data-pick style="--i:${j}" aria-pressed="${on||i===mine}"`)
+    const r=q.routes[i],on=i===a.path,state=on&&train()?r.dead?'no':'ok':rush&&a.path>=0&&!r.dead?'hintOk':mine>=0?i===mine?'on':'':on?'on':'';
+    return btn('route:'+j,`<span class="mat">${math(r.move)}</span>${state==='ok'||state==='hintOk'?ic('check'):state==='no'?ic('close'):''}`,'option '+state,won||on&&train(),`data-pick style="--i:${j}" aria-pressed="${on||i===mine}"`)
    }).join('')}</div>${train()&&a.path>=0?judgeMethod(q.routes[a.path]):''}`
  }
- const judgeMethod=r=>`<div class="verdict ${r.dead?'no':'ok'}"><strong>${r.dead?t('这样不行，换一个试试','That won’t work. Try another'):t('可行！','That works!')}</strong>${r.dead?`<div class="mat">${openingExplanation(r)}</div>`:''}</div>`;
+ const judgeMethod=r=>`<div class="verdict ${r.dead?'no':'ok'}"><strong>${r.dead?game.ex.event.rush?t('这样不行','That won’t work'):t('这样不行，换一个试试','That won’t work. Try another'):t('可行！','That works!')}</strong>${r.dead?`<div class="mat">${openingExplanation(r)}</div>`:''}</div>`;
  function pickMethod(a,i){
   if(currentPaper().closed||lockedReview()||!currentText(a).routes[i]?.move)return;
   if(!train()){draft=i===a.path?null:{id:a.id,i};return refresh(false)}
-  if(a.path===i)return;
-  const again=a.path>=0;Easy.choose(a,i);
-  Streak.mark(!currentRoute(a).dead,again);refresh(false);
+  const again=a.path>=0,rush=game.ex.event.rush;if(a.path===i||rush&&again)return;
+  Easy.choose(a,i);const ok=!currentRoute(a).dead;
+  if(rush)Rush.judge(ok);Streak.mark(ok,again);refresh(false);
   requestAnimationFrame(()=>app.querySelector('.verdict')?.scrollIntoView({block:'nearest'}))
  }
  function confirmMethod(a){const i=draftOf(a);if(i<0)return;draft=null;Easy.choose(a,i)}
  function methodBar(a,b,after,skip){
+  if(game.ex.event.rush)return a.path<0?'':Kit.main('rushNext',Rush.over()?t('看成绩','See the result'):t('下一关','Next'));
   const i=draftOf(a),cost=i<0?a.cost:entryDue(a,i),short=!train()&&cost>b.mins-b.spent;
   if(a.path>=0&&i<0)return finish(b,after);
   if(train())return skip;
@@ -217,7 +221,7 @@ const Sheet=(()=>{
   const tricks=tr?`${Kit.item(tr.kind==='recall'?'memory':'trickGuide','star',esc(trickName(tr.kind)),tr.kind==='recall'?t('看例题','Example'):t('已用过','Used'))}`:
    ['spark','pace','recall'].filter(k=>can[k]).map(k=>Kit.item('consider:'+k,'star',esc(trickName(k)),t('1 点灵感','1 inspiration'))).join('');
   Kit.sheet(t('更多','More'),`<div class="rows">${swap?Kit.item('returnEntry','redo',t('换个思路','Change approach')):''}${tricks}
-   ${train()&&!ready(b)?Kit.item('submit','flag',t('结束练习，看讲解','Finish and see the solution')):''}
+   ${train()&&!ready(b)&&!game.ex.event.rush?Kit.item('submit','flag',t('结束练习，看讲解','Finish and see the solution')):''}
    ${Kit.item('readiness','chart',t('解题状态','Readiness'),Kit.num(a.lens.score))}
    ${Kit.item('examRules','info',t('规则','Rules'))}
    ${rec.tex&&!rec.reviewFigure?Kit.item('tex','save',t('导出配图','Export the diagram'),'TikZ'):''}

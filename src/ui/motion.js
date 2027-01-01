@@ -48,7 +48,7 @@ const Motion=(()=>{
 
  // 满分、晋级时撒一把多边形。
  function cheer(){
-  if(off())return;
+  Sound.win();if(off())return;
   const c=document.createElement('canvas'),g=c.getContext('2d'),r=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;
   c.className='cheer';c.width=W*r;c.height=H*r;g.scale(r,r);document.body.append(c);
   const tone=['#ffd15b','#1f5fd0','#ffffff','#17805a','#8fb4f5'];

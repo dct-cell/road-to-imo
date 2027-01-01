@@ -3,6 +3,7 @@ Object.assign(glyphs,{
  close:'M5 5l14 14M19 5 5 19',more:'M4.9 12h.2M11.9 12h.2M18.9 12h.2',next:'M9 4l8 8-8 8',
  bolt:'M13 2 4 14h7l-1 8 9-12h-7Z',coin:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v10M9 9.5h4.5a2 2 0 0 1 0 4H9',
  download:'M12 3v11M7 10l5 5 5-5M4 20h16',chat:'M3 4h13v9H9l-4 3v-3H3ZM19 9h2v8h-2v3l-4-3h-4',timer:'M12 9v5l3 2M20 14a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM9 2h6M12 2v4',
+ bell:'M4 9v6h4l5 4V5L8 9ZM16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12',
  moon:'M20 15A9 9 0 1 1 10 3a7 7 0 0 0 10 12Z',film:'M3 5h18v12H3ZM10 8l5 3-5 3ZM8 21h8',mail:'M3 5h18v14H3Zm0 1 9 7 9-7',
  board:'M3 4h18v12H3ZM8 20l4-4 4 4M7 9h6M7 12h3',flag:'M5 22V3h13l-3 5 3 5H5',redo:'M4 5v6h6M4.5 11a8 8 0 1 1 1 6',full:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',info:'M12 11v6M12 7h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z'
 });
@@ -70,6 +71,7 @@ const Kit=(()=>{
    ${item('bank','book',t('题库','Problem library'))}
    ${item('guide','info',t('玩法','How to play'))}
    ${item('trainingGuide','chart',t('成长规则','Skill guide'))}
+   ${item('sound','bell',t('声音','Sound'),Sound.on()?t('开','On'):t('关','Off'))}
    ${item('language','lang',t('语言','Language'),t('中文','English'))}
    ${document.documentElement.requestFullscreen&&Shell.kind!=='android'?item('fullscreen','full',document.fullscreenElement?t('退出全屏','Exit full screen'):t('全屏','Full screen')):''}
    ${Shell.has()?'':Shell.row()}

@@ -10,6 +10,7 @@ const Result=(()=>{
  function title(ex){
   const rv=ex.result,e=ex.event;
   if(!rv)return t('这一卷交了','Paper submitted');
+  if(e.daily)return currentPaper().score===currentPaper().total?t('五题全对！','All five right!'):t('今天的五题做完了','Today’s five are done');
   if(e.mixed)return currentPaper().score===currentPaper().total?t('五题全对！','All five right!'):t('五题练完了','Five problems done');
   return rv.status==='direct'&&e.n==='全国高中数学联赛'?t('凭女奥成绩保留冬令营席位','CMO place secured through CGMO'):resultName(rv.status)
  }
@@ -24,9 +25,9 @@ const Result=(()=>{
   const ex=game.ex,b=currentPaper(),n=b.qs.length,rv=ex.result,e=ex.event;
   const tiles=`<div class="marks${n>6?' dense':''}">${b.qs.map((q,i)=>btn('jump:'+i,`${Kit.ring(marks(q))}<span>${n>1?Kit.num(i+1):t('看讲解','Review')}</span><em>${Kit.num(q.mark+'/'+q.points)}</em>`,open&&i===b.focus?'on':'',false,`aria-label="${t(`第 ${i+1} 题，${q.mark} 分，满分 ${q.points}`,`Problem ${i+1}, ${q.mark} of ${q.points}`)}"`)).join('')}</div>`;
   const extra=rv&&(rv.rank||rv.weights?.length>1||e.line&&!game.lab||WorldStage.detail(e,ex)||ex.homeBonus!=null||ex.papers.length>1);
-  return `<div class="score"><h1>${esc(title(ex))}</h1><p class="bigScore"><b class="num" data-count="${b.score}">${b.score}</b><span>${Kit.num('/ '+b.total)}</span></p></div>
+  return `<div class="score"><h1>${esc(title(ex))}</h1>${e.daily?Daily.panel(ex):`<p class="bigScore"><b class="num" data-count="${b.score}">${b.score}</b><span>${Kit.num('/ '+b.total)}</span></p>`}</div>
    ${tiles}${open?review(currentQ()):''}
-   <div class="resultActs">${extra?Kit.side('resultInfo',t('详情','Details')):''}${game.lab&&e.mixed?Kit.side('nextPaper',t('不练了','Done'))+Kit.main('mix:'+game.grade,t('再来五题','Five more')):Kit.main('nextPaper',afterText())}</div>`
+   <div class="resultActs">${extra?Kit.side('resultInfo',t('详情','Details')):''}${Result.proud(ex)&&!game.lab?Kit.side('poster',t('战报','Poster')):''}${e.daily?Kit.side('nextPaper',t('完成','Done'))+Kit.main('shareDaily',t('分享成绩','Share')):game.lab&&e.mixed?Kit.side('nextPaper',t('不练了','Done'))+Kit.main('mix:'+game.grade,t('再来五题','Five more')):Kit.main('nextPaper',afterText())}</div>`
  }
  // 完整过程。有纯几何证明时，把两种证法都给出来。
  function reading(a,q){
@@ -72,11 +73,12 @@ const Result=(()=>{
    ${rv.rank?`<h3>${t('入选名单（游戏模拟）','Team list (simulated)')}</h3>`+rv.rank.map((v,i)=>line(`${Kit.num(i+1)} ${esc(L(v.who))}${v.me?t('（我）',' (you)'):''}`,Kit.num(v.percent+'%'))).join(''):''}
    ${optionalRewardNotice(game,ex)}${HalfCredit.status(b,true)}`)
  }
+ const proud=ex=>!!ex.result&&['direct','team','next','egmo','imoPerfect','imoGold','imoSilver','imoBronze','mpInvite'].includes(ex.result.status);
  let cheered=null;
  const view=()=>{
-  const ex=game.ex,b=currentPaper(),good=ex.result&&['direct','team','next','egmo','imoPerfect','imoGold','imoSilver','imoBronze','mpInvite'].includes(ex.result.status)||b.total&&b.score===b.total;
+  const ex=game.ex,b=currentPaper(),good=proud(ex)||b.total&&b.score===b.total;
   if(good&&cheered!==b){cheered=b;setTimeout(Motion.cheer,420)}
   return {scene:scene(game,ex.event),panel:panel()}
  };
- return {view,info,show:x=>{open=x},isOpen:()=>open}
+ return {view,info,proud,show:x=>{open=x},isOpen:()=>open}
 })();

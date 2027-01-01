@@ -119,7 +119,7 @@ public final class Main extends Activity {
     }
     @JavascriptInterface public void save(String name, String data, String mime) {
       main.post(() -> {
-        keeping = data.getBytes(StandardCharsets.UTF_8);
+        keeping = mime.startsWith("image/") ? android.util.Base64.decode(data, 0) : data.getBytes(StandardCharsets.UTF_8); // 图片用 base64 传
         try { startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(mime).putExtra(Intent.EXTRA_TITLE, name), KEEP); } catch (ActivityNotFoundException e) { say(R.string.save_failed); }
       });
     }
