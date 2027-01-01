@@ -50,7 +50,7 @@
 .v4 .r-scene>.iconAct{position:absolute;z-index:3;top:12px;right:12px}
 .v4 .r-scene>.iconAct{background:#15213b99;color:#fff}
 .v4 .planMore .sideAct{flex:1;min-width:0}
-.v4 .nextUp{position:sticky;bottom:0;z-index:1;margin:auto 0 -24px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0 24px;background:#fff;border-top:1px solid var(--v-line)}
+.v4 .nextUp{position:sticky;bottom:-24px;z-index:1;margin:auto 0 -24px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0 24px;background:#fff;border-top:1px solid var(--v-line)}
 .v4 .nextUp>div{min-width:0}
 .v4 .nextUp strong{display:block;font-size:17px;line-height:1.35}
 .v4 .nextUp span{color:var(--v-soft)}
@@ -84,9 +84,15 @@
  .v4.latin .planMore .sideAct{padding-inline:8px;font-size:15px}
  .v4.latin .vital .bar{display:none}
  .v4.latin .subjects{grid-template-columns:1fr 1fr}
- .v4.latin .subjects button{flex-direction:row;justify-content:space-between;min-height:52px;padding:6px 14px}
+ .v4.latin .subjects button{flex-direction:row;justify-content:space-between;text-align:left;gap:4px;min-height:52px;padding:6px 10px;font-size:15px}.v4.latin .subjects .num{font-size:20px}
 }
-@media (min-width:821px){
+/* 英文长短不一，不同系统的字体也有宽有窄：放得下才排一行，否则两行两列。 */
+@media (min-width:821px) and (max-width:1339px){
+ .v4.latin .subjects{grid-template-columns:1fr 1fr}
+ .v4.latin .subjects button{flex-direction:row;justify-content:space-between;min-height:48px;padding:4px 12px;font-size:15px}
+}
+.v4.latin .planMore .sideAct{white-space:normal;line-height:1.2}
+@media (min-width:1340px){
  .v4.latin .subjects{grid-template-columns:repeat(4,auto)}
  .v4.latin .subjects button{padding-inline:6px;font-size:15px;overflow-wrap:normal;word-break:normal}
 }
