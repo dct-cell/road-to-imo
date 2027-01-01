@@ -10,7 +10,7 @@ const Result=(()=>{
  function title(ex){
   const rv=ex.result,e=ex.event;
   if(!rv)return t('这一卷交了','Paper submitted');
-  if(e.daily)return currentPaper().score===currentPaper().total?t('五题全对！','All five right!'):t('今天的五题做完了','Today’s five are done');
+  if(e.daily)return currentPaper().score===currentPaper().total?/^0+$/.test(Daily.done(e.daily)||'0')?t('五题全对！','All five right!'):t('五题都做出来了','All five solved'):t('今天的五题做完了','Today’s five are done');
   if(e.mixed)return currentPaper().score===currentPaper().total?t('五题全对！','All five right!'):t('五题练完了','Five problems done');
   return rv.status==='direct'&&e.n==='全国高中数学联赛'?t('凭女奥成绩保留冬令营席位','CMO place secured through CGMO'):resultName(rv.status)
  }

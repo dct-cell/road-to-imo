@@ -31,7 +31,7 @@ function trainingGuide(){
 
 function guide(){
  pop(t('玩法手册','How to play'),languages()+`
- ${note(t('第一次玩可以直接开始生涯。想先看高联、AIME、EGMO 或国家队选拔，用主页的试卷练习室，不会覆盖生涯。','Start a new career or visit the Practice lab. Try a paper from the Chinese High School Mathematics League, AIME, EGMO or a national team selection. Practice leaves your career save untouched.'))}
+ ${note(t('第一次玩可以直接开始生涯。想先看高联、AIME、EGMO 或国家队选拔，用主页的试卷练习室，不会覆盖生涯。只有几分钟，就做「每日五题」或者去「练习」里闯关。','Start a new career or visit the Practice lab. Try a paper from the Chinese High School Mathematics League, AIME, EGMO or a national team selection. Short on time? Try the Daily five, or the Gauntlet under Practice. Practice leaves your career save untouched.'))}
  ${rule}<h3 class="guideChapter">${t('选择起始年级','Choose a starting grade')}</h3>
  <p class="mt">${t('从一年级到高三任选起点。二年级起可以选择以前的训练量，在“天赋与能力”中查看开局能力。自选角色可以改姓名、国家或地区和学习环境，分配 15 点天赋。每次新建自选角色会随机抽两项特质，读档不会重抽。','Start in any grade from 1 to 12. From Grade 2 onward, choose how much training you’ve had. Check your starting skills under Talents. With a custom character, you can choose your name, region and study setting, then spend 15 talent points. You get two random traits at the start of a new career. Reloading keeps both.')}</p>
  <p>${t("十二位预设角色各有固定的名字、地区、性别、天赋和特质。年级、训练经历和学习环境由你选择。dct 出生在美国洛杉矶。自选角色可以自由设置性别与地区。角色的能力数值和剧情均属游戏设定。","The twelve preset characters have fixed names, home regions, gender, talents and traits. Choose their starting grade, experience and school setting. dct is from Los Angeles, USA. A custom character can start in any region and choose either gender. Skills and stories are fictional.")}</p>

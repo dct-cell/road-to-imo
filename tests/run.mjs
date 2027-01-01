@@ -2,7 +2,7 @@
 import {spawn} from 'node:child_process';
 import {cpus} from 'node:os';
 import {fileURLToPath} from 'node:url';
-const all=['vault','play','network','saves','curated','layout','careers','deck','modes'],list=process.argv.length>2?process.argv.slice(2):all;
+const all=['vault','play','network','saves','curated','layout','careers','deck','modes','monkey'],list=process.argv.length>2?process.argv.slice(2):all;
 const bad=[],queue=[...list];
 await Promise.all(Array.from({length:Math.max(1,Math.min(3,cpus().length>>1))},async()=>{
   for(let name;name=queue.shift();){

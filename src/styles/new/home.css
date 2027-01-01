@@ -14,9 +14,10 @@
  .v4 .logo{position:absolute;top:36px;left:22px;margin:0}
  .v4 .logo span{font-size:38px}.v4 .logo svg{width:212px}
  .v4 .homeLinks .sideAct{flex-basis:calc(33% - 8px)}
- .v4 .homeLinks:has(>:nth-child(4)) .sideAct{flex-basis:calc(50% - 5px)}
+ .v4 .homeLinks:has(>:nth-child(5)) .sideAct{flex-basis:calc(50% - 5px)}
+ .v4 .homeLinks .sideAct:first-child{flex-basis:100%}
 }
 @media (max-height:560px) and (min-width:761px){.v4 .logo{margin-bottom:8px}.v4 .logo span{font-size:34px}.v4 .logo svg{width:210px}}
 /* App 有新版时，「更多」右上角亮一个点。 */
-.v4 .homeLinks .sideAct{position:relative}
+.v4 .homeLinks .sideAct{position:relative}.v4 .homeLinks .sideAct:first-child{flex-basis:100%}
 .v4 .homeLinks .dot{position:absolute;right:8px;top:8px;width:10px;height:10px;border-radius:50%;background:#d8412f}

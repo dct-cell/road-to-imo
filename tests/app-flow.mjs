@@ -32,6 +32,6 @@ export async function contest(page,check,tag=''){
 export const saved=page=>page.evaluate(()=>readLocal(saveName(0)));
 // 首页 → 更多 → 更新。
 export async function seeUpdate(page,timeout=20000){
-  await page.waitForSelector('#app .homeLinks .dot',{timeout});await act(page,'more');await nap(300);
+  await page.waitForSelector('#app [data-act=more] .dot',{timeout});await act(page,'more');await nap(300);
   return page.locator('#modal .rowAct').first().innerText()
 }

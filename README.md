@@ -2,7 +2,7 @@
 
 [![检查并发布](https://github.com/dct-cell/road-to-imo/actions/workflows/deploy.yml/badge.svg)](https://github.com/dct-cell/road-to-imo/actions/workflows/deploy.yml)
 
-从校队一路考到国际数学奥林匹克。选一个角色，安排训练，参加比赛，一步一步把题写出来。
+从校队一路考到国际数学奥林匹克。选一个角色，安排训练，参加比赛，一步一步把题写出来。觉得难就用简单模式，每题只选一个方法。只有几分钟，就做每日五题，或者去闯关。
 
 **[点这里直接玩](https://dct-cell.github.io/road-to-imo/)** · **[下载 Windows、Mac、安卓版](https://dct-cell.github.io/road-to-imo/download.html)** · 中英双语
 
@@ -15,7 +15,7 @@
 *A maths olympiad career game. [Play it in your browser](https://dct-cell.github.io/road-to-imo/) or [get the app](https://dct-cell.github.io/road-to-imo/download.html), in English or Chinese. Found a mistake? [Tell us](https://github.com/dct-cell/road-to-imo/issues/new/choose).*
 
 - **反馈**：[在这里留言](https://github.com/dct-cell/road-to-imo/issues/new/choose)，需要 GitHub 账号。
-- **打不开网页**：装 [App](https://dct-cell.github.io/road-to-imo/download.html)，或者到 [Releases](https://github.com/dct-cell/road-to-imo/releases/latest) 下载单文件版（约 214 MB），双击就能玩。
+- **打不开网页**：装 [App](https://dct-cell.github.io/road-to-imo/download.html)，或者到 [Releases](https://github.com/dct-cell/road-to-imo/releases/latest) 下载单文件版（约 327 MB），双击就能玩。
 - **存档**：网页版、App、单文件版各存各的。换设备、清理浏览器、卸载安卓版之前，先到「更多 → 存档」导出，再到另一边读入。
 - **版权**：非官方、非商业。题目版权归各主办方，见 [NOTICE.md](NOTICE.md)。
 
@@ -79,19 +79,21 @@ node build.mjs web && npm test
 | `src/web-files/` | 网页版的图标和分享图 |
 | `src/order.json` | 脚本和样式的拼接顺序，新文件要登记在这里 |
 | `src/main.js` | 点击处理和换屏 |
-| `src/ui/` | 界面，一屏一个文件：`home` 首页、`create` 选角色、`day` 日常和剧情、`brief` 赛前、`question` 做题、`result` 结算、`year` 学年总结和结局、`shelf` 与 `guide-schedule-lab` 练习室。`kit` 是公用按钮和弹窗，`motion` 是动效 |
-| `src/core/` | 玩法：成长、选拔、组卷、计分、存档。`files-inline` 和 `files-web` 决定图片、题目从哪里取 |
+| `src/ui/` | 界面，一屏一个文件：`home` 首页、`create` 选角色、`day` 日常和剧情、`brief` 赛前、`question` 做题、`result` 结算、`year` 学年总结和结局、`shelf` 与 `guide-schedule-lab` 练习室，`daily` 每日五题，`rush` 闯关，`poster` 战报，`sound` 音效。`kit` 是公用按钮和弹窗，`motion` 是动效 |
+| `src/core/` | 玩法：成长、选拔、组卷、计分、存档。`easy` 是简单模式，`vault` 是存档加密。`files-inline` 和 `files-web` 决定图片、题目从哪里取 |
 | `src/story/` | 人物、剧情、相册 |
 | `src/data/` | 赛区、赛程、题目目录 |
 | `src/content/` | 对题目文字的修订 |
 | `src/styles/new/` | 现在的样式，改界面改这里 |
 | `src/styles/old/` | 原版样式，只垫在底层，新样式总是优先 |
-| `problems/packs/` | 原有题包 |
+| `problems/packs/` | 题包：题面、答案、解法 |
+| `problems/cards/` | 重写过的作答卡，和题包一一对应 |
+| `problems/tables/` | 较大的改写表，打包时按题包拆开 |
 | `problems/curated/` | 精选题，一题一个 JSON |
 | `art/` | 人物、场景、题图 |
 | `apps/` | Windows、Mac、安卓的外壳 |
 | `tools/` | 维护用的小脚本 |
-| `tests/` | 自动检查：像玩家一样点、断网、旧存档、精选题、排版、整段生涯 |
+| `tests/` | 自动检查：像玩家一样点、断网、旧存档、加密、精选题、排版、整段生涯、全部题目各发一遍、随机乱点 |
 
 ## 加一道精选题
 
@@ -108,7 +110,8 @@ node build.mjs web && npm test
 
 ## 维护脚本
 
-- `node tools/mark-filler.mjs`：换了 `problems/packs/` 后重跑，重新标出凑数题。
+- `node tools/mark-filler.mjs`：换了 `problems/packs/` 或 `problems/cards/` 后重跑，重新标出凑数题。
+- `node tools/mark-checked.mjs 台账.html`：从题卡检查台账里取出逐题通读过的题。台账有 40 MB，不放进仓库。
 - `node tools/app-icons.mjs`：改了图标后重跑，重新生成 App 图标和 Mac 安装窗口的背景。
 - `node tools/prune-css.mjs`：查看旧样式里还有多少没人用的规则，加 `--write` 才会删。
 
@@ -116,3 +119,4 @@ node build.mjs web && npm test
 
 - `src/data/info.js` 里的 `fp`，旧存档靠它识别版本。
 - 已有题目的编号。
+- `src/core/vault.js` 里的密钥和格式。改了，玩家的存档就全都读不出来。
