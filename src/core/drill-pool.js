@@ -3,7 +3,7 @@ const memoryKey=()=>STORE+':seen:'+INFO.fp;
 let priorSelections=null;
 function localDeck(){
  if(priorSelections)return priorSelections;
- let v=[];try{v=JSON.parse(readLocal(memoryKey())||(INFO.bridge&&readLocal(STORE+':seen:'+INFO.bridge))||'[]')}catch{}
+ let v=[];try{v=JSON.parse(readLocal(memoryKey())||readLocal(STORE+':seen:32e9ec485176')||readLocal(STORE+':seen:4b76bdab245c')||readLocal(STORE+':seen:fcc1e3b53d83')||readLocal(STORE+':seen:0e9103e96dee')||(INFO.bridge&&readLocal(STORE+':seen:'+INFO.bridge))||'[]')}catch{}
  priorSelections=new Set(Array.isArray(v)?v.filter(k=>registry.has(k)).slice(-1800):[]);
  return priorSelections
 }
@@ -31,4 +31,3 @@ function varyActivity(pool,seen=[],inPaper=[]){
  }
  return choices
 }
-

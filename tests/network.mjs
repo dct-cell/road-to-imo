@@ -20,7 +20,7 @@ await Promise.all([
  async()=>{ // 考到一半关掉，再打开时题包下载不到
   const page=await open();await career(page,10);
   await page.evaluate(async()=>{for(let i=0;i<60&&game.phase!=='exam';i++){if(game.pending)decide(0);else if(game.phase==='plan')await control('forward');else if(game.phase==='event')await control('play')}if(currentQ().path<0)await control('route:0');persist()});
-  const saved=()=>page.evaluate(()=>localStorage.getItem('road-imo-v2-2026')||Object.entries(localStorage).filter(([k])=>k.startsWith('road-imo-v2')).map(x=>x.join()).join());
+  const saved=()=>page.evaluate(()=>Object.entries(localStorage).filter(([k])=>/^(rti:)?road-imo-v2/.test(k)).map(x=>x.join()).join());
   const was=await saved();await page.route('**/packs/**',r=>r.abort());await page.reload();
   await page.waitForSelector('#loading button',{timeout:20000});await nap(500);
   check(was.length>500&&await saved()===was,'存档要用的题没取到：停在重试页，存档一字未动');
@@ -45,7 +45,7 @@ await Promise.all([
   check(/^exam [2-9]/.test(where),'打到分卷的比赛：'+where);
   check(await page.locator('#modal [data-act="readSlot:2"]:not(:disabled)').count()===1,'多卷考试存进手动存档，菜单里能看到');
   await page.route('**/packs/**',r=>r.abort());await page.reload();await page.waitForSelector('#loading button',{timeout:20000});
-  check(await page.evaluate(()=>!!localStorage.getItem(saveName(2))),'手动存档的题没取到：不会当成空位')
+  check(await page.evaluate(()=>!!readLocal(saveName(2))),'手动存档的题没取到：不会当成空位')
  },
  async()=>{ // 题包换成了别的内容
   const page=await open();await career(page,9);await nap(900);let other;

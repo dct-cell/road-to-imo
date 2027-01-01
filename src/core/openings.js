@@ -9,10 +9,22 @@ function dealOpenings(card,a){
  const limit=Math.min(3,info.valid.length);
  let ng=Math.min(limit,targetGood);
  let nb=f.score<28?4:f.score<50?3:f.score<70?2:1;
- if(DecisionCards.modern(a)&&!card.direct){
+ if(a.easy){
+    const n=Easy.count(a,info);ng=n.good;nb=n.bad
+ }else if(DecisionCards.modern(a)&&(!card.direct||a.flow===35)){
     const n=DecisionCards.count(a,info.valid.length,info.dead.length,a.key,true);ng=n.good;nb=n.bad
  }
  const pool=info.origin==='curated'?shuffle(info.valid,random):[info.valid[0],...shuffle(info.valid.slice(1),random)];
+ // Keep one complete synthetic approach available whenever the question
+ // offers one. Shuffle its position with the other options as usual.
+ if(a.flow===33){
+   const pure=pool.filter(v=>GeometryChoices.guided(a,card,v.i));
+   if(pure.length&&!pool.slice(0,ng).some(v=>GeometryChoices.guided(a,card,v.i))){
+      const j=pool.indexOf(pure[0]);[pool[0],pool[j]]=[pool[j],pool[0]]
+   }
+ }
+ if(a.flow===34)GeoStudy.prioritize(pool,card,ng);
+ if(a.flow===35)Study35.arrange(a,card,pool,ng);
  const good=pool.slice(0,ng),bad=shuffle(info.dead,random);
  // Distribute foils across different actual approaches when possible.
  const chosen=[],indices=new Set();
@@ -20,6 +32,11 @@ function dealOpenings(card,a){
   if(chosen.length>=nb||chosen.includes(v))continue;
   if(pass===0&&indices.has(v.i))continue;
   indices.add(v.i);chosen.push(v)
+ }
+ // Do not reveal the viable opening by making it the only card with a synthetic label.
+ if((a.flow===34||a.flow===35)&&nb>0&&good.some(v=>v.tech==='euclid')&&!chosen.some(v=>v.tech==='euclid')){
+    const foil=bad.find(v=>v.tech==='euclid');
+    if(foil)chosen[chosen.length-1]=foil
  }
  const selected=[...good,...chosen],result={...card};
  for(let l of ['zh','en']){
@@ -29,7 +46,7 @@ function dealOpenings(card,a){
    // A statement of intent never supplies an entire checkpoint.
    // Keep the definitions and case splits in both languages.
    const steps=base.steps;
-   return {...base,steps:dead?[]:steps,original:v.i,move:v[l],dead,whyDead:dead?v.why[l]:'',byHand:info.origin==='curated'||!!info.reviewed}
+   return {...base,steps:dead?[]:steps,original:v.i,move:v[l],branch:v.tech,dead,whyDead:dead?v.why[l]:'',byHand:info.origin==='curated'||!!info.reviewed||!!v.reviewed}
   });
   result[l]={...langCard,routes,solutions:langCard.routes}
  }
@@ -42,7 +59,7 @@ function tileIndices(a){
 const letterFor=(a,i)=>String.fromCharCode(65+tileIndices(a).indexOf(i));
 const openingFlag=(a,j)=>a.ruledOut?.includes(j);
 function markRoute(a,j){
- if(currentPaper().closed||!currentText(a).routes[j]?.move)return;
+ if(a.easy||currentPaper().closed||!currentText(a).routes[j]?.move)return;
  const old=a.ruledOut??=[];
  if(old.includes(j))a.ruledOut=old.filter(x=>x!==j);
  else{
@@ -52,8 +69,9 @@ function markRoute(a,j){
  refresh(false)
 }
 function entryMinutes(a){return Math.min(a.cost,Math.max(1,Math.round(a.cost*.18)))}
-function entryDue(a,i){return game.ex.train||a.tried?.includes(i)||!currentText(a)?.routes?.[i]?.move?0:entryMinutes(a)}
+function entryDue(a,i){if(a.easy)return game.ex.train||i===a.path?0:a.cost;return game.ex.train||a.tried?.includes(i)||!currentText(a)?.routes?.[i]?.move?0:entryMinutes(a)}
 function chooseRoute(a,i){
+ if(a.easy)return Easy.choose(a,i);
  if(currentPaper().closed||!currentText(a).routes[i])return;
  const price=entryDue(a,i),b=currentPaper(),r=currentText(a).routes[i];
  if(price>b.mins-b.spent){toast(t('剩余时间不足以探索新路线。','Not enough time for a fresh approach.'));return}
@@ -75,6 +93,7 @@ function openingExplanation(r){
  return r.byHand||['8011a6066c1a4f70a0','c051967fc3b60e8e2f'].includes(currentQ()?.id)?math(r.whyDead):`<span class="small">${t('在题设和本步条件下，应当得到下面的关系。起手卡与它冲突。','Under the given conditions the following is the required relation. The chosen opening contradicts it.')}</span><p class="mat">${math(r.whyDead)}</p>`
 }
 function entryReport(a,q){
+ if(a.easy)return '';
  if(!q.routes[0]?.move)return '';
  const all=tileIndices(a);
  const marks=all.filter(i=>openingFlag(a,i)),hit=marks.filter(i=>q.routes[i].dead).length;
@@ -87,6 +106,8 @@ function entryReport(a,q){
  }).join('')+'</section>'
 }
 function reviewRoutes(a,q){
+ if(a.easy)return Easy.solutions(a,q);
+ if(a.flow===35)return Study35.review(a,q);
  let list=q.routes.map((r,i)=>({r,i})).filter(({r,i})=>!r.dead||a.answers[i]?.length);
  if(q.solutions)for(let j=0;j<q.solutions.length;j++){
   if(!list.some(({r})=>r.original===j&&!r.dead))list.push({r:q.solutions[j],i:-2-j})
@@ -94,4 +115,3 @@ function reviewRoutes(a,q){
  return list.sort((x,y)=>(+(a.path===y.i))-(+(a.path===x.i))||(+!!x.r.dead)-(+!!y.r.dead))
 }
 function returnToEntry(){Sheet.picker(currentQ())}
-

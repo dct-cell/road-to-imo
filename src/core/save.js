@@ -231,15 +231,17 @@ const SaveSafety=(()=>{
   }
  }
  function inspectQuestion(p,x,b,a,slot,paperNo,questionNo){
-  fields(a,'id kind points lens key roll path answers explored paid cost mark tried ruledOut trick learnedTag retried usedHint writing attempt feedback feedbackLang writeCost digits pendingCards doubt flow perk');
+  fields(a,'id kind points lens key roll path answers explored paid cost mark tried ruledOut trick learnedTag retried usedHint writing attempt feedback feedbackLang writeCost digits pendingCards doubt flow perk easy changes');
   test(validID(a.id)&&a.kind===slot.kind&&a.points===slot.points);
-  const m=CardBridge31.recordMeta(registry.get(a.id),a);
+  const baseMeta=registry.get(a.id),m=CardBridge31.recordMeta(baseMeta.previousTags&&a.flow!==34&&a.flow!==35?{...baseMeta,tags:baseMeta.previousTags}:baseMeta,a);
   test(m.kind===(quickKind(a.kind)?'q':'p'));
   test(whole(a.key,0,1999999999)&&whole(a.cost,1,2*b.mins+1)&&whole(a.paid,0,b.mins));
   if(a.usedHint!==undefined)test(bool(a.usedHint));
   if(a.retried!==undefined)test(bool(a.retried));
   if(a.learnedTag!=null)test(m.tags.includes(a.learnedTag)&&p.mastered?.[a.learnedTag]===true);
   test(a.flow===undefined||DecisionCards.modern(a));
+  test(a.flow!==35||Study35.active);
+  test(p.easy?a.easy===true&&(a.flow===34||a.flow===35):a.easy===undefined);
   test(a.perk===(DecisionCards.modern(a)?DecisionCards.perk(p,x.event,x.seed,paperNo,questionNo)||undefined:undefined));
   const f=a.lens;fields(f,'score correct slots costFactor lucky recalled');
   test(whole(f.score,0,100)&&whole(f.correct,1,3)&&whole(f.slots,3,7)&&real(f.costFactor,.6,1.35)&&bool(f.lucky));
@@ -252,12 +254,24 @@ const SaveSafety=(()=>{
    // Preserve their option indices. A keypad requires the actual source format.
    const pr=x.event.revisit?{code:h.code===''?'':reviewKeypadCode(m),slot:1,kind:a.kind}:seatProfile({...p,grade:x.event.openGrade||p.grade},x.event,paperNo,questionNo);
    test(h.code===pr.code&&h.slot===pr.slot&&(!h.kind||h.kind===a.kind));
+   if(pr.samoRound===2&&a.flow!==33&&a.flow!==34&&a.flow!==35)delete pr.samoRound; // Earlier exams used multiple choice here.
    const digits=typeof digitsFor==='function'?digitsFor({...pr,kind:a.kind}):0;
    test([0,2,3].includes(a.digits??0)&&(a.digits??0)===(digits??0));
    if(!x.event.revisit&&typeof formOK==='function')test(formOK(m,pr))
   }else bad();
   const base=cardFor(a.id),record=typeof adaptLesson==='function'?adaptLesson(base,a):base,rs=record.zh.routes;
   test(whole(a.path,-1,rs.length-1)&&obj(a.answers)&&obj(a.explored));
+  if(a.easy){
+   test(!Object.keys(a.answers).length&&!Object.keys(a.explored).length);
+   test(['pendingCards','trick','attempt','writing','feedback','feedbackLang','writeCost','doubt','tried','ruledOut','usedHint'].every(k=>a[k]===undefined));
+   test(a.changes===undefined||a.path>=0&&whole(a.changes,1,999999));
+   test(a.retried===(a.changes?true:undefined));
+   test(a.paid===(x.train||a.path<0?0:(1+(a.changes||0))*a.cost));
+   test(a.path<0||!!rs[a.path].move);
+   test(b.closed?a.mark===Easy.award(a,rs[a.path],x.event):a.mark==null);
+   return
+  }
+  test(a.changes===undefined);
   if(a.ruledOut!==undefined)test(list(a.ruledOut,rs.length)&&unique(a.ruledOut)&&a.ruledOut.every(j=>whole(j,0,rs.length-1)&&rs[j].move&&j!==a.path));
   if(a.path===-1&&!a.ruledOut)test(!Object.keys(a.answers).length&&!Object.keys(a.explored).length&&!a.trick);
   if(a.doubt!==undefined){
@@ -392,7 +406,9 @@ const SaveSafety=(()=>{
  }
  function player(p){
   test(obj(p));tree(p);privateParts(p);
-  fields(p,'v id girl prov hero school distance jr talents subject grade personEdit age energy cash bond confidence logic memory focus speed creativity writing A N G C rival friend coach others sid phase lab term left logs record flags storyIds pending agenda cohorts wins seen misses revision learned solved streak banner pos lastAction aiMessage showDelta sessions tutoring ex aid cup mastered reviewAt stats');
+  fields(p,'v id girl prov hero school distance jr talents subject grade personEdit age energy cash bond confidence logic memory focus speed creativity writing A N G C rival friend coach others sid phase lab term left logs record flags storyIds pending agenda cohorts wins seen misses revision learned solved streak banner pos lastAction aiMessage showDelta sessions tutoring ex aid cup mastered reviewAt stats easy');
+  test(p.easy===undefined||bool(p.easy));
+  test(p.stats?.methodOnly===(p.easy?1:undefined));
   test(p.v===2&&p.lab===false&&str(p.id,24)&&byId(p.id)&&(Object.hasOwn(PROV,p.prov)||p.id==='USA'&&Cast.index(p)===2&&p.prov==='加利福尼亚州'));
   test(whole(p.grade,1,12)&&whole(p.term,1,4)&&whole(p.age,6,17)&&p.age===Growth.age(p.grade));
   test(whole(p.distance??1,0,2));
@@ -420,7 +436,7 @@ const SaveSafety=(()=>{
   if(typeof raw!=='string'||!raw||raw.length>maxChars)throw Error(t('存档为空或太大。','The save is empty or too large.'));
   let packet;
   try{packet=JSON.parse(raw)}catch{bad()}
-  if(!obj(packet)||packet.version!==2||(packet.library!==INFO.fp&&packet.library!=='0e9103e96dee'&&(!INFO.bridge||packet.library!==INFO.bridge)))throw Error(t('无法匹配这个存档的题库版本。','Use a save from the same version of this problem pool.'));
+  if(!obj(packet)||packet.version!==2||(packet.library!==INFO.fp&&packet.library!=='32e9ec485176'&&packet.library!=='4b76bdab245c'&&packet.library!=='fcc1e3b53d83'&&packet.library!=='0e9103e96dee'&&(!INFO.bridge||packet.library!==INFO.bridge)))throw Error(t('无法匹配这个存档的题库版本。','Use a save from the same version of this problem pool.'));
   fields(packet,'version library player legacy gallery');
   try{return Memories.stage(Legacy.stage(player(packet.player),packet.legacy),packet.gallery)}catch(e){if(e?.kind)throw e;bad()}
  }
@@ -453,21 +469,17 @@ function persist(){
 function loadSlot(i){const raw=readLocal(saveName(i));return raw?SaveSafety.parse(raw):null}
 // 题包没下载到（e.kind）不等于没有存档，要照实报错，不能当成空位。
 function readSilent(i=0){try{return loadSlot(i)}catch(e){if(e?.kind)throw e;return null}}
+// 3.3.0 及以前导出的明文存档，读入后一直带着这个标记。
+const fromOldFile=p=>p?.stats?.oldFile===1;
 function saveMenu(){
  const s=ui==='life'&&game&&!game.lab?game:savedGame;
- const warning=FULL?
- t('仅导入可信存档。导出文件含角色名、答题记录和个人草稿，请妥善保管。','Only import trusted saves. Exports include character names, answers and personal drafts. Keep them private.'):
- t('导出含角色姓名、地区、答题记录和周目进度，请自行保管。读入个人版存档时会移除自写草稿、模型反馈和教练留言，原文件不变。','Keep exported files private. They include your character name, region, answers and legacy. Importing a personal save removes drafts and AI responses from the offline copy.');
- pop(t('生涯存档','Career saves'),'<p>'+t('自动保存当前生涯。练习室独立运行，不会覆盖它。跨设备或更换浏览器前请先导出。','Your career saves automatically. Practice does not overwrite it. Export before changing devices or browsers.')+'</p>'+
- actions(btn('export',t('导出 JSON','Export JSON'),'pri',!s)+btn('import',t('读入文件','Import save'),'soft')+
- (s&&Legacy.packet()?btn('exportV2',t('导出旧版生涯','Export for 2.0'),'mini',!canUseEarlier(s)):'') )+
- (s&&Legacy.packet()?hint(canUseEarlier(s)?t('默认导出包含传承记录。旧版备份仅供 2.0 使用，不含传承点和技能。','Your normal export includes your legacy. The backup for 2.0 excludes points and skills.'):t('当前生涯含旧版不支持的人物、剧情或考试。请使用普通导出。','Use the normal export for this character, scene or exam. Version 2.0 does not support it.')):'')+
- rule+numbers(3).map(i=>{
-   const p=readSilent(i+1);
-   return '<div class="scoreline btw"><div><b>'+t('手动存档','Slot')+' '+(i+1)+'</b>'+
-   (p?hint(esc(displayName(p))+' · '+esc(hereName(p))+' · '+gradeName(p.grade)):hint(t('空位','Empty')))+'</div>'+
-   row(btn('writeSlot:'+(i+1),t('保存','Save'),'mini',!s)+btn('readSlot:'+(i+1),t('读取','Load'),'mini',!p))+'</div>'
- }).join('')+note(warning,'cream'))
+ const who=p=>p?[displayName(p),gradeName(p.grade),p.easy?t('简单','Easy'):'',fromOldFile(p)?t('旧版存档','Old file'):''].filter(Boolean).map(esc).join('　'):t('空位','Empty');
+ const broken=[0,1,2,3].some(i=>{readSilent(i);return Vault.altered(saveName(i))});
+ Kit.sheet(t('存档','Saves'),`<p>${t('进度会自动保存在这台设备上。换设备或清理浏览器之前，先导出一份。','Progress saves automatically on this device. Export a copy before switching devices or clearing your browser.')}</p>
+  ${broken?`<p class="bad">${t('有一份存档被改动过，读不出来。','One save has been altered and cannot be read.')}</p>`:''}
+  <div class="quick">${Kit.side('export',ic('save')+t('导出存档','Export'),!s)}${Kit.side('import',ic('folder')+t('读入存档','Import'))}</div>
+  <div class="slotsList">${numbers(3).map(i=>{const p=readSilent(i+1);return `<div class="pairRow"><span>${t('存档 ','Slot ')}${Kit.num(i+1)}<small>${who(p)}</small></span><span class="quick">${Kit.side('writeSlot:'+(i+1),t('保存','Save'),!s)}${Kit.side('readSlot:'+(i+1),t('读取','Load'),!p)}</span></div>`}).join('')}</div>
+  <p>${t('存档文件是加密的，改过就读不出来。','Save files are encrypted. An edited file will not load.')}</p>`)
 }
 async function resumeState(p){
  if(!p)return;
@@ -500,16 +512,5 @@ async function resumeState(p){
 }
 function exportData(){
  const p=game&&!game.lab?game:savedGame;
- if(p)saveFile('Road-to-IMO-v'+VERSION+'-G'+p.grade+'-T'+p.term+'-'+Date.now()+'.json',JSON.stringify(portableSave(p)))
-}
-
-function canUseEarlier(p){
- return !!p&&!Cast.of(p)&&!p.stats?.meetN1&&!p.stats?.meetN2&&!p.storyIds?.some(k=>k.startsWith("cast-"))&&!String(p.pending||"").startsWith("cast-")&&!p.ex?.sample&&!String(p.pending||'').startsWith('late-')&&!(p.ex?.event?.revisit&&p.ex?.papers?.some(b=>b.qs.some(q=>q.digits)))
-}
-function exportEarlier(){
- const p=game&&!game.lab?game:savedGame;
- if(!canUseEarlier(p))return;
- const copy=clone(p);copy.storyIds=copy.storyIds.filter(x=>!String(x).startsWith('late-'));
- if(copy.stats){delete copy.stats.legacyKit;delete copy.stats.legacyRun;delete copy.stats.castId;delete copy.stats.traitOne;delete copy.stats.traitTwo}
- saveFile('Road-to-IMO-v2.0-G'+p.grade+'-'+Date.now()+'.json',JSON.stringify(storeObj(copy)))
+ if(p)saveFile('Road-to-IMO-v'+VERSION+'-G'+p.grade+'-T'+p.term+'-'+Date.now()+'.json',Vault.wrap(JSON.stringify(portableSave(p))))
 }

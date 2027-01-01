@@ -53,7 +53,7 @@ const Trophies=(()=>{
  }
  // Observe the sealed paper, not the temporary marks while editing a draft.
  function paper(p,b,ex){
-  if(p.lab||!b.closed)return;
+  if(p.lab||p.easy||!b.closed)return;
   const s=p.stats??={},e=ex.event;
   if(!e.practice&&!e.drill&&!e.side&&b.qs.length>=3&&b.score===b.total)s.awPerfect=1;
   for(const a of b.qs){
@@ -75,16 +75,17 @@ const Trophies=(()=>{
   }
  }
  function streak(p){
-  if(!p.lab&&p.streak>0){
+  if(!p.lab&&!p.easy&&p.streak>0){
    const s=p.stats??={};s.awStreak=Math.max(s.awStreak??0,Math.min(3,p.streak))
   }
  }
+ const teamRuns=book=>(book.runs||[]).filter(r=>r.length===3&&r[2]===2);
+ const regions=book=>new Set(teamRuns(book).map(r=>r[1]));
  function observe(p,book){
-  if(!p||p.lab)return false;
+  if(!p||p.lab||p.easy)return false;
   const s=p.stats||{},h=p.sessions||{},best=book.best??={};
   const passes=p.record.filter(r=>['team','direct','next'].includes(r.status));
-  const regions=new Set(book.runs.filter(r=>r[2]===2).map(r=>r[1]));
-  const hasTeam=p.phase==='end'&&!!p.cup&&regions.has(p.id)&&book.runs.some(r=>r[0]===p.sid&&r[1]===p.id&&r[2]===2);
+  const hasTeam=p.phase==='end'&&!!p.cup&&teamRuns(book).some(r=>r[0]===p.sid&&r[1]===p.id);
   const scores={
     solved:p.solved,streak:Math.max(p.streak,s.awStreak||0),
     proof:s.awProof,hard:s.awHard,change:s.awChange,two:s.awTwo,
@@ -96,7 +97,7 @@ const Trophies=(()=>{
     comeback:+passes.some(y=>p.record.some(x=>x.grade<y.grade&&x.status==='cut')),
     camp:+p.agenda.some(e=>e.side==='camp'&&e.status==='camp'),
     imoFinish:+!!WorldStage.record(p),imoGold:+['imoPerfect','imoGold'].includes(WorldStage.record(p)?.status),imoPerfect:+(WorldStage.record(p)?.status==='imoPerfect'&&WorldStage.record(p).score===42),mpPrize:+!!s.mathPrizeEarned,
-    egmo:+p.wins.includes('EGMO'),teams:regions.size,
+    egmo:+p.wins.includes('EGMO'),teams:regions(book).size,
     firstGrade:+(hasTeam&&p.agenda.some(e=>e.openGrade===1))
   };
   const before={...best};let modified=false;
@@ -117,7 +118,7 @@ const Trophies=(()=>{
   return btn('trophies',ic('cup')+`<span>${t('成就','Trophies')}</span>`+(recent.length?'<i class="awardDot"></i>':''),'flat mini trophyNav',false,`aria-label="${t('成就与奖杯','Achievements and trophies')}"`)
  }
  function room(mode='all'){
-  const history=Legacy.packet()||{},best=Legacy.bests(),regions=new Set((history.runs||[]).filter(r=>r[2]===2).map(r=>r[1]));
+  const history=Legacy.packet()||{},best=Legacy.bests(),cupsWon=regions(history),teams=teamRuns(history);
   const count=items.filter(a=>ready(a,best)).length;
   const names={all:t('全部','All'),earned:t('已解锁','Earned'),goals:t('未完成','To earn'),regions:t('地区奖杯','Regional cups')};
   if(!Object.hasOwn(names,mode))mode='all';
@@ -129,17 +130,17 @@ const Trophies=(()=>{
    const ok=ready(a,best),n=Math.min(a[1],best[a[0]]||0);
    return achievementTile(a,ok,n,recent.includes(idOf(a)))
   }).join('');
-  const cups=regionOrder.slice().sort((a,b)=>+regions.has(b)-+regions.has(a)).map(code=>{
-    const ok=regions.has(code),n=(history.runs||[]).filter(r=>r[1]===code&&r[2]===2).length;
+  const cups=regionOrder.slice().sort((a,b)=>+cupsWon.has(b)-+cupsWon.has(a)).map(code=>{
+    const ok=cupsWon.has(code),n=teams.filter(r=>r[1]===code).length;
     return `<article class="cupCard${ok?' earned':''}">${awardArt('trophy','gold',ok)}<div><b>${esc(R(byId(code).name))}</b><small>${ok?t('已入队 '+n+' 次',n+(n===1?' team place':' team places')):t('待入队','Not yet won')}</small></div></article>`;
   }).join('');
   pop(t('成就与奖杯','Achievements and trophies'),`<div class="awardTop">
   ${awardArt(count?'crown':'trophy',count===items.length?'platinum':'gold',true)}
   <div><div>${t('生涯成就','Career achievements')}</div><strong>${count} <small>/ ${items.length}</small></strong></div>
-  <div><div>${t('地区奖杯','Regional cups')}</div><strong>${regions.size} <small>/ 20</small></strong></div></div>
+  <div><div>${t('地区奖杯','Regional cups')}</div><strong>${cupsWon.size} <small>/ 20</small></strong></div></div>
   <div class="tabs awardFilters">${buttons}</div>
-  <p class="small">${mode==='regions'?t('完成该地区的入队生涯即可获得奖杯。各地区首次入队还会多得 1 传承点。','Finish a career on a regional team to win its cup. The first win in each region also earns 1 extra legacy point.'):
-   t('生涯途中自动记录。显示各周目中的最好表现，独立练习室不计入。','Track your best results across careers. Standalone practice is excluded.')}</p>
+  <p class="small">${mode==='regions'?t('在标准模式中入选国家队并结束生涯，即可获得该地区的奖杯。','Finish a career on a national team in Standard mode to win its regional cup.'):
+   t('这里记录标准模式各周目的最好成绩。简单模式和独立练习室不累计成就进度。','Your best results across Standard careers. Easy mode and standalone practice do not count toward achievements.')}</p>
   ${mode==='regions'?`<div class="cupGrid">${cups}</div>`:tiles?`<div class="awardGrid">${tiles}</div>`:note(mode==='earned'?t('在生涯里解出第一题，点亮第一枚奖章。','Solve a problem in your career to earn your first medal.'):t('所有成就都已解锁！','All achievements earned!'))}
   ${actions(btn('legacyBook',t('查看传承技能','Legacy skills'),'mini soft'))}`);
   recent=[];document.querySelector?.(".awardDot")?.remove?.();
@@ -152,6 +153,5 @@ const Trophies=(()=>{
    <p>${esc(description)}</p>
    <div class="awardBar">${progress(100*n/a[1])}<span>${n} / ${a[1]}</span></div></div></article>`
  }
- return {valid,merge,observe,nav,room,paper,streak,announce}
+ return {valid,merge,regions,observe,nav,room,paper,streak,announce}
 })();
-

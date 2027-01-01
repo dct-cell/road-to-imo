@@ -1,9 +1,46 @@
 // 旧存档：每个版本留下的存档都要能读入、接着玩、再存一次。
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {start,act,nap,up} from './lib.mjs';
+import {start,act,nap,up,career} from './lib.mjs';
 const {open,check,finish}=await start(),dir=new URL('./saves/',import.meta.url);
-for(const file of fs.readdirSync(dir).filter(f=>f.endsWith('.json'))){
+const sample=f=>fs.readFileSync(new URL(f,dir),'utf8'),file=(name,text)=>({name,mimeType:'application/json',buffer:Buffer.from(text)});
+// 一次读几份，互不影响。
+const queue=[
+ async()=>{ // 更新前的进度是明文：更新后直接能继续，之后写进去的都是密文
+  const page=await open(),old=sample('v3.3.0-exam.json');
+  await page.evaluate(x=>{localStorage.clear();localStorage.setItem(saveName(0),x);localStorage.setItem(saveName(1),x)},old);await page.reload();await up(page);
+  await act(page,'resume');await page.waitForFunction(()=>ui==='life');await nap(200);
+  const r=await page.evaluate(()=>{persist();return {phase:game.phase,mark:game.stats?.oldFile,now:localStorage.getItem('rti:'+saveName(0)),was:localStorage.getItem(saveName(0)),slot:!!readSilent(1)}});
+  check(r.phase==='exam'&&!r.mark&&/^RTI1\./.test(r.now)&&r.was===old&&r.slot,'更新前的进度直接能继续，写入后是密文，原来那份没动');
+  // 改密文、改旧明文都不起作用
+  await page.evaluate(()=>{const k=saveName(0);localStorage.setItem(k,localStorage.getItem(k).replace(/"energy":\d+/,'"energy":99'))});await page.reload();await up(page);
+  check(await page.evaluate(()=>savedGame.energy)!==99,'改旧的明文：不起作用');
+  const broken=await page.evaluate(()=>{const k='rti:'+saveName(0),s=localStorage.getItem(k),i=s.length>>1,x=s.slice(0,i)+(s[i]==='A'?'B':'A')+s.slice(i+1);localStorage.setItem(k,x);return x});await page.reload();await up(page);
+  check(await page.evaluate(()=>!savedGame),'改密文：读不出来，不会当成正常进度');
+  await page.evaluate(()=>control('saves'));check(/改动过/.test(await page.locator('#modal').innerText())&&await page.evaluate(()=>localStorage.getItem('rti:'+saveName(0)))===broken,'存档页说明有一份被改动过，其他存档还能读');
+  check(await page.locator('#modal [data-act="readSlot:1"]:not(:disabled)').count()===1&&!page.errors.length,'没有报错 '+page.errors);await page.context().close()
+ },
+ async()=>{ // 导出再读入
+  const page=await open();await career(page,9);await page.evaluate(()=>{game.energy=37;persist();refresh()});
+  const save=async()=>{const [d]=await Promise.all([page.waitForEvent('download'),page.evaluate(()=>control('export'))]);return fs.readFileSync(await d.path(),'utf8')},text=await save();
+  check(/^\{"game":"road-to-imo","version":"[\d.]+","save":"RTI1\./.test(text)&&!/energy|player/.test(text),'导出的文件看不到内容');
+  const other=await open();await other.setInputFiles('#readsave',file('a.json',text));await act(other,'importNow');await other.waitForFunction(()=>ui==='life');
+  check(await other.evaluate(()=>game.energy===37&&!game.stats.oldFile),'换一台设备读入，和原来一样');
+  const at=text.length-60,bad=text.slice(0,at)+(text[at]==='A'?'B':'A')+text.slice(at+1),was=await other.evaluate(()=>readLocal(saveName(0)));
+  for(const [name,x] of [['改过的文件',bad],['不相干的文件','{"a":1}'],['不是 JSON','hello']]){
+   await other.setInputFiles('#readsave',file('b.json',x));await nap(300);
+   check(!await other.locator('#modal [data-act=importNow]').count()&&await other.evaluate(()=>modal.open&&modal.innerText.length>8)&&await other.evaluate(()=>readLocal(saveName(0)))===was,name+'：说明原因，当前进度没动');await other.evaluate(()=>modal.close())
+  }
+  await page.context().close();await other.context().close()
+ },
+ async()=>{ // 旧版导出的明文：能玩，不带传承和成就
+  const page=await open(),x=JSON.parse(sample('v3.3.0-plan.json'));x.legacy={v:1,runs:[[5,'CHN',2]],read:[],kit:0,best:{solved:50}};
+  await page.setInputFiles('#readsave',file('old.json',JSON.stringify(x)));check(/不计成就/.test(await page.locator('#modal').innerText()),'旧明文存档：读入前说清楚');
+  await act(page,'importNow');await page.waitForFunction(()=>ui==='life');await page.reload();await up(page);
+  check(await page.evaluate(()=>savedGame?.stats.oldFile===1&&!Legacy.points()&&!Legacy.bests().solved),'能接着玩，文件里的传承和成就不带进来');await page.context().close()
+ }
+];
+for(const file of fs.readdirSync(dir).filter(f=>f.endsWith('.json')))queue.push(async()=>{
   const page=await open(),path=fileURLToPath(new URL(file,dir)),raw=JSON.parse(fs.readFileSync(path,'utf8')).player;
   await page.setInputFiles('#readsave',path);
   await act(page,'importNow');await page.waitForFunction(()=>ui==='life');
@@ -22,5 +59,6 @@ for(const file of fs.readdirSync(dir).filter(f=>f.endsWith('.json'))){
   });
   await nap(200);check(!!moved&&!page.errors.length&&!page.missing.length,file+' 接着玩到「'+moved+'」，没有报错 '+[...page.errors,...page.missing].join(' '));
   await page.context().close()
-}
+});
+await Promise.all([0,1,2].map(async()=>{for(let job;job=queue.shift();)await job()}));
 await finish();

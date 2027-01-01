@@ -33,6 +33,7 @@ function trainMemory(p,action){
 // Notebook access is unconditional. Extra rewards require a confirmed
 // problem step on the submitted route, not just an opening or a warm-up.
 function confirmedProblemStep(a){
+ if(a.easy)return a.path>=0;
  const answers=a.answers?.[a.path];
  if(!answers?.length||a.path<0)return false;
  const steps=currentRoute(a)?.steps;
@@ -137,6 +138,7 @@ function showMemory(a,opt){
 
 
 function trickGuide(){
+ if(game?.easy&&ui==='life')return pop(Easy.name(true),note(Easy.rules(false))+hint(Easy.skills()));
  pop(t('灵感与特技','Inspiration and moves'),note(t('每卷重新获得灵感。1 题有 1 点，2 至 5 题有 2 点，长卷有 3 点。精力至少 60，且创造力达到 45 或同伴默契达到 32，多得 1 点，总数不超过题数。','Each paper starts fresh. Get 1 point for one problem, 2 for two to five, or 3 for longer papers. With energy at least 60 and either creativity at 45 or rapport at 32, get one extra point, up to the problem count.'),'mint')+
  `<p>${t('先选一条路线，再使用特技。每次消耗 1 点，每题限一次。用过的灵感不会因换法、重做或读回当前进度而返还。','Pick an approach first. Each move costs 1 point, once per problem. Switching routes, redoing steps or reloading the current save does not restore it.')}</p>`+
  [['spark',t('开学就会。换出新的备选或排除一项。仅在普通单选步骤有可替换组合时出现，不改变末答或多选。','Available from day one. Change the choices or remove a distractor. Only offered when an intermediate single-choice step can change.')],
@@ -146,6 +148,7 @@ function trickGuide(){
  ].map(([k,d])=>`<div class="skillRow"><b>${k==='master'?t('举一反三 · 被动','Transfer · passive'):trickName(k)}</b><p class="small">${d}</p></div>`).join('')+hint(t('练习室可以试用所有主动特技。能力与特技不直接给分。','Try all active moves in the practice lab. Moves and skills never award marks directly.')))
 }
 function skillPanel(p){
+ if(p.easy)return panel(head(Easy.name(true))+hint(Easy.skills())+hint(t('已领悟的考点','Mastered topics')+' · '+(Object.keys(p.mastered||{}).filter(k=>p.mastered[k]).map(tagTitle).join(' · ')||t('无','None'))));
  const k=FIELDS.filter(x=>p.tutoring?.[x]),topics=Object.keys(p.mastered||{}).filter(x=>p.mastered[x]);
  return panel(head(t('我的特技','My moves'),btn('trickGuide',t('查看规则','Rules')+' ↗','mini flat'))+
    `<div class="row mt">${tag(trickName('spark'),'warn')}${awakened(p,'pace')?tag(trickName('pace'),'ok'):''}${k.length||topics.length?tag(trickName('recall'),'ok'):''}</div>`+
@@ -188,4 +191,3 @@ function rapportDetails(p){
  <p>${t(`按当前特质和默契值，下一次日常互评可增加 ${previewPeerRapport(p)} 点默契。互评后可在年级和考点相符时回想例题。`,`With your current traits and rapport, your next regular peer review can add ${previewPeerRapport(p)} rapport. You can then recall an example when its grade and topic match.`)}</p>
  <p>${t('赛历中无试卷的集训通常增加 4 点默契。课程页里的训练营以卡面上的增量为准。默契跨年保留，上限 100。','A scheduled camp without a paper normally adds 4 rapport. For courses in Local resources, check the gains on the card. Rapport carries over, up to 100.')}</p>`
 }
-

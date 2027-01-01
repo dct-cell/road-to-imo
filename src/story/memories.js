@@ -92,7 +92,7 @@ const Memories=(()=>{
  const book=new Set();
  function restore(){
    try{
-     const saved=JSON.parse(localStorage.getItem(storage)||'[]');
+     const saved=JSON.parse(readLocal(storage)||'[]');
      if(Array.isArray(saved))for(const n of saved)if(valid(n))book.add(n)
    }catch{}
  }
@@ -101,7 +101,7 @@ const Memories=(()=>{
    if(!ids.some(id=>valid(id)&&!book.has(id)))return;
    restore();
    for(const id of ids)if(valid(id))book.add(id);
-   try{localStorage.setItem(storage,JSON.stringify([...book]))}catch{}
+   storeLocal(storage,JSON.stringify([...book]))
  }
  function unlock(p,ids){
    const pages=[];

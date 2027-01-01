@@ -13,12 +13,14 @@ const Create=(()=>{
   return `<div class="nameRow"><div class="pairFields">${field(t('名字','Chinese name'),`<input data-person="zh" maxlength="10" value="${esc(c.hero.zh)}" autocomplete="off">`)}${field(t('英文名','Name'),`<input data-person="en" maxlength="38" value="${esc(c.hero.en)}" autocomplete="off">`)}</div>${Kit.icon('name','die',t('随机名字','Random name'))}</div>
    <div class="pairFields">${field(t('性别','Gender'),select('girl',{1:t('女生','Girl'),0:t('男生','Boy')},+c.girl))}${field(t('国家 / 地区','Country / region'),select('id',listOfPlaces(),c.id))}</div>`
  }
+ // 作答方式：开始后不能改。
+ const mode=c=>Easy.picker('difficulty',c.easy)+(c.easy?`<p>${t('简单模式不计成就，图鉴和传承照常。','Easy mode skips achievements. The gallery and legacy points still count.')}</p>`:'');
  function main(c,p){
   const a=Cast.of(c),x=entryWindow(c),n=left(c),ready=Growth.valid(c.talents,Cast.index(c));
   return `<h1>${t('选择角色','Choose a character')}</h1>
    <div class="castGrid">${Cast.ordered().map(y=>tile(c,y)).join('')}</div>
    ${a?'':custom(c)}<div class="pairFields">${grade(c)}${a?'':place(c)}</div>
-   ${Theatre.bonusList(p).replace(/<details[\s\S]*<\/details>/,'')}
+   ${mode(c)}${Theatre.bonusList(p).replace(/<details[\s\S]*<\/details>/,'')}
    <div class="rows">${Kit.item('profile:talents','star',t('天赋','Talents'),n?t(`还有 ${n} 点`,`${n} left`):Kit.num(sum(Object.values(c.talents))))}
     ${Kit.item('profile:more','chart',t('更多设置','More settings'))}
     ${Legacy.editor()?Kit.item('profile:legacy','cup',t('传承','Legacy'),Kit.num(Legacy.points())):''}

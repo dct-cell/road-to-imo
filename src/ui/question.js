@@ -12,7 +12,7 @@ const Streak=(()=>{
 })();
 const Sheet=(()=>{
  const open=new WeakSet();          // 正在挑思路的题
- let shown=null,revealed=false,folded=false;
+ let shown=null,revealed=false,folded=false,draft=null;   // draft：简单模式里点了还没确认的方法
  const train=()=>game.ex.train;
  const picking=a=>!a.writing&&(a.path<0||open.has(a));
  const sameStep=a=>shown&&shown.id===a.id&&shown.path===a.path&&written(a).length>shown.step;
@@ -21,10 +21,11 @@ const Sheet=(()=>{
 
  // ---------- 进度图形：练习显示对错，考试只显示写到哪
  function marks(a){
+  if(a.easy)return [a.path<0?'':train()?currentRoute(a)?.dead?'no':'ok':'set'];
   const r=currentRoute(a);if(!r)return [''];
   return r.steps.map((s,j)=>{const x=written(a)[j];return !x?'':train()?right(s,x)?'ok':'no':'set'})
  }
- const ring=a=>Kit.ring(marks(a),{fresh:written(a).length-1,label:currentRoute(a)?t(`写到第 ${written(a).length} 步，共 ${currentRoute(a).steps.length} 步`,`${written(a).length} of ${currentRoute(a).steps.length} steps done`):t('还没开始','Not started')});
+ const ring=a=>Kit.ring(marks(a),{fresh:written(a).length-1,label:a.easy?a.path<0?t('还没选','Not chosen'):t('已选好','Chosen'):currentRoute(a)?t(`写到第 ${written(a).length} 步，共 ${currentRoute(a).steps.length} 步`,`${written(a).length} of ${currentRoute(a).steps.length} steps done`):t('还没开始','Not started')});
 
  // ---------- 顶栏
  function top(a){
@@ -33,7 +34,7 @@ const Sheet=(()=>{
   const tricks=!train()||game.ex?Object.values(trickState(a)).some(Boolean):false;
   return `${leave?Kit.icon('quitPaper','close',t('退出练习','Leave')):''}${tabs}
    ${train()?'':`<span class="clock${left<=b.mins*.15?' low':''}" aria-label="${t('剩余时间','Time left')}">${ic('timer')}${Kit.num(left)}${t(' 分钟',' min')}</span>`}
-   ${train()&&Streak.now()>2?`<span class="streak">${t('连对','Streak')} ${Kit.num(Streak.now())}</span>`:''}<div class="qTools">${train()?Kit.icon('hint','lamp',t('提示','Hint')):''}${Kit.icon('trail','pen',t('草稿','Draft'))}${Kit.icon('examMenu','more',t('更多','More'),tricks?'data-ready':'')}${train()?'':'\n   '+Kit.side('submit',t('交卷','Submit'),lockedReview())}</div>`
+   ${train()&&Streak.now()>2?`<span class="streak">${t('连对','Streak')} ${Kit.num(Streak.now())}</span>`:''}<div class="qTools">${train()&&!a.easy?Kit.icon('hint','lamp',t('提示','Hint')):''}${a.easy?'':Kit.icon('trail','pen',t('草稿','Draft'))}${Kit.icon('examMenu','more',t('更多','More'),tricks?'data-ready':'')}${train()?'':'\n   '+Kit.side('submit',t('交卷','Submit'),lockedReview())}</div>`
  }
  const ready=b=>train()&&b.qs.every(finished);
 
@@ -48,7 +49,7 @@ const Sheet=(()=>{
   return `<div class="statement">${renderStatementText(rec,lang(),currentMeta(a))}</div>${figure(rec)}${cardStrip(rec,lang(),currentMeta(a))}`
  }
  function problem(a){
-  const b=currentPaper(),m=currentMeta(a),aid=train()&&m.aid?playAid(m.aid,lang(),game.aid||{}):'';
+  const b=currentPaper(),m=currentMeta(a),aid=train()&&m.aid&&!a.easy?playAid(m.aid,lang(),game.aid||{}):'';
   return `<div class="qHead"><div><h1>${b.qs.length>1?t(`第 ${b.focus+1} 题`,`Problem ${b.focus+1}`):kind(a)}</h1><span>${b.qs.length>1?kind(a)+t('，',', '):''}${Kit.num(a.points)}${t(' 分',a.points===1?' pt':' pts')}</span></div>${ring(a)}
     ${Kit.icon('foldProblem','next',t('收起或展开题面','Show or hide the problem'),`aria-expanded="${!folded}"`)}</div>
    <div class="qBody">${statement(a)}${aid?`<details class="aid"><summary>${t('动手试试','Try it by hand')}</summary><div id="aidSpace">${aid}</div></details>`:''}</div>`
@@ -58,6 +59,33 @@ const Sheet=(()=>{
   r.classList.toggle('folded',folded);r.querySelector('[data-act="foldProblem"]')?.setAttribute('aria-expanded',String(!folded))
  }
 
+ // ---------- 简单模式：每题选一个方法
+ const draftOf=a=>draft?.id===a.id&&draft.i!==a.path?draft.i:-1;
+ function methods(a){
+  const q=currentText(a),order=tileIndices(a),mine=draftOf(a),won=train()&&a.path>=0&&!q.routes[a.path].dead;
+  return `<h2>${t('用哪个方法？','Which method works?')}</h2>${Easy.prompt(a)}
+   <div class="options${train()&&a.path>=0?' judged':a.path<0&&mine<0?' deal':''}">${order.map((i,j)=>{
+    const r=q.routes[i],on=i===a.path,state=on&&train()?r.dead?'no':'ok':mine>=0?i===mine?'on':'':on?'on':'';
+    return btn('route:'+j,`<span class="mat">${math(r.move)}</span>${state==='ok'?ic('check'):state==='no'?ic('close'):''}`,'option '+state,won||on&&train(),`data-pick style="--i:${j}" aria-pressed="${on||i===mine}"`)
+   }).join('')}</div>${train()&&a.path>=0?judgeMethod(q.routes[a.path]):''}`
+ }
+ const judgeMethod=r=>`<div class="verdict ${r.dead?'no':'ok'}"><strong>${r.dead?t('这样不行，换一个试试','That won’t work. Try another'):t('可行！','That works!')}</strong>${r.dead?`<div class="mat">${openingExplanation(r)}</div>`:''}</div>`;
+ function pickMethod(a,i){
+  if(currentPaper().closed||lockedReview()||!currentText(a).routes[i]?.move)return;
+  if(!train()){draft=i===a.path?null:{id:a.id,i};return refresh(false)}
+  if(a.path===i)return;
+  const again=a.path>=0;Easy.choose(a,i);
+  Streak.mark(!currentRoute(a).dead,again);refresh(false);
+  requestAnimationFrame(()=>app.querySelector('.verdict')?.scrollIntoView({block:'nearest'}))
+ }
+ function confirmMethod(a){const i=draftOf(a);if(i<0)return;draft=null;Easy.choose(a,i)}
+ function methodBar(a,b,after,skip){
+  const i=draftOf(a),cost=i<0?a.cost:entryDue(a,i),short=!train()&&cost>b.mins-b.spent;
+  if(a.path>=0&&i<0)return finish(b,after);
+  if(train())return skip;
+  return (a.path<0?skip:Kit.side(...endAction(b,after)))+Kit.main('methodConfirm',short?t('时间不够了','Not enough time'):(a.path<0?t('确认','Confirm'):t('改选这个','Change to this'))+`<small>${t(`用 ${cost} 分钟`,`${cost} min`)}</small>`,i<0||short)
+ }
+
  // ---------- 选思路
  function chooser(a){
   const q=currentText(a),moves=!!q.routes[0]?.move,order=moves?tileIndices(a):numbers(q.routes.length);
@@ -65,7 +93,7 @@ const Sheet=(()=>{
    <div class="starts">${order.map((i,j)=>{
     const r=q.routes[i],out=moves&&openingFlag(a,i),price=entryDue(a,i),begun=a.answers[i]?.length||a.pendingCards?.[i]?.values.length;
     const state=i===a.path?t('正在写','In progress'):begun?t('写了一半','Started'):a.tried?.includes(i)?t('试过','Tried'):'';
-    const foot=[state,price?t(`用 ${price} 分钟`,`${price} min`):''].filter(Boolean).join(t('，',', '));
+    const foot=[moves&&r.branch?GeoStudy.label(r.branch):'',state,price?t(`用 ${price} 分钟`,`${price} min`):''].filter(Boolean).join(t('，',', '));
     return `<div class="start${out?' out':''}">${btn('route:'+j,`<span class="mat">${moves?math(r.move):esc(r.title)}</span>${foot?`<small>${foot}</small>`:''}`,'choice',lockedReview(),'data-pick')}
      ${moves?Kit.icon('strike:'+j,out?'redo':'close',out?t('恢复这张','Restore'):t('先排除这张','Rule out'),`aria-pressed="${!!out}"`):''}</div>`
    }).join('')}</div>`
@@ -74,14 +102,14 @@ const Sheet=(()=>{
  // ---------- 当前一步
  const note1=s=>s.method?t('热身，不计分','Warm-up, not scored'):s.multi?t('可以选多个','Select all that apply'):'';
  function ask(s){
-  return `${s.setup?`<div class="setup mat">${math(s.setup)}</div>`:''}<div class="ask mat">${math(s.ask)}</div>${note1(s)?`<p class="tip">${note1(s)}</p>`:''}`
+  return `${s.setup?`<div class="setup mat">${math(shownSetup(currentQ(),s.setup))}</div>`:''}<div class="ask mat">${math(s.ask)}</div>${note1(s)?`<p class="tip">${note1(s)}</p>`:''}`
  }
  function options(a,s,j,answer){
   const order=layoutStep(a,s,a.path,j),short=order.length>=4&&order.every(k=>String(s.options[k]).length<=40);
   return `<div class="options${short?' pairs':''}${answer?revealed?'':' judged':' deal'}">${order.map((k,i)=>{
    const mine=answer?answer.includes(k):paperDraft.includes(k),good=s.ok.includes(k);
    const state=!answer?mine?'on':'':mine?good?'ok':'no':revealed&&good||right(s,answer)&&s.multi&&good?'hintOk':'';
-   return btn('opt:'+i,`<span class="mat">${math(s.options[k])}</span>${state==='ok'||state==='hintOk'?ic('check'):state==='no'?ic('close'):''}`,'option '+state,!!answer,`data-pick style="--i:${i}" aria-pressed="${mine}"`)
+   return btn('opt:'+i,`<span class="mat">${math(shownOption(a,s.options[k]))}</span>${state==='ok'||state==='hintOk'?ic('check'):state==='no'?ic('close'):''}`,'option '+state,!!answer,`data-pick style="--i:${i}" aria-pressed="${mine}"`)
   }).join('')}</div>`
  }
  function keys(s,answer){
@@ -92,9 +120,10 @@ const Sheet=(()=>{
  function verdict(s,x){
   const ok=right(s,x),own=ok?'':x.map(i=>s.feedback?.[i]).filter(Boolean).map(math).join('<br>');
   if(!ok&&own&&!revealed)return `<div class="verdict no"><strong>${t('不对，再想想','Not quite')}</strong><div class="mat">${own}</div>${btn('reveal',t('直接看讲解','Show the explanation'),'textAct')}</div>`;
-  return `<div class="verdict ${ok?'ok':'no'}"><strong>${ok?t('对了','Correct'):t('不对','Not quite')}</strong><div class="mat">${math(s.why)}</div></div>`
+  return `<div class="verdict ${ok?'ok':'no'}"><strong>${ok?t('对了','Correct'):t('不对','Not quite')}</strong><div class="mat">${math(s.practiceWhy||s.why)}</div></div>`
  }
  function step(a){
+  if(a.easy)return methods(a);
   if(picking(a))return chooser(a);
   const r=currentRoute(a),j=judged(a);
   if(j>=0){const s=r.steps[j],x=written(a)[j];return `<div id="stepView">${ask(s)}${s.digits?keys(s,x):options(a,s,j,x)}${verdict(s,x)}</div>`}
@@ -109,6 +138,7 @@ const Sheet=(()=>{
  function bar(a){
   const b=currentPaper(),many=b.qs.length>1,others=b.qs.map((q,i)=>i).filter(i=>i!==b.focus&&!finished(b.qs[i])),after=others.find(i=>i>b.focus)??others[0];
   const skip=many&&after!=null?Kit.side('jump:'+after,t('先跳过','Skip for now')):'';
+  if(a.easy)return methodBar(a,b,after,skip);
   if(picking(a))return skip+(currentRoute(a)?Kit.main('resumeRoute',t('接着刚才的写','Resume my draft')):'');
   const j=judged(a),s=nextItem(a),r=currentRoute(a);
   if(j>=0){
@@ -177,13 +207,13 @@ const Sheet=(()=>{
   const r=currentRoute(a),xs=r?written(a):[];
   Kit.sheet(t('草稿','Draft'),`${r?.move?`<div class="mat draftMove">${math(r.move)}</div>`:''}${xs.length?`<ol class="draft">${xs.map((x,j)=>{
    const s=r.steps[j],ok=right(s,x);
-   return `<li class="${train()?ok?'ok':'no':''}"><details><summary class="mat">${s.digits?Kit.num(String(x[0]).padStart(s.digits,'0')):x.map(k=>math(s.options[k])).join('<br>')}</summary><div class="mat">${math(s.ask)}</div>${train()?`<div class="mat why">${DecisionCards.feedback(s,x)}</div>`:''}</details>
+   return `<li class="${train()?ok?'ok':'no':''}"><details><summary class="mat">${s.digits?Kit.num(String(x[0]).padStart(s.digits,'0')):x.map(k=>math(shownOption(a,s.options[k]))).join('<br>')}</summary><div class="mat">${math(s.ask)}</div>${train()?`<div class="mat why">${DecisionCards.feedback(s,x,true)}</div>`:''}</details>
     ${Kit.side('stepback:'+j,t('从这里重做','Redo from here'))}${HalfCredit.button(a,j)}</li>`
   }).join('')}</ol>`:`<p>${t('还没写下任何一步。','Nothing written yet.')}</p>`}`)
  }
  function menu(a){
-  const b=currentPaper(),rec=currentRecord(a),can=trickState(a),tr=a.trick,flag=currentRoute(a)&&!picking(a)?HalfCredit.button(a,written(a).length)+HalfCredit.status(b):HalfCredit.status(b);
-  const swap=!picking(a)&&!(rec.direct&&!rec.open);
+  const b=currentPaper(),rec=currentRecord(a),can=a.easy?{}:trickState(a),tr=a.trick,flag=a.easy?'':currentRoute(a)&&!picking(a)?HalfCredit.button(a,written(a).length)+HalfCredit.status(b):HalfCredit.status(b);
+  const swap=!a.easy&&!picking(a)&&!(rec.direct&&!rec.open);
   const tricks=tr?`${Kit.item(tr.kind==='recall'?'memory':'trickGuide','star',esc(trickName(tr.kind)),tr.kind==='recall'?t('看例题','Example'):t('已用过','Used'))}`:
    ['spark','pace','recall'].filter(k=>can[k]).map(k=>Kit.item('consider:'+k,'star',esc(trickName(k)),t('1 点灵感','1 inspiration'))).join('');
   Kit.sheet(t('更多','More'),`<div class="rows">${swap?Kit.item('returnEntry','redo',t('换个思路','Change approach')):''}${tricks}
@@ -196,6 +226,7 @@ const Sheet=(()=>{
  }
  function rules(){
   const b=currentPaper();
+  if(game.easy)return Kit.sheet(Easy.name(true),`<p>${Easy.rules(train())}</p><p>${Easy.skills()}</p>${questionWeight(game.ex,b)}${Theatre.reportCutoff()}`);
   Kit.sheet(t('规则','Rules'),`<ul>
    ${train()?`<li>${t('练习不计时，点一下就判对错，可以随时重做。','Practice is untimed. Each tap is checked at once, and you can redo any step.')}</li>`:
    `<li>${t(`本卷 ${b.mins} 分钟。确认一步才扣时间，读题不扣，重做也不扣。`,`You have ${b.mins} minutes. Confirming a step costs time. Reading and redoing do not.`)}</li>
@@ -209,6 +240,6 @@ const Sheet=(()=>{
    <p>${topicName(classKey(m))}${d.lucky?t('，今天手气不错',', feeling lucky today'):''}${d.recalled?t('，想起了学过的',', recalling ')+tagTitle(d.recalled):''}</p>
    <p>${t('状态越好，用时越少，可走的路也越多。','Better form costs less time and opens up more valid moves.')}</p>`,Kit.side('abilities',t('看能力','See skills')))
  }
- const reset=()=>{shown=null;revealed=false;folded=false};
- return {view,picker,back,focus,open,trail,menu,rules,readiness,choose,commit,proceed,reveal,update,fold,reset,figure,statement}
+ const reset=()=>{draft=null;shown=null;revealed=false;folded=false};
+ return {view,pickMethod,confirmMethod,picker,back,focus,open,trail,menu,rules,readiness,choose,commit,proceed,reveal,update,fold,reset,figure,statement}
 })();

@@ -65,7 +65,7 @@ async function hydrate(){
  if(!game?.ex)return;const loadVersion=++renderWait,keys=currentPaper().qs,cards=new Map();
  await Promise.all(keys.map(async q=>cards.set(q.id,adaptLesson(await lesson(q.id),q))));
  if(renderWait===loadVersion){activeCards=cards;
-   for(const a of keys)if(cards.get(a.id)?.direct&&a.path===-1&&!a.writing&&!cards.get(a.id).open)a.path=0
+   for(const a of keys)if(!a.easy&&cards.get(a.id)?.direct&&a.path===-1&&!a.writing&&!cards.get(a.id).open)a.path=0
  }
 }
 
@@ -174,6 +174,7 @@ function pickSeat(c,e,profile,scope,used,history,prefer,subjects,yearUse,random,
   if(a.length){pool=a;match='target'}
   else{let best=valid.reduce((n,x)=>Math.min(n,delta(x)),Infinity);pool=valid.filter(x=>delta(x)<=best+.55)}
  }
+ const atLevel=pool;
  if(ContestPool.official(e))pool=ContestPool.prefer(pool,profile,history);
  const unseen=pool.filter(x=>!history.has(x.id));
  if(unseen.length)pool=unseen;
@@ -190,8 +191,33 @@ function pickSeat(c,e,profile,scope,used,history,prefer,subjects,yearUse,random,
   if(untouched.length)pool=untouched
  }
  if(young&&typeof varyActivity==='function')pool=varyActivity(pool,history.size?history:localDeck(),used);
- let top=Infinity,pick;
- for(let x of pool){let w=weight(x);if(w<top){top=w;pick=x}}
+ let top=Infinity,pick,geoTop=Infinity,geoPick;
+ for(let x of pool){
+   const w=weight(x);if(w<top){top=w;pick=x}
+   if(!q&&x.sub==='G'&&GeoStudy.available(x)&&w<geoTop){geoTop=w;geoPick=x}
+ }
+ // The candidates have already passed the syllabus, slot and difficulty filters.
+ // Prefer a synthetic solution only within that same pool and subject.
+ if(geoPick&&pick?.sub==='G'&&!GeoStudy.available(pick))pick=geoPick;
+ // On a repeat, look beyond the original problem number without
+ // changing the contest, subject, stage, target band or RNG stream.
+ if(!q&&!c.lab&&ContestPool.official(e)&&pick?.sub==='G'&&GeoStudy.available(pick)){
+   const seen=localDeck(),seenBefore=x=>history.has(x.id)||seen.has(x.id);
+   if(seenBefore(pick)){
+     const original=pick;
+     const sameStage=typeof STAGE_TARGETS!=='undefined'&&STAGE_TARGETS[original.id]?.includes(profile.stageKey);
+     const rank=x=>delta(x)+(ContestPool.match(x,profile,true)?0:1.1)+(yearUse[x.series+':'+x.year]||0)*.25;
+     let best=Infinity;
+     for(const x of atLevel){
+       if(x.sub!=='G'||x.series!==original.series||seenBefore(x)||!GeoStudy.available(x))continue;
+       if(ContestPool.original(original)&&!ContestPool.original(x))continue;
+       if(sameStage&&!STAGE_TARGETS[x.id]?.includes(profile.stageKey))continue;
+       if(x.stageKey!==original.stageKey||x.division!==original.division)continue;
+       const n=rank(x);
+       if(n<best){pick=x;best=n}
+     }
+   }
+ }
  if(!pick)throw Error(t('未找到合格题目。','No problem met the requirements.'));
  used.add(pick.id);subjects[pick.sub]=(subjects[pick.sub]||0)+1;
  const y=pick.series+':'+pick.year;yearUse[y]=(yearUse[y]||0)+1;
@@ -244,14 +270,18 @@ function rollPaper(player,e,seed,history=[]){
       lens.costFactor=Math.round(100*clamp(cost,.6,1.35))/100
     }
     const perk=DecisionCards.perk(player,e,seed,p,seat);
-    return {id:meta.id,kind,points,lens,flow:32,...(perk?{perk}:{}),digits:digitsFor(pr),key:Math.floor(rng()*2000000000),roll:{target:pr.target,quality:pr.quality,years:pr.years,n:pr.n,slot:pr.slot,match,code:pr.code},path:-1,answers:{},explored:{},paid:0}
+    return {id:meta.id,kind,points,lens,flow:Study35.active?35:34,...(player.easy?{easy:true}:{}),...(perk?{perk}:{}),digits:digitsFor(pr),key:Math.floor(rng()*2000000000),roll:{target:pr.target,quality:pr.quality,years:pr.years,n:pr.n,slot:pr.slot,match,code:pr.code},path:-1,answers:{},explored:{},paid:0}
   });
   const totalWeight=sum(qs,a=>quickKind(a.kind)?1:2.6);
   for(let [slot,a] of qs.entries()){
    const exact=spec.mins*(quickKind(a.kind)?1:2.6)*a.lens.costFactor/totalWeight;
    // A fixed stagger avoids cumulative rounding penalties on neighboring questions.
    const phase=((2*slot+1)*.5/qs.length+seedRand((seed^p^90751)|0)())%1;
-   a.cost=Math.max(1,Math.floor(exact+phase+1e-9))
+   a.cost=Math.max(1,Math.floor(exact+phase+1e-9));
+   if(a.easy){
+     a.cost=Math.min(spec.mins,a.cost);
+     if(!slot&&Legacy.held(player,8))a.cost=Math.max(1,Math.round(.9*a.cost))
+   }
   }
   return {mins:spec.mins,total:spec.total,ideas:inspiration(player,qs.length),spent:0,focus:0,qs,closed:false}
  });
@@ -300,15 +330,15 @@ function layoutStep(a,step,routeNo,j){
 const right=(s,choice)=>!!choice?.length&&(s.multi?new Set(choice).size===choice.length&&choice.length===s.ok.length&&choice.every(k=>s.ok.includes(k)):choice.length===1&&s.ok.includes(choice[0]));
 const currentRoute=a=>currentText(a).routes[a.path];
 const written=a=>a.answers[a.path]||[];
-const nextItem=a=>currentRoute(a)?.steps[written(a).length];
-const finished=a=>a.path>=0&&!!currentRoute(a)&&!currentRoute(a).dead&&!nextItem(a);
+const nextItem=a=>a.easy?undefined:currentRoute(a)?.steps[written(a).length];
+const finished=a=>a.path>=0&&!!currentRoute(a)&&(a.easy||!currentRoute(a).dead&&!nextItem(a));
 function chargeStep(total,count,step,key){
  if(!count)return 0;
  const offset=(key>>>0)%count;
  return Math.floor(total/count)+Number((step+offset)%count<total%count)
 }
 function costToExplore(a,k=written(a).length){
- if(game.ex.train)return 0;
+ if(a.easy||game.ex.train)return 0;
  const st=currentRoute(a)?.steps;
  if(!st||!st[k]||a.explored[a.path+':'+k])return 0;
  const timers=st.filter(z=>!z.method);
@@ -322,6 +352,7 @@ function costToExplore(a,k=written(a).length){
 // the same per-step charges as commitChoice, including zero-cost steps.
 function minutesToFinish(a){
  if(game.ex.train)return 0;
+ if(a.easy)return a.path<0?a.cost:0;
  const route=currentRoute(a);
  if(!route)return a.cost;
  let due=0;
@@ -331,6 +362,7 @@ function minutesToFinish(a){
 function scoreAnswer(a,ex=game.ex){
  const max=a.points;
  const r=currentRoute(a),xs=written(a);
+ if(a.easy)return Easy.award(a,r,ex.event);
  if(!xs.length||!r||(quickKind(a.kind)&&!xs[r.steps.length-1]?.length))return blankCredit(ex.event,a.points);
  if(r.dead)return 0;
  if(quickKind(a.kind))return right(r.steps.at(-1),xs[r.steps.length-1])?max:0;
@@ -426,7 +458,7 @@ function settle(){
    if(!repeat){p.solved++;p.streak++;Trophies.streak(p)}
    if(!pendingMastery(p,a.id))p.misses=p.misses.filter(x=>x!==a.id)
   }
-  if(!repeat&&a.path>=0&&written(a).length)p.learned++
+  if(!repeat&&a.path>=0&&(a.easy||written(a).length))p.learned++
  }
  b.score=dec(sum(b.qs,a=>a.mark));b.closed=true;ex.score=dec(ex.score+b.score);
  if(!archive&&!repeat)Trophies.paper(p,b,ex);
@@ -470,13 +502,15 @@ function reviewKeypadCode(m){
  return m.series==='IOQM'&&m.form==='00'?'IOQM':''
 }
 function digitsFor(pr){
- if(pr.code==='AIME'||pr.code==='UK_SMC'&&pr.slot>=23)return 3;
+ if(pr.code==='SAMO'&&pr.samoRound===2||pr.code==='AIME'||pr.code==='UK_SMC'&&pr.slot>=23)return 3;
  return pr.code==='IOQM'?2:0
 }
 function formOK(meta,profile){
- if(profile.division&&['OBM','Jacob Palis Junior'].includes(meta.series)&&meta.division!==profile.division)return false;
- if(profile.division===1&&meta.min>8||profile.division===2&&meta.min>10)return false;
+ const exactLevel=profile.division&&['OBM','Jacob Palis Junior'].includes(meta.series);
+ if(exactLevel&&meta.division!==profile.division&&!meta.divisions?.includes(profile.division))return false;
+ if(!exactLevel&&(profile.division===1&&meta.min>8||profile.division===2&&meta.min>10))return false;
  if(!quickKind(profile.kind))return true;
+ if(profile.code==='CML_REG'&&profile.stageKey?.endsWith('/广东')&&meta.tags.some(x=>x==='PROB'||x==='FE')&&meta.province!=='广东')return false;
  const digits=digitsFor(profile);
  if(digits)return meta.form==='00'||digits===3&&meta.form==='000';
  if(['AMC10','AMC12','UK_SMC','SAMO','Jacob Palis Junior'].includes(profile.code))return meta.form==='choice';
@@ -486,7 +520,8 @@ function formOK(meta,profile){
 const digitSets={};
 const editedLessons=new WeakSet();
 function prepareText(source,meta=registry.get(source.id)){
- if(!source||!meta||editedLessons.has(source)||meta.direct||meta.curated||meta.restoreOnly)return source;
+ if(!source||!meta||editedLessons.has(source)||meta.direct||meta.curated||meta.restoreOnly||meta.syntheticPack)return source;
+ if(meta.previousTags)meta={...meta,tags:meta.previousTags};
  source.zh.text=source.zh.text.replace(/^> 原文缺失。[^\n]{0,80}受评题面。\s*/, '');
  if(meta.group==='young'){
    clarifyCardSteps(source,meta);
@@ -519,6 +554,7 @@ function prepareText(source,meta=registry.get(source.id)){
 }
 function adaptLesson(source,a){
  source=DecisionCards.prepare(prepareText(source),a);
+ if(a?.easy)return Easy.deal(source,a);
  if(!a?.digits)return dealOpenings(source,a);
  const d=a.digits;
  if(d!==2&&d!==3)throw Error('Digit format');
@@ -603,4 +639,3 @@ function reserveDiagrams(c,e,p,spec,history,used,rng){
  }
  return protectedSlots.size?protectedSlots:null
 }
-

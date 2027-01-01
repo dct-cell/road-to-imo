@@ -7,8 +7,7 @@ import {fileURLToPath} from 'node:url';
 
 const types={html:'text/html; charset=utf-8',js:'application/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json; charset=utf-8',svg:'image/svg+xml',avif:'image/avif',webp:'image/webp',png:'image/png',jpg:'image/jpeg',bin:'application/octet-stream'};
 export const base='/road-to-imo/';
-export async function serve(port=0){
-  const dir=path.join(path.dirname(fileURLToPath(import.meta.url)),'..','dist','web');
+export async function serve(port=0,dir=path.join(path.dirname(fileURLToPath(import.meta.url)),'..','dist','web')){
   const files=new Set(),walk=d=>fs.readdirSync(d,{withFileTypes:true}).forEach(f=>f.isDirectory()?walk(path.join(d,f.name)):files.add(path.relative(dir,path.join(d,f.name)).split(path.sep).join('/')));
   walk(dir);const packed=new Map();
   const server=http.createServer((q,r)=>{

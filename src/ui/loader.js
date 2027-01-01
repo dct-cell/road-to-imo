@@ -32,12 +32,12 @@ const Loading=(()=>{
   catch(e){console.warn(e);fail(start)}
  }
  function backup(){
-  const all={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('road-'))all[k]=localStorage.getItem(k)}
+  const all={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(rti:|road-)/.test(k))all[k]=localStorage.getItem(k)}
   if(window.RoadApp?.save)return RoadApp.save('road-to-imo-backup.json',JSON.stringify(all),'application/json');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(all)],{type:'application/json'}));a.download='road-to-imo-backup.json';a.click()
  }
  function fail(again,kind){
-  const saved=Object.keys(localStorage).some(k=>k.startsWith('road-imo-v2'));
+  const saved=Object.keys(localStorage).some(k=>/^(rti:)?road-imo-v2/.test(k));
   box.innerHTML=`<p>${kind==='stale'?say('存档要用的题目没取到。存档还在，没有改动。','A problem in your save could not be loaded. Your save is unchanged.'):say('没连上网络。','Could not connect.')}</p>`;
   const add=(label,act)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=act;box.append(b)};
   add(say('再试一次','Try again'),()=>{progress();again()});

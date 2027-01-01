@@ -7,7 +7,7 @@ function openShelf(){
 }
 function filterShelf(skip=null){
  const m=lab.search,any=(k,v)=>skip===k||m[k]==='any'||String(v)===m[k];
- return CATALOG.filter(a=>(any('source',a.series)&&any('year',a.year)||(EXTRA_SLOTS[a.id]||[]).some(([s,q,y])=>any('source',s)&&any('year',y)))&&any('group',a.group)&&any('grade',a.grade)&&any('area',a.sub)&&any('entry',a.shape||'regular')&&
+ return CATALOG.filter(a=>(any('source',a.series)&&any('year',a.year)||(EXTRA_SLOTS[a.id]||[]).some(([s,q,y])=>any('source',s)&&any('year',y)))&&any('group',a.group)&&any('grade',a.grade)&&any('area',a.sub)&&(m.entry==='synthetic'&&skip!=='entry'?GeoStudy.available(a):any('entry',a.shape||'regular'))&&
    (m.topic==='any'||skip==='topic'||a.tags.includes(m.topic))&&(
      m.band==='any'||skip==='band'||(a.d>0&&m.band==='5+'&&a.d>=5)||(a.d>0&&String(Math.floor(a.d))===m.band)))
 }
@@ -35,7 +35,7 @@ function shelfControls(){
  const distinct=(k,prop)=>[...new Set(filterShelf(k).flatMap(v=>v[prop]??[]))];
  const any=(l=t('全部','All'))=>[['any',l]];
  let sourceQ=lab.search.year;
- let src=[...new Set(CATALOG.filter(v=>lab.search.group==='any'||v.group===lab.search.group).map(v=>v.series))].sort((a,b)=>a.localeCompare(b,'en'));
+ let src=[...new Set(CATALOG.filter(v=>(lab.search.group==='any'||v.group===lab.search.group)&&(lab.search.entry!=='synthetic'||GeoStudy.available(v))).map(v=>v.series))].sort((a,b)=>a.localeCompare(b,'en'));
  let kinds=any().concat([['proof',t('证明题','Proofs')],['short',t('客观题与短答','Short & multiple choice')],['young',t('小学启蒙','Primary')],['written',t('综合卷书面题','Written sections')]]);
  let values=selectedShelfYears();
  if(sourceQ!=='any'&&!values.includes(+sourceQ))values.unshift(+sourceQ);
@@ -130,7 +130,7 @@ async function playSingle(id){
  const m=registry.get(id);if(!m)return;
  const ability=lab.ability;
  const g=m.group==='young'?m.grade:Math.min(12,Math.max(9,m.min||9));
- const pr=makeProfile({...setup,id:'CHN',grade:1,stats:{},talents:Object.fromEntries(families.map(k=>[k,3]))});pr.grade=g;pr.age=Growth.age(g);pr.term=1;pr.lab=true;
+ const pr=makeProfile({...setup,easy:Easy.pref(),id:'CHN',grade:1,stats:{},talents:Object.fromEntries(families.map(k=>[k,3]))});pr.grade=g;pr.age=Growth.age(g);pr.term=1;pr.lab=true;
  game=pr;
  const evt={n:'选题练习',enName:'Single problem',revisit:id,drill:true,practice:true,m:1,papers:[m.kind==='p'?'60|1p7':'15|1q1'],level:m.level};
  try{
@@ -142,4 +142,3 @@ async function playSingle(id){
   await beginPaper(evt,{preview:ex})
  }catch(e){game=null;ui='lab';throw e}
 }
-

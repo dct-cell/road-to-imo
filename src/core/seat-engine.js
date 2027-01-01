@@ -120,7 +120,7 @@ const seatEngine = (() => {
     if(/^全俄中学生奥赛 · (?:校|市)级/.test(n))return result('RuMO',local,n.includes('校级')?'/school':'/city');
     if(n==='全俄中学生奥赛 · 地区级')return result('RuMO',global,'/regional'+grade);
     if(/^全俄决赛/.test(n))return result('RuMO',global,'/final'+(n.includes('十一年级')?11:grade));
-    if(/^SAMO\b/.test(n))return result('SAMO',local);
+    if(/^SAMO\b/.test(n))return result('SAMO',local,quick?(/^SAMO 第二轮/.test(n)?'/R2':'/R1'):'');
     if(n==='剑桥春营 · 前两场选拔'||n==='英国队终选 · 后两场选拔')
       return result('UK TST',global+(n.includes('后两场')?6:0));
     if(/^Animath\b/.test(n))return result('Animath',local,grade<10?'/middle':'/high');
@@ -194,7 +194,30 @@ const seatEngine = (() => {
   }
   // Selection and review follow the same fallback path. key and at belong
   // to the source row, whereas z.code and z.slot belong to the current exam.
+  // Keep the South African multiple-choice and numerical rounds separate.
+  // Retain the exact years, including when only one local paper is available.
+  let seniorExamples;
+  function seniorSlot(z){
+    if(!/^q:SAMO\/R[12]$/.test(z.key))return null;
+    if(!seniorExamples){
+      seniorExamples=new Map();
+      for(const m of CATALOG){
+        if(m.series!=='SAMO'||m.kind!=='q'||m.year<2022||m.year>2026||!m.r||!/^Senior-R[12]$/.test(m.round))continue;
+        const id='q:SAMO/'+m.round.slice(-2)+'#'+m.num;
+        if(!seniorExamples.has(id))seniorExamples.set(id,[]);
+        seniorExamples.get(id).push(m)
+      }
+    }
+    const hits=seniorExamples.get(z.key+'#'+z.slot);
+    if(!hits?.length)return null;
+    const dates=[...new Set(hits.map(x=>x.year))].sort();
+    const ratings=hits.map(x=>x.r).sort((a,b)=>a-b),k=Math.floor(hits.length/2);
+    const target=hits.length%2?ratings[k]:(ratings[k-1]+ratings[k])/2;
+    return {key:z.key,at:z.slot,quality:'slot',data:[target,dates.length,hits.map(x=>x.sub).join('')],dates}
+  }
   function basis(z,e) {
+    const senior=seniorSlot(z);
+    if(senior)return senior;
     let hit=query(z.key,z.slot,z.exactOnly,z.roundOnly);
     if(!hit&&z.ref) {
       hit=query(z.ref,z.refSlot,false,false);
@@ -225,7 +248,7 @@ const seatEngine = (() => {
     const [target,years,letters]=hit.data;
     const quality=(kind==='v'||kind==='c')?'special':hit.quality;
     return {kind,code,slot,stageKey:z.key,sub,subjects:Array.from(letters),level,target,n:letters.length,years,quality,
-      ...(z.division?{division:z.division}:{})};
+      ...(z.division?{division:z.division}:{}),...(code==='SAMO'&&z.quick&&/^SAMO 第二轮/.test(e.n)?{samoRound:2}:{})};
   }
   // These tags name prerequisites in the problem, not advanced tools a
   // contestant might happen to use for a more elementary problem.
@@ -307,6 +330,11 @@ const seatEngine = (() => {
       return rules('calculus',schoolMath+' CALC',...desc,source,true,'A');
     }
     if(code==='CML1'||(code==='CNMO'&&p===0)||code==='CML_REG'){
+      if(code==='CML_REG'&&e.n==='广东赛区初赛'&&quick){
+        return rules('highschool',schoolMath+' FE',
+          '广东初赛的填空部分还会涉及概率和函数方程。例如 2024 年第 5 题和 2025 年第 2、7 题。题目限用高中与相应的初等竞赛知识。',
+          'Guangdong short answers can include probability and functional equations, as in 2024 Q5 and 2025 Q2 and Q7. The round uses school mathematics and elementary contest methods.',links.league);
+      }
       const wide=code==='CML_REG'&&e.n==='广东赛区初赛'&&i>=12;
       if(wide)return proof(olympiad,'广东初赛末两题按较长的竞赛解答题模拟，允许初等数论和组合论证。',
         'The last two Guangdong problems allow longer arguments in elementary number theory and combinatorics.',
@@ -524,12 +552,12 @@ const seatEngine = (() => {
   function reference(config,e,p,i) {
     const z=resolve(config,e,p,i);
     if(z.school||e.revisit)return null;
-    const {key,at,data,quality}=basis(z,e),[target,years,subjects]=data;
+    const {key,at,data,quality,dates:sampled}=basis(z,e),[target,years,subjects]=data;
     const positions=at<0?[-at-1,-at+1].filter(n=>n>0&&CALIBRATION[key][n]):at?[at]:[];
     const row=sampleYears[key],aggregate=/^q:Jacob Palis Junior\/[12]$/.test(key);
     const digits=n=>String(Array.isArray(row)?row[n]:row??23456);
     const covered=new Set((at<0?positions.map(digits).join(''):digits(at)).split(''));
-    const dates=key==='p:MPfGO'?[2019,2022,2023,2024,2025]:[2022,2023,2024,2025,2026].filter(y=>covered.has(String(y-2020)));
+    const dates=sampled??(key==='p:MPfGO'?[2019,2022,2023,2024,2025]:[2022,2023,2024,2025,2026].filter(y=>covered.has(String(y-2020))));
     const mixed={'q:AMC10':[0,1,3,24],'q:AMC12':[0,1],'q:CML_REG/吉林':[0,11],'q:CML_REG/山东':[0,7]};
     const scale=!z.quick?'stars':mixed[key]?.includes(at)?'mixed':
       /^q:(AIME|AMC8|AMC10|AMC12)$/.test(key)?'rating':'estimate';

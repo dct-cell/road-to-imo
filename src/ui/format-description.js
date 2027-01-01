@@ -123,8 +123,8 @@ function formatDescription(e){
     'The original paper has 20 problems in 60 minutes, an average of 3 minutes each. School teachers mark it. A score of 50% qualifies for the next round. Start with the problems you know how to solve.');
   case 'SAMO 第二轮 · 高年级':
    return t(
-    '原赛制十至十二年级同卷，共 25 道选择。分段计分参考往年卷式，高低年级组各约 100 人进入决赛。',
-    'In the original format, Grades 10–12 share a paper with 25 multiple-choice problems. Section scoring follows past papers. Roughly 100 students in each of the Junior and Senior divisions reach the final.');
+    '十至十二年级同卷，原卷 120 分钟 25 道数值题。用三位数作答，不足三位前面补零。游戏分段抽取 5 题。',
+    'Grades 10–12 share one 120-minute paper of 25 numerical questions. Enter three digits with leading zeros as needed. The game samples five questions across the paper.');
   default:return original;
  }
 }

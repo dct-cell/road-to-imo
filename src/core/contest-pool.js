@@ -2,10 +2,11 @@
 const ContestPool=(()=>{
  const official=e=>!e.practice&&!e.drill&&!e.revisit;
  const original=x=>x.year>=2000&&!x.mock;
- const exam=x=>x.year>0&&x.group!=='young'&&!['Elements','MathWorld'].includes(x.series)&&!x.archive&&!x.curated;
+ const exam=x=>!x.practiceOnly&&x.year>0&&x.group!=='young'&&!['Elements','MathWorld'].includes(x.series)&&!x.archive&&!x.curated;
  function match(x,profile,strict=false){
    const s=profile.code,n=profile.slot;
    const also=(typeof EXTRA_SLOTS!=='undefined'&&EXTRA_SLOTS[x.id])||[];
+   if(s==='CML_REG'&&profile.stageKey&&x.stageKey&&x.stageKey!==profile.stageKey)return false;
    if(!strict)return x.series===s||also.some(([series])=>series===s);
    const seat=v=>s==='COMC'&&/^[ABC]\d+$/.test(v)?Number(v.slice(1))+(v[0]==='B'?4:0):Number(v);
    // Prefer documented ordinal slots over a source's bank-internal printed number.
@@ -32,11 +33,11 @@ if(profile.stageKey?.startsWith('p:'+profile.code+'/')&&typeof STAGE_TARGETS!=='
    if(fresh.length)return fresh;
    const remaining=native.filter(x=>!history.has(x.id));
    if(remaining.length)return remaining;
-   if(['CML1','CML2','IMO','MPfG','MPfGO','AMC10','AMC12','AMC8','AIME'].includes(profile.code))return fit.length?fit:native;
+   if(['CML_REG','CML1','CML2','IMO','MPfG','MPfGO','AMC10','AMC12','AMC8','AIME'].includes(profile.code))return fit.length?fit:native;
    return real.some(x=>!history.has(x.id))?real:native
  }
  function diagrams(list,profile,history){
    return prefer(list.filter(x=>exam(x)&&!history.has(x.id)),profile,history)
  }
- return {official,exam,prefer,match,diagrams}
+ return {official,exam,original,prefer,match,diagrams}
 })();

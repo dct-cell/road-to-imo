@@ -29,7 +29,7 @@ export async function contest(page,check,tag=''){
   const r=await page.evaluate(()=>({got:currentPaper().score,all:currentPaper().total,blank:[...document.querySelectorAll('#app [class*="vn-"]')].filter(e=>!e.style.getPropertyValue('--picture')).length}));
   check(wrote>0&&r.got>0&&(!end.open||end.short),`${tag}断网打完一场比赛，写了 ${wrote} 步，得分 ${r.got}/${r.all}，剩 ${end.left} 分钟，${end.open} 题没写完`);await shot(page,tag+'report');check(!r.blank,tag+'图片都在')
 }
-export const saved=page=>page.evaluate(()=>localStorage.getItem(saveName(0)));
+export const saved=page=>page.evaluate(()=>readLocal(saveName(0)));
 // 首页 → 更多 → 更新。
 export async function seeUpdate(page,timeout=20000){
   await page.waitForSelector('#app .homeLinks .dot',{timeout});await act(page,'more');await nap(300);

@@ -31,6 +31,7 @@ function updateField(k,v){
  if(ui==='new'&&k==='relations'){if(['0','1'].includes(String(v))){d.stats.friendsOnly=+v;refresh(false)}return}
  if(ui==='life'&&k!=='subject')return;
  if(ui==='new'&&Cast.of(d)&&['id','prov','jr','girl'].includes(k))return;
+ if(k==='easy'){if(ui==='lab'){lab.easy=v==='1';Easy.setPref(lab.easy);lab.preview=null;refresh(false)}return}
  if(k==='prep'&&ui==='new'){
    if(d.grade>1&&['0','1','2'].includes(String(v))){d.prep=Number(v);refresh(false)}
    return
@@ -61,7 +62,7 @@ function viewNotebook(){
   t('生涯已结束。这里仍可自由练习，不消耗精力，不改成绩、能力、错题记录或传承点。','Your career is complete. Practice here costs no energy and leaves your results, skills, notebook and legacy points unchanged.'):
   t('重做不扣课程预算。交卷最多消耗 3 点精力，可能改变信心。','Retries cost no credits. Submitting uses up to 3 energy and can affect confidence.');
  const details=!archive&&p.misses.some(id=>p.reviewAt?.[id]<=48&&masteryTag(p,id))?
-  hint(t('提前做对会保留这题，直到你独立通过复习。到期后不用提示、特技或重做步骤，一次拿满分即可领悟。重复练习不会重复增加能力或解出题数。','An early solution stays here for a later check. Once eligible, earn full credit without hints, moves or redoing steps to gain mastery. A second success won’t add another solve or skill point.')):'';
+  hint(p.easy?t('提前做对会保留这题。到期后只选一次，不改选且取得满分即可领悟。','An early success keeps the problem here. When due, earn full credit on your first choice without switching to gain mastery.'):t('提前做对会保留这题，直到你独立通过复习。到期后不用提示、特技或重做步骤，一次拿满分即可领悟。重复练习不会重复增加能力或解出题数。','An early solution stays here for a later check. Once eligible, earn full credit without hints, moves or redoing steps to gain mastery. A second success won’t add another solve or skill point.')):'';
  const rows=[...p.misses].reverse().map(id=>{
   const m=registry.get(id),due=p.reviewAt?.[id],paid=pendingMastery(p,id);
   const canLearn=!archive&&due!=null&&due<=48&&masteryTag(p,id);
@@ -101,6 +102,7 @@ async function control(raw){if(!/^(new|language|cast|intro|home|close|edition|la
  case 'reload':return location.reload();
  case 'update':return Shell.update();
  case 'practice':return Home.practice();
+ case 'practiceWay':if(['easy','standard'].includes(arg)){Easy.setPref(arg==='easy');Home.practice()}return;
  case 'mix':return Home.mix(idx);
  case 'quickOne':return Home.one();
  case 'briefInfo':if(beforeCompetition(p))Brief.info();return;
@@ -109,6 +111,7 @@ async function control(raw){if(!/^(new|language|cast|intro|home|close|edition|la
  case 'moreTraining':return Day.extra();
  case 'localTraining':return Day.local();
  case 'fiveStudy':return Day.five();
+ case 'difficulty':if(ui==='new'&&['easy','standard'].includes(arg)){setup.easy=arg==='easy';refresh(false)}return;
  case 'errata':return Errata.open(idx,tail[0]==='show');
  case 'errataTex':if(ui==='lab'&&lab.browse&&REVIEW_NOTES[idx]?.tex)saveFile('IMO-review-'+idx+'.tex',REVIEW_NOTES[idx].tex,'text/plain');return;
  case 'skillBook':return pop(t('特技与训练','Moves and training'),skillPanel(p)+actions(btn('trainingGuide',t('成长规则','Training guide'),'inkBtn')+btn('trickGuide',t('特技说明','Moves'))));
@@ -144,6 +147,15 @@ async function control(raw){if(!/^(new|language|cast|intro|home|close|edition|la
  case 'resume':return resumeState(savedGame);
  case 'new':initSetup();ui='new';return refresh();
  case 'shelf':await Files.titles();return openShelf();
+ case 'synthesisToggle':{
+   if(ui!=='lab'||!lab?.browse)return;
+   const on=lab.search.entry!=='synthetic';
+   lab.search.entry=on?'synthetic':'any';
+   if(on&&!filterShelf().length){
+     for(const key of ['group','grade','year','area','topic','band','source']){lab.search[key]='any';if(filterShelf().length)break}
+   }
+   lab.pg=0;refresh(false);return
+ }
  case 'papers':lab.browse=false;return refresh();
  case 'single':return playSingle(arg);
  case 'randomSingle':{const options=filterShelf(),newOnes=options.filter(x=>!localDeck().has(x.id));return playSingle(pick(varyActivity(newOnes.length?newOnes:options,localDeck()))?.id)}
@@ -179,8 +191,7 @@ async function control(raw){if(!/^(new|language|cast|intro|home|close|edition|la
  case 'tiers':return tiers();
  case 'saves':await Files.holdSlots();return saveMenu();
  case 'export':return exportData();
- case 'exportV2':return exportEarlier();
- case 'import':$('readsave').click();return;
+  case 'import':$('readsave').click();return;
  case 'writeSlot':await Files.holdSlots();if(readSilent(idx))return ask(t('覆盖这个手动存档？','Replace this manual save?'),hint(t('其他存档不会受影响。','Other slots are unaffected.')),'slotNow:'+idx);return control('slotNow:'+idx);
  case 'slotNow':{
   let target=game&&!game.lab?game:savedGame;
@@ -254,6 +265,7 @@ async function control(raw){if(!/^(new|language|cast|intro|home|close|edition|la
 
 async function examControl(raw){
  const [k,x]=raw.split(':'),i=Number(x),ex=game?.ex;
+ if(game?.easy&&ex&&['aiWriting','aiFeedback','doubt','consider','activate','memory','hint','aid','strike','returnEntry','resumeRoute','trail','fastStep','digit','erase','opt','confirmChoice','stepback'].includes(k))return;
  if(k!=='aid'&&k.startsWith('ai'))return aiAction(k,x);
  if(!ex)return;
  const a=currentQ(),b=currentPaper(),card=currentRecord(a);
@@ -271,7 +283,8 @@ async function examControl(raw){
  case 'zoom':if(!card.reviewFigure||game.phase==='report')return viewLargeDiagram(card);return;
  case 'figureScale':return scaleDiagram(x);
  case 'tex':if(card.tex&&(!card.reviewFigure||game.phase==='report'))saveFile(`IMO-figure-${a.id}.tex`,card.tex,'text/plain');break;
- case 'route':Sheet.reset();return chooseRoute(a,i);
+ case 'route':if(a.easy)return Sheet.pickMethod(a,i);Sheet.reset();return chooseRoute(a,i);
+ case 'methodConfirm':if(a.easy)return Sheet.confirmMethod(a);return;
  case 'strike':if(!b.closed){cancelAI();markRoute(a,i)}return;
  case 'returnEntry':return returnToEntry();
  case 'resumeRoute':return Sheet.back(a);
@@ -313,7 +326,7 @@ function checkSubmission(b){
  if(b.closed)return;
  const missing=b.qs.filter(z=>!finished(z)).length,loose=b.qs.some(q=>Object.keys(q.pendingCards||{}).length);
  Kit.confirm(game.ex.train?t('结束练习？','Finish practice?'):t('交卷？','Submit the paper?'),
-  [missing?t(`还有 ${missing} 题没写完。`,`${missing} ${missing===1?'problem is':'problems are'} unfinished.`):t('交了就不能改了。','You cannot change answers afterwards.'),
+  [missing?t(`还有 ${missing} 题没${game.easy?'选':'写完'}。`,`${missing} ${missing===1?'problem is':'problems are'} unfinished.`):t('交了就不能改了。','You cannot change answers afterwards.'),
    loose?t('选了但没确认的答案不算。','Choices you have not confirmed will not count.'):''].filter(Boolean).join(EN?' ':''),'seal',game.ex.train?t('结束','Finish'):t('交卷','Submit'))
 }
 
@@ -342,14 +355,15 @@ document.addEventListener('compositionend',ev=>{if(ui==='new'&&ev.target.dataset
 document.addEventListener('input',ev=>{
  const el=ev.target;
  if(el.dataset.person&&ui==='new'){nameInput(el,ev);const title=app.querySelector?.('[data-display-name]');if(title)title.textContent=displayName(setup)}
- else aiInput(el)
+ else if(!(game?.easy&&el.id==='attempt'))aiInput(el)
 });
 $('readsave').addEventListener('change',async ev=>{
  const f=ev.target.files[0];
  if(f)try{
    if(f.size>10600000)throw Error(t('存档过大。','The save file is too large.'));
-   await InlineMedia.ready;const raw=await f.text();await Files.holdSave(raw);queuedSave=parseSave(raw);
-   ask(t('读入这个生涯？','Import career?'),hint(`${esc(displayName(queuedSave))} · ${gradeName(queuedSave.grade)} · ${esc(hereName(queuedSave))}`),'importNow')
+   await InlineMedia.ready;const {raw,old}=Vault.unwrap(await f.text());await Files.holdSave(raw);queuedSave=parseSave(raw);
+   if(old)(queuedSave.stats??={}).oldFile=1;
+   ask(t('读入这个生涯？','Import career?'),hint(`${esc(displayName(queuedSave))} · ${gradeName(queuedSave.grade)} · ${esc(hereName(queuedSave))} · ${Easy.name(queuedSave.easy)}`)+(old?hint(t('这是旧版导出的文件，没有加密。可以接着玩，但不计成就和传承点。想完整搬过来，请在原来的设备上更新后重新导出。','This file is from an older version and is not encrypted. You can keep playing, but it will not count toward achievements or legacy points. To move everything, update on the original device and export again.')):''),'importNow')
  }catch(e){reportException(e)}finally{ev.target.value=''}
 });
 function boot(){initSetup(false);savedGame=readSilent();Legacy.accept(savedGame);Memories.accept(savedGame);Memories.sync(savedGame);Legacy.record(savedGame);Legacy.flush();refresh()}
@@ -403,6 +417,3 @@ const InlineMedia=(()=>{
  }
  return {figure,init,start,open,complete,ready}
 })();
-
-
-

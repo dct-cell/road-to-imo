@@ -24,15 +24,19 @@ const stamp=(...x)=>x.reduce((h,d)=>h.update(d),createHash('sha1')).digest('hex'
 const curated=packCurated();
 const packs=fs.readdirSync(at('problems/packs')).sort().map(f=>fs.readFileSync(at('problems/packs',f)));
 packs.push(curated.data);
+const table=n=>JSON.parse(gunzipSync(fs.readFileSync(at('problems/tables',n+'.json.gz'))));
+const guides=packCards();
 const titles=listTitles();
-const packStamp=stamp(...packs,JSON.stringify(titles));
+const packStamp=stamp(...packs,...guides.map(b=>b||''),JSON.stringify(titles));
+const noCards=JSON.stringify(guides.flatMap((b,i)=>b?[]:[i]));
 
 const css=list=>list.map(p=>fs.readFileSync(at(p),'utf8')).join('\n');
 // 旧样式放进低优先级的层，新样式（styles/new）总能盖过它，不必比选择器权重。
 const styles=`@layer old{\n${css(order.styles.old)}\n}\n${css(order.styles.new)}\n`;
 function script(p){
   if(p==='@curated')return `const CURATED=${JSON.stringify(curated.metas)},PACK_COUNT=${packs.length};`;
-  if(p==='@files')return WEB?`const PACK_STAMP='${packStamp}';\n${text('core/files-web.js')}`:`const TITLES=${JSON.stringify(titles)};\n${text('core/files-inline.js')}`;
+  if(p==='@files')return WEB?`const PACK_STAMP='${packStamp}',NO_CARDS=${noCards};\n${text('core/files-web.js')}`:`const TITLES=${JSON.stringify(titles)};\n${text('core/files-inline.js')}`;
+  if(p==='@euclid'){const {lessons,...rest}=table('euclid');return `const EuclidBank=${JSON.stringify({...rest,ids:Object.keys(lessons)})};`}
   const s=fs.readFileSync(at(p),'utf8');
   // 旧存档才用到的题包：网页版只留目录，内容单独存放。
   if(WEB&&p.endsWith('/archive31.js'))return `const ARCHIVE31=${JSON.stringify({index:archive().index})};`;
@@ -60,10 +64,29 @@ function packCurated(){
   return {metas,data:gzipSync(JSON.stringify(lessons),{level:9})};
 }
 
+// 题卡：problems/cards 里每个题包一份。几张按题目编号查的大表拆到对应的题包里，玩家打开哪包才下载哪包。
+function catalogRows(){
+  const box=vm.createContext({atob,TextDecoder,Uint8Array,location:{}});
+  vm.runInContext(['boot.js','lib/fflate.js','data/info.js','data/catalog.js'].map(text).join('\n;\n')+'\n;globalThis.out=CATALOG',box);
+  return box.out
+}
+function packCards(){
+  const where=new Map(catalogRows().map(a=>[a.id,a.b])),extra=new Map();
+  for(const [name,rows] of Object.entries({reasoned:table('reasoned'),workshop33:table('workshop33'),workshop34:table('workshop34'),euclid:table('euclid').lessons}))
+    for(const [id,v] of Object.entries(rows)){
+      const b=where.get(id);if(b==null)throw Error(name+' 里的题不在目录里：'+id);
+      const o=extra.get(b)||{};(o[name]??={})[id]=v;extra.set(b,o)
+    }
+  return packs.map((_,i)=>{
+    const f=at('problems/cards',String(i).padStart(4,'0')+'.json.gz'),b=fs.existsSync(f)?fs.readFileSync(f):null,more=extra.get(i);
+    return more?gzipSync(`{"study":${b?gunzipSync(b):'null'},${JSON.stringify(more).slice(1)}`,{level:9}):b
+  })
+}
+
 // 比赛、年份、题号都相同的题，在列表里要显示完整出处才分得清。出处写在题包里，打包时先抄出来。
 function listTitles(){
   const box=vm.createContext({atob,TextDecoder,Uint8Array,location:{}});
-  vm.runInContext(['boot.js','lib/fflate.js','data/prize-topics.js','data/catalog.js'].map(text).join('\n;\n')+'\n;globalThis.out={rows:CATALOG,prize:PRIZE_TOPICS}',box);
+  vm.runInContext(['boot.js','lib/fflate.js','data/info.js','data/prize-topics.js','data/catalog.js'].map(text).join('\n;\n')+'\n;globalThis.out={rows:CATALOG,prize:PRIZE_TOPICS}',box);
   const key=a=>[a.prize?'MPfG':a.series==='Math Prize Olympiad'?'MPfGO':a.series,a.group==='young'?a.grade:a.year,a.slot||a.num||''].join('|');
   const rows=[...box.out.rows,...curated.metas].map(a=>({id:a.id,b:a.b,j:a.j,key:key({...a,prize:box.out.prize[a.id]})})),count={};
   for(const a of rows)count[a.key]=(count[a.key]||0)+1;
@@ -87,6 +110,7 @@ if(WEB)buildWeb();else buildFile();
 function buildFile(){
   const embed=p=>{
     if(p==='@curated')return `<script type="application/octet-stream" id="sheet-${packs.length-1}">${curated.data.toString('base64')}</script>`;
+    if(p==='@cards')return guides.map((b,i)=>b?`<script type="application/octet-stream" id="cards-${i}">${b.toString('base64')}</script>`:'').join('\n')+`\n<script type="application/octet-stream" id="cards31">${fs.readFileSync(at('problems/tables/cards31.json.gz')).toString('base64')}</script>`;
     if(p==='@early-start')return '<script>InlineMedia.init();InlineMedia.start();</script>';
     if(p==='@complete')return '<script>InlineMedia.complete();</script>';
     const data=fs.readFileSync(at(p)).toString('base64');
@@ -109,6 +133,8 @@ function buildWeb(){
   for(const [p,s] of Object.entries(files))put(p,s);
   for(const p of assets)if(p.startsWith('art/'))put((p.startsWith('art/figures/')?'figures/':'art/')+path.basename(p),fs.readFileSync(at(p)));
   packs.forEach((b,i)=>put(`packs/${i}.bin`,b));
+  guides.forEach((b,i)=>{if(b)put(`cards/${i}.bin`,b)});
+  put('archive/cards31.bin',fs.readFileSync(at('problems/tables/cards31.json.gz')));
   archive().packs.forEach((s,i)=>put(`archive/${i}.bin`,Buffer.from(s,'base64')));
   put('titles.json',JSON.stringify(titles));
   for(const f of fs.readdirSync(at('src/web-files')))put(f,fs.readFileSync(at('src/web-files',f)));

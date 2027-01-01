@@ -26,7 +26,7 @@ const Brief=(()=>{
    ${e.n==='全国高中数学联赛'&&cohort(e).direct?`<p>${t('你已经通过女奥拿到冬令营席位，联赛成绩单独记录。','Your CGMO result already secured a CMO place. This result is recorded separately.')}</p>`:''}
    ${e.final&&cohort(e).marks.some(m=>m.w)?`<p>${t('晋级看综合成绩，此前的选拔也算在内。','Earlier weighted scores count toward the final result.')}</p>`:''}
    ${optionalContest(p,e)?`<p>${t('总分达到 70%，课程预算和末卷首题的学科各加 1 点。不参加不影响资格。','Score 70% or more to earn 1 credit and 1 point in the subject of the last paper’s first problem. Skipping does not affect eligibility.')}</p>`:''}
-   ${mode(e)==='paper'?planExplanation(e)+HalfCredit.briefing(p,{event:e,train:!!e.practice})+scopePanel(c,e):''}`)
+   ${p.easy&&mode(e)==='paper'?`<p>${Easy.rules(!!e.practice)}</p>`:''}${mode(e)==='paper'?planExplanation(e)+HalfCredit.briefing(p,{event:e,train:!!e.practice})+scopePanel(c,e):''}`)
  }
  return {view,info}
 })();

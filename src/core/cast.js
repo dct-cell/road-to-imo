@@ -50,6 +50,9 @@ const Cast=(()=>{
  const laterSkill={1:'writing',8:'memory',15:'logic'};
  const growthSkill=k=>['logic','memory','creativity','writing','focus','speed'].includes(k);
  function explain(r,full=true){
+   const simple=(ui==='new'?setup:game)?.easy;
+   if(simple&&r.key===6)return t('简单模式下不标记证明步骤。直播课和批改仍可额外增加记忆。','Easy mode has no proof steps to flag. Live classes and feedback still boost memory.');
+   if(simple&&r.key===24)return t('正式 CMO 的第 3、6 题各有 70% 的机会多显示一种可行方法，受可选方法数量限制。','CMO problems 3 and 6 each have a 70% chance to offer another valid method when available.');
    if(r.key===6)return t('正式考试每场可标记一步。若是证明中的首错，保留这一步一半的分。','Flag one step per contest. If it is your first error in a proof, keep half the marks for that step.')+(full?t('直播课和批改仍可额外增加记忆。',' Live classes and feedback can also boost memory.'):'');
    if(r.key===9)return t('高联进省队后，当届 CMO 在广东主场举办。超常发挥，总分 +6，最高 126 分。','Make the provincial team through the League to earn 6 extra points at that season’s CMO in Guangdong, up to 126 in total.');
    if(r.key===10)return t('考运 5，每题有 20% 的机会触发临场好运。','Exam luck 5 gives a 20% chance of a lucky break per problem.');
@@ -102,16 +105,16 @@ const Cast=(()=>{
  }
  function choose(id){
     if(!Number.isInteger(id)||id<0||id>=all.length||index(setup)===id)return;
-    const {sid,grade,prep,distance,school}=setup;
+    const {sid,grade,prep,distance,school,easy}=setup;
     const friendsOnly=setup.stats?.friendsOnly||0;
     const girl=!!all[id]?.girl;
     if(index(setup)===0){custom=clone(setup);customLatin=enteredLatin}
     if(!id){
-      setup={...clone(custom),grade,prep,school,distance:travelChoice??custom.distance};setup.stats.friendsOnly=friendsOnly;
+      setup={...clone(custom),easy,grade,prep,school,distance:travelChoice??custom.distance};setup.stats.friendsOnly=friendsOnly;
       enteredLatin=customLatin;
     }else{
       const a=all[id];
-      setup={sid,grade,prep,distance:travelChoice??(id===11?2:custom.distance),school,girl,id:a.country,prov:a.prov,jr:false,
+      setup={easy,sid,grade,prep,distance:travelChoice??(id===11?2:custom.distance),school,girl,id:a.country,prov:a.prov,jr:false,
         hero:{...a.name,gender:girl?'F':'M'},personEdit:true,talents:clone(a.talents),
         subject:'A',stats:{castId:id,friendsOnly,traitOne:a.first,traitTwo:a.second}};
       enteredLatin=true
@@ -235,4 +238,3 @@ const Cast=(()=>{
  const art=p=>of(p)?.art||(p.girl?'heroF':'heroM');
  return {ordered,realign,girlsEvent,all,of,index,keys,list,migrate,explain,travel:v=>{travelChoice=v},reset,choose,valid,safe,active,shown,cadence,apply,init,stage,art}
 })();
-

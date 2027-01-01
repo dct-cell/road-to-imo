@@ -1,6 +1,6 @@
 /* One proof-step flag per event. No grading information before submission. */
 const HalfCredit=(()=>{
- const allowed=(p,x)=>p?.stats?.castId===3&&!p.lab&&x&&!x.train&&!x.event.drill&&!x.event.practice;
+ const allowed=(p,x)=>p?.stats?.castId===3&&!p.easy&&!p.lab&&x&&!x.train&&!x.event.drill&&!x.event.practice;
  const earns=(n,w,total)=>n===w?total:Math.floor(n*(total===21?7:total)/w)*(total===21?3:1);
  function value(a,r,j){
    if(!r||r.dead||quickKind(a.kind)||!Number.isInteger(j)||!r.steps[j]||r.steps[j].method)return 0;
@@ -53,4 +53,3 @@ const HalfCredit=(()=>{
  }
  return {allowed,value,extra,button,status,toggle,briefing}
 })();
-

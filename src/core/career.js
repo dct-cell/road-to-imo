@@ -3,7 +3,7 @@ const areaCities={"北京":["北京","Beijing"],"天津":["天津","Tianjin"],"�
 
 function town(c){return c.id==='USA'&&c.stats?.castId===2?t('洛杉矶','Los Angeles'):c.id==='CHN'&&c.stats?.castId===11?t('巴东县','Badong County'):c.id==='CHN'?areaCities[c.prov][+EN]:L(LOCALES[c.id].town)}
 function draftHero(girl){return clone(pick(HEROES.filter(x=>x.gender===(girl?'F':'M'))))}
-function initSetup(show=true){Create.reset();Legacy.begin();enteredLatin=false;setup={distance:1,sid:randi(2100000000),id:'CHN',girl:true,prov:'浙江',hero:draftHero(true),school:1,jr:false,talents:{insight:3,creativity:3,focus:3,wealth:3,luck:3},subject:'A',grade:1,prep:1,personEdit:false};Cast.reset(setup,show)}
+function initSetup(show=true){Create.reset();Legacy.begin();enteredLatin=false;setup={easy:false,distance:1,sid:randi(2100000000),id:'CHN',girl:true,prov:'浙江',hero:draftHero(true),school:1,jr:false,talents:{insight:3,creativity:3,focus:3,wealth:3,luck:3},subject:'A',grade:1,prep:1,personEdit:false};Cast.reset(setup,show)}
 function people(c){
  const lc=LOCALES[c.id],pool=shuffle([...lc.girls,...lc.boys].filter(n=>n.en!==c.hero.en&&n.zh!==c.hero.zh));
  const rival=pool[0],isGirl=v=>lc.girls.some(x=>x.en===v.en);
@@ -24,7 +24,7 @@ function makeProfile(c){
 
 function start(c){
  if(!Growth.valid(c.talents,Cast.index(c))||!Cast.safe(c)||!Number.isInteger(c.grade)||c.grade<1||c.grade>12)return;
- cancelAI();game=makeProfile(c);(game.stats??={}).stageEdition=32;Legacy.equip(game);ui='life';
+ cancelAI();game=makeProfile(c);(game.stats??={}).stageEdition=32;if(game.easy)game.stats.methodOnly=1;Legacy.equip(game);ui='life';
  if(game.grade>1)game.term=1;
  logPair(()=>game.grade===1?
    t(`${town(game)}，新的同桌叫${L(game.rival)}。今天是你上小学的第一天。`,`In ${town(game)}, ${L(game.rival)} takes the seat beside you on your first day of school.`):
@@ -226,4 +226,3 @@ function train(a,detail){
  // Only the underlying game action is saved. A suggested caption can quote a private draft.
  p.banner=msg;p.showDelta=result.delta;p.lastAction=a;FiveStudy.logMath(p,a);logPair(p.banner,p.showDelta);refresh(false)
 }
-

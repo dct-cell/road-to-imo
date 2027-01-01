@@ -69,7 +69,7 @@ await part('play',async()=>{
 await part('files',async()=>{
   await page.evaluate(()=>control('export'));await nap(3000);screen('saving');await tap(/^(SAVE|Save|保存)$|action_button|button1$/);await nap(2500);
   const names=sh('ls','/sdcard/Download','/sdcard/Documents').split('\n').filter(f=>/^Road-to-IMO.*json/.test(f));check(names.length===1,'导出存档：'+names);
-  const want=await saved(page);await page.evaluate(()=>{localStorage.removeItem(saveName(0))});
+  const want=await saved(page);await page.evaluate(()=>{localStorage.removeItem('rti:'+saveName(0))});
   await page.evaluate(()=>control('home'));await nap(600);await page.evaluate(()=>control('saves'));await nap(600);await page.locator('#modal [data-act=import]').click();await nap(3000);screen('opening');
   // 文件名可能被任务栏压住，先往上滑；没点中（选文件窗口还在）就再点。
   for(let k=0;k<4&&!front();k++){const all=look(),x=Math.max(500,...all.map(n=>n.x)),y=Math.max(500,...all.map(n=>n.y));sh('input','swipe',...[x/2,y*.7,x/2,y*.35,400].map(v=>String(Math.round(v))));await nap(900);await tap(/^Road-to-IMO/);await nap(2500)}
@@ -82,13 +82,13 @@ await part('update',async()=>{
   await open(site.url);await ready(page);const label=await seeUpdate(page,40000);check(/99\.0\.0/.test(label)&&/MB/.test(label),'看到新版：'+label.replace(/\s+/g,' '));
   await act(page,'update');await page.waitForSelector('#modal [data-act=update]',{timeout:90000});check(await version()===bundled,'下到一半断开：提示重试');
   site.state.cut.clear();await act(page,'update');await page.waitForSelector('#modal [data-act=reload]',{timeout:120000});screen('updated');
-  await act(page,'reload');await nap(1500);await ready(page);check(await version()==='99.0.0'&&await page.evaluate(()=>!!localStorage.getItem(saveName(0))),'重新打开是新版，存档还在');
+  await act(page,'reload');await nap(1500);await ready(page);check(await version()==='99.0.0'&&await page.evaluate(()=>!!readLocal(saveName(0))),'重新打开是新版，存档还在');
   await nap(6000);stop();site.close();await open();await ready(page);check(await version()==='99.0.0','关掉再打开还是新版')
 });
 await part('broken',async()=>{
   stop();const site=await fakeSite({version:'99.1.0',edit:{'app.js':()=>'throw Error("坏的版本")'}});adb('reverse','tcp:'+site.port,'tcp:'+site.port);
   await open(site.url);await ready(page);await seeUpdate(page,40000);await act(page,'update');await page.waitForSelector('#modal [data-act=reload]',{timeout:120000});await act(page,'reload');await nap(4000);
-  check(!await page.locator('#app .s-start').count(),'坏的新版确实打不开');await ready(page);check(await version()===bundled,'自动退回自带的版本');check(await page.evaluate(()=>!!localStorage.getItem(saveName(0))),'存档还在');site.close()
+  check(!await page.locator('#app .s-start').count(),'坏的新版确实打不开');await ready(page);check(await version()===bundled,'自动退回自带的版本');check(await page.evaluate(()=>!!readLocal(saveName(0))),'存档还在');site.close()
 });
 await device.close();
 const ours=()=>adb('logcat','-d','-b','main,system,crash').split('\n').filter(l=>l.includes('ANR in '+PKG)||l.includes('Process: '+PKG));

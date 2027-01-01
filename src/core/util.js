@@ -6,8 +6,6 @@ const clamp=(x,l=0,h=100)=>Math.min(h,Math.max(l,x)),sum=(ar,fn=(v=>v))=>ar.redu
 const numbers=n=>Array.from({length:n},(_,i)=>i),randi=n=>Math.floor(Math.random()*n),pick=a=>a[randi(a.length)],clone=x=>JSON.parse(JSON.stringify(x));
 function shuffle(a,r=Math.random){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function seedRand(seed){let a=seed|0;return ()=>{a=(a+0x6D2B79F5)|0;let v=Math.imul(a^a>>>15,1|a);v^=v+Math.imul(v^v>>>7,61|v);return ((v^v>>>14)>>>0)/4294967296}}
-const storeLocal=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}},readLocal=k=>{try{return localStorage.getItem(k)}catch{return null}};
-const STORE='road-imo-v2-2026',uiLangKey='road-imo-locale';
 let EN=readLocal(uiLangKey)==='en', ui='start', game=null, savedGame=null, setup=null, lab=null, savedOk=true, timer=null, locked=false,formIndex=0,menuPanel=0;
 const lang=()=>EN?'en':'zh',t=(zh,en)=>EN?en:zh,L=z=>z?.[lang()]??'',R=zh=>EN?(ROUTE_EN[zh]??''):zh, byId=id=>ROUTES.find(r=>r.id===id), titleOf=e=>e.n==='广东赛区初赛'?t('广东赛区初赛演练','Guangdong Qualifier Practice'):EN?e.enName:e.n,descOf=e=>EN?e.enDesc:e.desc;
 const gradeName=g=>t(['','一年级','二年级','三年级','四年级','五年级','六年级','七年级','八年级','九年级','高一','高二','高三'][g],`Grade ${g}`),monthName=m=>t(m+'月','Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m-1]);
@@ -24,7 +22,9 @@ function ask(name,body,act,yes=t('确认','Confirm')){Kit.sheet(name,body,btn('c
 function toast(text){clearTimeout(timer);$('toast').textContent=text;$('toast').className='show';timer=setTimeout(()=>$('toast').className='',4000)}
 function saveFile(name,data,mime='application/json'){if(window.RoadApp?.save)return RoadApp.save(name,data,mime);let url=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 function math(s){
- const v=String(s??'').replace(/(?<!\\)\\\[|(?<!\\)\\\]/g,()=>'$$').replace(/(?<!\\)\\\(|(?<!\\)\\\)/g,()=>'$');
+ const panelPaper=game?.ex?.papers?.[game.ex.pi];
+ if(panelPaper){const displayId=panelPaper.qs?.[panelPaper.focus]?.id;s=displayDerivationText(displayId,lang(),DisplayFactors.equality(displayId,displayLessonText(displayId,lang(),s)))}
+ const v=WrittenMath.prose(EN?DisplaySpacing.fix(s):s).replace(/(?<!\\)\\\[|(?<!\\)\\\]/g,()=>'$$').replace(/(?<!\\)\\\(|(?<!\\)\\\)/g,()=>'$');
  return v.split(/(\$\$[\s\S]+?\$\$|\$(?:\\.|[^$\\\n])+\$)/g).map((u,i)=>{
  if(!(i%2))return u.split(/(\*\*[^\n*]{1,80}\*\*)/g).map((z,j)=>j%2?'<strong>'+PlainFormula.render(z.slice(2,-2))+'</strong>':PlainFormula.render(z)).join('');
  let d=u.startsWith('$$'),k=d?2:1;
@@ -37,4 +37,3 @@ function parsePaper(s){
  return {mins:+time,items,total:sum(items,a=>a.points)}
 }
 const totalQs=e=>sum(eventPlan(e),s=>s.items.length);
-

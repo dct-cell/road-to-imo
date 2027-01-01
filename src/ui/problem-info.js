@@ -23,6 +23,7 @@ function referenceTitle(key){
  };
  const name=names[code]||code;
  if(!div||code==='SMO')return name;
+ if(code==='SAMO')return name+(div==='R2'?t(' 高年级第二轮',' Senior Round 2'):t(' 高年级首轮',' Senior Round 1'));
  if(code==='CML_REG')return t(div+'赛区初赛',(R(div)||'Regional')+' qualifier');
  if(code==='CSMO')return t('东南数学夏令营·高'+(div==='1'?'一':'二')+'组','CSMO Grade '+(9+Number(div)));
  if(code==='OBM'||code==='Jacob Palis Junior')return name+t(' 第 '+div+' 级',' Level '+div);
@@ -112,9 +113,10 @@ function retryNotice(p,ex,a){
  if(p.reviewAt[a.id]>termIndex(p)){
   return note(t('已做对。这题保留在错题本，下学段可独立复习，领悟新考点。','Solved. This problem stays in your notebook for an independent mastery check next term.'),'mint')
  }
- return note(t('已做对。若要领悟新考点，请从错题本再独立完成一次，不用提示、特技或重做步骤。','Solved. Try again from your notebook without hints, moves or redoing steps to earn mastery.'),'mint')
+ return note(p.easy?t('已做对。下次独立复习时一次选对、不改选，即可领悟新考点。','Solved. On your next review, earn full credit with your first choice without switching to gain mastery.'):t('已做对。若要领悟新考点，请从错题本再独立完成一次，不用提示、特技或重做步骤。','Solved. Try again from your notebook without hints, moves or redoing steps to earn mastery.'),'mint')
 }
 function examFormat(a){
+ if(a.easy&&game?.phase==='exam')return t('方法单选','One method');
  if(['CML1','CML2','CML_REG','CNMO'].includes(a.roll?.code))return quickKind(a.kind)?t('填空题','Fill-in question'):t('解答题','Written problem');
  if(!quickKind(a.kind))return typeName(a.kind);
  const m=currentMeta(a);
@@ -127,8 +129,9 @@ function paperQuestionKinds(e,p,b=eventPlan(e)[p]){
  const league=/^(?:全国高中数学联赛|中国北方数学夏令营|广东赛区初赛|芜湖校内推荐选拔|天津区级选拔演练)/.test(e.n)||e.code==='CML_REG';
  let forms=[];
  const add=(n,zh,en)=>{if(n)forms.push(t(`${n} 道${zh}`,`${n} ${en}`))};
- let mc=/^(?:AMC 10\/12|Jacob Palis|SAMO )/.test(e.n)?n:/SMC/.test(e.n)?b.items.filter(a=>quickKind(a.kind)&&a.seat<22).length:0;
- const digits=/^AIME\b|SMC/.test(e.n)?3:/^IOQM\b/.test(e.n)?2:0;
+ const numericSA=/^SAMO 第二轮/.test(e.n)&&!b.qs?.some(x=>x.flow!==33&&x.flow!==34&&x.flow!==35);
+ let mc=numericSA?0:/^(?:AMC 10\/12|Jacob Palis|SAMO )/.test(e.n)?n:/SMC/.test(e.n)?b.items.filter(a=>quickKind(a.kind)&&a.seat<22).length:0;
+ const digits=numericSA||/^AIME\b|SMC/.test(e.n)?3:/^IOQM\b/.test(e.n)?2:0;
  add(mc,'选择题','multiple choice');
  if(digits)add(n-mc,digits===3?'三位数填答题':'两位数填答题',`${digits}-digit responses`);
  else if(league)add(n,'填空题','fill-in questions');else add(n-mc,'短答题','short answer');

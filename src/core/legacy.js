@@ -9,7 +9,7 @@ const Legacy=(()=>{
   {k:1,cost:1,zh:'排好课表',en:'Study plan',z:'一键安排本学段剩余训练，优先补弱科，精力不足会休息。只用免费项目。',e:'Use your remaining slots on weaker subjects. Uses free activities and rests when needed.'},
   {k:2,cost:1,zh:'旧事略过',en:'Skip familiar stories',z:'可以跳过已在过往生涯中读过的校园事件。跳过时不领取奖励，也不触发后续。',e:'Skip a campus story you completed in a past career. Skipping gives no rewards or follow-up.'},
   {k:4,cost:2,requires:1,zh:'赛前快进',en:'Fast forward',z:'按课表推进至下一场考试、新剧情或学年总结。需先选「排好课表」。',e:'Follow your study plan until an event, a new story or the year in review. Requires Study plan.'},
-  {k:8,cost:1,zh:'灵感笔记',en:'Idea notebook',z:'每卷多 1 点灵感，最多 4 点且不超过题数。每题仍限一次。',e:'One extra inspiration per paper, up to four or the number of problems. Still one move per problem.'},
+  {k:8,cost:1,zh:'灵感笔记',en:'Idea notebook',z:'标准模式每卷多 1 点灵感，最多 4 点且不超过题数，每题限用一次。简单模式下，每卷第 1 题用时打九折，四舍五入到整分钟，最少 1 分钟。',e:'Standard mode grants one extra inspiration per paper, capped at four or the problem count, with one move per problem. In Easy mode, the first problem takes 10% less time, rounded to the nearest minute with a minimum of one.'},
   {k:16,cost:2,zh:'温故知新',en:'Solid foundations',z:'新生涯开始时，代数、几何、数论和组合各提高 2 点。',e:'Begin with two extra points in each of the four subjects.'}
  ];
  const used=mask=>sum(skills,s=>mask&s.k?s.cost:0);
@@ -18,36 +18,39 @@ const Legacy=(()=>{
 
  const validKit=(mask,b)=>Number.isSafeInteger(mask)&&mask>=0&&mask<32&&used(mask)<=total(b)&&(!(mask&4)||!!(mask&1));
  const held=(p,k)=>!!(p&&!p.lab&&((p.stats?.legacyKit||0)&k));
- const runKey=(id,region)=>id+'@'+region;
+ // Original three-element rows are always standard careers. An optional
+ // fourth marker keeps easy endings in the legacy budget, out of trophies.
+ const runKey=([id,region,,mode])=>id+'@'+region+(mode==='easy'?'@easy':'');
  function track(p){
   record(p);
-  if(Trophies.observe(p,book))dirty=true
+  if(!p?.easy&&!fromOldFile(p)&&Trophies.observe(p,book))dirty=true
  }
- const seen=(p,b=book)=>b.runs.find(r=>r[0]===p.sid&&r[1]===p.id);
+ const sameRun=(r,p)=>r[0]===p.sid&&r[1]===p.id&&(r[3]==='easy')===!!p.easy;
+ const seen=(p,b=book)=>b.runs.find(r=>sameRun(r,p));
  function normalize(raw,localOnly=false){
   const bad=()=>{throw Error(t('周目记录无法识别，保留了本机进度。','Invalid career history. Local progress was not changed.'))};
   if(!raw||raw.v!==1||Object.keys(raw).some(k=>!['v','runs','read','kit','best'].includes(k))||!Array.isArray(raw.runs)||raw.runs.length>5000||
      !Array.isArray(raw.read)||raw.read.length>known.size||raw.read.some(id=>!known.has(id))||new Set(raw.read).size!==raw.read.length)bad();
   const ids=new Set();
   for(const row of raw.runs){
-   if(!Array.isArray(row)||row.length!==3)bad();
+   if(!Array.isArray(row)||!(row.length===3||row.length===4&&row[3]==='easy'))bad();
    const [id,region,value]=row;
-   if(!Number.isSafeInteger(id)||id<0||id>=2100000000||typeof region!=='string'||ids.has(runKey(id,region))||!byId(region)||![1,2].includes(value))bad();
-   ids.add(runKey(id,region))
+   if(!Number.isSafeInteger(id)||id<0||id>=2100000000||typeof region!=='string'||ids.has(runKey(row))||!byId(region)||![1,2].includes(value))bad();
+   ids.add(runKey(row))
   }
   if((!localOnly&&raw.read.length&&!raw.runs.length)||!validKit(raw.kit,raw))bad();
-  const best=Trophies.valid(raw.best),teamCount=completed(raw).size;
+  const best=Trophies.valid(raw.best),teamCount=Trophies.regions(raw).size;
   if(teamCount)best.teams=teamCount;
   else{delete best.teams;delete best.firstGrade}
   return {v:1,runs:raw.runs.map(r=>r.slice()),read:raw.read.slice(),kit:raw.kit,best}
  }
 
  function combine(a,b){
-  const map=new Map(a.runs.map(r=>[runKey(r[0],r[1]),r.slice()]));
-  for(const [id,region,value] of b.runs){
-   const key=runKey(id,region),old=map.get(key);
-   if(!old)map.set(key,[id,region,value]);
-   else if(old[1]===region)old[2]=Math.max(old[2],value)
+  const map=new Map(a.runs.map(r=>[runKey(r),r.slice()]));
+  for(const row of b.runs){
+   const key=runKey(row),old=map.get(key);
+   if(!old)map.set(key,row.slice());
+   else old[2]=Math.max(old[2],row[2])
   }
   return normalize({v:1,runs:[...map.values()],read:[...new Set(a.read.concat(b.read))],kit:a.kit||b.kit,best:Trophies.merge(a.best,b.best)},true)
  }
@@ -69,7 +72,7 @@ const Legacy=(()=>{
   const extra=data===undefined?null:normalize(data);
   const budget=extra?combine(book,extra):book;
   const kit=p.stats?.legacyKit,no=p.stats?.legacyRun;
-  if(kit!=null||no!=null){
+  if((kit!=null||no!=null)&&!fromOldFile(p)){
    if(!validKit(kit,budget)||!Number.isSafeInteger(no)||no<2||no>budget.runs.length+1)
      throw Error(t('当前传承点不足以恢复这套技能。','Not enough legacy points for these skills.'));
   }
@@ -78,6 +81,7 @@ const Legacy=(()=>{
  }
  function accept(p){
   if(!p||!staged.has(p))return;
+  if(fromOldFile(p)){staged.delete(p);return}
   sync();
   const pref=book.kit||staged.get(p).kit;
   book=combine(book,staged.get(p));book.kit=pref;
@@ -113,7 +117,7 @@ const Legacy=(()=>{
    return 0
  }
  function record(p){
-   if(!p||p.lab||p.phase!=='end')return;
+   if(!p||p.lab||fromOldFile(p)||p.phase!=='end')return;
    const reward=earned(p);
    if(!reward&&p.grade!==12)return;
    sync();
@@ -126,15 +130,15 @@ const Legacy=(()=>{
    if(before){
     if(before[1]!==p.id)return;
     before[2]=reward
-   }else book.runs.push([p.sid,p.id,reward]);
+   }else book.runs.push(p.easy?[p.sid,p.id,reward,'easy']:[p.sid,p.id,reward]);
    dirty=true
  }
  function results(p){
    const r=seen(p);if(!r||!earned(p))return 0;
-   const first=r[2]===2&&book.runs.find(z=>z[1]===r[1]&&z[2]===2)?.[0]===p.sid;
+   const first=r[2]===2&&book.runs.find(z=>z[1]===r[1]&&z[2]===2)===r;
    return r[2]+Number(first)
  }
- const help=()=>t('入选国家队并结束生涯得 2 点，首次从该地区入队再加 1 点。未入队时，毕业前至少解出一题，并在一次正式选拔中达到 30%，得 1 点。同一生涯只按最好结局结算。','Finish a career on the national team for 2 points, plus 1 for your first team place in that region. Otherwise, graduate with at least one solved problem and 30% or more in a main qualifier to earn 1 point. Only the best ending counts for each career.');
+ const help=()=>t('入选国家队并结束生涯得 2 点，首次从该地区入队再加 1 点。未入队时，毕业前至少解出一题，并在一次正式选拔中达到 30%，得 1 点。同一生涯只按最好结局结算。两种模式共享传承点和 CG 图鉴，只有标准模式累计成就和地区奖杯。','Finish a career on the national team for 2 points, plus 1 for your first team place in that region. Otherwise, graduate with at least one solved problem and 30% or more in a main qualifier to earn 1 point. Only the best ending counts for each career. Both modes share legacy points and the CG gallery. Only Standard mode counts toward achievements and regional cups.');
  const canSkip=p=>!!p?.pending&&p.phase==='plan'&&held(p,2)&&book.read.includes(p.pending);
  // storyIds also prevents a repeat draw. Keep a separate per-career marker so
  // the album can distinguish a skip from a played scene whose log has expired.
@@ -240,6 +244,7 @@ const Legacy=(()=>{
   ${buttons.join('')}${btn('legacyBook',t('传承记录','Legacy'),'flat mini')}</div>`
  }
  function ending(p){
+  if(fromOldFile(p))return `<p>${t('这一局来自旧版存档，不计成就和传承点。','This career came from an old save file. It does not count toward achievements or legacy points.')}</p>`;
   const n=results(p);
   return `<p>${n?t(`这一局得到 ${n} 点传承，下一局可以用。`,`You earned ${n} legacy ${n===1?'point':'points'} for your next career.`):t('这一局没有得到传承点。','No legacy points this time.')}</p>`+saveIssue()
  }
@@ -263,4 +268,3 @@ const Legacy=(()=>{
  return {begin,bonus,flush,equip,act,home,editor,controls,ending,record:track,stage,accept,packet,bests:()=>({...book.best}),held,fastForward,help,wasSkipped,
    working:()=>running,points:()=>total(book),ready:()=>!dirty&&!unreadable,summary:p=>chosen(p.stats?.legacyKit??0)}
 })();
-

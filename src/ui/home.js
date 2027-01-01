@@ -10,13 +10,13 @@ const Home=(()=>{
    art:Theatre.bg('cover'),
    lang:['zh','en'].map(k=>btn('lang:'+k,k==='zh'?'中文':'English',(k==='en')===EN?'on':'',false,`lang="${k==='zh'?'zh-Hans':'en'}" aria-pressed="${(k==='en')===EN}"`)).join(''),
    menu:`${logo()}
-    ${p?Kit.main('resume',`<span>${t('继续','Continue')}<small>${esc(displayName(p))}　${gradeName(p.grade)}</small></span>`):Kit.main('new',t('开始','Start'))}
+    ${p?Kit.main('resume',`<span>${t('继续','Continue')}<small>${esc(displayName(p))}　${gradeName(p.grade)}${p.easy?'　'+t('简单','Easy'):''}</small></span>`):Kit.main('new',t('开始','Start'))}
     <div class="homeLinks">${p?Kit.side('new',t('新生涯','New career')):''}${Kit.side('practice',t('练习','Practice'))}${Kit.side('collectionHome',t('图鉴','Gallery'))}${Kit.side('more',t('更多','More')+(Shell.has()?`<i class="dot" role="img" aria-label="${t('有更新','Update available')}"></i>`:''))}</div>`
   }
  }
  // 练习：随手一道、五题混合、自己挑、整卷。都不影响生涯。
  const levels=[[7,'轻松','Easy'],[9,'进阶','Medium'],[11,'挑战','Hard']];
- const practice=()=>Kit.sheet(t('练习','Practice'),`<div class="mixCard"><h3>${t('五题混合','Five-problem mix')}</h3><p>${t('代数、几何、数论、组合混着来。','Algebra, geometry, number theory and combinatorics together.')}${Streak.best()>2?`<br>${t(`最长连对 ${Streak.best()} 步`,`Best streak: ${Streak.best()} steps`)}`:''}</p>
+ const practice=()=>Kit.sheet(t('练习','Practice'),`${Easy.picker('practiceWay',Easy.pref())}<div class="mixCard"><h3>${t('五题混合','Five-problem mix')}</h3><p>${t('代数、几何、数论、组合混着来。','Algebra, geometry, number theory and combinatorics together.')}${Streak.best()>2?`<br>${t(`最长连对 ${Streak.best()} 步`,`Best streak: ${Streak.best()} steps`)}`:''}</p>
    <div class="mixLevels">${levels.map(([g,zh,en])=>btn('mix:'+g,t(zh,en))).join('')}</div></div>
   <div class="rows">${Kit.item('quickOne','die',t('随便来一道','One random problem'))}
   ${Kit.item('shelf','book',t('自己挑题','Pick a problem'))}
