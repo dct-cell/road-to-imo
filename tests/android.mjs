@@ -13,12 +13,20 @@ const adb=(...a)=>execFileSync('adb',a,{maxBuffer:1<<28}).toString(),sh=(...a)=>
 const screen=n=>fs.writeFileSync(`${shots}/android-${n}.png`,execFileSync('adb',['exec-out','screencap','-p'],{maxBuffer:1<<28}));
 // 读系统界面上的文字和位置，用来点系统的保存、选文件窗口。
 function look(){for(let k=0;k<4;k++)try{sh('uiautomator','dump','/sdcard/ui.xml');return [...adb('exec-out','cat','/sdcard/ui.xml').matchAll(/<node [^>]*>/g)].map(([s])=>{const g=n=>(s.match(new RegExp(' '+n+'="([^"]*)"'))||[])[1]||'',b=g('bounds').match(/\d+/g)?.map(Number)||[0,0,0,0];return {text:g('text')||g('content-desc'),id:g('resource-id'),on:g('enabled')!=='false',x:(b[0]+b[2])>>1,y:(b[1]+b[3])>>1}})}catch{}return []}
-async function tap(re,tries=12){for(let k=0;k<tries;k++){const n=look().find(x=>x.on&&(re.test(x.text)||re.test(x.id)));if(n){sh('input','tap',String(n.x),String(n.y));return n.text||n.id}await nap(1000)}throw Error('屏幕上没找到 '+re+'：'+look().map(x=>x.text).filter(Boolean).join(' / ').slice(0,300))}
+// 模拟器自带的程序偶尔会卡死，弹出系统窗口挡在前面。是别人的就先点「等待」，还弹就关掉它；是我们自己的就算没通过。
+async function clear(){
+  for(let k=0;k<3;k++){
+    const all=look(),box=all.find(x=>/isn.t responding|keeps stopping|has stopped|没有响应|停止运行/.test(x.text));if(!box)return;
+    if(/走向IMO|Road to the IMO/.test(box.text))throw Error('App 自己出错：'+box.text);
+    const wait=all.find(x=>/^(Wait|等待)$/.test(x.text)),shut=all.find(x=>/^(Close app|关闭应用)$/.test(x.text)),b=k?shut||wait:wait||shut;console.log('  （关掉系统窗口：'+box.text+'）');if(b)sh('input','tap',String(b.x),String(b.y));await nap(1500)
+  }
+}
+async function tap(re,tries=12){for(let k=0;k<tries;k++){await clear();const n=look().find(x=>x.on&&(re.test(x.text)||re.test(x.id)));if(n){sh('input','tap',String(n.x),String(n.y));return n.text||n.id}await nap(1000)}throw Error('屏幕上没找到 '+re+'：'+look().map(x=>x.text).filter(Boolean).join(' / ').slice(0,300))}
 const front=()=>new RegExp(PKG).test(sh('dumpsys','activity','activities').split('\n').filter(l=>/ResumedActivity/.test(l)).join());
 const run=site=>sh('am','start','-W','-n',PKG+'/.Main',...(site?['--es','site',site]:[]));
 const stop=()=>sh('am','force-stop',PKG);
 const done=()=>{console.log(fails.length?`没通过 ${fails.length} 项`:'全部通过');process.exit(fails.length?1:0)};
-adb('wait-for-device');adb('install','-r','-g',apk);
+adb('wait-for-device');adb('logcat','-c');adb('install','-r','-g',apk);
 
 if(old){
   run();await nap(6000);const words=look().map(x=>x.text).filter(Boolean).join(' / ');screen('old');
@@ -36,7 +44,7 @@ await part('play',async()=>{
   check(await page.evaluate(()=>{const r=document.querySelector('#app .v4').getBoundingClientRect();return r.width<=innerWidth+1}),'没有超出屏幕');
   await contest(page,check,'');screen('report');const s=await saved(page);check(!!s,'有存档');
   // 返回键
-  await page.evaluate(()=>control('more'));await nap(500);screen('more');key(4);await nap(800);check(await page.evaluate(()=>!modal.open)&&front(),'返回键先关弹窗');
+  await page.evaluate(()=>control('more'));await nap(500);await clear();screen('more');key(4);await nap(800);check(await page.evaluate(()=>!modal.open)&&front(),'返回键先关弹窗');
   key(4);await nap(1500);check(!front(),'再按一次回到桌面');
   // 手机常在后台把 App 结束掉。
   stop();await open();await ready(page);check(await saved(page)===s,'退到后台后被系统结束，存档还在');await act(page,'resume');await page.waitForFunction(()=>game?.phase==='report');check(true,'能接着玩');
@@ -67,9 +75,11 @@ await part('broken',async()=>{
   check(!await page.locator('#app .s-start').count(),'坏的新版确实打不开');await ready(page);check(await version()===bundled,'自动退回自带的版本');check(await page.evaluate(()=>!!localStorage.getItem(saveName(0))),'存档还在');site.close()
 });
 await device.close();
+const ours=()=>adb('logcat','-d','-b','main,system,crash').split('\n').filter(l=>l.includes('ANR in '+PKG)||l.includes('Process: '+PKG));
 if(release)await part('release',async()=>{
   adb('uninstall',PKG);adb('install',release);run();await nap(15000);screen('release');
   check(front()&&!!sh('pidof',PKG).trim(),'正式版能打开');
   check(!/DEBUGGABLE/.test(sh('dumpsys','package',PKG).match(/ flags=\[.*/)?.[0]||''),'正式版没有调试标记')
 });
+{const bad=ours();check(!bad.length,'App 没有卡死或崩溃 '+bad.slice(0,3).join(' | ').slice(0,300))}
 done();
