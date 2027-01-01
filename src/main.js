@@ -99,6 +99,7 @@ async function control(raw){if(!/^(new|language|cast|intro|home|close|edition|la
  case 'more':return Kit.more();
  case 'about':return Kit.about();
  case 'reload':return location.reload();
+ case 'update':return Shell.update();
  case 'practice':return Home.practice();
  case 'mix':return Home.mix(idx);
  case 'quickOne':return Home.one();
@@ -394,7 +395,7 @@ const InlineMedia=(()=>{
  // 网页版：存档要用的题没取到，就不进游戏，免得把旧存档当成没有而盖掉。
  async function open(){
     try{await Files.holdSlots()}catch(e){console.warn(e);return Loading.fail(open,e.kind)}
-    complete();Files.titles()
+    complete();Files.titles();Shell.ready()
  }
  function complete(){
     if(!showEarly)boot();

@@ -1,0 +1,127 @@
+# 打包 Windows、Mac、安卓 App，装好、试玩过才算通过。推送版本标签（v3.3.0 这样）时发布到 Releases。
+name: 打包 App
+on:
+  push:
+    branches: [apps]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: apps-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type == 'branch' }}
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: {node-version: 24}
+      - run: node build.mjs && node build.mjs web
+      - run: mkdir out && mv "dist/走向IMO.html" out/road-to-imo-offline.html && tar -cf out/web.tar -C dist web
+      - uses: actions/upload-artifact@v7
+        with: {name: web, path: out/web.tar, compression-level: 0, retention-days: 3}
+      - uses: actions/upload-artifact@v7
+        with: {name: offline, path: out/road-to-imo-offline.html, compression-level: 1, retention-days: 3}
+
+  check:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: {node-version: 24}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+      - run: npm ci && node build.mjs web && node tests/run.mjs
+
+  windows:
+    needs: web
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults: {run: {shell: bash}}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: {node-version: 24}
+      - uses: actions/download-artifact@v8
+        with: {name: web, path: in}
+      - run: mkdir -p dist shots && tar -xf in/web.tar -C dist && npm ci && npm ci --prefix apps/desktop
+      - run: npm run win
+        working-directory: apps/desktop
+      - name: 像玩家一样安装
+        shell: pwsh
+        run: |
+          Start-Process dist/apps/road-to-imo-windows.exe -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter RoadToIMO.exe | Select-Object -First 1
+          if (!$exe) { throw '没有装上' }
+          "装在 $($exe.FullName)"
+          Get-ChildItem ([Environment]::GetFolderPath('Desktop')) | Select-Object Name
+          if (!(Test-Path (Join-Path ([Environment]::GetFolderPath('Desktop')) '走向IMO.lnk'))) { throw '桌面没有快捷方式' }
+          "APP=$($exe.FullName)" | Out-File -Append $env:GITHUB_ENV
+      - run: node tests/desktop.mjs "$APP"
+        env: {SHOTS: shots}
+      - name: 卸载后存档还在
+        shell: pwsh
+        run: |
+          $p = Start-Process $env:APP -PassThru; Start-Sleep 15
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $i = New-Object System.Drawing.Bitmap $b.Width,$b.Height
+          [System.Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); $i.Save("$pwd\shots\desktop.png")
+          Get-Process RoadToIMO | Stop-Process -Force; Start-Sleep 2
+          $data = "$env:APPDATA\road-to-imo\Local Storage"
+          if (!(Test-Path $data)) { throw '没有存档目录' }
+          $un = Get-ChildItem (Split-Path $env:APP) -Filter 'Uninstall*.exe' | Select-Object -First 1
+          Start-Process $un.FullName -ArgumentList '/S' -Wait; Start-Sleep 8
+          if (Test-Path $env:APP) { throw '没有卸载掉' }
+          if (!(Test-Path $data)) { throw '卸载把存档删了' }
+          '卸载干净，存档还在'
+      - uses: actions/upload-artifact@v7
+        with: {name: windows, path: dist/apps/road-to-imo-windows.exe, compression-level: 0, retention-days: 3}
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: {name: shots-windows, path: shots, retention-days: 3}
+
+  mac:
+    needs: web
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: {node-version: 24}
+      - uses: actions/download-artifact@v8
+        with: {name: web, path: in}
+      - run: mkdir -p dist shots && tar -xf in/web.tar -C dist && npm ci && npm ci --prefix apps/desktop
+      - run: npm run mac
+        working-directory: apps/desktop
+      - uses: actions/upload-artifact@v7
+        with: {name: mac, path: dist/apps/road-to-imo-mac.dmg, compression-level: 0, retention-days: 3}
+
+  # 新旧两种芯片各装一遍、玩一遍。
+  mac-try:
+    needs: mac
+    strategy:
+      fail-fast: false
+      matrix: {os: [macos-15, macos-15-intel]}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: {node-version: 24}
+      - uses: actions/download-artifact@v8
+        with: {name: web, path: in}
+      - uses: actions/download-artifact@v8
+        with: {name: mac, path: in}
+      - run: mkdir -p dist shots && tar -xf in/web.tar -C dist && npm ci
+      - name: 像玩家一样安装
+        run: |
+          hdiutil attach -nobrowse -readonly -mountpoint /tmp/vol in/road-to-imo-mac.dmg
+          cp -R "/tmp/vol/走向IMO.app" /Applications/ && hdiutil detach /tmp/vol
+          codesign --verify --deep --strict "/Applications/走向IMO.app" && lipo -archs "/Applications/走向IMO.app/Contents/MacOS/走向IMO"
+      - run: node tests/desktop.mjs "/Applications/走向IMO.app/Contents/MacOS/走向IMO"
+        env: {SHOTS: shots}
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: {name: 'shots-${{ matrix.os }}', path: shots, retention-days: 3}

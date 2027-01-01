@@ -160,6 +160,7 @@
   "src/ui/year.js",
   "src/ui/create.js",
   "src/ui/statement-text.js",
+  "src/ui/shell.js",
   "src/ui/edition-stubs.js",
   "src/main.js"
  ]

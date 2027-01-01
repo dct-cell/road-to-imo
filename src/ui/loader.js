@@ -33,6 +33,7 @@ const Loading=(()=>{
  }
  function backup(){
   const all={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('road-'))all[k]=localStorage.getItem(k)}
+  if(window.RoadApp?.save)return RoadApp.save('road-to-imo-backup.json',JSON.stringify(all),'application/json');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(all)],{type:'application/json'}));a.download='road-to-imo-backup.json';a.click()
  }
  function fail(again,kind){

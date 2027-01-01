@@ -10,6 +10,8 @@ import {gzipSync,gunzipSync} from 'node:zlib';
 import {fileURLToPath} from 'node:url';
 
 const SITE='https://dct-cell.github.io/road-to-imo/';
+// App 外壳的最低版本。游戏内容用到了旧外壳没有的功能时加 1，装着旧外壳的人会被提示重新下载安装包。
+const SHELL=1;
 const WEB=process.argv[2]==='web';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const at=(...p)=>path.join(root,...p);
@@ -113,7 +115,23 @@ function buildWeb(){
   put('loader.js',text('ui/loader.js'));put('.nojekyll','');
   const parts={site:SITE,stamp:stamp(text('ui/loader.js')),files:Object.entries(files).map(([p,s])=>`${p}?v=${stamp(s)}|${Buffer.byteLength(s)}`).join(' ')};
   put('index.html',text('web.html').replace(/\{\{(\w+)\}\}/g,(_,k)=>parts[k]));
+  manifest(dir);
   const size=d=>fs.readdirSync(d,{withFileTypes:true}).reduce((n,f)=>f.isDirectory()?n+size(path.join(d,f.name)):n+fs.statSync(path.join(d,f.name)).size,0);
   const first=Object.values(files).reduce((n,s)=>n+gzipSync(s).length,0);
   console.log(`dist/web  共 ${(size(dir)/1e6).toFixed(1)} MB  首次下载约 ${(first/1e6).toFixed(1)} MB（压缩后）`)
+}
+
+// App 靠这两个文件更新自己：version.json 说有没有新版，files.json 列出每个文件的校验值，只下载变动的。
+function manifest(dir){
+  const version=text('boot.js').match(/VERSION="([\d.]+)"/)[1],files={};
+  if(version!==JSON.parse(fs.readFileSync(at('package.json'),'utf8')).version)throw Error('src/boot.js 和 package.json 的版本号不一样');
+  const skip=/^(\.nojekyll|share\.jpg|download\..*|download\/.*)$/;
+  for(const p of fs.readdirSync(dir,{recursive:true,withFileTypes:true}).filter(f=>f.isFile()).map(f=>path.relative(dir,path.join(f.parentPath,f.name)).split(path.sep).join('/')).sort()){
+    if(skip.test(p))continue;
+    const b=fs.readFileSync(path.join(dir,p));
+    files[p]=[sha(b),b.length,/\.(js|css|json|html|svg)$/.test(p)?gzipSync(b).length:b.length]
+  }
+  const list=JSON.stringify(files);
+  fs.writeFileSync(path.join(dir,'files.json'),list);
+  fs.writeFileSync(path.join(dir,'version.json'),JSON.stringify({version,shell:SHELL,files:sha(list)}))
 }

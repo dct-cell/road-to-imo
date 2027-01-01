@@ -17,3 +17,6 @@
  .v4 .homeLinks:has(>:nth-child(4)) .sideAct{flex-basis:calc(50% - 5px)}
 }
 @media (max-height:560px) and (min-width:761px){.v4 .logo{margin-bottom:8px}.v4 .logo span{font-size:34px}.v4 .logo svg{width:210px}}
+/* App 有新版时，「更多」右上角亮一个点。 */
+.v4 .homeLinks .sideAct{position:relative}
+.v4 .homeLinks .dot{position:absolute;right:8px;top:8px;width:10px;height:10px;border-radius:50%;background:#d8412f}

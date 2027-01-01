@@ -11,7 +11,7 @@ const Home=(()=>{
    lang:['zh','en'].map(k=>btn('lang:'+k,k==='zh'?'中文':'English',(k==='en')===EN?'on':'',false,`lang="${k==='zh'?'zh-Hans':'en'}" aria-pressed="${(k==='en')===EN}"`)).join(''),
    menu:`${logo()}
     ${p?Kit.main('resume',`<span>${t('继续','Continue')}<small>${esc(displayName(p))}　${gradeName(p.grade)}</small></span>`):Kit.main('new',t('开始','Start'))}
-    <div class="homeLinks">${p?Kit.side('new',t('新生涯','New career')):''}${Kit.side('practice',t('练习','Practice'))}${Kit.side('collectionHome',t('图鉴','Gallery'))}${Kit.side('more',t('更多','More'))}</div>`
+    <div class="homeLinks">${p?Kit.side('new',t('新生涯','New career')):''}${Kit.side('practice',t('练习','Practice'))}${Kit.side('collectionHome',t('图鉴','Gallery'))}${Kit.side('more',t('更多','More')+(Shell.has()?`<i class="dot" role="img" aria-label="${t('有更新','Update available')}"></i>`:''))}</div>`
   }
  }
  // 练习：随手一道、五题混合、自己挑、整卷。都不影响生涯。

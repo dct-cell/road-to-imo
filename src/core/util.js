@@ -22,7 +22,7 @@ const note=(s,c='')=>`<div class="callout mt ${c}">${s}</div>`,hint=s=>`<p class
 function pop(name,body){modal.innerHTML=`<div class="v4 dlg plain ${EN?'latin':''}"><header><h2>${esc(name)}</h2>${btn('close',ic('close'),'iconAct',false,`aria-label="${t('关闭','Close')}"`)}</header><div class="dlgBody modalBody">${body}</div></div>`;if(!modal.open)modal.showModal();modal.querySelector('.modalBody').scrollTop=0}
 function ask(name,body,act,yes=t('确认','Confirm')){Kit.sheet(name,body,btn('close',t('返回','Back'),'sideAct')+btn(act,yes,'mainAct'))}
 function toast(text){clearTimeout(timer);$('toast').textContent=text;$('toast').className='show';timer=setTimeout(()=>$('toast').className='',4000)}
-function saveFile(name,data,mime='application/json'){let url=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function saveFile(name,data,mime='application/json'){if(window.RoadApp?.save)return RoadApp.save(name,data,mime);let url=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 function math(s){
  const v=String(s??'').replace(/(?<!\\)\\\[|(?<!\\)\\\]/g,()=>'$$').replace(/(?<!\\)\\\(|(?<!\\)\\\)/g,()=>'$');
  return v.split(/(\$\$[\s\S]+?\$\$|\$(?:\\.|[^$\\\n])+\$)/g).map((u,i)=>{

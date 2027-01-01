@@ -2,7 +2,7 @@
 Object.assign(glyphs,{
  close:'M5 5l14 14M19 5 5 19',more:'M4.9 12h.2M11.9 12h.2M18.9 12h.2',next:'M9 4l8 8-8 8',
  bolt:'M13 2 4 14h7l-1 8 9-12h-7Z',coin:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v10M9 9.5h4.5a2 2 0 0 1 0 4H9',
- chat:'M3 4h13v9H9l-4 3v-3H3ZM19 9h2v8h-2v3l-4-3h-4',timer:'M12 9v5l3 2M20 14a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM9 2h6M12 2v4',
+ download:'M12 3v11M7 10l5 5 5-5M4 20h16',chat:'M3 4h13v9H9l-4 3v-3H3ZM19 9h2v8h-2v3l-4-3h-4',timer:'M12 9v5l3 2M20 14a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM9 2h6M12 2v4',
  moon:'M20 15A9 9 0 1 1 10 3a7 7 0 0 0 10 12Z',film:'M3 5h18v12H3ZM10 8l5 3-5 3ZM8 21h8',mail:'M3 5h18v14H3Zm0 1 9 7 9-7',
  board:'M3 4h18v12H3ZM8 20l4-4 4 4M7 9h6M7 12h3',flag:'M5 22V3h13l-3 5 3 5H5',redo:'M4 5v6h6M4.5 11a8 8 0 1 1 1 6',full:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',info:'M12 11v6M12 7h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z'
 });
@@ -63,6 +63,7 @@ const Kit=(()=>{
  function more(){
   const s=ui==='life'&&game&&!game.lab;
   sheet(t('更多','More'),`<div class="rows">
+   ${Shell.has()?Shell.row():''}
    ${item('saves','save',t('存档','Saves'))}
    ${item('legacyBook','star',t('传承','New Game+'),Legacy.points()?num(Legacy.points()):'')}
    ${item('trophies','cup',t('成就','Achievements'))}
@@ -70,7 +71,8 @@ const Kit=(()=>{
    ${item('guide','info',t('玩法','How to play'))}
    ${item('trainingGuide','chart',t('成长规则','Skill guide'))}
    ${item('language','lang',t('语言','Language'),t('中文','English'))}
-   ${document.documentElement.requestFullscreen?item('fullscreen','full',document.fullscreenElement?t('退出全屏','Exit full screen'):t('全屏','Full screen')):''}
+   ${document.documentElement.requestFullscreen&&Shell.kind!=='android'?item('fullscreen','full',document.fullscreenElement?t('退出全屏','Exit full screen'):t('全屏','Full screen')):''}
+   ${Shell.has()?'':Shell.row()}
    ${item('about','chat',t('关于与反馈','About and feedback'))}
    ${s?item('home','home',t('回主页','Title screen')):''}</div>`)
  }
@@ -101,5 +103,5 @@ const Kit=(()=>{
   const tile=i<0?null:app.querySelectorAll('[data-pick]')[i];
   if(tile&&!tile.disabled){e.preventDefault();tile.click()}
  });
- return {mount,region,touched,num,live:live_,main,side,icon,item,ring,gains,sheet,confirm,more,about,flag}
+ return {mount,region,touched,num,live:live_,main,side,icon,item,ring,gains,sheet,confirm,more,about,flag,out}
 })();
