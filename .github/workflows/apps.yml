@@ -49,6 +49,7 @@ jobs:
       - run: mkdir -p dist shots && tar -xf in/web.tar -C dist && npm ci && npm ci --prefix apps/desktop
       - run: npm run win
         working-directory: apps/desktop
+      - run: node tests/private.mjs dist/apps/win-unpacked/resources/app.asar
       - name: 像玩家一样安装
         shell: pwsh
         run: |
@@ -95,6 +96,7 @@ jobs:
       - run: mkdir -p dist shots && tar -xf in/web.tar -C dist && npm ci && npm ci --prefix apps/desktop
       - run: npm run mac
         working-directory: apps/desktop
+      - run: node tests/private.mjs dist/apps/mac-universal/走向IMO.app/Contents/Resources/app.asar
       - uses: actions/upload-artifact@v7
         with: {name: mac, path: dist/apps/road-to-imo-mac.dmg, compression-level: 0, retention-days: 3}
 
@@ -145,6 +147,7 @@ jobs:
         run: |
           echo "$ANDROID_KEY" | base64 -d > "$ROAD_KEY"
           node apps/android/build.mjs; rm -f "$ROAD_KEY"
+          node tests/private.mjs dist/apps/road-to-imo-android.apk
       - uses: actions/upload-artifact@v7
         with: {name: android, path: dist/apps/road-to-imo-android.apk, compression-level: 0, retention-days: 3}
       - uses: actions/upload-artifact@v7
