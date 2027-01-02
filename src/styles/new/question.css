@@ -68,7 +68,7 @@
 /* 找错：证明写在卷子上，点哪句就用红笔圈哪句 */
 .v4 .proofLines{gap:4px;margin-inline:-14px}
 .v4 .proofLines .option{padding:8px 14px;border:3px solid transparent}
-@media (hover:hover){.v4 .proofLines .option:enabled:hover{border-color:transparent;background:#ffffffb8}}
+@media (hover:hover){.v4 .proofLines .option:enabled:hover{background:#ffffffb8}.v4 .proofLines .option:enabled:hover:not(.circled){border-color:transparent}}
 .v4 .proofLines .option:is(.circled,.miss){border-color:var(--v-red);border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
 .v4 .proofLines .option.miss{border-style:dashed}
 .v4 .order .tip{margin:8px 0 0}

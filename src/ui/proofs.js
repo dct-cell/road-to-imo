@@ -40,7 +40,7 @@ const Proofs=(()=>{
   if(kind==='order')return Arrange.list(cards,state==='show'?answer():picked,k=>say(q.parts[k]),state?{ok:answer(),still:state==='show'}:null);
   return `<div class="options proofLines">${q.lines.map((x,k)=>{
    const on=picked[0]===k,wrong=(state==='ok'||state==='show')&&k===q.bad;
-   return btn('opt:'+k,`<span class="mat">${say(x)}</span>`,`option ${wrong?'circled':on?state==='no'?'miss':'circled':''}`,!!state,`data-pick aria-pressed="${on}"`)
+   return btn('opt:'+k,`<span class="mat">${say(x)}</span>`,`option ${wrong?'circled':on&&state!=='show'?state==='no'?'miss':'circled':''}`,!!state,`data-pick aria-pressed="${on}"`)
   }).join('')}</div>`
  }
  function verdict(){

@@ -11,15 +11,15 @@ await Promise.all([['电脑',{}],['手机',{w:390,h:844,hasTouch:true,isMobile:t
   await act(page,'proofQuit');await page.waitForSelector('.s-start');
   // 所有题过一遍：先故意做错，再看答案，再做对
   const r=await page.evaluate(async en=>{
-   const bad=[],all=await Files.proofs(),n={};storeLocal(STORE+':proofs','{}');
+   const bad=[],all=await Files.proofs(),n={},show=x=>{const d=document.createElement('div');d.innerHTML=math(L({zh:x[0],en:x[1]}));return d.innerHTML};storeLocal(STORE+':proofs','{}');
    for(const kind of ['order','spot']){
     await Proofs.start(kind);n[kind]=0;
     for(let k=0;k<all[kind].length;k++){
      const text=Kit.region('problem').innerText+Kit.region('step').innerText,lines=[...document.querySelectorAll('[data-act^="opt:"]')];
      if(/undefined|\[object|NaN|\$/.test(text)||document.querySelector('.katex-error')||en&&/[\u3400-\u9fff]/.test(text))bad.push(kind+' 显示 '+text.slice(0,80));
-     const q=all[kind].find(q=>math(L({zh:q.text[0],en:q.text[1]}))===document.querySelector('.statement').innerHTML||document.querySelector('.statement').innerHTML.length===math(L({zh:q.text[0],en:q.text[1]})).length);
+     const q=all[kind].find(q=>document.querySelector('.statement').innerHTML.includes(show(q.text)));
      if(!q){bad.push(kind+' 对不上题');break}
-     const show=x=>{const d=document.createElement('div');d.innerHTML=math(L({zh:x[0],en:x[1]}));return d.innerText},own=b=>b.querySelector('.mat').innerText;
+     const own=b=>b.querySelector('.mat').innerHTML;
      const tap=x=>{const want=show(x),b=[...document.querySelectorAll('[data-act^="opt:"]')].find(b=>own(b)===want);if(b)Proofs.tap(+b.dataset.act.split(':')[1]);else bad.push(q.id+' 找不到 '+want.slice(0,20))};
      const parts=q.parts||q.lines;
      if(kind==='order')for(const x of [...parts].reverse())tap(x);else tap(parts[(q.bad+1)%parts.length]);
