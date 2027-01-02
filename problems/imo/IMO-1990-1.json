@@ -1,0 +1,35 @@
+{
+ "key": "IMO-1990-1", "sub": "G", "kind": "p", "d": 2.7, "r": 0, "min": 10, "tags": ["EUCLID"],
+ "source": {"series": "IMO", "year": 1990, "no": "1"},
+ "text": ["圆的两条弦 $AB$ 与 $CD$ 相交于圆内的点 $E$。$M$ 是线段 $EB$ 内部的一点。过 $D,E,M$ 的圆在点 $E$ 处的切线，分别与直线 $BC$、$AC$ 交于 $F$、$G$。已知 $\\dfrac{AM}{AB}=t$，用 $t$ 表示 $\\dfrac{EG}{EF}$。", "Chords $AB$ and $CD$ of a circle intersect at a point $E$ inside the circle. Let $M$ be an interior point of the segment $EB$. The tangent at $E$ to the circle through $D$, $E$ and $M$ intersects the lines $BC$ and $AC$ at $F$ and $G$, respectively. If $\\dfrac{AM}{AB}=t$, find $\\dfrac{EG}{EF}$ in terms of $t$."],
+ "hint": ["用弦切角把 $E$ 处的角搬到 $M$ 处，找和 $\\triangle CEF$ 相似的三角形。", "Use the tangent–chord angle to move the angle at $E$ to $M$. Look for a triangle similar to $\\triangle CEF$."],
+ "way": ["用弦切角和圆周角找两对相似三角形，分别求 $EF$ 和 $EG$。", "Find two pairs of similar triangles from tangent and inscribed angles, one for $EF$ and one for $EG$."],
+ "traps": [
+  [["取 $AB$ 为直径、$CD\\perp AB$ 的图形，算出比值当答案。", "Take $AB$ as a diameter with $CD\\perp AB$ and use the ratio found there."], ["特殊图形只能帮你猜答案，没有说明一般图形也成立。", "A special figure only helps you guess. It proves nothing in general."]],
+  [["$EF$、$EG$ 是从 $E$ 引的两条切线，所以相等。", "$EF$ and $EG$ are two tangents from $E$, so they are equal."], ["它们在同一条切线上，$F,G$ 也不是切点，没有相等的理由。", "They lie on one tangent line, and $F,G$ are not points of contact. Nothing makes them equal."]],
+  [["对 $\\triangle ABC$ 和直线 $FEG$ 用梅涅劳斯定理，直接得到 $\\frac{EG}{EF}$。", "Apply Menelaus to $\\triangle ABC$ and the line $FEG$ to get $\\frac{EG}{EF}$ at once."], ["它只给出三边上的比，里面没有 $\\frac{EG}{EF}$，也没用到相切。", "It relates ratios on the three sides only. It contains no $\\frac{EG}{EF}$ and ignores the tangency."]]
+ ],
+ "steps": [
+  {"ask": ["$\\angle CEF$ 等于哪个角？", "Which angle equals $\\angle CEF$?"],
+   "ok": "$\\angle AMD$", "why": ["$\\angle CEF=\\angle DEG$ 是对顶角，再由弦切角，$\\angle DEG=\\angle EMD$。", "$\\angle CEF=\\angle DEG$ as vertical angles, and $\\angle DEG=\\angle EMD$ by the tangent–chord theorem."],
+   "no": [["$\\angle EDM$", ["弦 $EM$ 与切线的夹角 $\\angle FEM$ 才等于 $\\angle EDM$。", "It is $\\angle FEM$, between the tangent and the chord $EM$, that equals $\\angle EDM$."]], ["$\\angle BMD$", ["$\\angle BMD$ 是 $\\angle AMD$ 的补角，它等于 $\\angle CEG$。", "$\\angle BMD$ is the supplement of $\\angle AMD$. It equals $\\angle CEG$."]]]},
+  {"ask": ["又 $\\angle ECF=\\angle DCB$。$\\triangle CEF$ 与哪个三角形相似（顶点按顺序对应）？", "Also $\\angle ECF=\\angle DCB$. Which triangle is similar to $\\triangle CEF$, with vertices in matching order?"],
+   "ok": "$\\triangle AMD$", "why": ["$\\angle DCB=\\angle DAB$，同弧上的圆周角。再加上一步的角，两角相等。", "$\\angle DCB=\\angle DAB$ on the same arc. With the previous step, two angles agree."],
+   "no": [["$\\triangle BMD$", ["$\\angle DBM=\\angle DBA=\\angle DCA$，对应的是 $AC$ 那边，不是 $BC$。", "$\\angle DBM=\\angle DBA=\\angle DCA$, which belongs to $AC$, not $BC$."]], ["$\\triangle DME$", ["$\\angle MDE$ 与 $\\angle DCB$ 没有相等的理由。$\\angle MDE=\\angle FEM$。", "Nothing makes $\\angle MDE$ equal to $\\angle DCB$. It equals $\\angle FEM$."]]]},
+  {"ask": ["由 $\\triangle CEF\\sim\\triangle AMD$，$EF$ 等于什么？", "From $\\triangle CEF\\sim\\triangle AMD$, what is $EF$?"],
+   "ok": "$\\dfrac{CE\\cdot MD}{AM}$", "why": ["$CE$ 对 $AM$，$EF$ 对 $MD$，所以 $\\frac{EF}{MD}=\\frac{CE}{AM}$。", "$CE$ matches $AM$ and $EF$ matches $MD$, so $\\frac{EF}{MD}=\\frac{CE}{AM}$."],
+   "no": [["$\\dfrac{CE\\cdot AM}{MD}$", ["$EF$ 对应 $MD$，不是 $AM$。", "$EF$ corresponds to $MD$, not to $AM$."]], ["$\\dfrac{AM\\cdot MD}{CE}$", ["这相当于 $\\frac{EF}{MD}=\\frac{AM}{CE}$，比例写反了。", "This says $\\frac{EF}{MD}=\\frac{AM}{CE}$, with the ratio upside down."]]]},
+  {"ask": ["同样处理 $EG$。$\\triangle CEG$ 与哪个三角形相似？", "Treat $EG$ the same way. Which triangle is similar to $\\triangle CEG$?"],
+   "ok": "$\\triangle BMD$", "why": ["$\\angle CEG=180^\\circ-\\angle CEF=\\angle BMD$，$\\angle ECG=\\angle ACD=\\angle ABD$。于是 $EG=\\frac{CE\\cdot MD}{BM}$。", "$\\angle CEG=180^\\circ-\\angle CEF=\\angle BMD$ and $\\angle ECG=\\angle ACD=\\angle ABD$. So $EG=\\frac{CE\\cdot MD}{BM}$."],
+   "no": [["$\\triangle AMD$", ["$\\angle CEG$ 是 $\\angle CEF$ 的补角，等于 $\\angle BMD$，不是 $\\angle AMD$。", "$\\angle CEG$ is the supplement of $\\angle CEF$, so it equals $\\angle BMD$, not $\\angle AMD$."]], ["$\\triangle BED$", ["$\\angle BED$ 不等于 $\\angle CEG$。在 $E$ 处的角要搬到 $M$ 处。", "$\\angle BED$ does not equal $\\angle CEG$. The angle at $E$ moves to $M$."]]]},
+  {"ask": ["$\\dfrac{EG}{EF}$ 等于什么？", "What is $\\dfrac{EG}{EF}$?"],
+   "ok": "$\\dfrac{t}{1-t}$", "why": ["$\\frac{EG}{EF}=\\frac{AM}{BM}$，而 $AM=t\\cdot AB$，$BM=(1-t)AB$。", "$\\frac{EG}{EF}=\\frac{AM}{BM}$, with $AM=t\\cdot AB$ and $BM=(1-t)AB$."],
+   "no": [["$\\dfrac{1-t}{t}$", ["$BM$ 在 $EG$ 的分母里，$\\frac{EG}{EF}=\\frac{AM}{BM}$，不是倒数。", "$BM$ is in the denominator of $EG$, so $\\frac{EG}{EF}=\\frac{AM}{BM}$, not its reciprocal."]], ["$\\dfrac{t}{1+t}$", ["$M$ 在 $A,B$ 之间，$BM=AB-AM$。", "$M$ lies between $A$ and $B$, so $BM=AB-AM$."]]]}
+ ],
+ "fig": {
+  "pts": {"A": [-4.95134, -0.695866], "B": [4.635919, -1.873033], "C": [-0.695866, -4.95134], "D": [1.294095, 4.829629], "E": [0.045105, -1.309352], "M": [2.110972, -1.563008], "F": [3.076267, -2.773499], "G": [-8.433092, 2.785887]},
+  "seg": ["AB", "CD", "BC", "CG", "FG"],
+  "circ": [["A", "B", "C"], ["D", "E", "M"]],
+  "facts": [["cyc", "A", "B", "C", "D"], ["col", "A", "E", "M", "B"], ["col", "C", "E", "D"], ["col", "B", "F", "C"], ["col", "C", "A", "G"], ["col", "F", "E", "G"], ["tan", "FG", ["D", "E", "M"]], ["ratio", "AM", "AB", 0.73663510520611], ["ratio", "EG", "EF", 2.797013268539842]]
+ }
+}

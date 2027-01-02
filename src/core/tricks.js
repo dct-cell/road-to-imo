@@ -1,6 +1,5 @@
 /* road-card-pending-v1 */
 
-
 const trickName=k=>({spark:t('灵机一动','Flash of insight'),pace:t('稳住节奏','Find your pace'),recall:t('回想例题','Recall a lesson')})[k];
 const termIndex=p=>4*(p.grade-1)+p.term;
 const awakened=(p,k)=>p.lab||k==='spark'||(k==='pace'?(p.sessions?.mock||0)>0||p.focus>=25:false);
@@ -136,21 +135,10 @@ function showMemory(a,opt){
  (answered?note(`<b>${s.ok.includes(tr.answer)?t('判断正确','Correct'):t('注意这一步的条件','Check the assumption')}</b><div class="mat">${math(s.why)}</div>`,s.ok.includes(tr.answer)?'mint':'cream')+btn('close',t('回到原题','Return to problem'),'pri mt'):hint(t('任选一个有效项。关闭后仍可以重看。','Pick one valid choice. You can reopen this example.'))))
 }
 
-
-function trickGuide(){
- if(game?.easy&&ui==='life')return pop(Easy.name(true),note(Easy.rules(false))+hint(Easy.skills()));
- pop(t('灵感与特技','Inspiration and moves'),note(t('每卷重新获得灵感。1 题有 1 点，2 至 5 题有 2 点，长卷有 3 点。精力至少 60，且创造力达到 45 或同伴默契达到 32，多得 1 点，总数不超过题数。','Each paper starts fresh. Get 1 point for one problem, 2 for two to five, or 3 for longer papers. With energy at least 60 and either creativity at 45 or rapport at 32, get one extra point, up to the problem count.'),'mint')+
- `<p>${t('先选一条路线，再使用特技。每次消耗 1 点，每题限一次。用过的灵感不会因换法、重做或读回当前进度而返还。','Pick an approach first. Each move costs 1 point, once per problem. Switching routes, redoing steps or reloading the current save does not restore it.')}</p>`+
- [['spark',t('开学就会。换出新的备选或排除一项。仅在普通单选步骤有可替换组合时出现，不改变末答或多选。','Available from day one. Change the choices or remove a distractor. Only offered when an intermediate single-choice step can change.')],
- ['pace',t('专注达到 25 后每卷可用一次。完成一次限时训练就能直接解锁并取消这一限制。用时至少两分钟的步骤可减半，向上取整。每题仍限一次特技。','At 25 focus you can use this move once per paper. One timed session unlocks it at any focus and removes that limit. Halve a step of at least two minutes, rounding up. One move per problem.')],
- ['recall',t('同伴互评、录播或辅导后，能想起这门课里学过的小例子。遇到年龄和考点相符的题目时可用。','Peer review, recorded lessons and tutoring unlock examples for their subject. Recall one when your age and a problem’s topic match.')],
- ['master',t('至少确认过一个计分步骤的错题，下一学段起可领悟新考点。从错题本重做，整题答对且不看提示、不用特技、不回退，就能记住一个新考点。以后遇到它，按更扎实的学科基础出卡。','Confirm at least one scored step on a problem you miss. Starting next term, solve it from your notebook without hints, moves or backtracking to master a new topic. This boosts your readiness for similar problems.')]
- ].map(([k,d])=>`<div class="skillRow"><b>${k==='master'?t('举一反三 · 被动','Transfer · passive'):trickName(k)}</b><p class="small">${d}</p></div>`).join('')+hint(t('练习室可以试用所有主动特技。能力与特技不直接给分。','Try all active moves in the practice lab. Moves and skills never award marks directly.')))
-}
 function skillPanel(p){
  if(p.easy)return panel(head(Easy.name(true))+hint(Easy.skills())+hint(t('已领悟的考点','Mastered topics')+' · '+(Object.keys(p.mastered||{}).filter(k=>p.mastered[k]).map(tagTitle).join(' · ')||t('无','None'))));
  const k=FIELDS.filter(x=>p.tutoring?.[x]),topics=Object.keys(p.mastered||{}).filter(x=>p.mastered[x]);
- return panel(head(t('我的特技','My moves'),btn('trickGuide',t('查看规则','Rules')+' ↗','mini flat'))+
+ return panel(head(t('我的特技','My moves'),btn('guide:moves',t('说明','About'),'mini flat'))+
    `<div class="row mt">${tag(trickName('spark'),'warn')}${awakened(p,'pace')?tag(trickName('pace'),'ok'):''}${k.length||topics.length?tag(trickName('recall'),'ok'):''}</div>`+
    (!awakened(p,'pace')?hint(t('完成一次限时训练可学会“稳住节奏”。','A timed session unlocks Find your pace.')):'')+
    hint(k.length?t('例题记忆 · ','Examples · ')+k.map(topicName).join(' / '):t('用同伴互评或网课积累例题。','Get examples from peers or online lessons.'))+
@@ -158,18 +146,10 @@ function skillPanel(p){
    btn('notebook',ic('book')+t(`错题本 · ${p.misses.length}`,`Notebook · ${p.misses.length}`),'soft wide mt'))
 }
 
-
-
 function previewPeerRapport(p){
  const base=p.school===1?5:3;
  const perk=sum(Cast.active(p,'peer',p.subject),r=>r.effect.bond||0);
  return Math.min(100-p.bond,base+perk)
-}
-function resourceChip(p,key){
- const isMoney=key==='cash',add=Math.min(12-p.cash,Growth.income(p)),gain=previewPeerRapport(p);
- const sub=isMoney?p.phase==='end'?t('生涯已结束','Career complete'):p.grade===12?t('毕业年，不再补充','Final year'):add?t('按现余额升学 +'+add,'Next grade +'+add+' if unspent'):t('余额已满，按现值不再增加','At cap · no net gain'):
-  gain?t('互评 +'+gain+' · '+(p.bond>=32?'已达门槛':'门槛 32'),'Peer +'+gain+' · '+(p.bond>=32?'goal met':'goal 32')):t('默契已达上限','Rapport at cap');
- return btn('resources:'+key,`<small>${isMoney?t('课程预算','Credits'):t('同伴默契','Rapport')} <span>?</span></small><b>${isMoney?p.cash+'/12':p.bond}</b><em>${sub}</em>`,'stat resource')
 }
 function explainResources(p,key){
  const add=Growth.income(p),total=Math.min(12,p.cash+add),cap=total<p.cash+add;
@@ -178,10 +158,8 @@ function explainResources(p,key){
  <p>${t(`你的家境天赋为 ${p.talents.wealth}，每学年补 ${add} 点。家境从 0 到 5 点时，每年依次补 6、7、8、10、11、12 点。入学时拨第一次，之后只在升年级时补充。换学段、考试或休息不会自动补钱。`,`Your family-budget talent is ${p.talents.wealth}, giving you ${add} credits a year. Talent levels 0–5 grant 6, 7, 8, 10, 11 and 12 credits respectively. The first deposit comes on entry, then only when you move up a grade. A new term, test or rest day does not refill it.`)}</p>
  ${['video','online','letter','coach'].map(x=>btw(coachTitles()[x],tag(x==='coach'?'−2':x==='video'?t('免费','Free'):'−1','gray'))).join('')}`;
  const peer=rapportDetails(p);
- pop(key==='cash'?t('课程预算','Course credits'):t('同伴默契','Rapport'),key==='cash'?cash:peer+btn('trickGuide',t('查看特技','Explore moves'),'soft mt'))
+ pop(key==='cash'?t('课程预算','Course credits'):t('同伴默契','Rapport'),key==='cash'?cash:peer+btn('guide:moves',t('特技说明','About moves'),'soft mt'))
 }
-
-
 
 function rapportDetails(p){
  return `<h3>${t('同伴帮你想到更多可能','What studying together changes')}</h3>

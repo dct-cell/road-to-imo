@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1973-6", "sub": "A", "kind": "p", "d": 4.0, "r": 0, "min": 11, "tags": ["INEQ", "SEQ"],
+ "source": {"series": "IMO", "year": 1973, "no": "6"},
+ "text": ["设 $a_1,a_2,\\dots,a_n$ 是 $n$ 个正数，$q$ 是给定的实数，$0<q<1$。找出 $n$ 个数 $b_1,b_2,\\dots,b_n$，使得\n(a) $a_k<b_k$，$k=1,2,\\dots,n$；\n(b) $q<\\dfrac{b_{k+1}}{b_k}<\\dfrac1q$，$k=1,2,\\dots,n-1$；\n(c) $b_1+b_2+\\cdots+b_n<\\dfrac{1+q}{1-q}(a_1+a_2+\\cdots+a_n)$。", "Let $a_1,a_2,\\dots,a_n$ be $n$ positive numbers, and let $q$ be a given real number with $0<q<1$. Find $n$ numbers $b_1,b_2,\\dots,b_n$ for which\n(a) $a_k<b_k$ for $k=1,2,\\dots,n$;\n(b) $q<\\dfrac{b_{k+1}}{b_k}<\\dfrac1q$ for $k=1,2,\\dots,n-1$;\n(c) $b_1+b_2+\\cdots+b_n<\\dfrac{1+q}{1-q}(a_1+a_2+\\cdots+a_n)$."],
+ "hint": ["$\\frac{1+q}{1-q}=1+2q+2q^2+\\cdots$。这串系数像什么？", "$\\frac{1+q}{1-q}=1+2q+2q^2+\\cdots$. What do these coefficients suggest?"],
+ "way": ["让每个 $a_j$ 向左右两边扩散，每走一步乘一次 $q$，再加起来。", "Let each $a_j$ spread both ways, losing a factor $q$ per step, and add up."],
+ "traps": [
+  [["取 $b_k=ca_k$，$c$ 是略大于 $1$ 的常数。", "Take $b_k=ca_k$ with a constant $c$ slightly above $1$."], ["相邻的 $a$ 可以差很多倍，(b) 就不成立。", "Neighbouring $a$ may differ by a huge factor, so (b) fails."]],
+  [["所有 $b_k$ 都取成同一个数，比最大的 $a_k$ 略大。", "Take all $b_k$ equal, slightly above the largest $a_k$."], ["只有一个 $a_k$ 很大时，$b$ 的和约是它的 $n$ 倍，$n$ 大了 (c) 不成立。", "If one $a_k$ dominates, the sum of the $b$ is about $n$ times it, so (c) fails for large $n$."]],
+  [["从左往右，依次取 $b_k$ 略大于 $a_k$ 和 $qb_{k-1}$ 中较大的。", "Go left to right and take $b_k$ slightly above the larger of $a_k$ and $qb_{k-1}$."], ["只管了往右的衰减。$a_{k+1}$ 远大于 $b_k$ 时，比值会超过 $\\frac1q$。", "This only controls the right side. If $a_{k+1}$ is far above $b_k$, the ratio exceeds $\\frac1q$."]]
+ ],
+ "steps": [
+  {"ask": ["设 $b_k$ 是各个 $a_j$ 带权相加，$j=1,\\dots,n$。$a_j$ 在 $b_k$ 里的权取什么？", "Let $b_k$ be a weighted sum of all $a_j$, $j=1,\\dots,n$. What weight should $a_j$ have in $b_k$?"],
+   "ok": "$q^{|k-j|}$", "why": ["$j=k$ 时权是 $1$，其余是正数。$n\\ge2$ 时 $b_k>a_k$，(a) 成立。", "The weight is $1$ at $j=k$ and positive elsewhere. So for $n\\ge2$, $b_k>a_k$ and (a) holds."],
+   "no": [["$q^{k-j}$", ["那样 $b_k=q^k\\sum q^{-j}a_j$，相邻比恰好等于 $q$，不满足严格的 (b)。", "Then $b_k=q^k\\sum q^{-j}a_j$ and every ratio equals $q$, so the strict (b) fails."]], ["$\\dfrac1{1+|k-j|}$", ["相邻两个权是 $1,\\frac12$。$q=0.9$、$a_1$ 远大于 $a_2$ 时，$\\frac{b_2}{b_1}$ 约为 $\\frac12<q$。", "The first two weights are $1,\\frac12$. With $q=0.9$ and $a_1$ far above $a_2$, $\\frac{b_2}{b_1}$ is about $\\frac12<q$."]]]},
+  {"ask": ["检查 (b)。$b_{k+1}-qb_k$ 等于什么？", "Check (b). What is $b_{k+1}-qb_k$?"],
+   "ok": "$\\left(\\dfrac1q-q\\right)\\displaystyle\\sum_{j=k+1}^nq^{j-k}a_j$", "why": ["$j\\le k$ 的项抵消，剩下的都是正的，所以 $b_{k+1}>qb_k$。左右对称，$b_k>qb_{k+1}$。", "Terms with $j\\le k$ cancel and the rest are positive, so $b_{k+1}>qb_k$. By symmetry $b_k>qb_{k+1}$."],
+   "no": [["$\\left(\\dfrac1q-q\\right)\\displaystyle\\sum_{j=1}^kq^{k-j}a_j$", ["这是 $\\frac{b_k}q-b_{k+1}$。$j\\le k$ 时，从 $b_k$ 到 $b_{k+1}$ 权恰好乘 $q$，会抵消。", "This is $\\frac{b_k}q-b_{k+1}$. For $j\\le k$ the weight is multiplied by exactly $q$, so it cancels."]], ["$(1-q)\\displaystyle\\sum_{j=k+1}^nq^{j-k}a_j$", ["$j>k$ 时 $b_{k+1}$ 里的权是 $q^{j-k-1}$，比 $q^{j-k}$ 大，系数是 $\\frac1q-q$。", "For $j>k$ the weight in $b_{k+1}$ is $q^{j-k-1}$, larger than $q^{j-k}$. The factor is $\\frac1q-q$."]]]},
+  {"ask": ["检查 (c)。固定 $j$，$a_j$ 在 $b_1+\\cdots+b_n$ 里的总权，小于两边都延伸到无穷的和。这个无穷和是多少？", "Check (c). For fixed $j$, the total weight of $a_j$ in $b_1+\\cdots+b_n$ is below the sum extended to infinity both ways. What is that infinite sum?"],
+   "ok": "$1+2(q+q^2+\\cdots)=\\dfrac{1+q}{1-q}$", "why": ["总权严格小于它，乘 $a_j$ 再对 $j$ 求和，就是 (c)。", "The total weight is strictly smaller. Multiply by $a_j$ and sum over $j$ to get (c)."],
+   "no": [["$1+q+q^2+\\cdots=\\dfrac1{1-q}$", ["这只算了一侧。", "This counts one side only."]], ["$2(1+q+q^2+\\cdots)=\\dfrac2{1-q}$", ["$k=j$ 那一项算了两次。", "The term $k=j$ is counted twice."]]]},
+  {"ask": ["还剩 $n=1$，这时上面的取法给出 $b_1=a_1$，(a) 不成立。$b_1$ 该怎么取？", "The case $n=1$ remains, where the choice gives $b_1=a_1$ and (a) fails. How should $b_1$ be chosen?"],
+   "ok": ["取 $a_1$ 和 $\\frac{1+q}{1-q}a_1$ 之间的一个数", "Any number between $a_1$ and $\\frac{1+q}{1-q}a_1$"], "why": ["$\\frac{1+q}{1-q}>1$，这样的数存在。(b) 这时没有要求。", "$\\frac{1+q}{1-q}>1$, so such a number exists. Here (b) is empty."],
+   "no": [[["正好取 $b_1=\\frac{1+q}{1-q}a_1$", "Exactly $b_1=\\frac{1+q}{1-q}a_1$"], ["(c) 是严格不等号，取等不行。", "(c) is strict, so equality is not allowed."]], [["取 $qa_1$ 和 $a_1$ 之间的一个数", "Any number between $qa_1$ and $a_1$"], ["这样 $b_1<a_1$，(a) 还是不成立。", "Then $b_1<a_1$ and (a) still fails."]]]}
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "key": "QUEST-2-3", "sub": "C", "kind": "p", "d": 2.3, "r": 0, "min": 10, "tags": ["COMB", "INV"],
+ "source": {"series": ["捷克数学奥林匹克", "Czech Mathematical Olympiad"], "year": 2002, "no": 4},
+ "text": ["黑板上有 $n$ 个非负数（$n\\ge2$）。每次任取两个数 $a\\le b$，把它们换成 $0$ 和 $b-a$。证明：能经过有限次操作把所有数都变成 $0$，当且仅当原来的数能分成两组，使两组的和相等。", "There are $n$ non-negative numbers on a board ($n\\ge2$). At each move you choose two of them, $a\\le b$, and replace them by $0$ and $b-a$. Prove that all the numbers can be turned into $0$ in finitely many moves if and only if the original numbers can be split into two groups with equal sums."],
+ "hint": ["分成和相等的两组，就是给每个数添正号或负号，让总和为 0。", "Two groups with equal sums means giving each number a plus or a minus so that the total is 0."],
+ "way": ["倒着走，给每个数配正负号；顺着走，从两组各取一个数对消。", "Going backwards, attach signs to the numbers. Going forwards, cancel one number from each group."],
+ "traps": [
+  [["每次取最大的两个数相减，最后总会全变成 0。", "Always subtract the two largest numbers. They all become 0 in the end."], ["$5,4,3,3,3$ 能分成 $5+4$ 和 $3+3+3$，这样做却剩下 $2$。", "$5,4,3,3,3$ splits as $5+4$ and $3+3+3$, yet this leaves $2$."]],
+  [["总和越来越小，所以最后一定全是 0。", "The total keeps falling, so everything must end at 0."], ["可能停在只剩一个正数，比如 $1,1,1$ 变成 $0,0,1$。", "You may be left with one positive number: $1,1,1$ becomes $0,0,1$."]],
+  [["总和是偶数，就一定能全变成 0。", "If the total is even, everything can be turned into 0."], ["$1,1,4$ 的和是偶数，可是分不成和相等的两组。", "$1,1,4$ has an even total but no split into equal groups."]]
+ ],
+ "steps": [
+  {"ask": ["能分成和相等的两组，就是能给各数添正负号，使总和为 $0$。倒着看：假设操作后能这样添，$b-a$ 添正号。操作前的 $a,b$ 怎样添，总和不变？", "Equal groups exist exactly when signs can be attached to make the total $0$. Work backwards: suppose this is possible after a move, with a plus on $b-a$. Which signs on $a,b$ before the move keep the total?"],
+   "ok": ["$b$ 添正号，$a$ 添负号", "Plus on $b$, minus on $a$"], "why": ["$+b-a$ 正好等于原来的贡献。$b-a$ 添负号时，两个都反过来。全是 0 时显然能添，一步步倒推到开头就行。", "$+b-a$ contributes the same. If $b-a$ has a minus, flip both. All zeros clearly work, so trace back to the start."],
+   "no": [[["$a,b$ 都添正号", "Plus on both $a$ and $b$"], ["贡献变成 $a+b$，比 $b-a$ 多了 $2a$。", "The contribution becomes $a+b$, which is $2a$ too much."]], [["$a$ 添正号，$b$ 添负号", "Plus on $a$, minus on $b$"], ["贡献变成 $a-b$，正负反了。", "The contribution becomes $a-b$, with the wrong sign."]]]},
+  {"ask": ["再顺着看。两组的和相等，还有正数。取哪两个数操作，能让两组的和仍然相等？", "Now forwards. The two groups have equal sums and some number is positive. Which two numbers should be chosen to keep the sums equal?"],
+   "ok": ["两组里各取一个正数", "One positive number from each group"], "why": ["两组的和都减少 $a$。和相等，所以一组有正数，另一组也有。", "Both sums drop by $a$. The sums are equal, so if one group has a positive number, so does the other."],
+   "no": [[["同一组里取两个正数", "Two positive numbers from the same group"], ["这组的和少了 $2a$，另一组没变。", "That group loses $2a$ while the other stays the same."]], [["所有数里最大的两个", "The two largest numbers of all"], ["它们可能在同一组，比如 $5,4$ 和 $3,3,3$。", "They may be in the same group, as in $5,4$ and $3,3,3$."]]]},
+  {"ask": ["为什么这样做有限次就全变成 $0$？", "Why does this reach all zeros in finitely many moves?"],
+   "ok": ["每次操作，正数至少少一个", "Each move leaves at least one fewer positive number"], "why": ["$a$ 变成 $0$，又没有新的正数位置。最多 $n$ 次就没有正数了。", "$a$ becomes $0$ and no new positive place appears. After at most $n$ moves none is left."],
+   "no": [[["每次操作，所有数的总和都变小", "Each move makes the total of all the numbers smaller"], ["一直变小也可能永远到不了 $0$，这些数不一定是整数。", "A falling total need not reach $0$, since the numbers may not be integers."]], [["每次操作，最大的数都变小", "Each move makes the largest number smaller"], ["选中的不一定有最大的数，最大的数可以不变。", "The largest number may not be chosen, so it can stay the same."]]]}
+ ]
+}

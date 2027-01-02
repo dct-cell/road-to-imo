@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1969-5", "sub": "C", "kind": "p", "d": 3.4, "r": 0, "min": 10, "tags": ["COMB", "COUNT"],
+ "source": {"series": "IMO", "year": 1969, "no": "5"},
+ "text": ["平面上给定 $n>4$ 个点，任意三点不共线。证明：以其中四点为顶点的凸四边形至少有 $\\binom{n-3}2$ 个。", "Given $n>4$ points in the plane such that no three are collinear. Prove that there are at least $\\binom{n-3}2$ convex quadrilaterals whose vertices are four of the given points."],
+ "hint": ["先看 $n=5$，要证的就是至少有一个。", "Start with $n=5$, where the claim is that there is at least one."],
+ "way": ["先证任意五点里有凸四边形，再对所有五点组算两次。", "Find a convex quadrilateral in any five points, then double count over all five-point sets."],
+ "traps": [
+  [["对 $n$ 归纳，随便去掉一个点，证明它至少在 $n-4$ 个凸四边形里。", "Use induction: remove any point and show it lies in at least $n-4$ convex quadrilaterals."], ["不能随便去。$n=5$ 时，若两点在另三点的三角形里面，就有一个顶点不在任何凸四边形里。", "Not any point will do. For $n=5$ with two points inside the triangle of the other three, one vertex lies in no convex quadrilateral."]],
+  [["只看凸包的顶点，任取四个都组成凸四边形。", "Use only the vertices of the convex hull, since any four of them work."], ["凸包可能只是一个三角形，这样一个也数不到。", "The hull may be just a triangle, and then nothing is counted."]],
+  [["证明至少一半的四点组是凸的，再用 $\\frac12\\binom n4$ 估计。", "Show that at least half of all four-point sets are convex and use $\\frac12\\binom n4$."], ["五个点可以只有 1 个凸四边形，只占 $\\frac15$。", "Five points may have just 1 convex quadrilateral, which is only $\\frac15$."]]
+ ],
+ "steps": [
+  {"ask": ["五个点里，三个组成 $\\triangle ABC$，另两点 $D,E$ 在它里面。哪四个点一定组成凸四边形？", "Among five points, three form $\\triangle ABC$ and the other two, $D$ and $E$, are inside it. Which four points must form a convex quadrilateral?"],
+   "ok": ["$D,E$ 和直线 $DE$ 同侧的那两个顶点", "$D,E$ and the two vertices on the same side of line $DE$"], "why": ["设 $A,B$ 在同侧，则 $D$ 不在 $\\triangle ABE$ 里，$E$ 不在 $\\triangle ABD$ 里，四点凸。凸包有四个以上顶点时，直接取四个顶点就行。", "If $A,B$ are on the same side, then $D$ is not in $\\triangle ABE$ and $E$ is not in $\\triangle ABD$, so the four points are convex. If the hull has four or more vertices, take four of them."],
+   "no": [[["$D,E$ 和离直线 $DE$ 最近的那两个顶点", "$D,E$ and the two vertices nearest to line $DE$"], ["最近的两个顶点可能在 $DE$ 两侧，这时四点不是凸的。", "The two nearest vertices may be on opposite sides of $DE$, and then the four points are not convex."]], [["$D,E$ 和 $A,B,C$ 中任意两个顶点", "$D,E$ and any two of the vertices $A,B,C$"], ["两个顶点在 $DE$ 两侧时，线段 $DE$ 碰不到三角形的边，它们不是凸四边形。", "If the two vertices are on opposite sides of $DE$, the segment $DE$ does not meet that side of the triangle, so the quadrilateral is not convex."]]]},
+  {"ask": ["所以每个五点组都含有凸四边形。一个固定的凸四边形属于几个五点组？", "So every five-point set contains a convex quadrilateral. How many five-point sets contain a given one?"],
+   "ok": "$n-4$", "why": ["四个顶点定了，第五个点从剩下的 $n-4$ 个点里选。", "The four vertices are fixed, and the fifth point is one of the other $n-4$."],
+   "no": [["$n-5$", ["剩下的点有 $n-4$ 个，每个都能当第五点。", "There are $n-4$ remaining points, and each can be the fifth."]], ["$\\binom{n-4}2$", ["只要再添一个点，不是两个。", "Only one more point is added, not two."]]]},
+  {"ask": ["设凸四边形共 $Q$ 个。两边计数给出哪个下界？", "Let there be $Q$ convex quadrilaterals. Which lower bound does double counting give?"],
+   "ok": "$Q\\ge\\frac1{n-4}\\binom n5$", "why": ["五点组有 $\\binom n5$ 个，每个至少含一个凸四边形。同一个四边形被数 $n-4$ 次。", "There are $\\binom n5$ five-point sets, each with at least one convex quadrilateral, and each quadrilateral is counted $n-4$ times."],
+   "no": [["$Q\\ge\\binom n5$", ["不同的五点组可能给出同一个四边形，要除以重复次数。", "Different five-point sets can give the same quadrilateral, so divide by the repetition."]], ["$Q\\ge\\frac15\\binom n5$", ["重复次数是 $n-4$，不是每组的点数 5。", "The repetition is $n-4$, not the 5 points of a set."]]]},
+  {"ask": ["要证 $\\frac1{n-4}\\binom n5\\ge\\binom{n-3}2$，约去公因子后是哪个不等式？", "We want $\\frac1{n-4}\\binom n5\\ge\\binom{n-3}2$. Which inequality is left after cancelling?"],
+   "ok": "$n(n-1)(n-2)\\ge60(n-4)$", "why": ["左边是 $\\frac{n(n-1)(n-2)(n-3)}{120}$，右边是 $\\frac{(n-3)(n-4)}2$，约去 $n-3$。", "The left side is $\\frac{n(n-1)(n-2)(n-3)}{120}$ and the right side is $\\frac{(n-3)(n-4)}2$. Cancel $n-3$."],
+   "no": [["$n(n-1)(n-2)\\ge120(n-4)$", ["右边有个分母 2，$120\\div2=60$。", "The right side has a denominator 2, and $120\\div2=60$."]], ["$n(n-1)(n-2)\\ge60(n-3)$", ["约掉的是 $n-3$，右边留下的是 $n-4$。", "The factor $n-3$ cancels, and $n-4$ stays on the right."]]]},
+  {"ask": ["$n(n-1)(n-2)-60(n-4)$ 分解成什么？", "How does $n(n-1)(n-2)-60(n-4)$ factorise?"],
+   "ok": "$(n-5)(n-6)(n+8)$", "why": ["$n\\ge5$ 是整数，$(n-5)(n-6)\\ge0$，所以差不小于 0，证完。", "For integers $n\\ge5$ we have $(n-5)(n-6)\\ge0$, so the difference is at least 0 and the proof is complete."],
+   "no": [["$(n-5)(n-6)(n-8)$", ["常数项应是 $+240$，这里是 $-240$。", "The constant term should be $+240$, but this gives $-240$."]], ["$(n-5)(n+6)(n-8)$", ["常数项对，但 $n^2$ 的系数应是 $-3$，这里是 $-7$。", "The constant term fits, but the $n^2$ coefficient should be $-3$ and here it is $-7$."]]]}
+ ]
+}

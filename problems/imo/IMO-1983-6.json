@@ -1,0 +1,42 @@
+{
+ "key": "IMO-1983-6", "sub": "A", "kind": "p", "d": 2.8, "r": 0, "min": 10, "tags": ["INEQ"],
+ "source": {"series": "IMO", "year": 1983, "no": "6"},
+ "text": ["设 $a,b,c$ 是三角形的三边长。证明 $$a^2b(a-b)+b^2c(b-c)+c^2a(c-a)\\ge0,$$ 并确定等号何时成立。", "Let $a,b$ and $c$ be the lengths of the sides of a triangle. Prove that $$a^2b(a-b)+b^2c(b-c)+c^2a(c-a)\\ge0.$$ Determine when equality occurs."],
+ "hint": ["先换元，让三角形的条件变成三个正数。", "Substitute so that the triangle condition becomes three positive numbers."],
+ "way": ["令 $a=y+z,b=z+x,c=x+y$，展开后除以 $xyz$，再用柯西不等式。", "Put $a=y+z,b=z+x,c=x+y$, expand, divide by $xyz$ and use Cauchy–Schwarz."],
+ "traps": [
+  [["不妨设 $a\\ge b\\ge c$，前两项非负，只要估计第三项。", "Assume $a\\ge b\\ge c$. The first two terms are non-negative, so bound the third."], ["式子只是轮换对称，不能任意排序。$a\\ge c\\ge b$ 的情形丢了。", "The expression is only cyclic, so we cannot order freely. The case $a\\ge c\\ge b$ is lost."]],
+  [["$a,b,c$ 是任意正数时也成立，所以不用三角形条件，直接配方。", "It holds for all positive $a,b,c$, so ignore the triangle and complete squares."], ["不成立。$a=1,b=5,c=10$ 时左边是 $-370$。", "It does not. For $a=1,b=5,c=10$ the left side is $-370$."]],
+  [["证明三项 $a^2b(a-b)$ 等每一项都非负，再相加。", "Show that each of the three terms such as $a^2b(a-b)$ is non-negative and add."], ["$a-b,b-c,c-a$ 加起来是 0，不全为 0 时必有一项是负的。", "$a-b,b-c,c-a$ add to 0, so unless all vanish one of them is negative."]]
+ ],
+ "steps": [
+  {"ask": ["令 $a=y+z,b=z+x,c=x+y$，$x,y,z>0$。第一项 $a^2b(a-b)$ 变成什么？", "Let $a=y+z,b=z+x,c=x+y$ with $x,y,z>0$. What does $a^2b(a-b)$ become?"],
+   "ok": "$(y+z)^2(z+x)(y-x)$",
+   "why": ["$a-b=(y+z)-(z+x)=y-x$。三角不等式正好保证 $x,y,z>0$。", "$a-b=(y+z)-(z+x)=y-x$. The triangle inequality is exactly $x,y,z>0$."],
+   "no": [
+    ["$(y+z)^2(z+x)(x-y)$", ["$a-b$ 是 $y-x$，符号反了。", "$a-b$ equals $y-x$. The sign is reversed."]],
+    ["$(y+z)(z+x)^2(y-x)$", ["平方应在 $a=y+z$ 上，不在 $b$ 上。", "The square belongs to $a=y+z$, not to $b$."]]
+   ]},
+  {"ask": ["三项全部展开合并。原式左边是哪个式子的 2 倍？", "Expand all three terms. The left side is twice which expression?"],
+   "ok": "$x^3z+y^3x+z^3y-xyz(x+y+z)$",
+   "why": ["代 $x=1,y=2,z=3$ 核对：$a,b,c=5,4,3$，左边 $58$，这里是 $65-36=29$。", "Check $x=1,y=2,z=3$: then $a,b,c=5,4,3$, the left side is $58$, and this is $65-36=29$."],
+   "no": [
+    ["$x^3y+y^3z+z^3x-xyz(x+y+z)$", ["轮换方向反了。代 $x=1,y=2,z=3$ 得 $17$，应该是 $29$。", "The cycle runs the wrong way. At $x=1,y=2,z=3$ it gives $17$ instead of $29$."]],
+    ["$x^3z+y^3x+z^3y-3x^2y^2z^2$", ["左边每一项都是四次的，不会出现六次项。", "Every term on the left has degree four, so no term of degree six can appear."]]
+   ]},
+  {"ask": ["除以 $xyz>0$，要证 $\\frac{x^2}y+\\frac{y^2}z+\\frac{z^2}x\\ge x+y+z$。哪种做法能证出来？", "Dividing by $xyz>0$, we need $\\frac{x^2}y+\\frac{y^2}z+\\frac{z^2}x\\ge x+y+z$. Which argument proves it?"],
+   "ok": ["柯西：左边 $\\ge\\dfrac{(x+y+z)^2}{y+z+x}$", "Cauchy: left side $\\ge\\dfrac{(x+y+z)^2}{y+z+x}$"],
+   "why": ["右边约分后正好是 $x+y+z$。", "The right side simplifies to $x+y+z$."],
+   "no": [
+    [["均值：左边 $\\ge3\\sqrt[3]{xyz}$，再用 $x+y+z\\ge3\\sqrt[3]{xyz}$", "AM–GM: left side $\\ge3\\sqrt[3]{xyz}$, and $x+y+z\\ge3\\sqrt[3]{xyz}$"], ["两个式子都是下界，不能比较左边和 $x+y+z$。", "Both are lower bounds, so they do not compare the left side with $x+y+z$."]],
+    [["逐项比较：$\\dfrac{x^2}y\\ge x$，$\\dfrac{y^2}z\\ge y$，$\\dfrac{z^2}x\\ge z$", "Term by term: $\\dfrac{x^2}y\\ge x$, $\\dfrac{y^2}z\\ge y$, $\\dfrac{z^2}x\\ge z$"], ["$\\frac{x^2}y\\ge x$ 要 $x\\ge y$。三个同时成立只有 $x=y=z$。", "$\\frac{x^2}y\\ge x$ needs $x\\ge y$. All three hold only if $x=y=z$."]]
+   ]},
+  {"ask": ["等号什么时候成立？", "When does equality hold?"],
+   "ok": ["只有 $a=b=c$，等边三角形", "Only when $a=b=c$, an equilateral triangle"],
+   "why": ["柯西取等要 $\\frac xy=\\frac yz=\\frac zx$。三个比的积是 1，所以都是 1。", "Equality needs $\\frac xy=\\frac yz=\\frac zx$. Their product is 1, so each is 1."],
+   "no": [
+    [["只要 $a=b$ 或 $b=c$ 或 $c=a$，等腰三角形", "Whenever $a=b$, $b=c$ or $c=a$, an isosceles triangle"], ["$a=b=2,c=1$ 时左边是 $2$，不是 0。", "For $a=b=2,c=1$ the left side is $2$, not 0."]],
+    [["只要 $\\frac xy=\\frac yz$，$x,y,z$ 成等比数列", "Whenever $\\frac xy=\\frac yz$, so $x,y,z$ are in geometric progression"], ["还缺 $\\frac zx$ 也相等。$4,2,1$ 时左边是 $12.25$，右边是 $7$。", "The ratio $\\frac zx$ must match too. For $4,2,1$ the two sides are $12.25$ and $7$."]]
+   ]}
+ ]
+}

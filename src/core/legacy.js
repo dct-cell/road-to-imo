@@ -165,7 +165,7 @@ const Legacy=(()=>{
  let running=false;
  function automate(fast){
   const p=game;
-  if(running||!p||p.lab||ui!=='life'||p.phase!=='plan'||!held(p,1)||(fast&&!held(p,4))||anyWaiting()||
+  if(running||!p||p.lab||ui!=='life'||p.phase!=='plan'||!held(p,1)||(fast&&!held(p,4))||
     (p.pending&&(!fast||!canSkip(p)))||(!fast&&p.left<=0))return;
   const focus=p.subject,summary=[];
   running=true;
@@ -237,9 +237,9 @@ const Legacy=(()=>{
  function controls(p){
   if(!p?.stats?.legacyRun||p.lab||p.phase!=='plan')return '';
   const buttons=[];
-  if(!p.pending&&held(p,1)&&p.left>0)buttons.push(btn('legacyTrain',t('按课表训练','Follow study plan'),'mini soft',anyWaiting()));
-  if(canSkip(p))buttons.push(btn('legacySkip',t('略过已读剧情','Skip familiar story'),'mini soft',anyWaiting()));
-  if(held(p,4)&&held(p,1)&&(!p.pending||canSkip(p)))buttons.push(btn('legacyFast',t('赛前快进','Fast forward')+ic('arrow'),'pri mini',anyWaiting()));
+  if(!p.pending&&held(p,1)&&p.left>0)buttons.push(btn('legacyTrain',t('按课表训练','Follow study plan'),'mini soft'));
+  if(canSkip(p))buttons.push(btn('legacySkip',t('略过已读剧情','Skip familiar story'),'mini soft'));
+  if(held(p,4)&&held(p,1)&&(!p.pending||canSkip(p)))buttons.push(btn('legacyFast',t('赛前快进','Fast forward')+ic('arrow'),'pri mini'));
   return `<div class="legacyActions"><span>${ic('star')} ${t(`第 ${p.stats.legacyRun} 周目`,`Run ${p.stats.legacyRun}`)}</span>
   ${buttons.join('')}${btn('legacyBook',t('传承记录','Legacy'),'flat mini')}</div>`
  }
@@ -253,9 +253,9 @@ const Legacy=(()=>{
   if(action==='legacySkill')return choose(Number(arg));
   if(action==='legacyNew'&&game?.phase==='end'&&!game.lab){
    persist();
-   game=null;activeCards.clear();paperDraft=[];resetLocalNotes();initSetup();ui='new';refresh();return;
+   game=null;activeCards.clear();paperDraft=[];initSetup();ui='new';refresh();return;
   }
-  if(!game||game.lab||ui!=='life'||game.phase!=='plan'||anyWaiting())return;
+  if(!game||game.lab||ui!=='life'||game.phase!=='plan')return;
   if(action==='legacySkip'){if(skipFamiliar())refresh();return}
   if(action==='legacyTrain')return automate(false);
   if(action==='legacyFast'&&held(game,4)){

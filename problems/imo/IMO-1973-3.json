@@ -1,0 +1,49 @@
+{
+ "key": "IMO-1973-3", "sub": "A", "kind": "p", "d": 2.6, "r": 0, "min": 10, "tags": ["POLY", "INEQ"],
+ "source": {"series": "IMO", "year": 1973, "no": "3"},
+ "text": ["实数 $a,b$ 使方程 $$x^4+ax^3+bx^2+ax+1=0$$ 至少有一个实根。对所有这样的 $(a,b)$，求 $a^2+b^2$ 的最小值。", "Let $a$ and $b$ be real numbers for which the equation $$x^4+ax^3+bx^2+ax+1=0$$ has at least one real solution. For all such pairs $(a,b)$, find the minimum value of $a^2+b^2$."],
+ "hint": ["系数左右对称，两边除以 $x^2$ 试试。", "The coefficients are symmetric. Try dividing by $x^2$."],
+ "way": ["令 $t=x+\\frac1x$ 化成二次式，再用柯西不等式估计 $a^2+b^2$。", "Put $t=x+\\frac1x$ to get a quadratic, then bound $a^2+b^2$ by Cauchy–Schwarz."],
+ "traps": [
+  [["系数对称，所以 $1$ 或 $-1$ 一定是根，直接代入得到 $a,b$ 的关系。", "By symmetry $1$ or $-1$ must be a root, so substitute to relate $a$ and $b$."], ["对称只说明根成对互为倒数。$a=-3,b=2$ 时有实根，但 $\\pm1$ 都不是根。", "Symmetry only pairs each root with its reciprocal. For $a=-3,b=2$ there are real roots, but not $\\pm1$."]],
+  [["化成 $t$ 的二次方程，只要判别式 $a^2-4(b-2)\\ge0$ 就行，再求最小值。", "Reduce to a quadratic in $t$ and only require $a^2-4(b-2)\\ge0$, then minimise."], ["$t$ 是实数，$x$ 不一定是。$a=b=0$ 时判别式是正的，但 $x^4+1=0$ 没有实根。", "A real $t$ need not give a real $x$. With $a=b=0$ this is positive, yet $x^4+1=0$ has no real root."]],
+  [["设四个根都是实数，用韦达定理把 $a^2+b^2$ 写成根的式子。", "Take all four roots real and use Vieta to express $a^2+b^2$ by the roots."], ["题目只保证至少一个实根，另外两个根可能是虚数。", "We are only promised one real root. Two of the others may be non-real."]]
+ ],
+ "steps": [
+  {"ask": ["$x\\ne0$，两边除以 $x^2$，令 $t=x+\\frac1x$。方程变成什么？", "Since $x\\ne0$, divide by $x^2$ and put $t=x+\\frac1x$. What is the equation now?"],
+   "ok": "$t^2+at+b-2=0$",
+   "why": ["$x^2+\\frac1{x^2}=t^2-2$。", "$x^2+\\frac1{x^2}=t^2-2$."],
+   "no": [
+    ["$t^2+at+b=0$", ["$t^2$ 里多了交叉项 2，要减掉。", "$t^2$ contains an extra cross term 2, which must be removed."]],
+    ["$t^2+at+b+2=0$", ["$x^2+\\frac1{x^2}$ 是 $t^2-2$，不是 $t^2+2$。", "$x^2+\\frac1{x^2}$ is $t^2-2$, not $t^2+2$."]]
+   ]},
+  {"ask": ["$x$ 是实数时，$t$ 的范围是什么？", "What values can $t$ take when $x$ is real?"],
+   "ok": "$|t|\\ge2$",
+   "why": ["$t^2-4=\\left(x-\\frac1x\\right)^2\\ge0$。", "$t^2-4=\\left(x-\\frac1x\\right)^2\\ge0$."],
+   "no": [
+    ["$t\\ge2$", ["$x$ 可以是负数，$x=-1$ 时 $t=-2$。", "$x$ may be negative. At $x=-1$ we get $t=-2$."]],
+    ["$|t|\\le2$", ["方向反了。$x=2$ 时 $t=\\frac52$。", "The wrong way round. At $x=2$ we get $t=\\frac52$."]]
+   ]},
+  {"ask": ["$at+b=2-t^2$。用柯西不等式，$a^2+b^2$ 有什么下界？", "We have $at+b=2-t^2$. What lower bound does Cauchy–Schwarz give for $a^2+b^2$?"],
+   "ok": "$\\dfrac{(t^2-2)^2}{t^2+1}$",
+   "why": ["$(a^2+b^2)(t^2+1)\\ge(at+b)^2=(t^2-2)^2$。", "$(a^2+b^2)(t^2+1)\\ge(at+b)^2=(t^2-2)^2$."],
+   "no": [
+    ["$\\dfrac{(t^2-2)^2}{t^2}$", ["另一个向量是 $(t,1)$，长度的平方是 $t^2+1$。", "The other vector is $(t,1)$, whose squared length is $t^2+1$."]],
+    ["$\\dfrac{(t^2-2)^2}{(t+1)^2}$", ["$(t,1)$ 的长度的平方是 $t^2+1$，不是 $(t+1)^2$。", "The squared length of $(t,1)$ is $t^2+1$, not $(t+1)^2$."]]
+   ]},
+  {"ask": ["令 $u=t^2\\ge4$。$\\frac{(u-2)^2}{u+1}$ 的最小值是多少？", "Let $u=t^2\\ge4$. What is the minimum of $\\frac{(u-2)^2}{u+1}$?"],
+   "ok": ["$\\dfrac45$，在 $u=4$ 取到", "$\\dfrac45$, at $u=4$"],
+   "why": ["它减去 $\\frac45$ 等于 $\\frac{(u-4)(5u-4)}{5(u+1)}\\ge0$。", "Subtracting $\\frac45$ leaves $\\frac{(u-4)(5u-4)}{5(u+1)}\\ge0$."],
+   "no": [
+    [["$0$，在 $u=2$ 取到", "$0$, at $u=2$"], ["$u\\ge4$，取不到 2。", "Since $u\\ge4$, the value 2 is not allowed."]],
+    [["没有最小值，$u$ 越大它越小", "There is none, as it falls when $u$ grows"], ["$u=8$ 时是 4，比 $u=4$ 时的 $\\frac45$ 大。", "At $u=8$ it is 4, larger than $\\frac45$ at $u=4$."]]
+   ]},
+  {"ask": ["哪一对 $(a,b)$ 真的取到 $\\frac45$，而且方程有实根？", "Which pair $(a,b)$ really gives $\\frac45$ with a real root?"],
+   "ok": "$a=-\\dfrac45,\\ b=-\\dfrac25$",
+   "why": ["$t=2$，$(a,b)$ 与 $(2,1)$ 成比例。这时 $x=1$ 是根，因为 $2+2a+b=0$。最小值是 $\\frac45$。", "Here $t=2$ and $(a,b)$ is proportional to $(2,1)$. Then $x=1$ is a root because $2+2a+b=0$. The minimum is $\\frac45$."],
+   "no": [
+    ["$a=-\\dfrac25,\\ b=-\\dfrac45$", ["$(a,b)$ 应与 $(t,1)$ 成比例，这里颠倒了。$t=\\pm2$ 都不满足 $at+b=-2$。", "$(a,b)$ must be proportional to $(t,1)$. This is swapped, and $at+b=-2$ fails for $t=\\pm2$."]],
+    ["$a=\\dfrac45,\\ b=\\dfrac25$", ["$t=2$ 时 $at+b=2$，应该是 $-2$。$t=-2$ 也不行。", "At $t=2$ this gives $at+b=2$, but we need $-2$. And $t=-2$ fails too."]]
+   ]}
+ ]
+}

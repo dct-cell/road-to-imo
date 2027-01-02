@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1970-2", "sub": "A", "kind": "p", "d": 2.0, "r": 0, "min": 9, "tags": ["INEQ", "NT"],
+ "source": {"series": "IMO", "year": 1970, "no": "2"},
+ "text": ["设 $a,b,n$ 都是大于 1 的整数，$a$ 和 $b$ 是两个进位制的底。用同一串数码 $x_n,x_{n-1},\\dots,x_0$，在 $a$ 进制下写出\n$$A_n=x_nx_{n-1}\\cdots x_0,\\quad A_{n-1}=x_{n-1}x_{n-2}\\cdots x_0,$$\n在 $b$ 进制下写出\n$$B_n=x_nx_{n-1}\\cdots x_0,\\quad B_{n-1}=x_{n-1}x_{n-2}\\cdots x_0,$$\n其中 $x_n\\ne0$，$x_{n-1}\\ne0$。证明：$\\dfrac{A_{n-1}}{A_n}<\\dfrac{B_{n-1}}{B_n}$ 当且仅当 $a>b$。", "Let $a,b$ and $n$ be integers greater than 1, and let $a$ and $b$ be the bases of two number systems. The same digits $x_n,x_{n-1},\\dots,x_0$ are used to write, in base $a$,\n$$A_n=x_nx_{n-1}\\cdots x_0,\\quad A_{n-1}=x_{n-1}x_{n-2}\\cdots x_0,$$\nand, in base $b$,\n$$B_n=x_nx_{n-1}\\cdots x_0,\\quad B_{n-1}=x_{n-1}x_{n-2}\\cdots x_0,$$\nwhere $x_n\\ne0$ and $x_{n-1}\\ne0$. Prove that $\\dfrac{A_{n-1}}{A_n}<\\dfrac{B_{n-1}}{B_n}$ if and only if $a>b$."],
+ "hint": ["写 $A_n=x_na^n+A_{n-1}$，交叉相乘，再一位一位比较。", "Write $A_n=x_na^n+A_{n-1}$, cross-multiply, then compare digit by digit."],
+ "way": ["交叉相乘消去公共部分，把差按数码拆开，看每项的正负。", "Cross-multiply, cancel the common part, split the difference by digits and read the signs."],
+ "traps": [
+  [["直接用 $\\dfrac{A_{n-1}}{A_n}\\approx\\dfrac1a$，$\\dfrac{B_{n-1}}{B_n}\\approx\\dfrac1b$ 来比较。", "Compare using $\\dfrac{A_{n-1}}{A_n}\\approx\\dfrac1a$ and $\\dfrac{B_{n-1}}{B_n}\\approx\\dfrac1b$."], ["误差可以很大。十进制的 $19$，比值是 $\\dfrac{9}{19}$，离 $\\dfrac1{10}$ 很远。", "The error can be large. For $19$ in base ten the ratio is $\\dfrac{9}{19}$, far from $\\dfrac1{10}$."]],
+  [["只比较分子：$a>b$ 时 $A_{n-1}$ 比 $B_{n-1}$ 大，由此判断比值。", "Compare numerators only: for $a>b$, $A_{n-1}$ exceeds $B_{n-1}$, and read off the ratio."], ["分母也变大，而且变得更快。只看分子会得到相反的方向。", "The denominators grow too, and faster. Numerators alone suggest the wrong direction."]],
+  [["从高位到低位比较两个数的数码，找第一个不同的位。", "Compare digits from the top and find the first place where they differ."], ["两边用的是同一串数码，每一位都相同，差别只在底数。", "Both sides use the same digits. Only the base differs."]]
+ ],
+ "steps": [
+  {"ask": ["代入 $A_n=x_na^n+A_{n-1}$，$B_n=x_nb^n+B_{n-1}$，交叉相乘。原不等式化成什么？", "Put $A_n=x_na^n+A_{n-1}$ and $B_n=x_nb^n+B_{n-1}$ and cross-multiply. What does the inequality become?"],
+   "ok": "$a^nB_{n-1}>b^nA_{n-1}$", "why": ["两边的 $A_{n-1}B_{n-1}$ 消去，再除以 $x_n>0$。每一步都可逆。", "Cancel $A_{n-1}B_{n-1}$ and divide by $x_n>0$. Every step is reversible."],
+   "no": [["$a^nB_{n-1}<b^nA_{n-1}$", ["分母都是正数，交叉相乘是 $A_{n-1}B_n<B_{n-1}A_n$，方向不变。", "The denominators are positive, so $A_{n-1}B_n<B_{n-1}A_n$ and the direction stays."]], ["$aB_{n-1}>bA_{n-1}$", ["$x_n$ 在第 $n$ 位，位值是 $a^n$，不是 $a$。", "The digit $x_n$ has place value $a^n$, not $a$."]]]},
+  {"ask": ["在 $a^nB_{n-1}-b^nA_{n-1}$ 里，数码 $x_i$ 贡献的那一项是？", "In $a^nB_{n-1}-b^nA_{n-1}$, which term comes from the digit $x_i$?"],
+   "ok": "$x_ia^ib^i(a^{n-i}-b^{n-i})$", "why": ["$x_i(a^nb^i-b^na^i)$ 提出 $a^ib^i$。", "Take $a^ib^i$ out of $x_i(a^nb^i-b^na^i)$."],
+   "no": [["$x_ia^ib^i(b^{n-i}-a^{n-i})$", ["$a^n$ 乘的是 $B_{n-1}$，正项是 $a^nb^i$。符号反了。", "$a^n$ multiplies $B_{n-1}$, so the positive part is $a^nb^i$. The sign is reversed."]], ["$x_ia^ib^i(a^n-b^n)$", ["提出 $a^ib^i$ 后，指数要减去 $i$。", "After taking out $a^ib^i$, the exponents drop by $i$."]]]},
+  {"ask": ["$a>b$ 时，为什么这些项的和严格大于 0？", "If $a>b$, why is the sum of these terms strictly positive?"],
+   "ok": ["每项都不小于 0，而 $x_{n-1}\\ne0$，所以 $i=n-1$ 那项大于 0", "No term is negative, and $x_{n-1}\\ne0$ makes the term $i=n-1$ positive"], "why": ["$i\\le n-1$ 时 $a^{n-i}>b^{n-i}$，数码又都不是负数。", "For $i\\le n-1$ we have $a^{n-i}>b^{n-i}$, and digits are never negative."],
+   "no": [[["每个数码 $x_i$ 都大于 0，所以每一项都严格大于 0", "Every digit $x_i$ is positive, so every term is strictly positive"], ["中间的数码可以是 0。题目只保证 $x_n,x_{n-1}$ 不为 0。", "Other digits may be 0. Only $x_n$ and $x_{n-1}$ are known to be nonzero."]], [["每项都不小于 0，而 $x_n\\ne0$，所以 $i=n$ 那项大于 0", "No term is negative, and $x_n\\ne0$ makes the term $i=n$ positive"], ["和里只有 $i=0$ 到 $n-1$。$x_n$ 在第一步已经约掉了。", "The sum runs over $i=0$ to $n-1$. The digit $x_n$ was cancelled in the first step."]]]},
+  {"ask": ["还要证反过来：不等式成立时必有 $a>b$。怎么说？", "Now the converse: if the inequality holds then $a>b$. How?"],
+   "ok": ["若 $a\\le b$，每项都不大于 0，和不可能大于 0", "If $a\\le b$, no term is positive, so the sum cannot be positive"], "why": ["$a\\le b$ 时 $a^{n-i}-b^{n-i}\\le0$。所以不等式成立只能是 $a>b$。", "For $a\\le b$ we have $a^{n-i}-b^{n-i}\\le0$. So the inequality forces $a>b$."],
+   "no": [[["上一步已经由 $a>b$ 推出不等式，反过来自动成立", "The last step went from $a>b$ to the inequality, so the converse is automatic"], ["一个方向成立，不等于另一个方向也成立。", "One direction does not give the other."]], [["只用排除 $a<b$，因为 $a=b$ 时不等式也成立", "Only $a<b$ needs ruling out, since the inequality also holds for $a=b$"], ["$a=b$ 时两个比值相等，严格不等式不成立，也要排除。", "For $a=b$ the ratios are equal, so the strict inequality fails. This case must go too."]]]}
+ ]
+}

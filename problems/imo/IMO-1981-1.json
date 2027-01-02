@@ -1,0 +1,33 @@
+{
+ "key": "IMO-1981-1", "sub": "A", "kind": "p", "d": 1.8, "r": 0, "min": 9, "tags": ["INEQ", "EUCLID"],
+ "source": {"series": "IMO", "year": 1981, "no": "1"},
+ "text": ["$P$ 是给定三角形 $ABC$ 内一点，$D,E,F$ 分别是 $P$ 到直线 $BC,CA,AB$ 的垂足。求所有使 $$\\frac{BC}{PD}+\\frac{CA}{PE}+\\frac{AB}{PF}$$ 最小的点 $P$。", "$P$ is a point inside a given triangle $ABC$. $D,E,F$ are the feet of the perpendiculars from $P$ to the lines $BC,CA,AB$ respectively. Find all $P$ for which $$\\frac{BC}{PD}+\\frac{CA}{PE}+\\frac{AB}{PF}$$ is least."],
+ "hint": ["$BC\\cdot PD$、$CA\\cdot PE$、$AB\\cdot PF$ 加起来是什么？", "What do $BC\\cdot PD$, $CA\\cdot PE$ and $AB\\cdot PF$ add up to?"],
+ "way": ["用面积找出一个不随 $P$ 变的和，再和所求式用柯西。", "Use area to find a sum that does not depend on $P$, then pair it with the expression by Cauchy."],
+ "traps": [
+  [["用均值不等式，化成让 $PD\\cdot PE\\cdot PF$ 最大。", "Use AM–GM and reduce to making $PD\\cdot PE\\cdot PF$ as large as possible."], ["乘积最大的点是重心，均值取等要 $\\dfrac a{PD}=\\dfrac b{PE}=\\dfrac c{PF}$。两个条件一般不能同时成立。", "The product is largest at the centroid, but AM–GM equality needs $\\dfrac a{PD}=\\dfrac b{PE}=\\dfrac c{PF}$. They rarely hold together."]],
+  [["分母越大分数越小，所以让 $PD+PE+PF$ 最大就行。", "Larger denominators make smaller fractions, so just maximise $PD+PE+PF$."], ["这个和在顶点附近最大，那里有两个分母接近 0，原式趋于无穷。", "That sum is largest near a vertex, where two denominators tend to 0 and the expression blows up."]],
+  [["式子对三边对称，所以最小值在重心取到。", "The expression is symmetric in the three sides, so the minimum is at the centroid."], ["对称不能说明是哪个心。内心、外心、重心都对称。", "Symmetry does not say which centre. The incentre, circumcentre and centroid are all symmetric."]]
+ ],
+ "steps": [
+  {"ask": ["设三边 $BC,CA,AB$ 为 $a,b,c$，$PD,PE,PF$ 为 $x,y,z$，三角形面积为 $S$。$ax+by+cz$ 是多少？", "Let $BC,CA,AB$ be $a,b,c$, let $PD,PE,PF$ be $x,y,z$, and let $S$ be the area. What is $ax+by+cz$?"],
+   "ok": "$2S$", "why": ["连 $PA,PB,PC$，三块小三角形的面积是 $\\dfrac{ax}2,\\dfrac{by}2,\\dfrac{cz}2$，和为 $S$。", "Join $PA,PB,PC$. The three small triangles have areas $\\dfrac{ax}2,\\dfrac{by}2,\\dfrac{cz}2$, adding to $S$."],
+   "no": [["$S$", ["每块面积有系数 $\\dfrac12$，乘回来是 $2S$。", "Each area carries a factor $\\dfrac12$, so the total is $2S$."]], [["随 $P$ 的位置变化", "It varies with $P$"], ["$P$ 在内部时，三块面积的和总是 $S$。", "For $P$ inside, the three areas always add to $S$."]]]},
+  {"ask": ["对 $\\left(\\dfrac ax+\\dfrac by+\\dfrac cz\\right)(ax+by+cz)$ 用柯西，右边是什么？", "Apply Cauchy to $\\left(\\dfrac ax+\\dfrac by+\\dfrac cz\\right)(ax+by+cz)$. What appears on the right?"],
+   "ok": "$\\ge(a+b+c)^2$", "why": ["每一对相乘开方：$\\sqrt{\\dfrac ax\\cdot ax}=a$，相加再平方。", "Each pair gives $\\sqrt{\\dfrac ax\\cdot ax}=a$; add, then square."],
+   "no": [["$\\ge\\left(\\sqrt a+\\sqrt b+\\sqrt c\\right)^2$", ["$\\dfrac ax\\cdot ax=a^2$，开方得 $a$，不是 $\\sqrt a$。", "$\\dfrac ax\\cdot ax=a^2$, whose root is $a$, not $\\sqrt a$."]], ["$\\ge3(a^2+b^2+c^2)$", ["$x=y=z$ 时左边是 $(a+b+c)^2$，一般小于它，不成立。", "At $x=y=z$ the left side is $(a+b+c)^2$, which is usually smaller. So this is false."]]]},
+  {"ask": ["所以原式不小于 $\\dfrac{(a+b+c)^2}{2S}$，这是定值。什么时候取等？", "So the expression is at least $\\dfrac{(a+b+c)^2}{2S}$, a constant. When does equality hold?"],
+   "ok": "$x=y=z$", "why": ["柯西取等要 $\\dfrac ax:ax=\\dfrac by:by=\\dfrac cz:cz$，即 $\\dfrac1{x^2}=\\dfrac1{y^2}=\\dfrac1{z^2}$。", "Equality needs $\\dfrac ax:ax=\\dfrac by:by=\\dfrac cz:cz$, that is $\\dfrac1{x^2}=\\dfrac1{y^2}=\\dfrac1{z^2}$."],
+   "no": [["$ax=by=cz$", ["这是三块面积相等。柯西要的是对应项成比例。", "This says the three areas are equal. Cauchy needs matching terms in proportion."]], ["$\\dfrac ax=\\dfrac by=\\dfrac cz$", ["要相等的是 $\\dfrac ax$ 与 $ax$ 的比，不是 $\\dfrac ax$ 本身。", "What must agree is the ratio of $\\dfrac ax$ to $ax$, not $\\dfrac ax$ itself."]]]},
+  {"ask": ["满足条件的点 $P$ 是什么？", "Which point $P$ is this?"],
+   "ok": ["内心，只有这一个", "The incentre, and only this point"], "why": ["三角形内到三边距离相等的点只有内心。", "The incentre is the only inner point at equal distances from the three sides."],
+   "no": [[["外心，只有这一个", "The circumcentre, and only this point"], ["外心到三个顶点等距，不是到三边等距。", "The circumcentre is equidistant from the vertices, not from the sides."]], [["重心，只有这一个", "The centroid, and only this point"], ["重心让 $ax=by=cz$，到三边的距离一般不等。", "At the centroid $ax=by=cz$, and the distances to the sides usually differ."]]]}
+ ],
+ "fig": {
+  "pts": {"A": [1.5, 3.5], "B": [0.0, 0.0], "C": [4.6, 0.0], "P": [1.9, 1.25], "D": [1.9, 0.0], "E": [2.79261, 2.0406], "F": [0.74741, 1.74397]},
+  "seg": ["AB", "BC", "CA"],
+  "dash": ["PD", "PE", "PF"],
+  "right": [["P", "D", "C"], ["P", "E", "A"], ["P", "F", "B"]],
+  "facts": [["perp", "PD", "BC"], ["perp", "PE", "CA"], ["perp", "PF", "AB"], ["col", "B", "D", "C"], ["col", "C", "E", "A"], ["col", "A", "F", "B"], ["inside", "P", "A", "B", "C"]]
+ }
+}

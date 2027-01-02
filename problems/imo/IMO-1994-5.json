@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1994-5", "sub": "A", "kind": "p", "d": 3.9, "r": 0, "min": 11, "tags": ["FE"],
+ "source": {"series": "IMO", "year": 1994, "no": "5"},
+ "text": ["设 $S$ 是所有大于 $-1$ 的实数组成的集合。求所有满足下面两个条件的函数 $f:S\\to S$：\n(i) 对 $S$ 中所有 $x,y$，$f(x+f(y)+xf(y))=y+f(x)+yf(x)$；\n(ii) $\\dfrac{f(x)}x$ 在区间 $-1<x<0$ 和 $0<x$ 上分别严格递增。", "Let $S$ be the set of real numbers strictly greater than $-1$. Find all functions $f:S\\to S$ satisfying the two conditions:\n(i) $f(x+f(y)+xf(y))=y+f(x)+yf(x)$ for all $x$ and $y$ in $S$;\n(ii) $\\dfrac{f(x)}x$ is strictly increasing on each of the intervals $-1<x<0$ and $0<x$."],
+ "hint": ["令 $y=x$，两边长得很像。再看 $f$ 能有几个不动点。", "Put $y=x$ and compare the two sides. Then ask how many fixed points $f$ can have."],
+ "way": ["令 $y=x$ 造出不动点，再用单调条件证明不动点只有 0。", "Put $y=x$ to produce fixed points, then use monotonicity to show that 0 is the only one."],
+ "traps": [
+  [["假设 $f$ 可导，对 $x$ 求导，解微分方程。", "Assume $f$ is differentiable, differentiate in $x$, and solve the differential equation."], ["题目没给可导，这样会漏掉不可导的函数。", "Differentiability is not given, so other functions could be missed."]],
+  [["由条件 (ii) 知 $f$ 严格递增，所以 $f$ 是单射，再两边去掉 $f$。", "By (ii) $f$ is strictly increasing, hence injective, so cancel $f$ on both sides."], ["$\\frac{f(x)}x$ 递增推不出 $f$ 递增。$f(x)=-\\frac x{1+x}$ 就是递减的。", "$\\frac{f(x)}x$ increasing does not make $f$ increasing. $f(x)=-\\frac x{1+x}$ is decreasing."]],
+  [["试出 $f(x)=-\\frac x{1+x}$ 满足两个条件，就写出答案。", "Find by trial that $f(x)=-\\frac x{1+x}$ works and give it as the answer."], ["还没说明没有别的函数，要求的是所有函数。", "This does not rule out other functions, and the question asks for all."]]
+ ],
+ "steps": [
+  {"ask": ["令 $y=x$，记 $c=x+f(x)+xf(x)$。得到什么？", "Put $y=x$ and let $c=x+f(x)+xf(x)$. What do we get?"],
+   "ok": "$f(c)=c$", "why": ["两边括号内外是同一个式子。$1+c=(1+x)(1+f(x))>0$，所以 $c\\in S$。", "The same expression appears on both sides. Also $1+c=(1+x)(1+f(x))>0$, so $c\\in S$."],
+   "no": [["$f(c)=x$", ["右边是 $x+f(x)+xf(x)$，不只是 $x$。", "The right side is $x+f(x)+xf(x)$, not just $x$."]], ["$f(x)=c$", ["$f$ 作用在 $c$ 上，不是 $x$ 上。", "$f$ is applied to $c$, not to $x$."]]]},
+  {"ask": ["条件 (ii) 对不动点说明什么？", "What does (ii) say about fixed points?"],
+   "ok": ["$(-1,0)$ 和 $(0,+\\infty)$ 内各最多一个", "At most one in each of $(-1,0)$ and $(0,\\infty)$"], "why": ["非零不动点满足 $\\frac{f(x)}x=1$，严格递增的函数在一个区间里最多取一次 1。", "A non-zero fixed point has $\\frac{f(x)}x=1$, and a strictly increasing function takes the value 1 at most once on an interval."],
+   "no": [[["$(-1,0)$ 和 $(0,+\\infty)$ 内各恰好一个", "Exactly one in each of $(-1,0)$ and $(0,\\infty)$"], ["严格递增不保证取到 1，可能一个也没有。", "Strictly increasing does not force the value 1. There may be none."]], [["$(-1,0)$ 和 $(0,+\\infty)$ 内合起来最多一个", "At most one in $(-1,0)$ and $(0,\\infty)$ together"], ["条件是在两个区间上分别递增，两边可以各有一个。", "The function increases on each interval separately, so each could have one."]]]},
+  {"ask": ["设 $a\\ne0$ 是不动点。在 (i) 中令 $x=y=a$，又得到哪个不动点？", "Let $a\\ne0$ be a fixed point. Put $x=y=a$ in (i). Which further fixed point appears?"],
+   "ok": "$2a+a^2$", "why": ["$c=a+f(a)+af(a)=a+a+a^2$。", "$c=a+f(a)+af(a)=a+a+a^2$."],
+   "no": [["$a+a^2$", ["漏了一个 $a$：$x$ 和 $f(y)$ 各贡献一个。", "One $a$ is missing: $x$ and $f(y)$ each contribute one."]], ["$1+2a+a^2$", ["$1+c=(1+a)^2$，所以 $c$ 要减去 1。", "$1+c=(1+a)^2$, so subtract 1 to get $c$."]]]},
+  {"ask": ["为什么这是矛盾？", "Why is this a contradiction?"],
+   "ok": ["$2a+a^2$ 和 $a$ 不同，却在同一个区间里", "$2a+a^2$ differs from $a$ but lies in the same interval"], "why": ["$2a+a^2=a(2+a)$ 和 $a$ 同号，差是 $a(1+a)\\ne0$。所以 $f$ 的不动点只可能是 0。", "$2a+a^2=a(2+a)$ has the sign of $a$, and the difference $a(1+a)$ is not 0. So the only possible fixed point is 0."],
+   "no": [[["$2a+a^2$ 小于等于 $-1$，不在 $S$ 里", "$2a+a^2$ is at most $-1$, so it is not in $S$"], ["$2a+a^2=(1+a)^2-1>-1$，它在 $S$ 里。", "$2a+a^2=(1+a)^2-1>-1$, so it is in $S$."]], [["$2a+a^2$ 和 $a$ 异号，落在另一个区间里", "$2a+a^2$ has the opposite sign and lies in the other interval"], ["$2+a>1$，所以 $a(2+a)$ 和 $a$ 同号。", "$2+a>1$, so $a(2+a)$ has the same sign as $a$."]]]},
+  {"ask": ["于是 $x+f(x)+xf(x)=0$ 对所有 $x\\in S$ 成立。$f$ 是什么，它满足条件吗？", "So $x+f(x)+xf(x)=0$ for every $x\\in S$. What is $f$, and does it work?"],
+   "ok": ["$f(x)=-\\frac x{1+x}$，满足", "$f(x)=-\\frac x{1+x}$, and it works"], "why": ["(i) 的两边都等于 $\\frac{y-x}{1+x}$。$\\frac{f(x)}x=-\\frac1{1+x}$ 严格递增，$1+f(x)=\\frac1{1+x}>0$。", "Both sides of (i) equal $\\frac{y-x}{1+x}$. Also $\\frac{f(x)}x=-\\frac1{1+x}$ is strictly increasing and $1+f(x)=\\frac1{1+x}>0$."],
+   "no": [[["$f(x)=\\frac x{1+x}$，满足", "$f(x)=\\frac x{1+x}$, and it works"], ["符号错了。移项得 $f(x)(1+x)=-x$。", "Wrong sign. Rearranging gives $f(x)(1+x)=-x$."]], [["$f(x)=-\\frac x{1+x}$，不满足 (ii)，所以无解", "$f(x)=-\\frac x{1+x}$, but it fails (ii), so there is none"], ["$x$ 增大时 $\\frac1{1+x}$ 减小，$-\\frac1{1+x}$ 就增大，(ii) 成立。", "As $x$ grows, $\\frac1{1+x}$ falls and $-\\frac1{1+x}$ rises, so (ii) holds."]]]}
+ ]
+}

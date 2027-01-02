@@ -13,7 +13,7 @@
 :is(.sceneView,.daySketch,.duet,.interlude,.lookPhoto) .backdrop{filter:saturate(.91) brightness(.97);transform:scale(1.007)}
 :is(.sceneView,.daySketch,.duet,.interlude) .portrait{position:relative;filter:brightness(var(--temperature)) saturate(var(--softness)) drop-shadow(6px 8px 8px #15204240)}
 :is(.daySketch,.sceneView,.duet,.interlude) .portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,color-mix(in srgb,var(--sun) 26%,transparent),transparent 41%,color-mix(in srgb,var(--blueCast) 16%,transparent));mask:var(--picture) bottom center/contain no-repeat;mix-blend-mode:soft-light;pointer-events:none}
-.mentorLine,.doubtRule,.traitDetails{font-size:13px}
+.doubtRule,.traitDetails{font-size:13px}
 .traitDetails summary{font-weight:700;color:#25447e}
 .traitDetails p{line-height:1.45}
 

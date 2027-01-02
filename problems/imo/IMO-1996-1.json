@@ -1,0 +1,49 @@
+{
+ "key": "IMO-1996-1", "sub": "C", "kind": "p", "d": 4.2, "r": 0, "min": 11, "tags": ["INV", "COMB"],
+ "source": {"series": "IMO", "year": 1996, "no": "1"},
+ "text": ["给定正整数 $r$ 和矩形棋盘 $ABCD$，$AB=20,BC=12$，分成 $20\\times12$ 个单位方格。只有当两个方格中心的距离是 $\\sqrt r$ 时，才能从一格走到另一格。目标是从以 $A$ 为顶点的方格走到以 $B$ 为顶点的方格。\n(a) 证明：$r$ 被 2 或 3 整除时，做不到。\n(b) 证明：$r=73$ 时，可以做到。\n(c) $r=97$ 时，能做到吗？", "We are given a positive integer $r$ and a rectangular board $ABCD$ with $AB=20,BC=12$, divided into $20\\times12$ unit squares. One can move from one square to another only if the distance between the centres of the two squares is $\\sqrt r$. The task is to find a sequence of moves leading from the square with $A$ as a vertex to the square with $B$ as a vertex.\n(a) Show that the task cannot be done if $r$ is divisible by 2 or 3.\n(b) Prove that the task is possible when $r=73$.\n(c) Can the task be done when $r=97$?"],
+ "hint": ["给方格编坐标，找一个每步都不变的量。", "Give the squares coordinates and look for a quantity that no move changes."],
+ "way": ["设坐标，把 $r$ 写成两个平方和。走不到的找不变量，走得到的写出路线。", "Use coordinates and write $r$ as a sum of two squares. Find an invariant where it fails and a route where it works."],
+ "traps": [
+  [["黑白相间染色，三个小问都用颜色的奇偶来判断。", "Colour the board like a chessboard and settle all three parts by parity of colour."], ["$r=73,97$ 时每步都换颜色，起点终点颜色不同，推不出矛盾。", "For $r=73,97$ every move changes colour and the two ends differ in colour, so there is no contradiction."]],
+  [["(c) 里 $97$ 不被 2 和 3 整除，由 (a) 就知道能走到。", "In (c) 97 is not divisible by 2 or 3, so by (a) the task can be done."], ["(a) 只说被整除时做不到，没说不被整除就做得到。", "Part (a) says divisible means impossible. It does not say the converse."]],
+  [["(b) 只要凑出几个步长，加起来是 $(19,0)$，就证完了。", "For (b) it is enough to find moves that add up to $(19,0)$."], ["棋盘有边界，只有 12 行。中间每一格都要在棋盘里。", "The board has edges and only 12 rows. Every square on the way must lie on the board."]]
+ ],
+ "steps": [
+  {"ask": ["方格记作 $(x,y)$，$0\\le x\\le19,0\\le y\\le11$，从 $(0,0)$ 到 $(19,0)$。每步 $(u,v)$ 满足 $u^2+v^2=r$。$r$ 是偶数时，什么不变？", "Label squares $(x,y)$ with $0\\le x\\le19,0\\le y\\le11$. We go from $(0,0)$ to $(19,0)$ by moves $(u,v)$ with $u^2+v^2=r$. If $r$ is even, what never changes?"],
+   "ok": ["$x+y$ 的奇偶性", "The parity of $x+y$"],
+   "why": ["$u,v$ 同奇偶，$u+v$ 是偶数。起点是 0，终点是 19，走不到。", "$u,v$ have the same parity, so $u+v$ is even. The ends give 0 and 19, so it is impossible."],
+   "no": [
+    [["$x$ 的奇偶性", "The parity of $x$"], ["$r=2$ 时 $u=1$，$x$ 的奇偶会变。", "For $r=2$ we have $u=1$, and the parity of $x$ changes."]],
+    [["$xy$ 的奇偶性", "The parity of $xy$"], ["$r=2$ 时 $(0,0)\\to(1,1)$，$xy$ 从 0 变成 1。", "For $r=2$, $(0,0)\\to(1,1)$ changes $xy$ from 0 to 1."]]
+   ]},
+  {"ask": ["$r$ 被 3 整除时，$u,v$ 有什么性质？", "If 3 divides $r$, what can we say about $u,v$?"],
+   "ok": ["$u,v$ 都是 3 的倍数", "Both $u$ and $v$ are multiples of 3"],
+   "why": ["平方模 3 只有 0 和 1。所以 $x$ 模 3 不变，而 $19\\equiv1$，走不到。", "Squares are 0 or 1 modulo 3. So $x$ modulo 3 never changes, but $19\\equiv1$, and the task fails."],
+   "no": [
+    [["$u,v$ 恰有一个是 3 的倍数", "Exactly one of $u,v$ is a multiple of 3"], ["那样 $u^2+v^2\\equiv1\\pmod3$。", "Then $u^2+v^2\\equiv1\\pmod3$."]],
+    [["$u,v$ 都不是 3 的倍数", "Neither $u$ nor $v$ is a multiple of 3"], ["那样 $u^2+v^2\\equiv2\\pmod3$。", "Then $u^2+v^2\\equiv2\\pmod3$."]]
+   ]},
+  {"ask": ["$73=3^2+8^2$。已经走了 $(0,0)$，$(3,8)$，$(11,5)$，$(19,2)$，$(16,10)$，$(8,7)$，$(16,4)$，$(8,1)$。接下来怎么走？", "$73=3^2+8^2$. So far: $(0,0)$, $(3,8)$, $(11,5)$, $(19,2)$, $(16,10)$, $(8,7)$, $(16,4)$, $(8,1)$. How do we finish?"],
+   "ok": "$(11,9)\\to(19,6)\\to(11,3)\\to(19,0)$",
+   "why": ["每一步都是 $(\\pm3,\\pm8)$ 或 $(\\pm8,\\pm3)$，而且都在棋盘里。(b) 证完。", "Each move is $(\\pm3,\\pm8)$ or $(\\pm8,\\pm3)$ and stays on the board. Part (b) is done."],
+   "no": [
+    ["$(16,-2)\\to(8,-5)\\to(11,3)\\to(19,0)$", ["$y=-2$ 和 $y=-5$ 已经跑出棋盘。", "$y=-2$ and $y=-5$ are off the board."]],
+    ["$(11,9)\\to(16,8)\\to(19,0)$", ["$(11,9)\\to(16,8)$ 是 $(5,-1)$，长度的平方是 26。", "$(11,9)\\to(16,8)$ is $(5,-1)$, with squared length 26."]]
+   ]},
+  {"ask": ["$97=4^2+9^2$。把 $4\\le y\\le7$ 的四行叫中间带。走一步 $(\\pm9,\\pm4)$，会怎样？", "$97=4^2+9^2$. Call the four rows $4\\le y\\le7$ the middle band. What does a move $(\\pm9,\\pm4)$ do?"],
+   "ok": ["一定进出中间带一次", "It always enters or leaves the band"],
+   "why": ["$y$ 和 $y\\pm4$ 都在 0 到 11 之间，恰好有一个在 4 到 7。", "When $y$ and $y\\pm4$ both lie in 0 to 11, exactly one of them is in 4 to 7."],
+   "no": [
+    [["可能一直留在中间带里", "It may stay inside the band"], ["中间带只有四行，$y$ 差 4 就出去了。", "The band has only four rows, so a change of 4 in $y$ leaves it."]],
+    [["可能两头都在中间带外面", "Both ends may lie outside the band"], ["外面是 0 到 3 和 8 到 11，同侧差不到 4，异侧差至少 5。", "Outside means 0 to 3 or 8 to 11. On one side the gap is below 4, across it is at least 5."]]
+   ]},
+  {"ask": ["走 $(\\pm4,\\pm9)$ 时，两头都在中间带外面。在带里记 $s=1$，在带外记 $s=0$。哪个量每步都不变？", "A move $(\\pm4,\\pm9)$ starts and ends outside the band. Put $s=1$ inside the band and $s=0$ outside. What never changes?"],
+   "ok": ["$x+s$ 的奇偶性", "The parity of $x+s$"],
+   "why": ["$(\\pm9,\\pm4)$ 让 $x,s$ 的奇偶都变，$(\\pm4,\\pm9)$ 都不变。起点是 0，终点是 19，所以 (c) 做不到。", "$(\\pm9,\\pm4)$ flips both $x$ and $s$; $(\\pm4,\\pm9)$ flips neither. The ends give 0 and 19, so (c) is impossible."],
+   "no": [
+    [["$x+y$ 的奇偶性", "The parity of $x+y$"], ["每步 $u+v$ 是奇数，$x+y$ 的奇偶每次都变。", "Each move has $u+v$ odd, so the parity of $x+y$ always flips."]],
+    [["$y+s$ 的奇偶性", "The parity of $y+s$"], ["走 $(\\pm9,\\pm4)$ 时 $y$ 的奇偶不变，$s$ 却变了。", "Under $(\\pm9,\\pm4)$ the parity of $y$ stays but $s$ changes."]]
+   ]}
+ ]
+}

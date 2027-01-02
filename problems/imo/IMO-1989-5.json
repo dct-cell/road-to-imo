@@ -1,0 +1,23 @@
+{
+ "key": "IMO-1989-5", "sub": "N", "kind": "p", "d": 2.04, "r": 0, "min": 9, "tags": ["MOD", "NT"],
+ "source": {"series": "IMO", "year": 1989, "no": "5"},
+ "text": ["证明：对每个正整数 $n$，都存在 $n$ 个连续的正整数，其中没有一个是素数的整数次幂。", "Prove that for each positive integer $n$ there exist $n$ consecutive positive integers none of which is an integral power of a prime number."],
+ "hint": ["一个数有两个不同的素因子，就不是素数的幂。能不能一次给 $n$ 个数都安排好？", "A number with two different prime factors is not a prime power. Can you arrange this for $n$ numbers at once?"],
+ "way": ["给每个数指定两个不同的素因子，再用中国剩余定理找到它们。", "Assign two different primes to each number, then find the numbers by the Chinese remainder theorem."],
+ "traps": [
+  [["照搬连续合数的构造，取 $(n+1)!+2,\\dots,(n+1)!+n+1$。", "Copy the run of composite numbers $(n+1)!+2,\\dots,(n+1)!+n+1$."], ["这只保证是合数。$3!+2=8=2^3$ 就是素数的幂。", "This only gives composites. $3!+2=8=2^3$ is a prime power."]],
+  [["对 $n$ 归纳：已有 $n$ 个这样的数，再接上后面一个数。", "Induct on $n$: take $n$ such numbers and append the next one."], ["后面那个数可能正好是素数的幂，接不上。", "The next number may be a prime power, so it cannot be appended."]],
+  [["全部取成 $6$ 的倍数，它们都含素因子 $2$ 和 $3$。", "Take all of them to be multiples of $6$, so each has the prime factors $2$ and $3$."], ["连续整数里，每六个才有一个 $6$ 的倍数。", "Among consecutive integers only one in six is a multiple of $6$."]]
+ ],
+ "steps": [
+  {"ask": ["要保证一个数不是素数的幂，下面哪个条件够用？", "Which condition is enough to make sure that a number is not a prime power?"],
+   "ok": ["它被两个不同的素数整除", "It is divisible by two different primes"], "why": ["素数的幂只有一种素因子。", "A prime power has only one prime factor."],
+   "no": [[["它是合数，而且不是完全平方数", "It is composite and not a perfect square"], ["$8=2^3$ 就是这样的数，可它是素数的幂。", "$8=2^3$ is such a number, yet it is a prime power."]], [["它是偶数，而且大于 $2$", "It is even and greater than $2$"], ["$16=2^4$ 也是大于 $2$ 的偶数。", "$16=2^4$ is also even and greater than $2$."]]]},
+  {"ask": ["取 $2n$ 个不同的素数 $p_1,q_1,\\dots,p_n,q_n$。要让 $p_iq_i\\mid x+i$ 对 $i=1,\\dots,n$ 都成立，$x$ 应满足什么？", "Take $2n$ different primes $p_1,q_1,\\dots,p_n,q_n$. We want $p_iq_i\\mid x+i$ for $i=1,\\dots,n$. What must $x$ satisfy?"],
+   "ok": "$x\\equiv-i\\pmod{p_iq_i}$", "why": ["$p_iq_i\\mid x+i$ 就是 $x\\equiv-i$。", "$p_iq_i\\mid x+i$ means exactly $x\\equiv-i$."],
+   "no": [["$x\\equiv i\\pmod{p_iq_i}$", ["那样 $x+i\\equiv2i$，一般不是 $0$。", "Then $x+i\\equiv2i$, which is not $0$ in general."]], ["$x\\equiv0\\pmod{p_iq_i}$", ["那样 $x+i\\equiv i$，一般不被 $p_iq_i$ 整除。", "Then $x+i\\equiv i$, which is not divisible by $p_iq_i$ in general."]]]},
+  {"ask": ["为什么这 $n$ 个同余式有公共的正整数解？", "Why do these $n$ congruences have a common positive solution?"],
+   "ok": ["模 $p_iq_i$ 两两互素，中国剩余定理适用", "The moduli $p_iq_i$ are pairwise coprime, so the Chinese remainder theorem applies"], "why": ["所有素数都不同，模就两两互素。取正解 $x$，$x+1,\\dots,x+n$ 各有两个不同的素因子，都不是素数的幂。", "All the primes differ, so the moduli are coprime. For a positive solution $x$, each of $x+1,\\dots,x+n$ has two different prime factors, so none is a prime power."],
+   "no": [[["每个模 $p_iq_i$ 都没有平方因子，中国剩余定理适用", "Every modulus $p_iq_i$ is squarefree, so the Chinese remainder theorem applies"], ["无平方因子不够。模 $6$ 和模 $10$ 有公因子 $2$，方程组可能无解。", "Squarefree is not enough. $6$ and $10$ share the factor $2$, and such a system may have no solution."]], [["同余式的个数 $n$ 比每个模都小，所以解一定存在", "There are fewer congruences than the size of each modulus, so a solution exists"], ["个数少不保证有解。$x\\equiv0\\pmod6$ 和 $x\\equiv1\\pmod{10}$ 就矛盾。", "Few congruences can still clash, such as $x\\equiv0\\pmod6$ and $x\\equiv1\\pmod{10}$."]]]}
+ ]
+}

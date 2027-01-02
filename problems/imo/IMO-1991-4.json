@@ -1,0 +1,207 @@
+{
+ "key": "IMO-1991-4",
+ "sub": "C",
+ "kind": "p",
+ "d": 3.29,
+ "r": 0,
+ "min": 10,
+ "tags": [
+  "GRAPH",
+  "NT"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1991,
+  "no": "4"
+ },
+ "text": [
+  "设 $G$ 是有 $k$ 条边的连通图。证明：可以把这些边标上 $1,2,\\dots,k$，使得对每个属于两条或更多条边的顶点，它所在各边的标号的最大公约数是 1。\n（图由一些点和连接其中某些点对的边组成，点称为顶点，每条边连接两个不同的顶点，每对顶点之间至多有一条边。如果对任意两个不同的顶点 $x,y$，都有一列顶点 $x=v_0,v_1,\\dots,v_m=y$，使得每一对 $v_i,v_{i+1}$（$0\\le i<m$）都有边相连，就称图 $G$ 连通。）",
+  "Suppose $G$ is a connected graph with $k$ edges. Prove that it is possible to label the edges $1,2,\\dots,k$ in such a way that at each vertex which belongs to two or more edges, the greatest common divisor of the integers labelling those edges is equal to 1.\n(A graph consists of a set of points, called vertices, together with a set of edges joining certain pairs of distinct vertices. Each pair of vertices belongs to at most one edge. The graph $G$ is connected if for each pair of distinct vertices $x,y$ there is some sequence of vertices $x=v_0,v_1,\\dots,v_m=y$ such that each pair $v_i,v_{i+1}$ ($0\\le i<m$) is joined by an edge of $G$.)"
+ ],
+ "hint": [
+  "相邻的两个整数互素。怎样让每个顶点都碰上一对相邻的标号？",
+  "Consecutive integers are coprime. How can every vertex meet two consecutive labels?"
+ ],
+ "way": [
+  "沿着没走过的边一直走，按经过的顺序编号，走不动就换个起点接着走。",
+  "Walk along unused edges and number them in order. When stuck, restart elsewhere and go on."
+ ],
+ "traps": [
+  [
+   [
+    "图连通，所以能一笔画走完所有边，按走的顺序编号就行。",
+    "$G$ is connected, so one trail covers all edges. Number them in that order."
+   ],
+   [
+    "一笔画要求奇度顶点至多 2 个。三条边连到一点的星形就画不成。",
+    "One trail needs at most 2 vertices of odd degree. A star with three edges already fails."
+   ]
+  ],
+  [
+   [
+    "随便编号，再交换标号调整，直到每个顶点的最大公约数都是 1。",
+    "Label at random and swap labels until the gcd at every vertex is 1."
+   ],
+   [
+    "改好一个顶点可能弄坏相邻的顶点，不能保证会停。",
+    "Fixing one vertex may break its neighbours. Nothing shows that this stops."
+   ]
+  ],
+  [
+   [
+    "对边数归纳：去掉一条边，给其余的编好号，再把去掉的边标 $k$。",
+    "Induct on the number of edges: remove one edge, label the rest, then give it label $k$."
+   ],
+   [
+    "去边后某顶点可能只剩一条边，归纳假设对它没有保证，加回后标号可能是 2 和 4。",
+    "After removal a vertex may have only one edge, so the hypothesis says nothing there. It could end with labels 2 and 4."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "一个顶点有两条以上的边。下面哪种情形保证它各边标号的最大公约数是 1？",
+    "A vertex has at least two edges. Which condition guarantees that the gcd of its labels is 1?"
+   ],
+   "ok": [
+    "有两条边的标号是相邻整数，或者有一条边标 1",
+    "Two of the labels are consecutive integers, or one label is 1"
+   ],
+   "why": [
+    "公约数要整除相邻两数的差 1，也要整除标号 1。",
+    "A common divisor divides the difference 1, or divides the label 1."
+   ],
+   "no": [
+    [
+     [
+      "有两条边的标号一奇一偶",
+      "One label is odd and another is even"
+     ],
+     [
+      "3 和 6 一奇一偶，最大公约数是 3。",
+      "3 and 6 have different parity but gcd 3."
+     ]
+    ],
+    [
+     [
+      "所有边的标号两两不同，而且都是奇数",
+      "All labels are different and odd"
+     ],
+     [
+      "3 和 9 都是奇数，最大公约数是 3。",
+      "3 and 9 are both odd with gcd 3."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "怎样编号，能保证沿路经过的每个顶点都碰上相邻的标号？",
+    "How can you number the edges so that every vertex you pass through is sure to meet consecutive labels?"
+   ],
+   "ok": [
+    "从某点 $v_0$ 出发，沿没走过的边一直走，依次标 $1,2,3,\\dots$，直到走不动",
+    "Start at some $v_0$ and walk along unused edges, labelling $1,2,3,\\dots$, until stuck"
+   ],
+   "why": [
+    "每次经过一个顶点，进、出的两条边标号相邻。",
+    "Each time you pass a vertex, the edges in and out have consecutive labels."
+   ],
+   "no": [
+    [
+     [
+      "逐个处理顶点，把该顶点的所有边标上一段连续的整数，再处理下一个顶点",
+      "Treat vertices one by one, giving all edges at the vertex a run of consecutive integers"
+     ],
+     [
+      "每条边属于两个顶点，处理后一个顶点时，有的边已经标过了。",
+      "Each edge belongs to two vertices, so some edges are already labelled when you reach the next vertex."
+     ]
+    ],
+    [
+     [
+      "从度数最大的顶点开始，按两端度数之和从大到小给各边标 $1,2,3,\\dots$",
+      "Label the edges $1,2,3,\\dots$ in decreasing order of the degree sum of their ends"
+     ],
+     [
+      "这样相邻的标号可能落在离得很远的两条边上。",
+      "Then consecutive labels may sit on edges that are far apart."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "走不动时，如果还有边没标号，怎么继续？",
+    "You are stuck but some edges are still unlabelled. How do you go on?"
+   ],
+   "ok": [
+    "找一个到过的、还连着未标边的顶点，从它出发接着编号",
+    "From a visited vertex that still has an unlabelled edge, continue the numbering"
+   ],
+   "why": [
+    "图连通，只要还有未标的边，就有这样的顶点。重复下去，所有边都会标上号。",
+    "As $G$ is connected, such a vertex exists while edges remain. Repeat until every edge is labelled."
+   ],
+   "no": [
+    [
+     [
+      "任选一条未标的边，从它的任意一个端点出发接着编号",
+      "From either end of any unlabelled edge, continue the numbering"
+     ],
+     [
+      "这个起点可能没到过，它的第一条边前面没有相邻标号的边。",
+      "That start may be unvisited. Its first edge then has no partner with a consecutive label there."
+     ]
+    ],
+    [
+     [
+      "找一个到过的、还连着未标边的顶点，从它出发重新由 1 编号",
+      "From a visited vertex that still has an unlabelled edge, number again from 1"
+     ],
+     [
+      "标号 $1,2,\\dots,k$ 每个只能用一次。",
+      "Each of the labels $1,2,\\dots,k$ may be used only once."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "设 $v\\ne v_0$ 至少有两条边。为什么它一定有两条边标号相邻？",
+    "Let $v\\ne v_0$ have at least two edges. Why does it have two edges with consecutive labels?"
+   ],
+   "ok": [
+    "第一次沿标号 $r$ 的边到 $v$ 时，还有没走过的边，下一步就走 $r+1$",
+    "On the first arrival, by edge $r$, another edge at $v$ is unused, so the next step is $r+1$"
+   ],
+   "why": [
+    "重新出发只选到过的点，所以 $v$ 是走到的，不是起点。$v_0$ 有标号 1 的边，也符合。",
+    "Restarts happen only at visited vertices, so $v$ is first reached by an edge. And $v_0$ has the edge labelled 1."
+   ],
+   "no": [
+    [
+     [
+      "最后一次沿标号 $r$ 的边到 $v$ 时，还要离开，下一步就走 $r+1$",
+      "On the last arrival, by edge $r$, you must leave again, so the next step is $r+1$"
+     ],
+     [
+      "最后一次可能正好走不动，停在 $v$，不再离开。",
+      "The last arrival may be where you get stuck, and then you do not leave."
+     ]
+    ],
+    [
+     [
+      "$v$ 的边总是一进一出配成对，所以 $v$ 的度数是偶数，标号都相邻",
+      "The edges at $v$ pair up as in and out, so its degree is even and labels are consecutive"
+     ],
+     [
+      "图里可以有奇度顶点，走到那里可能停下，不能全部配对。",
+      "Odd degrees are allowed. A walk may end there, so not all edges pair up."
+     ]
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1987-5", "sub": "C", "kind": "p", "d": 4.2, "r": 0, "min": 11, "tags": ["COORD", "NT"],
+ "source": {"series": "IMO", "year": 1987, "no": "5"},
+ "text": ["设整数 $n\\ge3$。证明：平面上存在 $n$ 个点，使得任意两点的距离都是无理数，任意三点都构成一个非退化三角形，并且面积是有理数。", "Let $n$ be an integer greater than or equal to 3. Prove that there is a set of $n$ points in the plane such that the distance between any two points is irrational and each set of three points determines a non-degenerate triangle with rational area."],
+ "hint": ["先保证面积有理、三点不共线，再看距离。哪条曲线和直线最多交两点？", "Secure rational areas and no three collinear points first. Which curve meets every line at most twice?"],
+ "way": ["在一条抛物线上取整点，直接算面积和距离。", "Take lattice points on a parabola and compute areas and distances directly."],
+ "traps": [
+  [["取正 $n$ 边形的顶点，调整边长，让面积都变成有理数。", "Take the vertices of a regular $n$-gon and adjust its size until all areas are rational."], ["$n=5$ 时，两种三角形的面积比是黄金比，不可能都是有理数。", "For $n=5$ the two kinds of triangle have areas in the golden ratio, so they cannot both be rational."]],
+  [["一个一个加点。每次避开让距离有理或三点共线的位置就行。", "Add points one by one, avoiding positions that give rational distances or collinear triples."], ["面积有理不是靠避开得到的。随便取的点，面积一般是无理数。", "Rational area is not obtained by avoiding things. A generic point gives irrational areas."]],
+  [["任取 $n$ 个整点，只要没有三点共线就行。", "Take any $n$ lattice points with no three collinear."], ["整点的距离可能是整数，比如 $(0,0)$ 和 $(3,4)$ 相距 5。", "Lattice points can be at integer distance: $(0,0)$ and $(3,4)$ are 5 apart."]]
+ ],
+ "steps": [
+  {"ask": ["取哪一批点，能让任意三点不共线，面积又自动是有理数？", "Which points guarantee that no three are collinear and that all areas are rational?"],
+   "ok": ["抛物线 $y=x^2$ 上的整点", "Lattice points on the parabola $y=x^2$"], "why": ["一条直线和抛物线最多交两点。坐标都是整数，面积就是有理数。", "A line meets a parabola at most twice, and integer coordinates give rational areas."],
+   "no": [[["曲线 $y=\\sqrt x$ 上横坐标为整数的点", "Points on $y=\\sqrt x$ with integer $x$"], ["纵坐标是根号，面积一般是无理数，比如取 $x=1,2,3$。", "The $y$-coordinates are roots, so areas are usually irrational, for example with $x=1,2,3$."]], [["$n\\times n$ 网格里任意 $n$ 个整点", "Any $n$ lattice points in an $n\\times n$ grid"], ["网格里有许多三点共线的情形。", "A grid contains many collinear triples."]]]},
+  {"ask": ["取 $P_i=(i,i^2)$，$i=1,2,\\dots,n$。$\\triangle P_iP_jP_k$ 的面积是多少？", "Let $P_i=(i,i^2)$ for $i=1,2,\\dots,n$. What is the area of triangle $P_iP_jP_k$?"],
+   "ok": "$\\dfrac12|(i-j)(j-k)(k-i)|$", "why": ["用行列式算，正好是范德蒙德行列式的一半。$i,j,k$ 互不相同，所以不为 0。", "The determinant formula gives half a Vandermonde determinant. It is not 0 because $i,j,k$ are distinct."],
+   "no": [["$\\dfrac12|(i-j)(j-k)|$", ["少了 $k-i$。$k=i$ 时两点重合，面积应当是 0。", "$k-i$ is missing. When $k=i$ two points coincide and the area must be 0."]], ["$|(i-j)(j-k)(k-i)|$", ["这是平行四边形的面积，三角形是它的一半。", "This is the area of the parallelogram; the triangle is half of it."]]]},
+  {"ask": ["$P_iP_j$ 的距离是多少？", "What is the distance $P_iP_j$?"],
+   "ok": "$|i-j|\\sqrt{1+(i+j)^2}$", "why": ["$i^2-j^2=(i-j)(i+j)$，把 $(i-j)^2$ 提到根号外。", "$i^2-j^2=(i-j)(i+j)$; take $(i-j)^2$ out of the root."],
+   "no": [["$|i-j|\\sqrt{1+(i-j)^2}$", ["$i^2-j^2$ 提出 $i-j$ 后剩下 $i+j$。", "Taking $i-j$ out of $i^2-j^2$ leaves $i+j$."]], ["$|i-j|\\sqrt{1+i^2+j^2}$", ["$(i+j)^2$ 还有交叉项 $2ij$。", "$(i+j)^2$ also contains the cross term $2ij$."]]]},
+  {"ask": ["为什么它一定是无理数？", "Why is it always irrational?"],
+   "ok": ["$1+(i+j)^2$ 夹在两个相邻平方数之间", "$1+(i+j)^2$ lies between two consecutive squares"], "why": ["$s=i+j\\ge1$ 时 $s^2<1+s^2<(s+1)^2$，它不是平方数，平方根就是无理数。再乘非零整数 $i-j$，还是无理数。", "For $s=i+j\\ge1$, $s^2<1+s^2<(s+1)^2$, so it is not a square and its root is irrational. Multiplying by the non-zero integer $i-j$ keeps it irrational."],
+   "no": [[["$1+(i+j)^2$ 总是素数，素数不是平方数", "$1+(i+j)^2$ is always prime, and primes are not squares"], ["不总是素数，$1+3^2=10$。", "It is not always prime: $1+3^2=10$."]], [["$1+(i+j)^2$ 除以 4 总余 2，不是平方数", "$1+(i+j)^2$ always leaves 2 on division by 4"], ["$i+j$ 是偶数时余 1，这个理由不够。", "When $i+j$ is even the remainder is 1, so this does not cover every case."]]]}
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1960-1", "sub": "N", "kind": "p", "d": 4.25, "r": 0, "min": 11, "tags": ["DIV", "DIO"],
+ "source": {"series": "IMO", "year": 1960, "no": "1"},
+ "text": ["求所有的三位数 $N$，使得 $N$ 能被 11 整除，且 $\\dfrac N{11}$ 等于 $N$ 的各位数字的平方和。", "Determine all three-digit numbers $N$ having the property that $N$ is divisible by 11, and $\\dfrac N{11}$ is equal to the sum of the squares of the digits of $N$."],
+ "hint": ["被 11 整除能消掉一个数字，奇偶性再砍掉一半情况。", "Divisibility by 11 removes one digit, and parity halves the remaining cases."],
+ "way": ["用 11 的判别法消去十位数字，再用奇偶性和判别式缩小个位。", "Use the test for 11 to remove the tens digit, then parity and a discriminant to limit the units digit."],
+ "traps": [
+  [["设 $N=11m$，说明 $m$ 也是 11 的倍数，再一个个试。", "Write $N=11m$, show $m$ is also a multiple of 11, and test each one."], ["没有理由说 $11\\mid m$。$N=550$ 时 $m=50$。", "Nothing forces $11\\mid m$. For $N=550$ we have $m=50$."]],
+  [["用平方和至少是 $\\frac{(a+b+c)^2}3$ 来估计，直接得到唯一的 $N$。", "Bound the sum of squares below by $\\frac{(a+b+c)^2}3$ and read off a unique $N$."], ["不等式只给出范围，定不出数字。而且答案不唯一。", "The inequality only gives a range, not the digits. Also the answer is not unique."]],
+  [["对题设等式模 11，就能直接定出三个数字。", "Reduce the given equation modulo 11 to pin down all three digits."], ["一个同余式管不住三个未知数，还剩很多组数字。", "One congruence cannot fix three unknowns. Many digit triples survive."]]
+ ],
+ "steps": [
+  {"ask": ["设 $N=100a+10b+c$。$N$ 能被 11 整除，$a-b+c$ 可能是多少？", "Let $N=100a+10b+c$. Since $11\\mid N$, what can $a-b+c$ be?"],
+   "ok": ["0 或 11", "0 or 11"], "why": ["$a-b+c$ 是 11 的倍数，又在 $-8$ 和 18 之间。", "$a-b+c$ is a multiple of 11 lying between $-8$ and 18."],
+   "no": [[["只能是 0", "Only 0"], ["$803=11\\times73$，而 $8-0+3=11$。", "$803=11\\times73$, and $8-0+3=11$."]], [["$-11$、0 或 11", "$-11$, 0 or 11"], ["$a\\ge1$，$b\\le9$，所以 $a-b+c\\ge-8$。", "$a\\ge1$ and $b\\le9$ give $a-b+c\\ge-8$."]]]},
+  {"ask": ["写 $a-b+c=11k$，$k=0$ 或 1，于是 $b=a+c-11k$。$\\frac N{11}$ 等于什么？", "Write $a-b+c=11k$ with $k=0$ or 1, so $b=a+c-11k$. What is $\\frac N{11}$?"],
+   "ok": "$10a+c-10k$", "why": ["$N=100a+10(a+c-11k)+c=110a+11c-110k$。", "$N=100a+10(a+c-11k)+c=110a+11c-110k$."],
+   "no": [["$10a+c$", ["$k=1$ 时 $b$ 少了 11，$N$ 就少了 110。", "When $k=1$, $b$ drops by 11 and $N$ drops by 110."]], ["$10a+c-k$", ["$10b$ 里含 $-110k$，除以 11 是 $-10k$。", "$10b$ contains $-110k$, which gives $-10k$ after division by 11."]]]},
+  {"ask": ["题设变成 $a^2+b^2+c^2=10a+c-10k$。比较两边的奇偶，能知道什么？", "The condition becomes $a^2+b^2+c^2=10a+c-10k$. What does parity give?"],
+   "ok": ["$c$ 和 $k$ 奇偶相同", "$c$ and $k$ have the same parity"], "why": ["左边和 $a-b+c=11k$ 同奇偶，也就是和 $k$ 同奇偶。右边和 $c$ 同奇偶。", "The left side has the parity of $a-b+c=11k$, that is, of $k$. The right side has the parity of $c$."],
+   "no": [[["$c$ 一定是偶数", "$c$ must be even"], ["只在 $k=0$ 时对。$k=1$ 时左边是奇数。", "Only when $k=0$. For $k=1$ the left side is odd."]], [["$c$ 和 $a$ 奇偶相同", "$c$ and $a$ have the same parity"], ["$a$ 在右边是 $10a$，不影响奇偶。$a=8,c=3$ 就是反例。", "On the right $a$ appears as $10a$, which is even. $a=8,c=3$ is a counterexample."]]]},
+  {"ask": ["$k=0$ 时，$2a^2+(2c-10)a+2c^2-c=0$，$c$ 是偶数。关于 $a$ 的判别式是 $100-32c-12c^2$，结果是什么？", "For $k=0$: $2a^2+(2c-10)a+2c^2-c=0$ with $c$ even. Its discriminant in $a$ is $100-32c-12c^2$. What follows?"],
+   "ok": ["$c=0$，$a=5$，$N=550$", "$c=0$, $a=5$, $N=550$"], "why": ["$c\\ge2$ 时判别式是负数。$c=0$ 时 $2a(a-5)=0$，$a\\ne0$，$b=5$。", "For $c\\ge2$ the discriminant is negative. With $c=0$, $2a(a-5)=0$ and $a\\ne0$, so $b=5$."],
+   "no": [[["$c=0$ 或 2，两种都有解", "$c=0$ or 2, and both give solutions"], ["$c=2$ 时判别式是 $100-64-48=-12<0$。", "At $c=2$ the discriminant is $100-64-48=-12<0$."]], [["$c=0$，$a$ 可以是 1 到 9", "$c=0$, and $a$ can be 1 to 9"], ["$c=0$ 时 $2a^2-10a=0$，$a$ 只能是 0 或 5。", "With $c=0$ we get $2a^2-10a=0$, so $a$ is 0 or 5."]]]},
+  {"ask": ["$k=1$ 时，$2a^2+(2c-32)a+2c^2-23c+131=0$，有实根要 $c\\le4$，$c$ 又是奇数。结果是什么？", "For $k=1$: $2a^2+(2c-32)a+2c^2-23c+131=0$. Real roots need $c\\le4$, and $c$ is odd. What follows?"],
+   "ok": ["$c=3$，$a=8$，$N=803$", "$c=3$, $a=8$, $N=803$"], "why": ["$c=1$ 时 $b=a-10<0$。$c=3$ 时 $(a-5)(a-8)=0$，$a=5$ 使 $b=-3$，舍去。所以 $N$ 是 550 或 803。", "$c=1$ gives $b=a-10<0$. $c=3$ gives $(a-5)(a-8)=0$, and $a=5$ makes $b=-3$. So $N$ is 550 or 803."],
+   "no": [[["$c=3$，$a=5$ 或 8，有两个 $N$", "$c=3$, $a=5$ or 8, giving two values of $N$"], ["$a=5$ 时 $b=5+3-11=-3$，不是数字。", "$a=5$ gives $b=5+3-11=-3$, which is not a digit."]], [["$c=1$ 和 $c=3$ 都不行，没有 $N$", "$c=1$ and $c=3$ both fail, so no $N$"], ["$c=3$ 时方程是 $(a-5)(a-8)=0$，$a=8,b=0$ 可以。", "At $c=3$ the equation is $(a-5)(a-8)=0$, and $a=8,b=0$ works."]]]}
+ ]
+}

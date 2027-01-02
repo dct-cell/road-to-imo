@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1969-3", "sub": "G", "kind": "p", "d": 6.86, "r": 0, "min": 11, "tags": ["SOLID", "INEQ"],
+ "source": {"series": "IMO", "year": 1969, "no": "3"},
+ "text": ["对每个 $k=1,2,3,4,5$，求正数 $a$ 满足的充要条件，使得存在一个四面体，它有 $k$ 条棱长为 $a$，其余 $6-k$ 条棱长为 $1$。", "For each value of $k=1,2,3,4,5$, find necessary and sufficient conditions on the number $a>0$ so that there exists a tetrahedron with $k$ edges of length $a$ and the remaining $6-k$ edges of length $1$."],
+ "hint": ["$k$ 小的时候看两条对棱的中点。$k=4,5$ 不用重新算。", "For small $k$ use midpoints of opposite edges. $k=4,5$ need no new work."],
+ "way": ["按 $a$ 棱的摆法分类，用棱的中点把问题化成平面三角形，再用缩放处理 $k=4,5$。", "Sort by how the $a$-edges sit, reduce to plane triangles through edge midpoints, and rescale for $k=4,5$."],
+ "traps": [
+  [["只要四个面都满足三角形不等式，四面体就存在，逐面检查就行。", "If all four faces satisfy the triangle inequality the tetrahedron exists. Check the faces."], ["不够。$k=1$、$a=1.9$ 时每个面都能作出，四面体却不存在。", "Not enough. For $k=1$, $a=1.9$ every face exists but the tetrahedron does not."]],
+  [["$k$ 条棱怎么摆都一样，每个 $k$ 只算一种摆法。", "The position of the $k$ edges does not matter, so treat one arrangement for each $k$."], ["$k=2$ 时，两条棱相邻和相对，得到的范围不同。", "For $k=2$, adjacent and opposite edges give different ranges."]],
+  [["只在 $a$ 最大和最小时试着画图，中间的 $a$ 自动都行。", "Only test the largest and smallest $a$. Everything between works automatically."], ["中间的值也要说明怎么作出来。端点处四点共面，反而不行。", "Values between still need a construction. At the endpoints the points are coplanar and fail."]]
+ ],
+ "steps": [
+  {"ask": ["$k=1$：$AB=a$，其余棱都是 $1$。$A,B$ 到 $C,D$ 的距离都是 $1$。$a$ 的范围是什么？", "$k=1$: $AB=a$, all other edges $1$. So $A,B$ are both at distance $1$ from $C$ and $D$. What is the range of $a$?"],
+   "ok": "$0<a<\\sqrt3$", "why": ["$A,B$ 在以 $CD$ 中点为心、半径 $\\frac{\\sqrt3}2$ 的圆上。$AB$ 是弦，又不能是直径，否则四点共面。", "$A,B$ lie on a circle centred at the midpoint of $CD$ with radius $\\frac{\\sqrt3}2$. $AB$ is a chord but not a diameter, or the points are coplanar."],
+   "no": [["$0<a\\le\\sqrt3$", ["$a=\\sqrt3$ 时 $AB$ 是直径，和 $CD$ 相交，四点共面。", "At $a=\\sqrt3$, $AB$ is a diameter and meets $CD$, so the points are coplanar."]], ["$0<a<2$", ["这只保证面 $ABC$ 存在，没保证 $CD=1$。", "This only gives face $ABC$. It ignores $CD=1$."]]]},
+  {"ask": ["$k=2$，两条 $a$ 棱相邻：$AB=AC=a$，$M$ 是 $BC$ 中点。三角形 $AMD$ 的边是 $\\sqrt{a^2-\\frac14},\\frac{\\sqrt3}2,1$。$a$ 的范围是什么？", "$k=2$, adjacent $a$-edges: $AB=AC=a$, $M$ is the midpoint of $BC$. Triangle $AMD$ has sides $\\sqrt{a^2-\\frac14},\\frac{\\sqrt3}2,1$. What is the range of $a$?"],
+   "ok": "$\\sqrt{2-\\sqrt3}<a<\\sqrt{2+\\sqrt3}$", "why": ["$AMD$ 要是真正的三角形，所以 $1-\\frac{\\sqrt3}2<\\sqrt{a^2-\\frac14}<1+\\frac{\\sqrt3}2$，平方即得。反过来也能作出。", "$AMD$ must be a genuine triangle: $1-\\frac{\\sqrt3}2<\\sqrt{a^2-\\frac14}<1+\\frac{\\sqrt3}2$. Square it. Conversely the solid can be built."],
+   "no": [["$\\dfrac12<a<\\sqrt{2+\\sqrt3}$", ["$a>\\frac12$ 只保证 $AM$ 有意义。$AM+MD>1$ 也要满足。", "$a>\\frac12$ only makes $AM$ exist. We also need $AM+MD>1$."]], ["$2-\\sqrt3<a<2+\\sqrt3$", ["这是 $a^2$ 的范围，还没开方。", "That is the range of $a^2$. Take square roots."]]]},
+  {"ask": ["$k=2$，两条 $a$ 棱相对：$AB=CD=a$，其余是 $1$。$a$ 的范围是什么？", "$k=2$, opposite $a$-edges: $AB=CD=a$, the rest $1$. What is the range of $a$?"],
+   "ok": "$0<a<\\sqrt2$", "why": ["两条 $a$ 棱中点的距离平方是 $1-\\frac{a^2}2$，必须大于 $0$。和上一种合并，$k=2$ 的条件是 $0<a<\\sqrt{2+\\sqrt3}$。", "The squared distance between the midpoints of the $a$-edges is $1-\\frac{a^2}2$, which must be positive. With the adjacent case, $k=2$ gives $0<a<\\sqrt{2+\\sqrt3}$."],
+   "no": [["$0<a\\le\\sqrt2$", ["$a=\\sqrt2$ 时两个中点重合，四点成了一个正方形。", "At $a=\\sqrt2$ the midpoints coincide and the points form a plane square."]], ["$0<a<\\sqrt3$", ["这是只有 $AB$ 变长、$CD=1$ 的情形。现在 $CD$ 也是 $a$。", "That is for $CD=1$ with only $AB$ changing. Here $CD=a$ too."]]]},
+  {"ask": ["$k=3$：为什么任何 $a>0$ 都行？", "$k=3$: why does every $a>0$ work?"],
+   "ok": ["三条 $a$ 棱共顶点，管 $a>\\frac1{\\sqrt3}$；围成一个面，管 $a<\\sqrt3$", "Three $a$-edges at one vertex cover $a>\\frac1{\\sqrt3}$; around one face they cover $a<\\sqrt3$"], "why": ["底面都是正三角形，顶点在外心正上方。高的平方分别是 $a^2-\\frac13$ 和 $1-\\frac{a^2}3$。两段合起来是全部正数。", "In both, the base is equilateral with the apex above its centre. The squared heights are $a^2-\\frac13$ and $1-\\frac{a^2}3$. Together they cover all $a>0$."],
+   "no": [[["三条 $a$ 棱共顶点，底面是边长 $1$ 的正三角形，任何 $a>0$ 都能作出", "Three $a$-edges at one vertex over a unit equilateral base can be built for every $a>0$"], ["$a\\le\\frac1{\\sqrt3}$ 时，侧棱够不到底面外心的上方。", "If $a\\le\\frac1{\\sqrt3}$ the slant edges are too short to rise above the centre."]], [["三条 $a$ 棱围成一个面，另外三条棱是 $1$，任何 $a>0$ 都能作出", "Three $a$-edges around one face with the other three equal to $1$ can be built for every $a>0$"], ["$a\\ge\\sqrt3$ 时，长为 $1$ 的棱太短，立不起来。", "If $a\\ge\\sqrt3$ the edges of length $1$ are too short."]]]},
+  {"ask": ["$k=4,5$：把所有棱长除以 $a$，$k$ 条 $a$ 棱变成 $1$，其余变成 $\\frac1a$。条件是什么？", "$k=4,5$: divide all edges by $a$. The $k$ edges become $1$ and the others $\\frac1a$. What are the conditions?"],
+   "ok": ["$k=4$：$a>\\sqrt{2-\\sqrt3}$；$k=5$：$a>\\frac1{\\sqrt3}$", "$k=4$: $a>\\sqrt{2-\\sqrt3}$; $k=5$: $a>\\frac1{\\sqrt3}$"], "why": ["对 $\\frac1a$ 用 $k=2,1$ 的结果：$\\frac1a<\\sqrt{2+\\sqrt3}$，$\\frac1a<\\sqrt3$。而 $(2+\\sqrt3)(2-\\sqrt3)=1$。", "Apply $k=2,1$ to $\\frac1a$: $\\frac1a<\\sqrt{2+\\sqrt3}$ and $\\frac1a<\\sqrt3$. Note $(2+\\sqrt3)(2-\\sqrt3)=1$."],
+   "no": [[["$k=4$：$a<\\sqrt{2-\\sqrt3}$；$k=5$：$a<\\frac1{\\sqrt3}$", "$k=4$: $a<\\sqrt{2-\\sqrt3}$; $k=5$: $a<\\frac1{\\sqrt3}$"], ["取倒数时不等号要反向。$a=1$ 显然可以，这里却被排除了。", "Taking reciprocals reverses the sign. $a=1$ clearly works but is excluded here."]], [["$k=4$：$a>\\frac1{\\sqrt3}$；$k=5$：$a>\\sqrt{2-\\sqrt3}$", "$k=4$: $a>\\frac1{\\sqrt3}$; $k=5$: $a>\\sqrt{2-\\sqrt3}$"], ["对应反了。$k=4$ 剩 $2$ 条，用 $k=2$ 的结果。", "Swapped. $k=4$ leaves $2$ edges, so use the result for $k=2$."]]]}
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1992-1", "sub": "N", "kind": "p", "d": 2.0, "r": 0, "min": 9, "tags": ["DIO", "INEQ"],
+ "source": {"series": "IMO", "year": 1992, "no": "1"},
+ "text": ["求所有满足 $1<a<b<c$ 的整数 $a,b,c$，使 $(a-1)(b-1)(c-1)$ 是 $abc-1$ 的约数。", "Find all integers $a,b,c$ with $1<a<b<c$ such that $(a-1)(b-1)(c-1)$ is a divisor of $abc-1$."],
+ "hint": ["设商为 $K$。$a,b,c$ 变大时 $K$ 靠近 1，所以 $a$ 不会大。", "Call the quotient $K$. As $a,b,c$ grow, $K$ gets close to 1, so $a$ cannot be large."],
+ "way": ["设商为 $K$，估计它的大小，限制 $a$ 和 $K$，再分解因式。", "Call the quotient $K$, bound it to limit $a$ and $K$, then factorise."],
+ "traps": [
+  [["$a-1$ 整除 $abc-1$，所以 $a-1$ 整除 $bc-1$，三个这样的条件就够了。", "$a-1$ divides $abc-1$, so $a-1$ divides $bc-1$. Three such conditions are enough."], ["$(m,m^2,m^3)$ 都满足这三个条件，有无穷多组。乘积整除要强得多。", "Every triple $(m,m^2,m^3)$ meets all three, so there are infinitely many. Divisibility by the product is far stronger."]],
+  [["看奇偶：$abc-1$ 是奇数时三个因子都是奇数，所以 $a,b,c$ 都是偶数，逐个试。", "Use parity: if $abc-1$ is odd, all factors are odd, so $a,b,c$ are even. Then test cases."], ["奇偶不能把范围变成有限，偶数有无穷多个。$a,b,c$ 全是奇数也可能。", "Parity leaves infinitely many cases. All three numbers can also be odd."]],
+  [["展开 $(a-1)(b-1)(c-1)$，和 $abc-1$ 比较，说明它总是更大，所以无解。", "Expand $(a-1)(b-1)(c-1)$ and show that it always exceeds $abc-1$, so nothing works."], ["正相反，它总是更小，所以商大于 1。", "It is the other way round. It is always smaller, so the quotient exceeds 1."]]
+ ],
+ "steps": [
+  {"ask": ["记 $K=\\dfrac{abc-1}{(a-1)(b-1)(c-1)}$，它随 $a,b,c$ 增大而减小，且 $K>1$。$a\\ge4$ 时 $K$ 在什么范围？", "Let $K=\\dfrac{abc-1}{(a-1)(b-1)(c-1)}$. It decreases in each variable and $K>1$. Where is $K$ when $a\\ge4$?"],
+   "ok": "$1<K<2$", "why": ["最大在 $(4,5,6)$ 取到，是 $\\frac{119}{60}$。中间没有整数，所以 $a=2$ 或 $3$。", "The maximum is at $(4,5,6)$, equal to $\\frac{119}{60}$. No integer lies between, so $a=2$ or $3$."],
+   "no": [["$2<K<3$", ["$(4,5,6)$ 时 $K=\\frac{119}{60}$，已经小于 2。", "At $(4,5,6)$ we have $K=\\frac{119}{60}$, already below 2."]],
+    ["$1<K<\\frac43$", ["上界取错了。$(4,5,6)$ 时 $K$ 接近 2。", "The upper bound is wrong. At $(4,5,6)$ the value is close to 2."]]]},
+  {"ask": ["$a=2$ 时 $K=\\dfrac{2bc-1}{(b-1)(c-1)}$，$b\\ge3$，$c\\ge4$。整数 $K$ 只能是？", "For $a=2$, $K=\\dfrac{2bc-1}{(b-1)(c-1)}$ with $b\\ge3$, $c\\ge4$. Which integer can $K$ be?"],
+   "ok": "$3$", "why": ["$2bc-1>2(b-1)(c-1)$，所以 $K>2$。最大在 $(3,4)$ 取到，是 $\\frac{23}{6}<4$。", "$2bc-1>2(b-1)(c-1)$ gives $K>2$. The maximum is at $(3,4)$, equal to $\\frac{23}{6}<4$."],
+   "no": [["$2$", ["$K=2$ 要求 $2b+2c=3$，左边是偶数，右边是奇数。", "$K=2$ needs $2b+2c=3$, but the left side is even."]],
+    ["$4$", ["$K$ 最大只有 $\\frac{23}{6}$，不到 4。", "The largest value is $\\frac{23}{6}$, below 4."]]]},
+  {"ask": ["把 $2bc-1=3(b-1)(c-1)$ 分解因式，得到哪组解？", "Factorise $2bc-1=3(b-1)(c-1)$. Which solution appears?"],
+   "ok": ["$(b-3)(c-3)=5$，$(a,b,c)=(2,4,8)$", "$(b-3)(c-3)=5$, so $(a,b,c)=(2,4,8)$"], "why": ["展开得 $bc-3b-3c+4=0$，两边加 5。$b<c$，只能是 $1\\cdot5$。", "Expanding gives $bc-3b-3c+4=0$. Add 5 to both sides. As $b<c$, the factors are $1\\cdot5$."],
+   "no": [[["$(b-3)(c-3)=4$，$(a,b,c)=(2,4,7)$", "$(b-3)(c-3)=4$, so $(a,b,c)=(2,4,7)$"], ["常数错了。$2\\cdot4\\cdot7-1=55$，不能被 $1\\cdot3\\cdot6=18$ 整除。", "The constant is wrong. $2\\cdot4\\cdot7-1=55$ is not divisible by $1\\cdot3\\cdot6=18$."]],
+    [["$(b-3)(c-3)=13$，$(a,b,c)=(2,4,16)$", "$(b-3)(c-3)=13$, so $(a,b,c)=(2,4,16)$"], ["应是 $9-4=5$，不是 $9+4$。$127$ 不能被 $45$ 整除。", "It should be $9-4=5$, not $9+4$. And $127$ is not divisible by $45$."]]]},
+  {"ask": ["$a=3$ 时 $1<K\\le\\frac{59}{24}$，所以 $K=2$，即 $3bc-1=4(b-1)(c-1)$。得到哪组解？", "For $a=3$, $1<K\\le\\frac{59}{24}$, so $K=2$ and $3bc-1=4(b-1)(c-1)$. Which solution appears?"],
+   "ok": ["$(b-4)(c-4)=11$，$(a,b,c)=(3,5,15)$", "$(b-4)(c-4)=11$, so $(a,b,c)=(3,5,15)$"], "why": ["展开得 $bc-4b-4c+5=0$，两边加 11。检验：$\\frac{224}{2\\cdot4\\cdot14}=2$，$\\frac{63}{1\\cdot3\\cdot7}=3$。", "Expanding gives $bc-4b-4c+5=0$. Add 11 to both sides. Check: $\\frac{224}{2\\cdot4\\cdot14}=2$ and $\\frac{63}{1\\cdot3\\cdot7}=3$."],
+   "no": [[["$(b-4)(c-4)=5$，$(a,b,c)=(3,5,9)$", "$(b-4)(c-4)=5$, so $(a,b,c)=(3,5,9)$"], ["两边要加 $16-5=11$。$134$ 不能被 $64$ 整除。", "Add $16-5=11$ to both sides. And $134$ is not divisible by $64$."]],
+    [["$(b-4)(c-4)=13$，$(a,b,c)=(3,5,17)$", "$(b-4)(c-4)=13$, so $(a,b,c)=(3,5,17)$"], ["常数项是 $+4+1=5$，不是 3。$254$ 不能被 $128$ 整除。", "The constant term is $4+1=5$, not 3. And $254$ is not divisible by $128$."]]]}
+ ]
+}

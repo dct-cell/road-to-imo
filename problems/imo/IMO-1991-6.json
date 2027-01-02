@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1991-6", "sub": "A", "kind": "p", "d": 3.6, "r": 0, "min": 11, "tags": ["SEQ", "INEQ"],
+ "source": {"series": "IMO", "year": 1991, "no": "6"},
+ "text": ["如果存在常数 $C$，使得对每个 $i\\ge0$ 都有 $|x_i|\\le C$，就说实数无穷数列 $x_0,x_1,x_2,\\dots$ 是有界的。任给实数 $a>1$，构造一个有界的无穷数列 $x_0,x_1,x_2,\\dots$，使得对每一对不同的非负整数 $i,j$，都有 $$|x_i-x_j|\\,|i-j|^a\\ge1.$$", "An infinite sequence $x_0,x_1,x_2,\\dots$ of real numbers is said to be bounded if there is a constant $C$ such that $|x_i|\\le C$ for every $i\\ge0$. Given any real number $a>1$, construct a bounded infinite sequence $x_0,x_1,x_2,\\dots$ such that $$|x_i-x_j|\\,|i-j|^a\\ge1$$ for every pair of distinct nonnegative integers $i,j$."],
+ "hint": ["找一个无理数，它的倍数的小数部分不会靠得太近。", "Find an irrational number whose multiples have fractional parts that never get too close."],
+ "way": ["取 $x_n=c\\{n\\sqrt2\\}$，$\\{\\ \\}$ 是小数部分，再定出常数 $c$。", "Take $x_n=c\\{n\\sqrt2\\}$, where $\\{\\ \\}$ is the fractional part, and then choose the constant $c$."],
+ "traps": [
+  [["取 $x_n=\\frac c{n+1}$，$c$ 是足够大的常数。", "Take $x_n=\\frac c{n+1}$ with a large constant $c$."], ["相邻两项的差是 $\\frac c{(n+1)(n+2)}$，$n$ 大时小于 $1$。", "Neighbouring terms differ by $\\frac c{(n+1)(n+2)}$, which drops below $1$."]],
+  [["取 $x_n=(-1)^nc$，相邻两项就隔得很开。", "Take $x_n=(-1)^nc$, so that neighbours are far apart."], ["$x_0=x_2$，这一对的左边是 $0$。", "$x_0=x_2$, so the left side is $0$ for this pair."]],
+  [["取 $x_n=c\\{\\frac{7n}5\\}$，用有理数算起来更简单。", "Take $x_n=c\\{\\frac{7n}5\\}$. A rational number is easier to handle."], ["每隔 $5$ 项就重复，$x_0=x_5$。", "It repeats every $5$ terms, so $x_0=x_5$."]]
+ ],
+ "steps": [
+  {"ask": ["取 $i>j$，$m=i-j$。$\\{i\\sqrt2\\}-\\{j\\sqrt2\\}$ 一定能写成什么样？", "Let $i>j$ and $m=i-j$. In what form can $\\{i\\sqrt2\\}-\\{j\\sqrt2\\}$ always be written?"],
+   "ok": ["$m\\sqrt2-k$，$k$ 是某个整数", "$m\\sqrt2-k$ for some integer $k$"], "why": ["小数部分等于原数减去一个整数，两个整数并成 $k$。", "Each fractional part is the number minus an integer. The two integers combine into $k$."],
+   "no": [["$\\{m\\sqrt2\\}$", ["它也可能是 $\\{m\\sqrt2\\}-1$。$i=3,j=2$ 时差就是负的。", "It can also be $\\{m\\sqrt2\\}-1$. For $i=3,j=2$ the difference is negative."]], ["$m\\sqrt2$", ["去掉的整数部分不一定相同，差一个整数。", "The removed integer parts need not agree, so an integer is missing."]]]},
+  {"ask": ["怎样给 $|m\\sqrt2-k|$ 一个下界？这里 $m\\ge1$，$k\\ge1$。", "How do we bound $|m\\sqrt2-k|$ from below? Here $m\\ge1$ and $k\\ge1$."],
+   "ok": "$\\dfrac{|2m^2-k^2|}{m\\sqrt2+k}\\ge\\dfrac1{m\\sqrt2+k}$", "why": ["$\\sqrt2$ 是无理数，$2m^2-k^2$ 是非零整数，绝对值至少是 $1$。", "$\\sqrt2$ is irrational, so $2m^2-k^2$ is a non-zero integer, at least $1$ in absolute value."],
+   "no": [["$\\dfrac{|2m^2-k^2|}{m\\sqrt2+k}\\ge\\dfrac m{m\\sqrt2+k}$", ["$|2m^2-k^2|$ 可以是 $1$，比如 $m=5,k=7$。", "$|2m^2-k^2|$ can be $1$, for example $m=5,k=7$."]], ["$|m\\sqrt2-k|\\ge\\sqrt2-1$", ["$m=5,k=7$ 时它约为 $0.07$。", "For $m=5,k=7$ it is about $0.07$."]]]},
+  {"ask": ["两个小数部分的差在 $-1$ 和 $1$ 之间。分母 $m\\sqrt2+k$ 能怎样估计？", "The difference of two fractional parts lies between $-1$ and $1$. How can we bound the denominator $m\\sqrt2+k$?"],
+   "ok": "$m\\sqrt2+k<2\\sqrt2m+1<4m$", "why": ["$k<m\\sqrt2+1$，又 $m\\ge1$。所以 $|m\\sqrt2-k|>\\frac1{4m}$。", "$k<m\\sqrt2+1$, and $m\\ge1$. So $|m\\sqrt2-k|>\\frac1{4m}$."],
+   "no": [["$m\\sqrt2+k<2\\sqrt2m<3m$", ["$k$ 可以比 $m\\sqrt2$ 大，比如 $m=1,k=2$。", "$k$ can exceed $m\\sqrt2$, for example $m=1,k=2$."]], ["$m\\sqrt2+k<\\sqrt2m+m<3m$", ["$k$ 约为 $1.41m$，不会总小于 $m$。", "$k$ is about $1.41m$, so it is not always below $m$."]]]},
+  {"ask": ["现在 $|x_i-x_j|>\\frac c{4m}$。$c$ 取多少，就能保证 $|x_i-x_j|\\,m^a\\ge1$？", "Now $|x_i-x_j|>\\frac c{4m}$. Which $c$ guarantees $|x_i-x_j|\\,m^a\\ge1$?"],
+   "ok": "$c=4$", "why": ["$|x_i-x_j|\\,m^a>m^{a-1}\\ge1$。又 $0\\le x_n<4$，数列有界。", "$|x_i-x_j|\\,m^a>m^{a-1}\\ge1$. Also $0\\le x_n<4$, so the sequence is bounded."],
+   "no": [["$c=1$", ["$i=1,j=0$ 时，$|x_1-x_0|=\\sqrt2-1<1$。", "For $i=1,j=0$, $|x_1-x_0|=\\sqrt2-1<1$."]], [["$c=4m$", "$c=4m$"], ["$c$ 必须是常数。随 $m$ 变大，数列就不固定，也没有界。", "$c$ must be a constant. If it grows with $m$ the sequence is neither fixed nor bounded."]]]}
+ ]
+}

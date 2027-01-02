@@ -1,0 +1,57 @@
+{
+ "key": "IMO-1978-2", "sub": "G", "kind": "p", "d": 5.14, "r": 0, "min": 11, "tags": ["SOLID", "VECTOR"],
+ "source": {"series": "IMO", "year": 1978, "no": "2"},
+ "text": ["$P$ 是给定球内的一个定点。从 $P$ 引三条两两垂直的射线，分别交球面于 $U,V,W$。以 $PU,PV,PW$ 为棱作平行六面体，$Q$ 是其中与 $P$ 相对的顶点。对所有这样的三条射线，求 $Q$ 的轨迹。", "$P$ is a given point inside a given sphere. Three mutually perpendicular rays from $P$ intersect the sphere at points $U,V$ and $W$. $Q$ denotes the vertex diagonally opposite to $P$ in the parallelepiped determined by $PU,PV$ and $PW$. Find the locus of $Q$ for all such triads of rays from $P$."],
+ "hint": ["算 $Q$ 到球心的距离。再想想是不是每一点都取得到。", "Compute the distance from $Q$ to the centre. Then ask whether every such point is reached."],
+ "way": ["用向量算出 $OQ$ 是定值，再用连续旋转证明球面上每一点都取得到。", "Use vectors to show $OQ$ is constant, then rotate continuously to reach every point of the sphere."],
+ "fig": {
+  "pts": {"P": [-0.8197, 0.62755, -0.84465], "U": [2.7659, 0.96475, 0.64735], "V": [-0.07846, -2.25777, -1.97391], "W": [-1.92704, -0.82714, 2.14531], "Q": [2.39979, -3.37527, 2.50804], "O": [0.0, 0.0, 0.0], "X": [3.50713, -1.92058, -0.48191], "Y": [1.65856, -0.48994, 3.63731], "Z": [-1.18581, -3.71246, 1.01605]},
+  "seg": ["PU", "PV", "PW"],
+  "dash": ["UX", "VX", "UY", "WY", "VZ", "WZ", "QX", "QY", "QZ"],
+  "circ": [["O", 3]],
+  "hide": ["X", "Y", "Z"],
+  "facts": [["perp", "PU", "PV"], ["perp", "PV", "PW"], ["perp", "PU", "PW"], ["len", "OU", 3], ["len", "OV", 3], ["len", "OW", 3], ["para", "UX", "PV"], ["para", "XQ", "PW"], ["eq", "XQ", "PW"], ["eq", "UX", "PV"], ["len", "OQ", 4.84166]]
+ },
+ "traps": [
+  [["算出 $OQ$ 是定值，就能断定轨迹是整个球面。", "Show that $OQ$ is constant, which already proves the locus is the whole sphere."], ["这只说明 $Q$ 都在球面上。还要证每一点都取得到。", "This only puts $Q$ on the sphere. We must still show every point occurs."]],
+  [["设 $P$ 就是球心来算，一般情形平移过去就行。", "Work with $P$ at the centre, then translate for the general case."], ["$P$ 不在球心时，$PU,PV,PW$ 不再相等，平移改变不了这一点。", "When $P$ is off the centre, $PU,PV,PW$ are unequal. A translation does not change that."]],
+  [["$U,V,W$ 在球面上，长方体内接于这个球，所以 $Q$ 也在这个球面上。", "$U,V,W$ lie on the sphere, so the box is inscribed in it and $Q$ is on it too."], ["$P$ 在球内部，长方体不内接于这个球。$P$ 是球心时 $OQ=\\sqrt3R$。", "$P$ is inside the sphere, so the box is not inscribed. If $P$ is the centre, $OQ=\\sqrt3R$."]]
+ ],
+ "steps": [
+  {"ask": ["以 $P$ 为原点，球心为向量 $o$，半径 $R$。射线方向是单位向量 $u_i$，交点是 $t_iu_i$。$t_i$ 满足什么？", "Take $P$ as origin, centre $o$, radius $R$. A ray has unit direction $u_i$ and meets the sphere at $t_iu_i$. What does $t_i$ satisfy?"],
+   "ok": "$t_i^2-2t_i(o\\cdot u_i)=R^2-|o|^2$",
+   "why": ["展开 $|t_iu_i-o|^2=R^2$。", "Expand $|t_iu_i-o|^2=R^2$."],
+   "no": [
+    ["$t_i^2-2t_i(o\\cdot u_i)=R^2+|o|^2$", ["$|o|^2$ 从左边移到右边，要变号。", "Moving $|o|^2$ to the right changes its sign."]],
+    ["$t_i^2+2t_i(o\\cdot u_i)=R^2-|o|^2$", ["展开的是 $t_iu_i-o$，交叉项带负号。", "We expand $t_iu_i-o$, so the cross term is negative."]]
+   ]},
+  {"ask": ["$Q$ 的向量是 $q=t_1u_1+t_2u_2+t_3u_3$。$|q-o|^2$ 等于多少？", "$Q$ has vector $q=t_1u_1+t_2u_2+t_3u_3$. What is $|q-o|^2$?"],
+   "ok": "$3R^2-2|o|^2$",
+   "why": ["$|q|^2-2q\\cdot o$ 是三个式子之和 $3(R^2-|o|^2)$，再加 $|o|^2$。", "$|q|^2-2q\\cdot o$ is the sum of the three relations, $3(R^2-|o|^2)$. Then add $|o|^2$."],
+   "no": [
+    ["$3R^2-3|o|^2$", ["这是 $|q|^2-2q\\cdot o$，还要加上 $|o|^2$。", "That is $|q|^2-2q\\cdot o$. We still need to add $|o|^2$."]],
+    ["$3R^2-4|o|^2$", ["最后应加上 $|o|^2$，这里减掉了。", "At the end $|o|^2$ is added, not subtracted."]]
+   ]},
+  {"ask": ["反过来，任取一点 $Q$ 使 $OQ^2=3R^2-2OP^2$。令 $F(u)=(q\\cdot u)^2-2(q\\cdot u)(o\\cdot u)$，$k=R^2-OP^2$。要找什么样的正交单位基？", "Conversely, take any $Q$ with $OQ^2=3R^2-2OP^2$. Let $F(u)=(q\\cdot u)^2-2(q\\cdot u)(o\\cdot u)$ and $k=R^2-OP^2$. Which orthonormal basis do we need?"],
+   "ok": "$F(u_1)=F(u_2)=F(u_3)=k$",
+   "why": ["这正是 $t_i=q\\cdot u_i$ 满足第一步的方程，也就是 $t_iu_i$ 在原球面上。", "This says that $t_i=q\\cdot u_i$ satisfies the first equation, so each $t_iu_i$ is on the given sphere."],
+   "no": [
+    ["$F(u_1)+F(u_2)+F(u_3)=3k$", ["任何正交基都满足这个式子，单个点仍可能不在球面上。", "Every orthonormal basis satisfies this. The single points may still miss the sphere."]],
+    ["$q\\cdot u_1=q\\cdot u_2=q\\cdot u_3$", ["$t_i$ 一般互不相等，$P$ 是球心时才一定相等。", "The $t_i$ are usually different. They must be equal only when $P$ is the centre."]]
+   ]},
+  {"ask": ["任取一组正交基，三个 $F$ 值之和是 $3k$。怎样找到 $F(u_1)=k$？", "For any orthonormal basis the three values of $F$ add to $3k$. How do we find $u_1$ with $F(u_1)=k$?"],
+   "ok": ["在一个 $F\\le k$ 和一个 $F\\ge k$ 的方向之间连续转", "Turn continuously from a direction with $F\\le k$ to one with $F\\ge k$"],
+   "why": ["平均值是 $k$，所以这两种方向都有。$F$ 连续，中间必取到 $k$。", "The average is $k$, so both kinds exist. $F$ is continuous and must take the value $k$ on the way."],
+   "no": [
+    [["平均值是 $k$，所以三个值里总有一个等于 $k$", "The average is $k$, so one of the three values equals $k$"], ["三个值可以是 $0,0,3k$，平均是 $k$，没有一个等于 $k$。", "The values could be $0,0,3k$. The average is $k$, but none equals $k$."]],
+    [["取 $F$ 最大的方向，最大值就是平均值 $k$", "Take the direction where $F$ is largest, as the maximum is $k$"], ["最大值只保证不小于 $k$，可以更大。", "The maximum is at least $k$ and may be larger."]]
+   ]},
+  {"ask": ["定下 $u_1$，在与它垂直的平面里取互相垂直的 $v,w$，$F(v)+F(w)=2k$。接下来呢？", "Fix $u_1$. In the plane perpendicular to it take $v\\perp w$, so $F(v)+F(w)=2k$. What next?"],
+   "ok": ["$v,w$ 一起转 $90^\\circ$，两个值对调，中途都等于 $k$", "Turn $v,w$ together by $90^\\circ$. The values swap, so both equal $k$ on the way"],
+   "why": ["$F(-u)=F(u)$，$k>0$ 保证 $t_i\\ne0$，为负就把 $u_i$ 反向。轨迹是以 $O$ 为心、$\\sqrt{3R^2-2OP^2}$ 为半径的整个球面。", "$k>0$ gives $t_i\\ne0$, and as $F(-u)=F(u)$ we may reverse $u_i$ to make $t_i>0$. The locus is the whole sphere with centre $O$ and radius $\\sqrt{3R^2-2OP^2}$."],
+   "no": [
+    [["固定 $w$，单独转动 $v$，转到 $F(v)=k$ 为止", "Keep $w$ fixed and turn $v$ alone until $F(v)=k$"], ["单独转 $v$，它和 $w$ 就不垂直了。", "Turning $v$ alone breaks $v\\perp w$."]],
+    [["$F(v)+F(w)=2k$，所以 $F(v)=F(w)=k$ 已经成立", "$F(v)+F(w)=2k$, so $F(v)=F(w)=k$ already"], ["和是 $2k$，两个值仍可以一大一小。", "With sum $2k$, one value can be larger and the other smaller."]]
+   ]}
+ ]
+}

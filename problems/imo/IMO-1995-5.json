@@ -1,0 +1,35 @@
+{
+ "key": "IMO-1995-5", "sub": "G", "kind": "p", "d": 3.5, "r": 0, "min": 11, "tags": ["EUCLID", "TRANS"],
+ "source": {"series": "IMO", "year": 1995, "no": "5"},
+ "text": ["凸六边形 $ABCDEF$ 中，$AB=BC=CD$，$DE=EF=FA$，$\\angle BCD=\\angle EFA=60^\\circ$。$G,H$ 是六边形内部的两点，满足 $\\angle AGB=\\angle DHE=120^\\circ$。证明 $$AG+GB+GH+DH+HE\\ge CF.$$", "Let $ABCDEF$ be a convex hexagon with $AB=BC=CD$ and $DE=EF=FA$, such that $\\angle BCD=\\angle EFA=60^\\circ$. Suppose $G$ and $H$ are points in the interior of the hexagon such that $\\angle AGB=\\angle DHE=120^\\circ$. Prove that $$AG+GB+GH+DH+HE\\ge CF.$$"],
+ "hint": ["左边是五段。能不能换成一条折线，两端的距离正好是 $CF$？", "The left side has five parts. Can they become one broken path whose ends are $CF$ apart?"],
+ "way": ["关于 $BE$ 反射 $C,F$，用托勒密定理把左边拉成一条折线。", "Reflect $C,F$ in $BE$ and use Ptolemy to turn the left side into one broken path."],
+ "traps": [
+  [["直接连 $C\\to G\\to H\\to F$，用 $CG\\le AG+GB$，$HF\\le DH+HE$。", "Join $C\\to G\\to H\\to F$ and use $CG\\le AG+GB$, $HF\\le DH+HE$."], ["$CG\\le AG+GB$ 一般不成立。$C$ 在 $BD$ 外侧，离 $G$ 可以很远。", "$CG\\le AG+GB$ fails in general. $C$ lies beyond $BD$ and can be far from $G$."]],
+  [["$AG+GB\\ge AB$，$DH+HE\\ge DE$，再加 $GH$，就不小于 $CF$。", "Use $AG+GB\\ge AB$ and $DH+HE\\ge DE$, then add $GH$ to reach $CF$."], ["$AB+GH+DE$ 可以小于 $CF$，估得太松。", "$AB+GH+DE$ can be smaller than $CF$. The estimate is too weak."]],
+  [["$G$ 是 $\\triangle ABC$ 的费马点，所以 $AG+GB+GC$ 最小。", "$G$ is the Fermat point of $\\triangle ABC$, so $AG+GB+GC$ is least."], ["只知道 $\\angle AGB=120^\\circ$，另外两个角不知道。而且式子里没有 $GC$。", "Only $\\angle AGB=120^\\circ$ is known, not the other two angles. Also $GC$ is not in the sum."]]
+ ],
+ "steps": [
+  {"ask": ["$\\triangle BCD$ 和 $\\triangle EFA$ 都是等边三角形。$BE$ 和 $AD$ 是什么关系？", "$\\triangle BCD$ and $\\triangle EFA$ are equilateral. How are $BE$ and $AD$ related?"],
+   "ok": ["$BE$ 垂直平分 $AD$", "$BE$ is the perpendicular bisector of $AD$"], "why": ["$AB=BC=BD$，$EA=EF=ED$，$B,E$ 到 $A,D$ 的距离都相等。", "$AB=BC=BD$ and $EA=EF=ED$, so $B$ and $E$ are each equidistant from $A$ and $D$."],
+   "no": [[["$AD$ 垂直平分 $BE$", "$AD$ is the perpendicular bisector of $BE$"], ["这要 $AB=AE$，题目没有给。", "That would need $AB=AE$, which is not given."]], [["$BE$ 和 $AD$ 互相平分", "$BE$ and $AD$ bisect each other"], ["$BE$ 平分 $AD$，反过来不一定。$AB$ 和 $AE$ 可以不等。", "$BE$ bisects $AD$, but the reverse need not hold, since $AB$ and $AE$ may differ."]]]},
+  {"ask": ["把 $C,F$ 关于直线 $BE$ 反射到 $X,Y$。得到什么？", "Reflect $C,F$ in the line $BE$ to $X,Y$. What do you get?"],
+   "ok": ["$\\triangle ABX$、$\\triangle DEY$ 等边，$XY=CF$", "$\\triangle ABX$ and $\\triangle DEY$ are equilateral, and $XY=CF$"], "why": ["反射把 $D$ 变成 $A$，$A$ 变成 $D$，$B,E$ 不动。$\\triangle DBC$ 变成 $\\triangle ABX$，$\\triangle AEF$ 变成 $\\triangle DEY$。", "The reflection swaps $A$ and $D$ and fixes $B,E$. It takes $\\triangle DBC$ to $\\triangle ABX$ and $\\triangle AEF$ to $\\triangle DEY$."],
+   "no": [[["$\\triangle ADX$、$\\triangle ADY$ 等边，$XY=CF$", "$\\triangle ADX$ and $\\triangle ADY$ are equilateral, and $XY=CF$"], ["$X$ 来自 $\\triangle BCD$，它的三个顶点变成 $B,X,A$，没有边 $AD$。", "$X$ comes from $\\triangle BCD$, whose vertices go to $B,X,A$. The side $AD$ is not involved."]], [["$\\triangle ABX$、$\\triangle DEY$ 等边，$XY=AD$", "$\\triangle ABX$ and $\\triangle DEY$ are equilateral, and $XY=AD$"], ["$X,Y$ 是 $C,F$ 的像，反射保持距离，$XY=CF$。", "$X,Y$ are the images of $C,F$. Reflection keeps distances, so $XY=CF$."]]]},
+  {"ask": ["$X$ 和 $G$ 在 $AB$ 的两侧。为什么 $A,G,B,X$ 四点共圆？", "$X$ and $G$ lie on opposite sides of $AB$. Why are $A,G,B,X$ concyclic?"],
+   "ok": "$\\angle AGB+\\angle AXB=180^\\circ$", "why": ["$120^\\circ+60^\\circ=180^\\circ$，对角互补。同理 $D,H,E,Y$ 共圆。", "$120^\\circ+60^\\circ=180^\\circ$, so opposite angles are supplementary. Likewise $D,H,E,Y$ are concyclic."],
+   "no": [["$\\angle AGB=2\\angle AXB$", ["等式成立，但这是圆心角与圆周角的关系，推不出 $G$ 在圆上。", "The equation is true, but it relates a central and an inscribed angle. It does not put $G$ on the circle."]], ["$\\angle GAX+\\angle AXB=180^\\circ$", ["$\\angle GAX$ 与 $\\angle AXB$ 是邻角，不是对角，而且它的大小随 $G$ 变。", "$\\angle GAX$ and $\\angle AXB$ are adjacent, not opposite, and $\\angle GAX$ varies with $G$."]]]},
+  {"ask": ["对 $A,G,B,X$ 用托勒密定理，得到什么？", "Apply Ptolemy's theorem to $A,G,B,X$. What do you get?"],
+   "ok": "$XG=AG+GB$", "why": ["$XG\\cdot AB=AG\\cdot BX+GB\\cdot AX$，$\\triangle ABX$ 三边相等，约掉。同理 $HY=DH+HE$。", "$XG\\cdot AB=AG\\cdot BX+GB\\cdot AX$, and the equal sides of $\\triangle ABX$ cancel. Likewise $HY=DH+HE$."],
+   "no": [["$XG\\cdot AB=AG\\cdot GB$", ["托勒密的右边是两组对边乘积之和，不是一组邻边的乘积。", "Ptolemy's right side is the sum of products of opposite sides, not one product of adjacent sides."]], ["$XG^2=AG^2+GB^2$", ["这是勾股定理的样子，可 $XG$ 是四边形的对角线，没有这样的直角。", "That looks like Pythagoras, but $XG$ is a diagonal here and there is no such right angle."]]]},
+  {"ask": ["怎样收尾？", "How do you finish?"],
+   "ok": ["$XG+GH+HY\\ge XY=CF$", "$XG+GH+HY\\ge XY=CF$"], "why": ["左边就是 $AG+GB+GH+DH+HE$。从 $X$ 到 $Y$ 的折线不短于线段 $XY$。", "The left side is $AG+GB+GH+DH+HE$. A broken path from $X$ to $Y$ is no shorter than the segment $XY$."],
+   "no": [[["$AG+GB+GH+DH+HE\\ge CG+GH+HF\\ge CF$", "$AG+GB+GH+DH+HE\\ge CG+GH+HF\\ge CF$"], ["第一个不等号不成立。$AG+GB$ 等于 $XG$，而 $CG$ 可以比它长。", "The first inequality fails. $AG+GB$ equals $XG$, and $CG$ can be longer."]], [["$XG+GH+HY\\le XY=CF$", "$XG+GH+HY\\le XY=CF$"], ["折线不短于线段，方向反了。", "A broken path is at least as long as the segment, so the direction is wrong."]]]}
+ ],
+ "fig": {
+  "pts": {"A": [-1.0, 0.0], "B": [0.0, 1.25], "C": [1.582532, 1.491025], "D": [1.0, 0.0], "E": [0.0, -0.85], "F": [-1.236122, -1.291025], "G": [-0.352889, 0.141569], "H": [0.385388, -0.046909]},
+  "seg": ["AB", "BC", "CD", "DE", "EF", "FA", "AG", "GB", "GH", "DH", "HE"],
+  "dash": ["CF"],
+  "facts": [["eq", "AB", "BC"], ["eq", "BC", "CD"], ["eq", "DE", "EF"], ["eq", "EF", "FA"], ["ang", "BCD", 60], ["ang", "EFA", 60], ["ang", "AGB", 120], ["ang", "DHE", 120], ["inside", "G", "A", "B", "C", "D", "E", "F"], ["inside", "H", "A", "B", "C", "D", "E", "F"]]
+ }
+}

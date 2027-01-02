@@ -407,7 +407,8 @@ const Memories=(()=>{
     const {group,ready,visible}=parts(),per=9,end=Math.max(0,Math.ceil(visible.length/per)-1);
     lobby.page=clamp(lobby.page,0,end);
     const buttons=btn('collectionHome:filter:got',t('已解锁','Unlocked'),lobby.earned?'mini inkBtn':'mini')+
-     btn('collectionHome:filter:all',t('全部图鉴','All scenes'),!lobby.earned?'mini inkBtn':'mini');
+     btn('collectionHome:filter:all',t('全部图鉴','All scenes'),!lobby.earned?'mini inkBtn':'mini')+
+     btn('keepsakes',t('纪念物','Keepsakes'),'mini');
     const options=Object.fromEntries([['all',t('全部人物','All characters')],...roster.map(k=>[k,credit(k)])]);
     const controls=`<div class="galleryFilters"><div class="cgTabs">${buttons}</div><label>${t('人物','Character')} ${select('galleryActor',options,lobby.actor)}</label></div>`;
     const cards=visible.slice(lobby.page*per,lobby.page*per+per).map(id=>{

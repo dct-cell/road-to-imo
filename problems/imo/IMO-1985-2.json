@@ -1,0 +1,42 @@
+{
+ "key": "IMO-1985-2", "sub": "N", "kind": "p", "d": 2.4, "r": 0, "min": 9, "tags": ["MOD", "DIV"],
+ "source": {"series": "IMO", "year": 1985, "no": "2"},
+ "text": ["正整数 $n,k$ 互质，$k<n$。集合 $M=\\{1,2,\\ldots,n-1\\}$ 中每个数染成蓝色或白色，满足：\n(i) 对每个 $i\\in M$，$i$ 和 $n-i$ 同色；\n(ii) 对每个 $i\\in M$，$i\\ne k$，$i$ 和 $|i-k|$ 同色。\n证明 $M$ 中所有数同色。", "Let $n$ and $k$ be given relatively prime natural numbers, $k<n$. Each number in the set $M=\\{1,2,\\ldots,n-1\\}$ is coloured either blue or white. It is given that\n(i) for each $i\\in M$, both $i$ and $n-i$ have the same colour;\n(ii) for each $i\\in M$, $i\\ne k$, both $i$ and $|i-k|$ have the same colour.\nProve that all numbers in $M$ must have the same colour."],
+ "hint": ["把两条规则合成一条，在模 $n$ 的圆圈上走。", "Merge the two rules into one and walk around the circle modulo $n$."],
+ "way": ["说明 $i$ 和 $i-k$ 模 $n$ 总同色，再沿 $k,2k,3k,\\ldots$ 走遍 $M$。", "Show that $i$ and $i-k$ modulo $n$ share a colour, then walk along $k,2k,3k,\\ldots$ through all of $M$."],
+ "traps": [
+  [["只用规则 (ii)，不断减 $k$，把每个数都连到 1。", "Use rule (ii) alone, subtracting $k$ until every number is joined to 1."], ["$n=7,k=3$ 时，只用 (ii)，$3$ 和 $6$ 连不到 $1$。", "For $n=7,k=3$, rule (ii) alone never joins $3$ and $6$ to $1$."]],
+  [["只用规则 (i)，$i$ 和 $n-i$ 同色，配对后就全部同色。", "Use rule (i) alone: pairing $i$ with $n-i$ makes them all equal."], ["(i) 只在每一对里同色，不同的对之间没有联系。", "Rule (i) only works inside each pair. It does not connect different pairs."]],
+  [["对 $n$ 归纳：去掉 $n-1$，剩下的数仍满足两条规则。", "Use induction on $n$: remove $n-1$ and the rest still satisfy both rules."], ["$n$ 换成 $n-1$ 后，规则 (i) 变了，$i$ 和 $n-1-i$ 不一定同色。", "With $n-1$ in place of $n$, rule (i) changes. $i$ and $n-1-i$ need not match."]]
+ ],
+ "steps": [
+  {"ask": ["$i<k$ 时，由 (ii)，$i$ 和 $k-i$ 同色。再对 $k-i$ 用 (i)，$i$ 和谁同色？", "For $i<k$, rule (ii) matches $i$ with $k-i$. Now apply (i) to $k-i$. Which number matches $i$?"],
+   "ok": "$i-k+n$",
+   "why": ["$n-(k-i)=i-k+n$。$i>k$ 时 (ii) 直接给出 $i-k$。", "$n-(k-i)=i-k+n$. For $i>k$, rule (ii) gives $i-k$ directly."],
+   "no": [
+    ["$n-k-i$", ["$n-(k-i)$ 去括号，$i$ 前面是加号。", "Expanding $n-(k-i)$ puts a plus sign before $i$."]],
+    ["$n+k-i$", ["$i<k$ 时它大于 $n$，不在 $M$ 里。", "For $i<k$ this is larger than $n$, so it is not in $M$."]]
+   ]},
+  {"ask": ["所以 $i\\ne k$ 时，$i$ 和 $i-k$ 模 $n$ 的余数同色。$k,2k,\\ldots,(n-1)k$ 除以 $n$ 的余数是什么？", "So for $i\\ne k$, $i$ matches the remainder of $i-k$ modulo $n$. What are the remainders of $k,2k,\\ldots,(n-1)k$ modulo $n$?"],
+   "ok": ["$1$ 到 $n-1$ 各出现一次", "Each of $1$ to $n-1$ exactly once"],
+   "why": ["$n,k$ 互质，$jk\\equiv lk$ 推出 $j\\equiv l\\pmod n$，余数不重复，也不为 0。", "As $n,k$ are coprime, $jk\\equiv lk$ gives $j\\equiv l\\pmod n$. The remainders are distinct and never 0."],
+   "no": [
+    [["只有 $k$ 的倍数", "Only the multiples of $k$"], ["取余之后就不一定是 $k$ 的倍数。$n=7,k=3$ 时 $9$ 余 $2$。", "Remainders need not be multiples of $k$. For $n=7,k=3$, $9$ leaves $2$."]],
+    [["有些数重复，有些数缺少", "Some numbers repeat and some are missing"], ["那要 $n,k$ 有公因数。这里互质，不会重复。", "That needs a common factor of $n$ and $k$. They are coprime, so nothing repeats."]]
+   ]},
+  {"ask": ["这串余数里，为什么相邻两个同色？", "Why do neighbours in this list of remainders have the same colour?"],
+   "ok": ["后一个不是 $k$，减去 $k$ 模 $n$ 就是前一个", "The later one is not $k$, and subtracting $k$ modulo $n$ gives the earlier one"],
+   "why": ["$jk-k=(j-1)k$，正是第一步合成的规则。", "$jk-k=(j-1)k$, which is exactly the merged rule from the first step."],
+   "no": [
+    [["两个余数加起来等于 $n$，用规则 (i)", "The two remainders add to $n$, so rule (i) applies"], ["它们的差是 $k$（模 $n$），和一般不是 $n$。$n=7,k=3$ 时 $3+6=9$。", "They differ by $k$ modulo $n$ and need not add to $n$. For $n=7,k=3$, $3+6=9$."]],
+    [["两个余数都和 $n$ 互质，所以同色", "Both remainders are coprime to $n$, so they match"], ["$jk$ 不一定和 $n$ 互质，而且题目没有这条规则。", "$jk$ need not be coprime to $n$, and there is no such rule."]]
+   ]},
+  {"ask": ["规则 (ii) 不能用在 $i=k$。这会让链条断开吗？", "Rule (ii) does not apply to $i=k$. Does this break the chain?"],
+   "ok": ["不会，$k$ 是第一项，不用再往前", "No, $k$ is the first term, so nothing comes before it"],
+   "why": ["从 $k$ 到 $(n-1)k$ 一路同色，已经走遍 $M$。", "From $k$ to $(n-1)k$ the colour never changes, and this covers all of $M$."],
+   "no": [
+    [["不会，$k$ 和 $|k-k|=0$ 同色，可以继续", "No, $k$ matches $|k-k|=0$, so we carry on"], ["$0$ 不在 $M$ 里，没有颜色。", "$0$ is not in $M$ and has no colour."]],
+    [["会，$k$ 连不到别的数，要单独讨论", "Yes, $k$ joins no other number and needs its own case"], ["对 $2k$ 用规则，就连到了 $k$。", "Apply the rule to $2k$ and it is joined to $k$."]]
+   ]}
+ ]
+}

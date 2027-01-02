@@ -1,0 +1,271 @@
+{
+ "key": "IMO-1973-1",
+ "sub": "A",
+ "kind": "p",
+ "d": 3.3,
+ "r": 0,
+ "min": 10,
+ "tags": [
+  "VECTOR",
+  "INEQ"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1973,
+  "no": "1"
+ },
+ "text": [
+  "点 $O$ 在直线 $g$ 上，$\\overrightarrow{OP_1},\\overrightarrow{OP_2},\\dots,\\overrightarrow{OP_n}$ 都是单位向量，点 $P_1,P_2,\\dots,P_n$ 都在过 $g$ 的同一个平面内，并且在 $g$ 的同一侧。证明：当 $n$ 是奇数时，$$\\left|\\overrightarrow{OP_1}+\\overrightarrow{OP_2}+\\cdots+\\overrightarrow{OP_n}\\right|\\ge1.$$ 这里 $|\\overrightarrow{OM}|$ 表示向量 $\\overrightarrow{OM}$ 的长度。",
+  "Point $O$ lies on line $g$, and $\\overrightarrow{OP_1},\\overrightarrow{OP_2},\\dots,\\overrightarrow{OP_n}$ are unit vectors such that the points $P_1,P_2,\\dots,P_n$ all lie in a plane containing $g$ and on one side of $g$. Prove that if $n$ is odd, $$\\left|\\overrightarrow{OP_1}+\\overrightarrow{OP_2}+\\cdots+\\overrightarrow{OP_n}\\right|\\ge1.$$ Here $|\\overrightarrow{OM}|$ denotes the length of the vector $\\overrightarrow{OM}$."
+ ],
+ "hint": [
+  "$n$ 是奇数，按角度排好后，正中间有一个向量。",
+  "$n$ is odd. Sort by angle, and one vector sits in the middle."
+ ],
+ "way": [
+  "把所有向量投影到正中间那个向量的方向，再把两边的向量配对。",
+  "Project everything onto the middle vector and pair the others around it."
+ ],
+ "traps": [
+  [
+   [
+    "把所有向量投影到 $g$ 的垂线方向，各个分量都不小于 $0$，再相加。",
+    "Project onto the perpendicular of $g$. All components are non-negative, so add them."
+   ],
+   [
+    "向量都贴近 $g$ 时，这些分量都接近 $0$，加起来到不了 $1$。",
+    "If all vectors are close to $g$ these components are near $0$ and do not add up to $1$."
+   ]
+  ],
+  [
+   [
+    "对 $n$ 归纳：每次任意再添两个向量，和的长度不会变小。",
+    "Induct on $n$: adding any two more vectors never shortens the sum."
+   ],
+   [
+    "会变小。三个向量都几乎朝右，再添两个几乎朝左的，长度从约 $3$ 变成约 $1$。",
+    "It can. Take three vectors nearly to the right and add two nearly to the left. The length drops from about $3$ to about $1$."
+   ]
+  ],
+  [
+   [
+    "用三角不等式：和的长度至少是 $1$ 减去其余向量之和的长度。",
+    "Triangle inequality: the length is at least $1$ minus the length of the sum of the others."
+   ],
+   [
+    "其余向量之和可以很长，这个下界会是负数。",
+    "The sum of the others can be long, so this bound may be negative."
+   ]
+  ]
+ ],
+ "fig": {
+  "pts": {
+   "O": [
+    0.0,
+    0.0
+   ],
+   "P_1": [
+    0.882948,
+    0.469472
+   ],
+   "P_2": [
+    0.390731,
+    0.920505
+   ],
+   "P_3": [
+    -0.848048,
+    0.529919
+   ],
+   "X": [
+    -1.25,
+    0.0
+   ],
+   "Y": [
+    1.25,
+    0.0
+   ]
+  },
+  "hide": [
+   "X",
+   "Y"
+  ],
+  "seg": [
+   "XY",
+   [
+    "O",
+    "P_1"
+   ],
+   [
+    "O",
+    "P_2"
+   ],
+   [
+    "O",
+    "P_3"
+   ]
+  ],
+  "facts": [
+   [
+    "col",
+    "X",
+    "O",
+    "Y"
+   ],
+   [
+    "len",
+    "OP_1",
+    1
+   ],
+   [
+    "len",
+    "OP_2",
+    1
+   ],
+   [
+    "len",
+    "OP_3",
+    1
+   ]
+  ]
+ },
+ "steps": [
+  {
+   "ask": [
+    "设 $n=2k+1$，把向量按方向角 $0\\le\\theta_1\\le\\cdots\\le\\theta_n\\le\\pi$ 排好，记作 $v_1,\\dots,v_n$。往哪个方向投影？",
+    "Let $n=2k+1$ and sort the vectors by direction angle $0\\le\\theta_1\\le\\cdots\\le\\theta_n\\le\\pi$ as $v_1,\\dots,v_n$. Which direction should we project onto?"
+   ],
+   "ok": [
+    "正中间的 $v_{k+1}$",
+    "The middle one, $v_{k+1}$"
+   ],
+   "why": [
+    "$v_{k+1}$ 自己贡献 $1$，两边各剩 $k$ 个，可以配对。",
+    "$v_{k+1}$ contributes $1$ itself, and $k$ vectors remain on each side to be paired."
+   ],
+   "no": [
+    [
+     [
+      "最靠边的 $v_1$",
+      "The outermost one, $v_1$"
+     ],
+     [
+      "其余向量和 $v_1$ 的夹角可能都是钝角，投影都是负的。",
+      "All the others may make obtuse angles with $v_1$ and project negatively."
+     ]
+    ],
+    [
+     [
+      "直线 $g$ 的方向",
+      "The direction of $g$"
+     ],
+     [
+      "左右两边的分量会抵消。$n=1$、$v_1\\perp g$ 时投影就是 $0$。",
+      "Left and right components cancel. With $n=1$ and $v_1\\perp g$ the projection is $0$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "把 $v_i$ 和 $v_{n+1-i}$ 配对，它们与 $v_{k+1}$ 的夹角是 $a,b$。关于 $a,b$ 一定成立的是？",
+    "Pair $v_i$ with $v_{n+1-i}$, and let $a,b$ be their angles with $v_{k+1}$. What always holds?"
+   ],
+   "ok": "$a+b\\le\\pi$",
+   "why": [
+    "两个向量在 $v_{k+1}$ 的两侧，$a+b=\\theta_{n+1-i}-\\theta_i$，都在半平面内。",
+    "They lie on opposite sides of $v_{k+1}$, so $a+b=\\theta_{n+1-i}-\\theta_i$, all inside a half-plane."
+   ],
+   "no": [
+    [
+     [
+      "$a\\le\\frac\\pi2$ 且 $b\\le\\frac\\pi2$",
+      "$a\\le\\frac\\pi2$ and $b\\le\\frac\\pi2$"
+     ],
+     [
+      "$v_{k+1}$ 可以很靠边。方向角 $5^\\circ,10^\\circ,170^\\circ$ 时，$b=160^\\circ$。",
+      "$v_{k+1}$ may be near the edge. For angles $5^\\circ,10^\\circ,170^\\circ$ we get $b=160^\\circ$."
+     ]
+    ],
+    [
+     "$a=b$",
+     [
+      "中间是按个数排的，不是角平分线。",
+      "The middle is by count. It is not an angle bisector."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "这一对在 $v_{k+1}$ 方向的投影是 $\\cos a+\\cos b$。它为什么不小于 $0$？",
+    "This pair projects to $\\cos a+\\cos b$ on $v_{k+1}$. Why is that at least $0$?"
+   ],
+   "ok": [
+    "它等于 $2\\cos\\frac{a+b}2\\cos\\frac{a-b}2$，两个角都在 $\\pm\\frac\\pi2$ 之间",
+    "It equals $2\\cos\\frac{a+b}2\\cos\\frac{a-b}2$, with both angles between $\\pm\\frac\\pi2$"
+   ],
+   "why": [
+    "$0\\le\\frac{a+b}2\\le\\frac\\pi2$，$\\left|\\frac{a-b}2\\right|\\le\\frac\\pi2$，两个余弦都不是负数。",
+    "$0\\le\\frac{a+b}2\\le\\frac\\pi2$ and $\\left|\\frac{a-b}2\\right|\\le\\frac\\pi2$, so neither cosine is negative."
+   ],
+   "no": [
+    [
+     [
+      "$\\cos a$ 和 $\\cos b$ 各自都不小于 $0$，所以加起来也不小于 $0$",
+      "$\\cos a$ and $\\cos b$ are each at least $0$, so their sum is too"
+     ],
+     [
+      "$b=160^\\circ$ 时 $\\cos b<0$。只有和不是负的。",
+      "With $b=160^\\circ$, $\\cos b<0$. Only the sum is non-negative."
+     ]
+    ],
+    [
+     [
+      "它不小于 $\\cos(a+b)$，而 $a+b\\le\\pi$，所以 $\\cos(a+b)\\ge0$",
+      "It is at least $\\cos(a+b)$, and $\\cos(a+b)\\ge0$ because $a+b\\le\\pi$"
+     ],
+     [
+      "$a+b$ 在 $\\frac\\pi2$ 和 $\\pi$ 之间时，$\\cos(a+b)<0$。",
+      "For $a+b$ between $\\frac\\pi2$ and $\\pi$, $\\cos(a+b)<0$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "设 $S$ 是所有向量的和。怎样收尾？",
+    "Let $S$ be the sum of all the vectors. How do we finish?"
+   ],
+   "ok": [
+    "$S$ 在 $v_{k+1}$ 方向的投影至少是 $1$，而 $|S|$ 不小于投影",
+    "The projection of $S$ on $v_{k+1}$ is at least $1$, and $|S|$ is at least the projection"
+   ],
+   "why": [
+    "$v_{k+1}$ 贡献 $1$，每一对贡献不小于 $0$。所以 $|S|\\ge S\\cdot v_{k+1}\\ge1$。",
+    "$v_{k+1}$ gives $1$ and each pair gives at least $0$. So $|S|\\ge S\\cdot v_{k+1}\\ge1$."
+   ],
+   "no": [
+    [
+     [
+      "每一对至少贡献 $1$，所以 $S$ 在 $v_{k+1}$ 方向的投影至少是 $k+1$",
+      "Each pair gives at least $1$, so the projection of $S$ on $v_{k+1}$ is at least $k+1$"
+     ],
+     [
+      "一对几乎相反的向量，贡献接近 $0$。",
+      "A nearly opposite pair contributes almost $0$."
+     ]
+    ],
+    [
+     [
+      "每一对向量恰好抵消，所以 $S=v_{k+1}$，长度正好是 $1$",
+      "Each pair cancels exactly, so $S=v_{k+1}$ with length exactly $1$"
+     ],
+     [
+      "只有相反的两个向量才抵消，一般的一对不会。",
+      "Only opposite vectors cancel. A general pair does not."
+     ]
+    ]
+   ]
+  }
+ ]
+}

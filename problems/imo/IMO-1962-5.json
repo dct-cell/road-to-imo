@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1962-5", "sub": "G", "kind": "p", "d": 4, "r": 0, "min": 11, "tags": ["EUCLID"],
+ "source": {"series": "IMO", "year": 1962, "no": "5"},
+ "text": ["圆 $K$ 上有三个不同的点 $A,B,C$。只用直尺和圆规，在 $K$ 上作出第四点 $D$，使四边形 $ABCD$ 有内切圆。", "On the circle $K$ there are three distinct points $A,B,C$. Using only straightedge and compasses, construct a fourth point $D$ on $K$ such that a circle can be inscribed in the quadrilateral $ABCD$."],
+ "hint": ["四边形有内切圆，对边之和相等。把它变成一个差，再在图里把这个差截出来。", "An inscribed circle makes opposite sides add up equally. Turn that into a difference and cut it off in the figure."],
+ "way": ["在 $DA$ 上截 $DE=DC$，用边长和角度两个条件先作出点 $E$。", "Cut off $DE=DC$ on $DA$, then construct $E$ first from a length and an angle."],
+ "traps": [
+  [["作三角形 $ABC$ 的内切圆，让它也当四边形的内切圆。", "Draw the incircle of triangle $ABC$ and use it for the quadrilateral as well."], ["从 $A$ 和 $C$ 作这个圆的另一条切线，都是直线 $AC$，得不到 $D$。", "From $A$ and from $C$, the other tangent to that circle is the line $AC$ both times. No $D$ appears."]],
+  [["取 $D$ 为弧 $AC$（不含 $B$）的中点，让 $DA=DC$。", "Take $D$ as the midpoint of arc $AC$ not containing $B$, so that $DA=DC$."], ["这时要求 $AB=BC$。题目里的三点是任意的。", "That would require $AB=BC$, but the three points are arbitrary."]],
+  [["作直径 $BD$，让 $A$ 和 $C$ 处都是直角，再证明它有内切圆。", "Draw the diameter $BD$, so that the angles at $A$ and $C$ are right, and prove a circle can be inscribed."], ["这时 $AB^2+AD^2=BC^2+CD^2$，再加上 $AB+CD=BC+AD$，只能是 $AB=BC$。", "Then $AB^2+AD^2=BC^2+CD^2$. Together with $AB+CD=BC+AD$ this forces $AB=BC$."]]
+ ],
+ "fig": {"pts": {"O": [0, 0], "A": [-2.67302, -1.361971], "B": [0.776457, 2.897777], "C": [2.598076, -1.5], "D": [0.340631, -2.980599]}, "seg": ["AB", "BC"], "dash": ["CD", "DA"], "circ": [["O", 3]], "hide": ["O"], "facts": [["cyc", "A", "B", "C", "D"], ["on", "A", ["O", 3]], ["len", "AB", 5.481272745855605], ["len", "CD", 2.6996725461528754], ["less", "BC", "AB"]]},
+ "steps": [
+  {"ask": ["凸四边形 $ABCD$ 什么时候有内切圆？", "When does a convex quadrilateral $ABCD$ have an inscribed circle?"],
+   "ok": "$AB+CD=BC+DA$", "why": ["从每个顶点引的两条切线长相等，所以必要。反过来也成立，这是常用的判定。", "Tangent lengths from each vertex are equal, so it is necessary. The converse is a standard test."],
+   "no": [["$AB+BC=CD+DA$", ["长是 2、宽是 1 的矩形满足它，却没有内切圆。", "A $2\\times1$ rectangle satisfies this but has no inscribed circle."]], ["$\\angle A+\\angle C=\\angle B+\\angle D$", ["这是四点共圆的条件。$D$ 在 $K$ 上时它总成立。", "That is the condition for a cyclic quadrilateral. It holds for every $D$ on $K$."]]]},
+  {"ask": ["$AB=BC$ 时取弧 $AC$ 的中点就行。设 $AB>BC$（反过来就交换 $A,C$），在 $DA$ 上截 $DE=DC$。$AE$ 有多长？", "If $AB=BC$, the midpoint of arc $AC$ works. Let $AB>BC$ (otherwise swap $A$ and $C$) and cut off $DE=DC$ on $DA$. How long is $AE$?"],
+   "ok": "$AB-BC$", "why": ["$AE=DA-DC$，由上一步它等于 $AB-BC$，是已知长度。", "$AE=DA-DC$, which equals $AB-BC$ by the previous step. This length is known."],
+   "no": [["$AC-BC$", ["对角线 $AC$ 没有出现在边长条件里。", "The diagonal $AC$ does not appear in the side condition."]], ["$DA-AB$", ["减去的是 $DE=DC$，不是 $AB$。", "We subtract $DE=DC$, not $AB$."]]]},
+  {"ask": ["$\\angle AEC$ 等于多少？", "What is $\\angle AEC$?"],
+   "ok": "$180^\\circ-\\dfrac{\\angle B}{2}$", "why": ["$\\angle D=180^\\circ-\\angle B$，等腰三角形 $DEC$ 的底角是 $\\dfrac{\\angle B}2$，再取它的补角。", "$\\angle D=180^\\circ-\\angle B$, so the base angle of the isosceles triangle $DEC$ is $\\dfrac{\\angle B}2$. Take its supplement."],
+   "no": [["$90^\\circ+\\dfrac{\\angle B}{2}$", ["这是把 $\\angle D$ 当成 $\\angle B$ 算出来的。圆内接四边形对角互补。", "This comes from taking $\\angle D=\\angle B$. Opposite angles of a cyclic quadrilateral are supplementary."]], ["$180^\\circ-\\angle B$", ["这是 $\\angle D$。$\\angle AEC$ 是底角 $\\angle DEC$ 的补角。", "That is $\\angle D$. The angle $AEC$ is the supplement of the base angle $DEC$."]]]},
+  {"ask": ["在 $AC$ 的另一侧（不含 $B$），怎样作出 $E$ 和 $D$？", "On the side of $AC$ away from $B$, how do we construct $E$ and $D$?"],
+   "ok": ["对 $AC$ 张角 $180^\\circ-\\frac{\\angle B}{2}$ 的弧，与圆 $(A,AB-BC)$ 交于 $E$；射线 $AE$ 交 $K$ 于 $D$", "Meet the arc seeing $AC$ at $180^\\circ-\\frac{\\angle B}{2}$ with the circle $(A,AB-BC)$ at $E$; ray $AE$ meets $K$ at $D$"], "why": ["$AB-BC<AC$，弧上的点到 $A$ 的距离取遍 $0$ 到 $AC$，所以交点存在且唯一。", "$AB-BC<AC$, and points of the arc have every distance from $0$ to $AC$ from $A$, so $E$ exists and is unique."],
+   "no": [[["圆 $K$ 与圆 $(A,AB-BC)$ 交于 $E$；作 $EC$ 的中垂线，与 $K$ 交于 $D$", "Meet the circle $K$ with the circle $(A,AB-BC)$ at $E$; the perpendicular bisector of $EC$ meets $K$ at $D$"], ["$E$ 在弦 $AD$ 上，在 $K$ 的内部，不在 $K$ 上。", "$E$ lies on the chord $AD$, inside $K$, not on $K$."]], [["在线段 $AC$ 上截 $AE=AB-BC$；作 $EC$ 的中垂线，与 $K$ 交于 $D$", "Cut off $AE=AB-BC$ on the segment $AC$; the perpendicular bisector of $EC$ meets $K$ at $D$"], ["$E$ 要在 $AD$ 上。放在 $AC$ 上时 $\\angle AEC=180^\\circ$，和上一步不符。", "$E$ must lie on $AD$. On $AC$ the angle $AEC$ would be $180^\\circ$, against the previous step."]]]},
+  {"ask": ["这样作出的 $D$ 为什么符合要求？", "Why does this $D$ work?"],
+   "ok": ["$\\angle DEC=\\dfrac{\\angle B}2$，$\\angle D=180^\\circ-\\angle B$，所以 $DE=DC$，对边之和相等", "$\\angle DEC=\\dfrac{\\angle B}2$ and $\\angle D=180^\\circ-\\angle B$, so $DE=DC$ and opposite sides add up equally"], "why": ["剩下的 $\\angle DCE$ 也是 $\\dfrac{\\angle B}2$。于是 $DA-DC=AE=AB-BC$。", "The remaining angle $DCE$ is also $\\dfrac{\\angle B}2$. Hence $DA-DC=AE=AB-BC$."],
+   "no": [[["$A,B,C,D$ 都在 $K$ 上，圆内接四边形的对边之和总相等", "$A,B,C,D$ all lie on $K$, and in a cyclic quadrilateral opposite sides always add up equally"], ["圆内接四边形是对角之和相等，不是对边之和。", "In a cyclic quadrilateral the opposite angles add up equally, not the sides."]], [["$AE=AB-BC$，所以 $AD=AB$、$CD=BC$，四边形是筝形", "$AE=AB-BC$, so $AD=AB$ and $CD=BC$, and the quadrilateral is a kite"], ["只知道 $DA-DC=AB-BC$，推不出两边分别相等。", "We only know $DA-DC=AB-BC$. The sides need not match one by one."]]]}
+ ]
+}

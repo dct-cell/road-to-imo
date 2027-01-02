@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1977-5", "sub": "N", "kind": "p", "d": 2.8, "r": 0, "min": 10, "tags": ["DIO", "DIV"],
+ "source": {"series": "IMO", "year": 1977, "no": "5"},
+ "text": ["设 $a,b$ 是正整数。$a^2+b^2$ 除以 $a+b$，商为 $q$，余数为 $r$。求所有满足 $q^2+r=1977$ 的数对 $(a,b)$。", "Let $a$ and $b$ be positive integers. When $a^2+b^2$ is divided by $a+b$, the quotient is $q$ and the remainder is $r$. Find all pairs $(a,b)$ such that $q^2+r=1977$."],
+ "hint": ["余数小于除数。先看 $a+b$ 和 $q$ 能差多远，再定出 $q$。", "The remainder is less than the divisor. Compare $a+b$ with $q$, then pin down $q$."],
+ "way": ["用 $r<a+b$ 和 $a^2+b^2\\ge\\frac{(a+b)^2}{2}$ 定出 $q$，再配方成平方和。", "Use $r<a+b$ and $a^2+b^2\\ge\\frac{(a+b)^2}{2}$ to find $q$, then complete squares."],
+ "traps": [
+  [["$44^2<1977<45^2$，所以带余除法马上给出 $q=44$，不用再论证。", "Since $44^2<1977<45^2$, division gives $q=44$ at once, with no more argument."], ["$r$ 是除以 $a+b$ 的余数，不是 1977 减去最大平方数。$q$ 更小的情形要排除。", "$r$ is the remainder modulo $a+b$, not what is left after the largest square. Smaller $q$ must be excluded."]],
+  [["由 $q^2+r=1977$ 对 4 取模，得出 $r$ 是奇数，从而定出 $a,b$ 的奇偶。", "Take $q^2+r=1977$ modulo 4, deduce that $r$ is odd, and find the parities of $a$ and $b$."], ["$r$ 也可以是偶数，只要 $q$ 是奇数。奇偶性定不出具体的值。", "$r$ can be even when $q$ is odd. Parity does not fix the values."]],
+  [["把 $a^2+b^2$ 近似成 $(a+b)^2$，于是 $q=a+b$，$r=0$，方程变成 $q^2=1977$。", "Treat $a^2+b^2$ as $(a+b)^2$, so $q=a+b$, $r=0$ and the equation reads $q^2=1977$."], ["两者差 $2ab$，不能忽略。这样 $q$ 也会算错。", "They differ by $2ab$, which cannot be ignored. The value of $q$ would be wrong too."]]
+ ],
+ "steps": [
+  {"ask": ["由 $a^2+b^2<(q+1)(a+b)$，可以得到 $a+b$ 与 $q$ 的什么关系？", "From $a^2+b^2<(q+1)(a+b)$, what relation between $a+b$ and $q$ follows?"],
+   "ok": "$a+b<2(q+1)$", "why": ["$a^2+b^2\\ge\\frac{(a+b)^2}{2}$，代入后约去 $a+b$。", "Use $a^2+b^2\\ge\\frac{(a+b)^2}{2}$ and cancel $a+b$."],
+   "no": [["$a+b<q+1$", ["$a^2+b^2\\ge(a+b)^2$ 是错的，差了 $2ab$。$a=b=1$ 时 $q=1$，$a+b=2$。", "This needs $a^2+b^2\\ge(a+b)^2$, which is false. For $a=b=1$, $q=1$ and $a+b=2$."]],
+    ["$a+b>2(q+1)$", ["方向反了。$a=b=1$ 时 $q=1$，$a+b=2<4$。", "The direction is wrong. For $a=b=1$, $q=1$ and $a+b=2<4$."]]]},
+  {"ask": ["$r\\ge0$ 说明 $q\\le44$。再用 $r<a+b<2(q+1)$，$q$ 可能是？", "As $r\\ge0$, we have $q\\le44$. Now use $r<a+b<2(q+1)$. What can $q$ be?"],
+   "ok": ["只能是 44", "Only 44"], "why": ["$q\\le43$ 时 $r\\ge1977-43^2=128$，可 $r<a+b<88$，矛盾。", "If $q\\le43$ then $r\\ge1977-43^2=128$, but $r<a+b<88$. Contradiction."],
+   "no": [[["只能是 43 或 44", "Only 43 or 44"], ["$q=43$ 时 $r=128$，而 $a+b<88$，余数比除数还大。", "For $q=43$ we get $r=128$ but $a+b<88$. The remainder would exceed the divisor."]],
+    [["1 到 44 都有可能", "Anything from 1 to 44"], ["$q$ 越小，$r=1977-q^2$ 越大，$a+b$ 的上界反而越小。", "A smaller $q$ makes $r=1977-q^2$ larger while the bound on $a+b$ gets smaller."]]]},
+  {"ask": ["于是 $r=41$，$a^2+b^2=44(a+b)+41$。配方得到？", "So $r=41$ and $a^2+b^2=44(a+b)+41$. What does completing the squares give?"],
+   "ok": "$(a-22)^2+(b-22)^2=1009$", "why": ["两边各加 $2\\cdot22^2=968$，$41+968=1009$。", "Add $2\\cdot22^2=968$ to both sides: $41+968=1009$."],
+   "no": [["$(a-22)^2+(b-22)^2=525$", ["$a$ 和 $b$ 都要配方，$22^2=484$ 要加两次。", "Both $a$ and $b$ need completing, so $22^2=484$ is added twice."]],
+    ["$(a-44)^2+(b-44)^2=3913$", ["配方取一次项系数的一半，是 22。", "Use half of the linear coefficient, which is 22."]]]},
+  {"ask": ["1009 写成两个平方数之和，只有 $28^2+15^2$。全部数对 $(a,b)$ 是？", "The only way to write 1009 as a sum of two squares is $28^2+15^2$. What are all pairs $(a,b)$?"],
+   "ok": ["$(50,37),(50,7)$，以及交换次序", "$(50,37),(50,7)$ and their swaps"], "why": ["$22\\pm28$ 是 $50$ 或 $-6$，只能取 50。$22\\pm15$ 是 37 或 7。代回都有 $q=44,r=41$。", "$22\\pm28$ is $50$ or $-6$, so 50. $22\\pm15$ is 37 or 7. Both check with $q=44,r=41$."],
+   "no": [[["$(50,37)$，以及交换次序", "$(50,37)$ and its swap"], ["$b-22=-15$ 也行，给出 $b=7$，仍是正数。", "$b-22=-15$ also works and gives $b=7$, still positive."]],
+    [["$(50,37),(6,7)$，以及交换次序", "$(50,37),(6,7)$ and their swaps"], ["$22-28=-6$，不是 6，不是正整数，要舍去。", "$22-28=-6$, not 6. It is not positive, so it is rejected."]]]}
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "key": "QUEST-11-1", "sub": "N", "kind": "p", "d": 2.1, "r": 0, "min": 10, "tags": ["SEQ", "MOD"],
+ "source": {"series": ["湾区数学奥林匹克", "Bay Area Mathematical Olympiad"], "year": 2014, "no": 4},
+ "text": ["斐波那契数列满足 $F_1=F_2=1$，$F_{n+2}=F_{n+1}+F_n$（$n\\ge1$）。是否存在正整数 $n$，使 $F_n$ 能被 $2014$ 整除？", "The Fibonacci sequence is given by $F_1=F_2=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\\ge1$. Is there a positive integer $n$ for which $F_n$ is divisible by $2014$?"],
+ "hint": ["只看除以 2014 的余数。这个数列能不能倒着推？", "Look only at remainders modulo 2014. Can the sequence be run backwards?"],
+ "way": ["看相邻两项的余数对，先找重复，再倒推回开头。", "Follow pairs of consecutive remainders, find a repeat, then run back to the start."],
+ "traps": [
+  [["余数只有 2014 种，而项有无穷多，所以总有一项余数是 0。", "There are only 2014 remainders and infinitely many terms, so some remainder is 0."], ["抽屉原理只给出重复，不保证 0 出现。$2^n$ 除以 3 的余数就从来不是 0。", "Pigeonhole gives a repeat, not a 0. The remainder of $2^n$ modulo 3 is never 0."]],
+  [["用通项公式估计 $F_n$ 有多大，看它能不能是 2014 的倍数。", "Use the closed formula to estimate $F_n$ and see whether it can be a multiple of 2014."], ["大小和整除没有关系，估计得再准也没有用。", "Size says nothing about divisibility, however good the estimate."]],
+  [["相邻两项互素，所以 $2,19,53$ 不会同时整除某一项，答案是不存在。", "Neighbouring terms are coprime, so $2,19,53$ never divide one term together. The answer is no."], ["互素说的是相邻的两项，管不到同一项里有哪些素因子。", "Coprimality concerns two neighbouring terms, not the primes inside a single term."]]
+ ],
+ "steps": [
+  {"ask": ["只看模 2014 的余数。至少知道什么，就能推出后面所有的余数？", "Work modulo 2014. What is the least we must know to get all later remainders?"],
+   "ok": ["相邻两项的余数", "The remainders of two neighbouring terms"], "why": ["$F_{n+2}=F_{n+1}+F_n$，每一项由前两项决定。", "$F_{n+2}=F_{n+1}+F_n$, so two terms determine the next."],
+   "no": [[["某一项的余数", "The remainder of one term"], ["同样是 1，后面可以是 1，也可以是 2。", "After a 1 the next term may be 1 or 2."]], [["前面所有项的余数", "The remainders of all earlier terms"], ["用不着这么多，递推式只用到前两项。", "That is more than needed. The rule uses only two terms."]]]},
+  {"ask": ["考察余数对 $(F_n,F_{n+1})$，$n=0,1,2,\\dots$，其中补上 $F_0=0$。能得到什么？", "Consider the pairs $(F_n,F_{n+1})$ modulo 2014 for $n=0,1,2,\\dots$, with $F_0=0$ added. What can we say?"],
+   "ok": ["最多 $2014^2$ 种，所以有两对相同", "At most $2014^2$ kinds, so two pairs agree"], "why": ["每个位置有 2014 种余数，而下标有无穷多个。", "Each entry has 2014 possible remainders, and there are infinitely many indices."],
+   "no": [[["最多 $2014$ 种，所以有两对相同", "At most $2014$ kinds, so two pairs agree"], ["一对里有两个余数，种数要相乘。", "A pair has two remainders, so the counts multiply."]], [["最多 $2014^2$ 种，但不一定重复", "At most $2014^2$ kinds, but perhaps no repeat"], ["下标有无穷多个，种数有限，一定重复。", "Infinitely many indices and finitely many kinds force a repeat."]]]},
+  {"ask": ["设第 $i$ 对和第 $j$ 对相同，$i<j$。为什么开头的 $(0,1)$ 也会再次出现？", "Say pair $i$ equals pair $j$, with $i<j$. Why must the first pair $(0,1)$ appear again?"],
+   "ok": ["能倒推：$F_{n-1}=F_{n+1}-F_n$，一起退 $i$ 步", "Run back with $F_{n-1}=F_{n+1}-F_n$: take both back $i$ steps"], "why": ["第 $j-i$ 对就是 $(0,1)$，所以 $2014\\mid F_{j-i}$。真去算的话，$F_{54}$ 是第一个。", "Pair $j-i$ is then $(0,1)$, so $2014\\mid F_{j-i}$. In fact $F_{54}$ is the first one."],
+   "no": [[["从第 $i$ 对起循环，开头自然在循环里", "It cycles from pair $i$ on, so the start is in the cycle"], ["循环可能不含开头。$2^n$ 模 4 是 $1,2,0,0,\\dots$，1 不再出现。", "A cycle may miss the start. Modulo 4, $2^n$ runs $1,2,0,0,\\dots$ and 1 never returns."]], [["能往前推：$F_{n+2}=F_{n+1}+F_n$，一起进 $i$ 步", "Run on with $F_{n+2}=F_{n+1}+F_n$: take both on $i$ steps"], ["往后推只知道后面的对相同，到不了开头。", "Going forward only compares later pairs and never reaches the start."]]]}
+ ]
+}

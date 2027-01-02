@@ -1,0 +1,182 @@
+{
+ "key": "QUEST-4-3",
+ "sub": "C",
+ "kind": "q",
+ "d": 0,
+ "r": 1000,
+ "min": 3,
+ "tags": [
+  "SHAPE",
+  "EQ"
+ ],
+ "source": {
+  "series": [
+   "保加利亚冬季数学竞赛",
+   "Bulgarian Winter Mathematical Competition"
+  ],
+  "year": 1992
+ },
+ "text": [
+  "一张长 9 厘米、宽 3 厘米的纸，正好剪成 8 个正方形，没有剩余。正方形的边长只能是 1、2、3 厘米。三种正方形各有几个？",
+  "A 9 cm by 3 cm strip is cut into exactly 8 squares with nothing left over. Each square has side 1, 2 or 3 cm. How many of each size are there?"
+ ],
+ "hint": [
+  "先假设 8 个全是最小的，面积还差多少？",
+  "Suppose all 8 are the smallest size. How much area is missing?"
+ ],
+ "way": [
+  "先当 8 个都是边长 1 的，再看少了多少面积。",
+  "Pretend all 8 squares have side 1, then see how much area is missing."
+ ],
+ "traps": [
+  [
+   [
+    "先尽量剪边长 3 的，剪满三个再说。",
+    "Cut as many side 3 squares as possible, all three of them."
+   ],
+   [
+    "三个边长 3 的已经用完整张纸，只有 3 个正方形。",
+    "Three of them use up the whole strip, giving only 3 squares."
+   ]
+  ],
+  [
+   [
+    "只用边长 1 和 2 的，凑够 8 个。",
+    "Use only sides 1 and 2 to make 8 squares."
+   ],
+   [
+    "少的面积是 19，每换一个大的补 3，19 不是 3 的倍数。",
+    "The gap is 19 and each swap fills 3. But 19 is not a multiple of 3."
+   ]
+  ],
+  [
+   [
+    "三种个数差不多，所以是 3、3、2。",
+    "The three counts should be close, so 3, 3 and 2."
+   ],
+   [
+    "光是 3 个边长 2 和 2 个边长 3 就有 30 平方厘米，超过了。",
+    "Even 3 squares of side 2 and 2 of side 3 cover 30, which is too much."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "纸的面积是 27 平方厘米。8 个正方形要是都边长 1，还差多少面积？",
+    "The strip covers 27 square cm. If all 8 squares had side 1, how much area would be missing?"
+   ],
+   "ok": "$19$",
+   "why": [
+    "8 个只有 8 平方厘米，$27-8=19$。",
+    "Eight small squares cover 8, and $27-8=19$."
+   ],
+   "no": [
+    [
+     "$18$",
+     [
+      "$27-8$ 是 19，再算一遍。",
+      "$27-8$ is 19. Check again."
+     ]
+    ],
+    [
+     "$3$",
+     [
+      "$27\\div8$ 余 3，这里要用减法。",
+      "That is the remainder of $27\\div8$. Subtract instead."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "把一个边长 1 的换成边长 2 的，多 3 平方厘米。换成边长 3 的，多几平方厘米？",
+    "Swapping a side 1 square for a side 2 square adds 3 square cm. What does a swap for side 3 add?"
+   ],
+   "ok": "$8$",
+   "why": [
+    "$9-1=8$。",
+    "$9-1=8$."
+   ],
+   "no": [
+    [
+     "$6$",
+     [
+      "面积是 $3\\times3$，不是 $3+3$。",
+      "The area is $3\\times3$, not $3+3$."
+     ]
+    ],
+    [
+     "$9$",
+     [
+      "原来那 1 平方厘米要扣掉。",
+      "Take off the 1 that was there before."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "要用若干个 8 和若干个 3 凑出 19。边长 3 的有几个？",
+    "Make 19 from eights and threes. How many side 3 squares are there?"
+   ],
+   "ok": "$2$",
+   "why": [
+    "$19-16=3$，正好一个 3。用 0 个或 1 个 8，剩下 19 或 11，都不是 3 的倍数。",
+    "$19-16=3$, exactly one three. With no eights or one, 19 or 11 is left, and neither is a multiple of 3."
+   ],
+   "no": [
+    [
+     "$1$",
+     [
+      "$19-8=11$，不是 3 的倍数。",
+      "$19-8=11$ is not a multiple of 3."
+     ]
+    ],
+    [
+     "$0$",
+     [
+      "19 不是 3 的倍数。",
+      "19 is not a multiple of 3."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "边长 3、2、1 的正方形各有几个？",
+    "How many squares have side 3, 2 and 1?"
+   ],
+   "ok": [
+    "2 个、1 个、5 个",
+    "2, 1 and 5"
+   ],
+   "why": [
+    "两个 8、一个 3，剩下 5 个没换。两个大的并排，余下的 $3\\times3$ 剪成一个边长 2 的和五个边长 1 的。",
+    "Two eights, one three, and 5 left alone. Put the two big ones side by side. The last $3\\times3$ gives one side 2 square and five of side 1."
+   ],
+   "no": [
+    [
+     [
+      "2 个、2 个、4 个",
+      "2, 2 and 4"
+     ],
+     [
+      "面积是 $18+8+4=30$，多了。",
+      "The area is $18+8+4=30$, too much."
+     ]
+    ],
+    [
+     [
+      "1 个、4 个、3 个",
+      "1, 4 and 3"
+     ],
+     [
+      "面积是 $9+16+3=28$，多了 1。",
+      "The area is $9+16+3=28$, one too many."
+     ]
+    ]
+   ]
+  }
+ ]
+}

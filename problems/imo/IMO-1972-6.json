@@ -1,0 +1,36 @@
+{
+ "key": "IMO-1972-6", "sub": "G", "kind": "p", "d": 3.5051, "r": 0, "min": 11, "tags": ["SOLID", "VECTOR"],
+ "source": {"series": "IMO", "year": 1972, "no": "6"},
+ "text": ["给定四个互不相同的平行平面。证明：存在一个正四面体，它的四个顶点分别在这四个平面上。", "Given four distinct parallel planes, prove that there exists a regular tetrahedron with a vertex on each plane."],
+ "hint": ["反过来想：先摆好正四面体，再给它配四个平行平面。", "Turn it around: fix the tetrahedron first, then fit four parallel planes to it."],
+ "way": ["固定正四面体，用向量找一个法方向，让四个顶点的高度正好符合要求，再缩放。", "Fix a regular tetrahedron, find a normal vector that gives the vertices the right heights, then rescale."],
+ "traps": [
+  [["让正四面体的底面和这些平面平行，再调整棱长，使四个顶点落到四个平面上。", "Place the base of the tetrahedron parallel to the planes, then adjust the edge length to fit."], ["底面平行时，底面三个顶点在同一个平面上，只用到两个平面。", "Then the three base vertices lie in one plane, so only two planes are used."]],
+  [["先对间距相等的四个平面作出正四面体，再沿垂直方向压缩到给定的间距。", "Solve it for equally spaced planes first, then squeeze vertically to the given spacing."], ["只沿一个方向压缩，棱长就不再相等，正四面体变了形。", "Squeezing in one direction makes the edges unequal, so the tetrahedron is no longer regular."]],
+  [["让正四面体绕一条固定的轴慢慢转，由连续性，总有一刻四个顶点都对上。", "Turn the tetrahedron slowly about a fixed axis; by continuity all four vertices fit at some moment."], ["三段间距有两个比要对上。绕定轴只有一个转角，一次只能保证对上一个。", "Two ratios of gaps must match. A fixed axis gives one angle, and continuity secures only one ratio."]]
+ ],
+ "steps": [
+  {"ask": ["先固定一个正四面体。要给它找什么样的四个平面？", "Fix a regular tetrahedron. What four planes should we look for?"],
+   "ok": ["互相平行，各过一个顶点，间距的比和给定的一样", "Parallel, one through each vertex, with gaps in the given ratio"], "why": ["比例对上以后，整个图形放大或缩小，再转一下，就能和给定的平面重合。", "Once the ratios match, scaling and rotating the whole figure puts it on the given planes."],
+   "no": [[["互相平行，各过一个顶点，相邻间距都相等", "Parallel, one through each vertex, with equal gaps"], ["给定的四个平面间距不一定相等。", "The given planes need not be equally spaced."]], [["互相平行，都平行于某一个面，间距的比和给定的一样", "All parallel to one face, with gaps in the given ratio"], ["平行于某个面时，那个面的三个顶点在同一平面上。", "Then the three vertices of that face lie in one plane."]]]},
+  {"ask": ["取顶点 $v_1=(1,1,1)$，$v_2=(1,-1,-1)$，$v_3=(-1,1,-1)$，$v_4=(-1,-1,1)$。给定平面的高度是 $h_i$，平均值是 $\\mu$。应该让法向量 $w$ 满足什么？", "Take vertices $v_1=(1,1,1)$, $v_2=(1,-1,-1)$, $v_3=(-1,1,-1)$, $v_4=(-1,-1,1)$. The given planes have heights $h_i$ with mean $\\mu$. What should the normal vector $w$ satisfy?"],
+   "ok": "$w\\cdot v_i=h_i-\\mu$", "why": ["$v_1+v_2+v_3+v_4=0$，所以四个 $w\\cdot v_i$ 之和是 0。减去平均值不改变间距。", "$v_1+v_2+v_3+v_4=0$, so the four values $w\\cdot v_i$ add to 0. Subtracting the mean keeps the gaps."],
+   "no": [["$w\\cdot v_i=h_i$", ["左边四个数之和是 0，$h_i$ 之和不一定是 0，可能无解。", "The left sides add to 0, but the $h_i$ need not, so there may be no such $w$."]], ["$w\\cdot v_i=\\dfrac{h_i}\\mu$", ["右边之和是 4，不是 0。$\\mu$ 还可能是 0。", "The right sides add to 4, not 0, and $\\mu$ might be 0."]]]},
+  {"ask": ["设 $t_i=h_i-\\mu$，$t_1+t_2+t_3+t_4=0$。哪个 $w$ 满足 $w\\cdot v_i=t_i$？", "Let $t_i=h_i-\\mu$, so $t_1+t_2+t_3+t_4=0$. Which $w$ gives $w\\cdot v_i=t_i$?"],
+   "ok": "$\\dfrac12(t_1+t_2,\\ t_1+t_3,\\ t_1+t_4)$", "why": ["比如 $w\\cdot v_1=\\dfrac12(3t_1+t_2+t_3+t_4)=t_1$，其余同理。$t_i$ 不全为 0，所以 $w\\ne0$。", "For instance $w\\cdot v_1=\\dfrac12(3t_1+t_2+t_3+t_4)=t_1$; the rest are similar. The $t_i$ are not all 0, so $w\\ne0$."],
+   "no": [["$(t_1+t_2,\\ t_1+t_3,\\ t_1+t_4)$", ["这样 $w\\cdot v_1=3t_1+t_2+t_3+t_4=2t_1$，大了一倍。", "This gives $w\\cdot v_1=3t_1+t_2+t_3+t_4=2t_1$, twice too large."]], ["$\\dfrac12(t_1-t_2,\\ t_1-t_3,\\ t_1-t_4)$", ["这样 $w\\cdot v_1=\\dfrac12(3t_1-t_2-t_3-t_4)=2t_1$。", "This gives $w\\cdot v_1=\\dfrac12(3t_1-t_2-t_3-t_4)=2t_1$."]]]},
+  {"ask": ["平面 $w\\cdot x=t_i$ 过 $v_i$，四个平面互相平行。第 $i$ 个和第 $j$ 个的距离是多少？", "The plane $w\\cdot x=t_i$ passes through $v_i$, and the four planes are parallel. How far apart are the $i$-th and the $j$-th?"],
+   "ok": "$\\dfrac{|h_i-h_j|}{|w|}$", "why": ["点乘的差是 $t_i-t_j=h_i-h_j$，除以法向量的长度才是距离。", "The dot products differ by $t_i-t_j=h_i-h_j$. Divide by the length of the normal to get the distance."],
+   "no": [["$|h_i-h_j|$", ["只有 $|w|=1$ 时才对。", "This is right only if $|w|=1$."]], ["$|w|\\,|h_i-h_j|$", ["法向量越长，同样的点乘差对应的距离越短。", "The longer the normal, the shorter the distance for the same difference of dot products."]]]},
+  {"ask": ["最后怎样得到所求的正四面体？", "How do we finish and get the required tetrahedron?"],
+   "ok": ["整体放大 $|w|$ 倍，再转动平移到给定平面上", "Scale everything by $|w|$, then rotate and translate onto the given planes"], "why": ["放大后间距就是 $|h_i-h_j|$，上下次序也一致。相似变换不改变正四面体的形状。", "After scaling, the gaps are $|h_i-h_j|$ in the right order. Similarities keep the tetrahedron regular."],
+   "no": [[["整体放大 $\\dfrac1{|w|}$ 倍，再转动平移到给定平面上", "Scale everything by $\\dfrac1{|w|}$, then rotate and translate onto the given planes"], ["现在的间距是 $\\dfrac{|h_i-h_j|}{|w|}$，要乘 $|w|$ 才对。", "The gaps are now $\\dfrac{|h_i-h_j|}{|w|}$, so multiply by $|w|$."]], [["只沿 $w$ 方向拉伸 $|w|$ 倍，再转动平移到给定平面上", "Stretch by $|w|$ along $w$ only, then rotate and translate onto the given planes"], ["只拉伸一个方向，棱长不再相等，不是正四面体。", "Stretching in one direction makes the edges unequal, so it is no longer regular."]]]}
+ ],
+ "fig": {
+  "pts": {"A": [-1.66515, 0.49726, -0.0], "B": [2.47488, 0.17307, 1.1], "C": [-0.43558, -2.4239, 2.9], "D": [-0.37415, 1.75357, 3.9], "E": [-2.36515, -2.9239, 0.0], "F": [3.17488, -2.9239, 0.0], "G": [3.17488, 2.25357, 0.0], "H": [-2.36515, 2.25357, 0.0], "I": [-2.36515, -2.9239, 1.1], "J": [3.17488, -2.9239, 1.1], "K": [3.17488, 2.25357, 1.1], "L": [-2.36515, 2.25357, 1.1], "M": [-2.36515, -2.9239, 2.9], "N": [3.17488, -2.9239, 2.9], "O": [3.17488, 2.25357, 2.9], "P": [-2.36515, 2.25357, 2.9], "Q": [-2.36515, -2.9239, 3.9], "R": [3.17488, -2.9239, 3.9], "S": [3.17488, 2.25357, 3.9], "T": [-2.36515, 2.25357, 3.9]},
+  "hide": ["E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T"],
+  "dash": [["E", "F"], ["F", "G"], ["G", "H"], ["H", "E"], ["I", "J"], ["J", "K"], ["K", "L"], ["L", "I"], ["M", "N"], ["N", "O"], ["O", "P"], ["P", "M"], ["Q", "R"], ["R", "S"], ["S", "T"], ["T", "Q"]],
+  "seg": ["AB", "AC", "AD", "BC", "BD", "CD"],
+  "facts": [["eq", "AB", "AC"], ["eq", "AB", "AD"], ["eq", "AB", "BC"], ["eq", "AB", "BD"], ["eq", "AB", "CD"]]
+ }
+}

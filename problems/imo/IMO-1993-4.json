@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1993-4", "sub": "G", "kind": "p", "d": 3.7, "r": 0, "min": 11, "tags": ["INEQ", "VECTOR"],
+ "source": {"series": "IMO", "year": 1993, "no": "4"},
+ "text": ["对平面上三点 $P,Q,R$，用 $m(PQR)$ 表示 $\\triangle PQR$ 三条高中最短的长度（三点共线时规定 $m(PQR)=0$）。证明：对平面上任意的点 $A,B,C,X$，$$m(ABC)\\le m(ABX)+m(AXC)+m(XBC).$$", "For three points $P,Q,R$ in the plane, define $m(PQR)$ as the minimum length of the three altitudes of $\\triangle PQR$. (If the points are collinear, set $m(PQR)=0$.) Prove that for points $A,B,C,X$ in the plane, $$m(ABC)\\le m(ABX)+m(AXC)+m(XBC).$$"],
+ "hint": ["最短的高等于两倍面积除以最长边。$X$ 可以在三角形外面。", "The shortest altitude is twice the area divided by the longest side. $X$ may lie outside the triangle."],
+ "way": ["写 $X=\\alpha A+\\beta B+\\gamma C$，同时估计小三角形的面积和最长边。", "Write $X=\\alpha A+\\beta B+\\gamma C$ and control the areas and the longest sides of the small triangles."],
+ "traps": [
+  [["三个小三角形的最长边都不超过 $\\triangle ABC$ 的最长边，再把面积相加。", "No small triangle has a side longer than the longest side of $\\triangle ABC$. Then add the areas."], ["只在 $X$ 不在三角形外时才对。$X$ 很远时，小三角形的边可以很长。", "True only when $X$ is not outside. If $X$ is far away the small triangles have long sides."]],
+  [["证明三个小三角形里总有一个的 $m$ 不小于 $m(ABC)$。", "Show that one of the small triangles always has $m$ at least $m(ABC)$."], ["正三角形里取 $X$ 为中心，三个 $m$ 都只有 $m(ABC)$ 的 $\\frac13$。", "In an equilateral triangle with $X$ at the centre, all three are only $\\frac13$ of $m(ABC)$."]],
+  [["说明右边在 $X$ 是重心时最小，只验证重心。", "Argue that the right side is least when $X$ is the centroid, and check only that point."], ["最小值不一定在重心。$X=A$ 时两边已经相等，重心处反而可能更大。", "The minimum need not be there. At $X=A$ both sides are already equal, while the centroid can give more."]]
+ ],
+ "fig": {"pts": {"A": [1.5, 3.3], "B": [0.0, 0.0], "C": [4.8, 0.0], "X": [5.3, 2.7]}, "seg": ["AB", "BC", "CA"], "dash": ["AX", "BX", "CX"], "facts": [["less", "AB", "BC"], ["less", "AC", "BC"]]},
+ "steps": [
+  {"ask": ["设 $\\triangle PQR$ 的面积是 $T$。$m(PQR)$ 等于什么？", "Let $T$ be the area of $\\triangle PQR$. What is $m(PQR)$?"],
+   "ok": ["$2T$ 除以最长边", "$2T$ divided by the longest side"], "why": ["每条高是 $2T$ 除以对应的边，边越长，高越短。", "Each altitude is $2T$ over its side, so the longest side has the shortest altitude."],
+   "no": [[["$2T$ 除以最短边", "$2T$ divided by the shortest side"], ["那是最长的高。", "That is the longest altitude."]], [["$2T$ 除以周长", "$2T$ divided by the perimeter"], ["那是内切圆半径，比每条高都短。", "That is the inradius, shorter than every altitude."]]]},
+  {"ask": ["设 $ABC$ 不共线，面积为 $\\Delta$，$X=\\alpha A+\\beta B+\\gamma C$，$\\alpha+\\beta+\\gamma=1$。$\\triangle ABX$ 的面积是多少？", "Let $ABC$ be non-collinear with area $\\Delta$, and $X=\\alpha A+\\beta B+\\gamma C$ with $\\alpha+\\beta+\\gamma=1$. What is the area of $\\triangle ABX$?"],
+   "ok": "$|\\gamma|\\Delta$", "why": ["$X$ 到 $AB$ 的距离是 $C$ 到 $AB$ 距离的 $|\\gamma|$ 倍。另两个面积是 $|\\beta|\\Delta$ 和 $|\\alpha|\\Delta$。", "$X$ is $|\\gamma|$ times as far from $AB$ as $C$ is. The other two areas are $|\\beta|\\Delta$ and $|\\alpha|\\Delta$."],
+   "no": [["$|\\alpha+\\beta|\\Delta$", ["$\\alpha+\\beta=1-\\gamma$。$X=C$ 时它给出 $0$，可那时面积应是 $\\Delta$。", "$\\alpha+\\beta=1-\\gamma$. At $X=C$ this gives $0$, but the area should be $\\Delta$."]], ["$|\\alpha\\beta|\\Delta$", ["$X=C$ 时 $\\alpha=\\beta=0$，这里得 $0$，面积却是 $\\Delta$。", "At $X=C$ we have $\\alpha=\\beta=0$. This gives $0$, but the area is $\\Delta$."]]]},
+  {"ask": ["设 $c$ 是 $\\triangle ABC$ 的最长边。由 $\\overrightarrow{AX}=\\beta\\overrightarrow{AB}+\\gamma\\overrightarrow{AC}$，$AX$ 总不超过什么？", "Let $c$ be the longest side of $\\triangle ABC$. From $\\overrightarrow{AX}=\\beta\\overrightarrow{AB}+\\gamma\\overrightarrow{AC}$, which bound on $AX$ always holds?"],
+   "ok": "$(|\\beta|+|\\gamma|)c$", "why": ["用向量的三角不等式，再用 $AB,AC\\le c$。", "Use the triangle inequality for vectors and $AB,AC\\le c$."],
+   "no": [["$|\\beta+\\gamma|c$", ["$\\beta=1,\\gamma=-1$ 时它是 $0$，而 $AX=BC\\ne0$。绝对值要分开取。", "For $\\beta=1,\\gamma=-1$ it is $0$, yet $AX=BC\\ne0$. Take absolute values separately."]], ["$c$", ["只在 $X$ 不在三角形外时才保证成立。", "This is guaranteed only when $X$ is not outside the triangle."]]]},
+  {"ask": ["记 $S=|\\alpha|+|\\beta|+|\\gamma|$。三个小三角形的所有边都不超过哪个数？", "Put $S=|\\alpha|+|\\beta|+|\\gamma|$. Which number bounds every side of the three small triangles?"],
+   "ok": "$cS$", "why": ["$AX,BX,CX\\le cS$。又 $S\\ge|\\alpha+\\beta+\\gamma|=1$，所以 $AB,BC,CA\\le c\\le cS$。", "$AX,BX,CX\\le cS$. Also $S\\ge|\\alpha+\\beta+\\gamma|=1$, so $AB,BC,CA\\le c\\le cS$."],
+   "no": [["$c(S-1)$", ["$X$ 在三角形内时 $S=1$，它就是 $0$ 了。", "For $X$ inside, $S=1$, and this would be $0$."]], ["$\\dfrac cS$", ["$X$ 在外面时 $S>1$，它比 $c$ 小，连 $\\triangle ABC$ 的最长边都管不住。", "For $X$ outside, $S>1$ and this is below $c$, so it misses the longest side of $\\triangle ABC$."]]]},
+  {"ask": ["把前面的结果合起来，$m(ABX)+m(AXC)+m(XBC)$ 至少是多少？", "Combine the results. What is $m(ABX)+m(AXC)+m(XBC)$ at least?"],
+   "ok": "$\\dfrac{2\\Delta(|\\alpha|+|\\beta|+|\\gamma|)}{cS}=m(ABC)$", "why": ["分子的和是 $2\\Delta S$，约掉 $S$ 剩 $\\frac{2\\Delta}c$。$ABC$ 共线时左边是 $0$，显然成立。", "The numerators add to $2\\Delta S$, and $S$ cancels to leave $\\frac{2\\Delta}c$. If $ABC$ are collinear the left side is $0$ and the claim is clear."],
+   "no": [["$\\dfrac{2\\Delta(\\alpha+\\beta+\\gamma)}{cS}=\\dfrac{m(ABC)}S$", ["面积用的是绝对值，和是 $S$ 不是 $1$。这样会白白丢掉 $S$。", "The areas use absolute values, which add to $S$, not $1$. This throws away a factor $S$."]], ["$\\dfrac{2\\Delta(|\\alpha|+|\\beta|+|\\gamma|)}c=S\\,m(ABC)$", ["小三角形的边只知道不超过 $cS$，分母不能写成 $c$。", "The sides are only known to be at most $cS$, so the denominator cannot be $c$."]]]}
+ ]
+}

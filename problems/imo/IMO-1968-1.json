@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1968-1", "sub": "G", "kind": "p", "d": 2.5, "r": 0, "min": 10, "tags": ["TRIG", "DIO"],
+ "source": {"series": "IMO", "year": 1968, "no": "1"},
+ "text": ["证明：三边长是连续整数，并且有一个角是另一个角两倍的三角形，存在且只有一个。", "Prove that there is one and only one triangle whose side lengths are consecutive integers, and one of whose angles is twice as large as another."],
+ "hint": ["先把“一个角是另一个角的两倍”翻译成三边之间的等式。", "First turn “one angle is twice another” into an equation between the sides."],
+ "way": ["用相似把 $\\angle A=2\\angle B$ 化成边的等式，再代入连续整数分情况解。", "Use similar triangles to turn $\\angle A=2\\angle B$ into a relation between sides, then test consecutive integers."],
+ "traps": [
+  [["最大角一定是最小角的两倍，只对最大边和最小边列方程。", "The largest angle must be twice the smallest, so use only the longest and shortest sides."], ["题目没说是哪两个角，第三个角也可能最大或最小。漏了情况就证不了唯一。", "The problem does not say which two angles. The third may be largest or smallest, so uniqueness would fail."]],
+  [["角是两倍，对边也是两倍，所以 $a=2b$，再解连续整数。", "The angle doubles, so the opposite side doubles: solve $a=2b$ in consecutive integers."], ["边和角不成比例。$60^\\circ$ 和 $30^\\circ$ 的对边之比是 $\\sqrt3$。", "Sides are not proportional to angles. For $60^\\circ$ and $30^\\circ$ the ratio is $\\sqrt3$."]],
+  [["举出三边 $4,5,6$，验算它有二倍角，证明就完成了。", "Exhibit the sides $4,5,6$, check the double angle, and stop."], ["这只说明存在，没有说明别的都不行。", "This shows existence only. It does not rule out the others."]]
+ ],
+ "fig": {"pts": {"A": [3.27661, 2.29431], "B": [0, 0], "C": [3.89137, 0]}, "seg": ["AB", "BC", "CA"], "facts": [["ang", "BAC", 70], ["ang", "ABC", 35]]},
+ "steps": [
+  {"ask": ["设 $\\angle A=2\\angle B$，$a,b,c$ 是 $A,B,C$ 的对边。延长 $CA$ 到 $D$，使 $AD=AB$。哪两个三角形相似？", "Let $\\angle A=2\\angle B$, with $a,b,c$ opposite $A,B,C$. Extend $CA$ to $D$ with $AD=AB$. Which triangles are similar?"],
+   "ok": "$\\triangle CAB\\sim\\triangle CBD$", "why": ["$\\angle D=\\angle ABD=\\frac12\\angle A=\\angle B$。再加公共角 $C$。", "$\\angle D=\\angle ABD=\\frac12\\angle A=\\angle B$, and the angle at $C$ is shared."],
+   "no": [["$\\triangle CAB\\sim\\triangle ABD$", ["$\\triangle ABD$ 是等腰三角形，两个底角都等于 $\\angle B$。$\\triangle CAB$ 一般不等腰。", "Triangle $ABD$ is isosceles with both base angles equal to $\\angle B$. Triangle $CAB$ need not be isosceles."]], ["$\\triangle CAB\\sim\\triangle CDB$", ["对应顶点错了。$\\angle CAB=2\\angle B$，而 $\\angle CDB=\\angle B$。", "The vertices are mismatched: $\\angle CAB=2\\angle B$ but $\\angle CDB=\\angle B$."]]]},
+  {"ask": ["由相似得到三边的什么关系？", "What relation between the sides follows?"],
+   "ok": "$a^2=b(b+c)$", "why": ["$\\frac{CA}{CB}=\\frac{CB}{CD}$，而 $CD=b+c$。", "$\\frac{CA}{CB}=\\frac{CB}{CD}$, and $CD=b+c$."],
+   "no": [["$a^2=c(b+c)$", ["比例式里的 $CA$ 是 $b$，不是 $c$。", "In the ratio, $CA$ is $b$, not $c$."]], ["$b^2=a(a+c)$", ["大角对大边，应有 $a>b$，这个式子却给出 $b>a$。", "The larger angle faces the longer side, so $a>b$. This would give $b>a$."]]]},
+  {"ask": ["三边是 $n,n+1,n+2$，且 $a>b$。$(a,b)$ 有哪些可能？", "The sides are $n,n+1,n+2$ and $a>b$. What can $(a,b)$ be?"],
+   "ok": ["$(n+1,n)$、$(n+2,n)$、$(n+2,n+1)$", "$(n+1,n)$, $(n+2,n)$ or $(n+2,n+1)$"], "why": ["只知道 $a>b$，$c$ 可以是最大、中间或最小。", "We only know $a>b$, so $c$ may be the longest, middle or shortest side."],
+   "no": [[["只有 $(n+2,n)$", "Only $(n+2,n)$"], ["二倍角不一定是最大角，另一个也不一定是最小角。", "The double angle need not be the largest, nor the other the smallest."]], [["$(n+2,n)$、$(n+2,n+1)$", "$(n+2,n)$ or $(n+2,n+1)$"], ["漏了 $c$ 是最大边的情况。", "The case where $c$ is the longest side is missing."]]]},
+  {"ask": ["把三种情况代入 $a^2=b(b+c)$，得到什么？", "Put the three cases into $a^2=b(b+c)$. What survives?"],
+   "ok": ["只剩 $n=4$，三边是 $4,5,6$", "Only $n=4$, with sides $4,5,6$"], "why": ["三种依次化为 $n=1$、$(n-4)(n+1)=0$、$n^2-n-3=0$。$1,2,3$ 构不成三角形，第三个没有整数解。", "They give $n=1$, $(n-4)(n+1)=0$ and $n^2-n-3=0$. Sides $1,2,3$ form no triangle, and the third has no integer root."],
+   "no": [[["$n=1$ 和 $n=4$，有两个三角形", "$n=1$ and $n=4$, two triangles"], ["$1+2=3$，构不成三角形。", "$1+2=3$, so this is not a triangle."]], [["只剩 $n=3$，三边是 $3,4,5$", "Only $n=3$, with sides $3,4,5$"], ["$a=5,b=3,c=4$ 时 $25\\ne3\\times7$，另两种也不成立。", "With $a=5,b=3,c=4$, $25\\ne3\\times7$. The other two cases fail as well."]]]},
+  {"ask": ["最后验算 $4,5,6$，其中 $a=6,b=4,c=5$，$\\cos B=\\frac34$。怎样确认 $\\angle A=2\\angle B$？", "Finally check $a=6,b=4,c=5$, where $\\cos B=\\frac34$. How do we confirm $\\angle A=2\\angle B$?"],
+   "ok": "$\\cos A=\\frac18=2\\cos^2B-1$", "why": ["$\\cos A=\\cos2B$，$A$ 和 $2B$ 都在 $0^\\circ$ 到 $180^\\circ$ 之间，所以相等。存在和唯一都证完了。", "$\\cos A=\\cos2B$ with $A$ and $2B$ both between $0^\\circ$ and $180^\\circ$, so they are equal. Existence and uniqueness are done."],
+   "no": [[["$4+5>6$，能构成三角形就行", "$4+5>6$, so the triangle exists and that is enough"], ["这只说明三角形存在，没有检查角。", "This shows the triangle exists but says nothing about its angles."]], ["$\\cos A=\\frac18=\\frac16\\cos B$", ["等式没错，但看不出角的倍数。要比较的是 $\\cos2B$。", "The equation is true but says nothing about doubling the angle. Compare with $\\cos2B$."]]]}
+ ]
+}

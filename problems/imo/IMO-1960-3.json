@@ -1,0 +1,37 @@
+{
+ "key": "IMO-1960-3", "sub": "G", "kind": "p", "d": 1.8, "r": 0, "min": 9, "tags": ["COORD", "TRIG"],
+ "source": {"series": "IMO", "year": 1960, "no": "3"},
+ "text": ["直角三角形 $ABC$ 的斜边 $BC$ 长为 $a$，把它分成 $n$ 等份（$n$ 是大于 1 的奇数）。从 $A$ 看含斜边中点的那一小段，视角是锐角 $\\alpha$。设斜边上的高为 $h$。证明\n$$\\tan\\alpha=\\frac{4nh}{(n^2-1)a}.$$\n（图中 $n=5$，$\\alpha=\\angle EAF$。）", "In a right triangle $ABC$ the hypotenuse $BC$ has length $a$ and is divided into $n$ equal parts, where $n$ is an odd integer greater than 1. Let $\\alpha$ be the acute angle subtended at $A$ by the part that contains the midpoint of the hypotenuse, and let $h$ be the altitude to the hypotenuse. Prove that\n$$\\tan\\alpha=\\frac{4nh}{(n^2-1)a}.$$\n(In the figure $n=5$ and $\\alpha=\\angle EAF$.)"],
+ "hint": ["正切等于正弦除以余弦。面积给正弦，数量积给余弦。", "Tangent is sine over cosine. Area gives the sine and the dot product gives the cosine."],
+ "way": ["以斜边中点为原点建系，用面积和数量积算出 $\\tan\\alpha$。", "Put the origin at the midpoint of $BC$ and get $\\tan\\alpha$ from area and dot product."],
+ "traps": [
+  [["斜边 $n$ 等分，直角也就 $n$ 等分，所以 $\\alpha=90^\\circ/n$。", "Equal parts of $BC$ cut the right angle equally, so $\\alpha=90^\\circ/n$."], ["等长的线段对 $A$ 的张角一般不相等，离垂足越远越小。", "Equal segments usually subtend unequal angles at $A$. Those far from the foot look smaller."]],
+  [["中线 $AM$ 平分 $\\alpha$，用 $\\tan\\frac{\\alpha}{2}=\\frac{a}{2nh}$ 来算。", "The median $AM$ bisects $\\alpha$, so use $\\tan\\frac{\\alpha}{2}=\\frac{a}{2nh}$."], ["只有 $AB=AC$ 时中线才平分 $\\alpha$，这里没有这个条件。", "The median bisects $\\alpha$ only when $AB=AC$, which is not given."]],
+  [["中间的小三角形与 $ABC$ 相似，相似比是 $1:n$。", "The small middle triangle is similar to $ABC$ with ratio $1:n$."], ["相似的话高也该是 $h$ 的 $n$ 分之一，可两个三角形的高都是 $h$。", "If they were similar the heights would differ by the factor $n$, yet both are $h$."]]
+ ],
+ "steps": [
+  {"ask": ["以 $BC$ 的中点 $M$ 为原点，$BC$ 为 $x$ 轴，$A=(u,h)$。$\\angle A=90^\\circ$ 给出什么？", "Put the origin at the midpoint $M$ of $BC$, with $BC$ on the $x$-axis and $A=(u,h)$. What does $\\angle A=90^\\circ$ give?"],
+   "ok": "$u^2+h^2=\\dfrac{a^2}{4}$", "why": ["直角三角形斜边上的中线是斜边的一半，$AM=\\dfrac a2$。", "In a right triangle the median to the hypotenuse is half of it, so $AM=\\dfrac a2$."],
+   "no": [["$u^2+h^2=a^2$", ["$AM$ 是斜边的一半，不是整条斜边。", "$AM$ is half the hypotenuse, not all of it."]], ["$u(a-u)=h^2$", ["这是以 $B$ 为原点时的式子。现在 $B=(-\\frac a2,0)$。", "That is the relation with the origin at $B$. Here $B=(-\\frac a2,0)$."]]]},
+  {"ask": ["$n$ 是奇数。中间那一小段 $LR$ 的两个端点是？", "$n$ is odd. What are the endpoints $L,R$ of the middle part?"],
+   "ok": "$L=\\left(-\\dfrac{a}{2n},0\\right),\\ R=\\left(\\dfrac{a}{2n},0\\right)$", "why": ["每段长 $\\dfrac an$。$n$ 是奇数，中点落在中间一段的正中。", "Each part has length $\\dfrac an$. Since $n$ is odd, the midpoint is the centre of the middle part."],
+   "no": [["$L=\\left(-\\dfrac{a}{n},0\\right),\\ R=\\left(\\dfrac{a}{n},0\\right)$", ["这样 $LR=\\dfrac{2a}{n}$，是两段的长度。", "Then $LR=\\dfrac{2a}{n}$, the length of two parts."]], ["$L=(0,0),\\ R=\\left(\\dfrac{a}{n},0\\right)$", ["$n$ 是偶数时中点才是分点。这里 $n$ 是奇数。", "The midpoint is a division point only for even $n$. Here $n$ is odd."]]]},
+  {"ask": ["$\\overrightarrow{AL}\\cdot\\overrightarrow{AR}$ 等于什么？", "What is $\\overrightarrow{AL}\\cdot\\overrightarrow{AR}$?"],
+   "ok": "$u^2+h^2-\\dfrac{a^2}{4n^2}$", "why": ["横坐标相乘：$\\left(-\\frac{a}{2n}-u\\right)\\left(\\frac{a}{2n}-u\\right)=u^2-\\frac{a^2}{4n^2}$，纵坐标相乘是 $h^2$。", "The $x$-parts give $\\left(-\\frac{a}{2n}-u\\right)\\left(\\frac{a}{2n}-u\\right)=u^2-\\frac{a^2}{4n^2}$ and the $y$-parts give $h^2$."],
+   "no": [["$u^2+h^2+\\dfrac{a^2}{4n^2}$", ["$L,R$ 的横坐标一负一正，乘起来是负的。", "The $x$-coordinates of $L$ and $R$ have opposite signs, so their product is negative."]], ["$u^2-h^2-\\dfrac{a^2}{4n^2}$", ["两个向量的纵坐标都是 $-h$，乘起来是 $+h^2$。", "Both vectors have $y$-part $-h$, and the product is $+h^2$."]]]},
+  {"ask": ["$AL\\cdot AR\\cdot\\sin\\alpha$ 等于什么？", "What is $AL\\cdot AR\\cdot\\sin\\alpha$?"],
+   "ok": "$\\dfrac{ha}{n}$", "why": ["它是三角形 $ALR$ 面积的两倍，底 $LR=\\dfrac an$，高 $h$。", "It is twice the area of triangle $ALR$, with base $LR=\\dfrac an$ and height $h$."],
+   "no": [["$\\dfrac{ha}{2n}$", ["这是面积。$AL\\cdot AR\\cdot\\sin\\alpha$ 是面积的两倍。", "That is the area. $AL\\cdot AR\\cdot\\sin\\alpha$ is twice the area."]], ["$ha$", ["这是整个三角形 $ABC$ 面积的两倍，底要换成 $LR$。", "That is twice the area of all of $ABC$. The base should be $LR$."]]]},
+  {"ask": ["把前面的结果合起来，$\\tan\\alpha$ 是哪个式子？", "Combine the results. Which expression is $\\tan\\alpha$?"],
+   "ok": "$\\dfrac{ha}{n}\\div\\left(\\dfrac{a^2}{4}-\\dfrac{a^2}{4n^2}\\right)$", "why": ["两倍面积除以数量积。化简就是 $\\dfrac{4nh}{(n^2-1)a}$。", "Twice the area over the dot product. It simplifies to $\\dfrac{4nh}{(n^2-1)a}$."],
+   "no": [["$\\left(\\dfrac{a^2}{4}-\\dfrac{a^2}{4n^2}\\right)\\div\\dfrac{ha}{n}$", ["这是余弦除以正弦，是 $\\cot\\alpha$。", "That is cosine over sine, which is $\\cot\\alpha$."]], ["$\\dfrac{ha}{n}\\div\\left(a^2-\\dfrac{a^2}{4n^2}\\right)$", ["$u^2+h^2=\\dfrac{a^2}{4}$，不是 $a^2$。", "$u^2+h^2=\\dfrac{a^2}{4}$, not $a^2$."]]]}
+ ],
+ "fig": {
+  "pts": {"A": [3.1, 4.624932], "B": [0, 0], "C": [10, 0], "D": [2, 0], "E": [4, 0], "F": [6, 0], "G": [8, 0], "H": [3.1, 0]},
+  "seg": ["AB", "AC", "BC", "AE", "AF"],
+  "dash": ["AH"],
+  "fill": ["AEF"],
+  "right": [["B", "A", "C"], ["A", "H", "C"]],
+  "facts": [["perp", "AB", "AC"], ["perp", "AH", "BC"], ["col", "B", "D", "E", "F", "G", "C", "H"], ["eq", "BD", "DE"], ["eq", "DE", "EF"], ["eq", "EF", "FG"], ["eq", "FG", "GC"], ["ang", "EAF", 21.07721322764026]]
+ }
+}

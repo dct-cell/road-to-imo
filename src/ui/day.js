@@ -44,7 +44,7 @@ const Day=(()=>{
    <div class="subjects" role="group" aria-label="${t('学科','Subject')}">${FIELDS.map(k=>btn('topic:'+k,`${topicName(k)}${Kit.live('s'+k,p[k])}`,p.subject===k?'on':'',false,`aria-pressed="${p.subject===k}"`)).join('')}</div>
    <div class="trainCards">${['study','peer','mock','rest'].map(k=>card(k,p)).join('')}</div>
    <div class="planMore">${Kit.side('drill',ic('pen')+t('做一道题','Solve a problem'),!p.left)}${Kit.side('moreTraining',t('更多训练','More training'))}${tips?Kit.icon('suggest','lamp',t('教练建议','Coach’s picks')):''}</div>
-   ${forward(p)}`
+   ${Quests.invite(p)}${forward(p)}`
  }
  function story(p,s,x){
   const b=TaleBook.beat(x,p),second=['hero','narrator'].includes(b.speaker)?null:b.speaker;
@@ -86,9 +86,8 @@ const Day=(()=>{
   const reserve=WorldStage.reserve(p),quick=Legacy.controls(p);
   Kit.sheet(t('更多训练','More training'),`<div class="trainCards">${['video','online','letter','coach'].map(k=>card(k,p)).join('')}</div>
    <div class="rows">
-    ${Kit.item('localTraining','home',t('校内外活动','School and local'))}
+    ${Kit.item('courses','pin',t('课程和活动','Courses and activities'))}
     ${FiveStudy.enabled(p)?Kit.item('fiveStudy','board',t('五科课表','Five subjects')):''}
-    ${p.id==='CHN'?Kit.item('tutorAtlas','pin',t('培训机构','Training camps'))+Kit.item('tutorAtlas:remote','film',t('线上课程','Online courses')):Kit.item('resourcesMap','pin',t('名师与集训','Camps and teachers'))}
     ${PuzzleClub.menu(p)?Kit.item('puzzleClub','zoom',t('数之谜','Puzzle club')):''}
     ${Kit.item('skillBook','star',t('特技','Moves'))}
    </div>${reserve?`<p>${esc(reserve)}</p>`:''}${quick?`<div class="quick">${quick}</div>`:''}`)
@@ -102,7 +101,6 @@ const Day=(()=>{
    ${kinds.length?`<div class="drillKinds">${kinds.map(x=>btn('one:'+x.kind,`<strong>${x.kind==='p'?t('证明题','Proof'):t('短答题','Short answer')}</strong>`,'choice')).join('')}</div>
    ${Kit.side('oneAny',ic('die')+t('随便来一道','Surprise me'))}<h3>${t('指定考点','Pick a topic')}</h3>${kinds.map(x=>`<details><summary>${x.kind==='p'?t('证明题','Proof'):t('短答题','Short answer')}</summary><div class="topics">${[...new Set(x.pool.flatMap(y=>y.tags))].map(tag=>btn(`one:${x.kind}:${tag}`,tagTitle(tag))).join('')}</div></details>`).join('')}`:`<p>${t('这一科暂时没有适合的题，换一科试试。','Nothing fits this subject yet. Try another.')}</p>`}`)
  }
- const local=()=>pop(t('校内外活动','School and local'),`<div class="localDesk">${localActionBar(game)}${mentorCard(game)}</div>`);
  const five=()=>pop(t('五科课表','Five subjects'),FiveStudy.render(game));
- return {view,top,menu,extra,drill,local,five}
+ return {view,top,menu,extra,drill,five}
 })();

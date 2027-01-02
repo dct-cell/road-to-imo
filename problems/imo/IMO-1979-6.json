@@ -1,0 +1,34 @@
+{
+ "key": "IMO-1979-6", "sub": "C", "kind": "p", "d": 2.8, "r": 0, "min": 10, "tags": ["COUNT", "SEQ"],
+ "source": {"series": "IMO", "year": 1979, "no": "6"},
+ "text": ["$A$ 和 $E$ 是正八边形的一对相对顶点。一只青蛙从 $A$ 开始跳。在 $E$ 以外的任何顶点，它可以跳到相邻两个顶点中的任意一个。跳到 $E$ 就停下，不再动。设 $a_n$ 是恰好跳 $n$ 次到达 $E$ 的不同路线数。证明：$a_{2n-1}=0$，\n$$a_{2n}=\\frac1{\\sqrt2}\\left(x^{n-1}-y^{n-1}\\right),\\quad n=1,2,3,\\dots,$$\n其中 $x=2+\\sqrt2$，$y=2-\\sqrt2$。", "Let $A$ and $E$ be opposite vertices of a regular octagon. A frog starts jumping at $A$. From any vertex except $E$ it may jump to either of the two adjacent vertices. When it reaches $E$ it stops and stays there. Let $a_n$ be the number of distinct paths of exactly $n$ jumps ending at $E$. Prove that $a_{2n-1}=0$ and\n$$a_{2n}=\\frac1{\\sqrt2}\\left(x^{n-1}-y^{n-1}\\right),\\quad n=1,2,3,\\dots,$$\nwhere $x=2+\\sqrt2$ and $y=2-\\sqrt2$."],
+ "hint": ["两跳两跳地看。从 $A$ 跳两次会到哪里，各有几种走法？", "Look at two jumps at a time. Where can two jumps from $A$ lead, and in how many ways?"],
+ "way": ["两跳一步，把从 $A$ 和从 $C$ 出发的路线数写成联立递推。", "Take jumps in pairs and set up joint recurrences for paths from $A$ and from $C$."],
+ "traps": [
+  [["每跳有 2 种选择，$n$ 跳共 $2^n$ 条，按终点平均分。", "Each jump has 2 choices, so split the $2^n$ paths evenly among the end points."], ["各终点的路线数不相等，而且到 $E$ 就停，总数也不是 $2^n$。", "The end points are not equally likely, and since the frog stops at $E$ the total is not $2^n$."]],
+  [["只数顺时针 $r$ 次、逆时针 $s$ 次且 $r-s=\\pm4$ 的排列。", "Count arrangements of $r$ clockwise and $s$ anticlockwise jumps with $r-s=\\pm4$."], ["这样会多数：有些排列中途已经到过 $E$，青蛙早就停了。", "This overcounts. Some arrangements pass through $E$ earlier, where the frog would have stopped."]],
+  [["验证 $n=1,2,3$ 时公式成立，就说明公式总对。", "Check the formula for $n=1,2,3$ and conclude it always holds."], ["没有递推关系，前几项对不能保证后面也对。", "Without a recurrence, the first few values say nothing about the rest."]]
+ ],
+ "steps": [
+  {"ask": ["为什么 $a_{2n-1}=0$？", "Why is $a_{2n-1}=0$?"],
+   "ok": ["顶点黑白相间染色，每跳换色，而 $A$ 和 $E$ 同色", "Colour the vertices alternately. Each jump changes colour, and $A$ and $E$ match"], "why": ["$A$ 到 $E$ 隔 4 条边，所以同色。奇数跳之后在另一种颜色上。", "$A$ and $E$ are 4 edges apart, so they match. After an odd number of jumps the colour is different."],
+   "no": [[["从 $A$ 到 $E$ 至少要 4 跳，所以奇数跳到不了", "Reaching $E$ from $A$ takes at least 4 jumps, so odd numbers fail"], ["这只排除了 $1$ 和 $3$，没有排除 $5,7,\\dots$。", "That rules out only $1$ and $3$, not $5,7,\\dots$"]], [["顺时针和逆时针的路线对称，奇数跳时互相抵消", "Clockwise and anticlockwise paths are symmetric and cancel for odd jumps"], ["路线数是相加，不会抵消。", "Numbers of paths add. They never cancel."]]]},
+  {"ask": ["设 $c_m$ 是从 $C$ 出发恰好 $m$ 跳到 $E$ 的路线数，由对称，从 $G$ 出发也一样多。$a_{2n}$ 等于什么（$n\\ge2$）？", "Let $c_m$ be the number of paths of exactly $m$ jumps from $C$ to $E$. By symmetry $G$ gives the same. What is $a_{2n}$ for $n\\ge2$?"],
+   "ok": "$2a_{2n-2}+2c_{2n-2}$", "why": ["从 $A$ 跳两次：经 $B$ 或 $H$ 回到 $A$ 有 2 种，到 $C$、$G$ 各 1 种。", "Two jumps from $A$: back to $A$ via $B$ or $H$ in 2 ways, and to $C$ or $G$ in 1 way each."],
+   "no": [["$a_{2n-2}+2c_{2n-2}$", ["回到 $A$ 有两种走法，经 $B$ 或经 $H$。", "There are two ways back to $A$, via $B$ or via $H$."]], ["$2a_{2n-2}+c_{2n-2}$", ["除了 $C$，还可能到 $G$，也有 $c_{2n-2}$ 条。", "Besides $C$ the frog may be at $G$, which gives another $c_{2n-2}$."]]]},
+  {"ask": ["从 $C$ 出发跳两次，$c_{2n}$ 等于什么（$n\\ge2$）？", "Now take two jumps from $C$. What is $c_{2n}$ for $n\\ge2$?"],
+   "ok": "$a_{2n-2}+2c_{2n-2}$", "why": ["回到 $C$ 有 2 种，到 $A$ 有 1 种。到 $E$ 的那种已经停下，不再计入。", "Back to $C$ in 2 ways and to $A$ in 1 way. The one reaching $E$ has stopped and is not counted."],
+   "no": [["$2a_{2n-2}+2c_{2n-2}$", ["从 $C$ 到 $A$ 只有经 $B$ 一种走法。", "There is only one way from $C$ to $A$, via $B$."]], ["$a_{2n-2}+c_{2n-2}$", ["回到 $C$ 可以经 $B$，也可以经 $D$，是 2 种。", "The frog can return to $C$ via $B$ or via $D$, so 2 ways."]]]},
+  {"ask": ["消去 $c$，得到哪个递推（$n\\ge2$）？", "Eliminate $c$. Which recurrence follows for $n\\ge2$?"],
+   "ok": "$a_{2n+2}=4a_{2n}-2a_{2n-2}$", "why": ["$2c_{2n-2}=a_{2n}-2a_{2n-2}$，代入 $a_{2n+2}=2a_{2n}+2c_{2n}$。", "Use $2c_{2n-2}=a_{2n}-2a_{2n-2}$ in $a_{2n+2}=2a_{2n}+2c_{2n}$."],
+   "no": [["$a_{2n+2}=4a_{2n}+2a_{2n-2}$", ["$2c_{2n}=2a_{2n-2}+2(a_{2n}-2a_{2n-2})$，合并后 $a_{2n-2}$ 的系数是 $-2$。", "$2c_{2n}=2a_{2n-2}+2(a_{2n}-2a_{2n-2})$, so the coefficient of $a_{2n-2}$ is $-2$."]], ["$a_{2n+2}=4a_{2n}-4a_{2n-2}$", ["漏了 $2c_{2n}$ 里的 $2a_{2n-2}$。$-4+2=-2$。", "This drops the $2a_{2n-2}$ inside $2c_{2n}$. We get $-4+2=-2$."]]]},
+  {"ask": ["怎样由递推得到题目的公式？", "How does the formula follow from the recurrence?"],
+   "ok": ["$x,y$ 是 $t^2-4t+2=0$ 的根，再核对 $a_2=0,\\ a_4=2$", "$x,y$ are the roots of $t^2-4t+2=0$. Then check $a_2=0,\\ a_4=2$"], "why": ["公式满足同一个递推。$n=1$ 时是 $0$，$n=2$ 时是 $\\frac{2\\sqrt2}{\\sqrt2}=2$，和路线数一致。", "The formula satisfies the same recurrence. For $n=1$ it gives $0$ and for $n=2$ it gives $\\frac{2\\sqrt2}{\\sqrt2}=2$, as counted."],
+   "no": [[["$x,y$ 是 $t^2-4t+2=0$ 的根，公式就成立，初值不用看", "$x,y$ are the roots of $t^2-4t+2=0$, so the formula holds whatever the first values"], ["满足同一个递推的数列很多，要两个初值才能定下来。", "Many sequences satisfy the recurrence. Two starting values are needed to fix one."]], [["$x,y$ 是 $t^2-4t-2=0$ 的根，再核对 $a_2=0,\\ a_4=2$", "$x,y$ are the roots of $t^2-4t-2=0$. Then check $a_2=0,\\ a_4=2$"], ["$xy=4-2=2$，常数项是 $+2$。", "$xy=4-2=2$, so the constant term is $+2$."]]]}
+ ],
+ "fig": {
+  "pts": {"A": [0.0, 4.0], "B": [2.828427, 2.828427], "C": [4.0, 0.0], "D": [2.828427, -2.828427], "E": [0.0, -4.0], "F": [-2.828427, -2.828427], "G": [-4.0, -0.0], "H": [-2.828427, 2.828427]},
+  "seg": ["AB", "BC", "CD", "DE", "EF", "FG", "GH", "HA"],
+  "facts": [["cyc", "A", "B", "C", "D", "E", "F", "G", "H"], ["eq", "AB", "BC"], ["eq", "AB", "CD"], ["eq", "AB", "DE"], ["eq", "AB", "EF"], ["eq", "AB", "FG"], ["eq", "AB", "GH"], ["eq", "AB", "HA"], ["para", "AB", "EF"], ["perp", "AE", "CG"]]
+ }
+}

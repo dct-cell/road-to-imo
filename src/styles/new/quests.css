@@ -1,0 +1,32 @@
+/* 同学的委托：日常页一张卡片，对话窗口，纪念物。 */
+.v4 .face{display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:50%;background-color:var(--v-tint);overflow:hidden}
+.v4 .questCard{justify-content:flex-start;gap:14px;min-height:78px;padding:11px 16px;border-color:#f0c64a;background:#fff8e0;text-align:left;font-size:16px;font-weight:400;line-height:1.4}
+.v4 .questCard .face{background-color:#ffe9a8}
+.v4 .questCard>span:nth-child(2){flex:1;min-width:0}
+.v4 .questCard strong{display:block;font-size:17px}
+.v4 .questCard>.ic{flex:none;color:#a87708}
+.v4 .questTalk{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:center}
+.v4 .questTalk .portrait{height:210px;width:100%}
+.v4 .questTalk p{margin:0 0 10px;font-size:18px;line-height:1.7}
+.v4 .questTalk p:last-child{margin:0}
+.v4 .keepNew{display:grid;justify-items:center;gap:6px;margin-top:8px;padding-top:18px;border-top:1px solid var(--v-line);text-align:center}
+.v4 .keepNew strong{font-size:20px}
+.v4 .keepNew p{margin:0}
+.v4 .keepsake{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--v-tint)}
+.v4 .keepsake svg{width:66%;height:66%}
+.v4 .keepsake.gold{background:#fff3cd;box-shadow:0 0 0 4px #e9b62c,0 0 0 6px #fff3cd}
+.v4 .keepsake.none svg{filter:brightness(0);opacity:.16}
+.v4 .keepRoom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 10px;margin-top:18px}
+.v4 .keepRoom figure{display:grid;justify-items:center;align-content:start;gap:8px;margin:0;text-align:center}
+.v4 .keepRoom figcaption{font-size:16px;line-height:1.35;color:var(--v-soft)}
+.v4 .keepRoom strong{display:block;color:var(--v-ink)}
+.keepNew .keepsake{animation:keepIn .5s cubic-bezier(.2,1.6,.4,1) both .15s}
+@keyframes keepIn{from{transform:scale(.4);opacity:0}}
+@media (max-width:820px){
+ .v4 .questTalk{grid-template-columns:112px minmax(0,1fr);gap:14px}
+ .v4 .questTalk .portrait{height:150px}
+ .v4 .questTalk p{font-size:17px;line-height:1.6}
+ .v4 .keepRoom{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .v4 .keepsake{width:84px;height:84px}
+}
+@media (prefers-reduced-motion:reduce){.keepNew .keepsake{animation:none}}

@@ -1,0 +1,200 @@
+{
+ "key": "QUEST-12-2",
+ "sub": "A",
+ "kind": "p",
+ "d": 2.2,
+ "r": 0,
+ "min": 10,
+ "tags": [
+  "FUNC"
+ ],
+ "source": {
+  "series": [
+   "美国初级数学奥林匹克",
+   "USAJMO"
+  ],
+  "year": 2025,
+  "no": 1
+ },
+ "text": [
+  "设 $f:\\mathbb Z\\to\\mathbb Z$ 是任意一个函数。证明：有无穷多个整数 $c$，使得函数 $g(x)=f(x)+cx$ 不是双射。",
+  "Let $f:\\mathbb Z\\to\\mathbb Z$ be any function. Prove that there are infinitely many integers $c$ such that the function $g(x)=f(x)+cx$ is not a bijection."
+ ],
+ "hint": [
+  "看相邻两个值的差 $f(x+1)-f(x)$，它取有限个值还是无穷多个值？",
+  "Look at the differences $f(x+1)-f(x)$. Do they take finitely or infinitely many values?"
+ ],
+ "way": [
+  "看相邻两项的差：取值无穷多时让 $g$ 撞值，取值有限时让 $g$ 跳得太快。",
+  "Use consecutive differences: with infinitely many values make $g$ repeat, with finitely many make $g$ jump too far."
+ ],
+ "traps": [
+  [
+   [
+    "取 $c=f(x)-f(x+1)$，让 $g$ 在 $x$ 和 $x+1$ 处相等，$x$ 有无穷多个，$c$ 就有无穷多个。",
+    "Take $c=f(x)-f(x+1)$, so $g$ agrees at $x$ and $x+1$. Infinitely many $x$ give infinitely many $c$."
+   ],
+   [
+    "不同的 $x$ 可能给出同一个 $c$。$f(x)=x$ 时，$c$ 总是 $-1$。",
+    "Different $x$ may give the same $c$. For $f(x)=x$ it is always $-1$."
+   ]
+  ],
+  [
+   [
+    "取 $c$ 很大，$cx$ 压过 $f(x)$，$g$ 就会跳过一些整数。",
+    "Take $c$ large so that $cx$ dominates $f(x)$ and $g$ skips integers."
+   ],
+   [
+    "$f$ 是任意的，可以比 $cx$ 变得更快，比如 $f(x)=-x^3$，压不住。",
+    "$f$ is arbitrary and may change faster than any $cx$, for example $f(x)=-x^3$."
+   ]
+  ],
+  [
+   [
+    "设 $f$ 是多项式，按次数讨论 $g$ 是不是双射。",
+    "Let $f$ be a polynomial and decide by degree whether $g$ is a bijection."
+   ],
+   [
+    "题目说的是任意函数，不只是多项式。",
+    "The problem allows any function, not only polynomials."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "设 $d(x)=f(x+1)-f(x)$。取哪个 $c$，能让 $g(x+1)=g(x)$？",
+    "Let $d(x)=f(x+1)-f(x)$. Which $c$ makes $g(x+1)=g(x)$?"
+   ],
+   "ok": "$c=-d(x)$",
+   "why": [
+    "$g(x+1)-g(x)=d(x)+c$。如果 $d$ 取无穷多个值，就已经有无穷多个 $c$。",
+    "$g(x+1)-g(x)=d(x)+c$. If $d$ takes infinitely many values, we already have infinitely many $c$."
+   ],
+   "no": [
+    [
+     "$c=d(x)$",
+     [
+      "这样差是 $2d(x)$，不一定是 0。",
+      "Then the difference is $2d(x)$, which need not be 0."
+     ]
+    ],
+    [
+     "$c=-f(x)$",
+     [
+      "这样差是 $d(x)-f(x)$，不一定是 0。",
+      "Then the difference is $d(x)-f(x)$, which need not be 0."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "剩下 $d$ 只取有限个值的情形。$c$ 足够大时，$g$ 怎样？",
+    "Now suppose $d$ takes finitely many values. How does $g$ behave for large $c$?"
+   ],
+   "ok": [
+    "严格递增",
+    "It is strictly increasing"
+   ],
+   "why": [
+    "$d(x)$ 有下界，$c$ 够大时 $d(x)+c>0$ 对所有 $x$ 成立。",
+    "$d(x)$ is bounded below, so $d(x)+c>0$ for all $x$ once $c$ is large."
+   ],
+   "no": [
+    [
+     [
+      "严格递减",
+      "It is strictly decreasing"
+     ],
+     [
+      "相邻两项的差是 $d(x)+c$，$c$ 大时是正的。",
+      "The step is $d(x)+c$, which is positive for large $c$."
+     ]
+    ],
+    [
+     [
+      "从某一项起才递增",
+      "It increases only from some point on"
+     ],
+     [
+      "$d$ 只取有限个值，一个 $c$ 就能管住所有 $x$。",
+      "$d$ takes finitely many values, so one $c$ works for all $x$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$g$ 严格递增，又是 $\\mathbb Z$ 到 $\\mathbb Z$ 的双射。$d(x)+c$ 必须怎样？",
+    "Suppose $g$ is strictly increasing and a bijection on $\\mathbb Z$. What must $d(x)+c$ be?"
+   ],
+   "ok": [
+    "恒等于 1",
+    "Always 1"
+   ],
+   "why": [
+    "某处差大于 1，中间的整数就永远取不到。",
+    "If some step exceeds 1, the integers in between are never reached."
+   ],
+   "no": [
+    [
+     [
+      "总是正数就行",
+      "Any positive values will do"
+     ],
+     [
+      "$g(x)=2x$ 的差总是 2，奇数都取不到。",
+      "$g(x)=2x$ has steps of 2 and misses every odd number."
+     ]
+    ],
+    [
+     [
+      "有上界就行",
+      "Any bounded values will do"
+     ],
+     [
+      "差是 2 也有界，照样会跳过整数。",
+      "Steps of 2 are bounded and still skip integers."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "所以能让 $d(x)+c$ 总是正数的 $c$ 里，有几个使 $g$ 是双射？",
+    "So among the $c$ that keep every $d(x)+c$ positive, how many make $g$ a bijection?"
+   ],
+   "ok": [
+    "最多一个",
+    "At most one"
+   ],
+   "why": [
+    "$d(x)+c=1$ 对所有 $x$ 成立，$c=1-d(0)$ 就定死了。其余无穷多个 $c$ 都不行。",
+    "$d(x)+c=1$ for all $x$ fixes $c=1-d(0)$. The other $c$, infinitely many, all fail."
+   ],
+   "no": [
+    [
+     [
+      "一个也没有",
+      "None"
+     ],
+     [
+      "$f(x)=-100x$ 时，$c=101$ 给出 $g(x)=x$，是双射。",
+      "For $f(x)=-100x$, $c=101$ gives $g(x)=x$, a bijection."
+     ]
+    ],
+    [
+     [
+      "$d$ 有几个值就有几个",
+      "As many as $d$ has values"
+     ],
+     [
+      "$d$ 取两个不同的值时，$d(x)+c$ 不可能恒为 1。",
+      "If $d$ takes two different values, $d(x)+c$ cannot always be 1."
+     ]
+    ]
+   ]
+  }
+ ]
+}

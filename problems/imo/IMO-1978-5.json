@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1978-5", "sub": "A", "kind": "p", "d": 2.0, "r": 0, "min": 9, "tags": ["INEQ", "SEQ"],
+ "source": {"series": "IMO", "year": 1978, "no": "5"},
+ "text": ["设 $a_1,a_2,a_3,\\dots$ 是互不相同的正整数组成的数列。证明：对每个正整数 $n$，$$\\sum_{k=1}^n\\frac{a_k}{k^2}\\ge\\sum_{k=1}^n\\frac1k.$$", "Let $a_1,a_2,a_3,\\dots$ be a sequence of distinct positive integers. Prove that for every positive integer $n$, $$\\sum_{k=1}^n\\frac{a_k}{k^2}\\ge\\sum_{k=1}^n\\frac1k.$$"],
+ "hint": ["一项一项比不行，要整体比。想办法把 $a_k$ 约掉。", "Term by term will not work, so treat the sum as a whole. Find a way to cancel the $a_k$."],
+ "way": ["用柯西把 $\\sum\\dfrac{a_k}{k^2}$ 和 $\\sum\\dfrac1{a_k}$ 乘起来，再用互不相同估计后者。", "Multiply $\\sum\\dfrac{a_k}{k^2}$ by $\\sum\\dfrac1{a_k}$ using Cauchy, then bound the latter by distinctness."],
+ "traps": [
+  [["逐项证明 $\\dfrac{a_k}{k^2}\\ge\\dfrac1k$，再把 $n$ 个式子加起来。", "Prove $\\dfrac{a_k}{k^2}\\ge\\dfrac1k$ term by term, then add."], ["单独一项可以不成立。$a_1=2,a_2=1$ 时，第二项 $\\dfrac14<\\dfrac12$。", "A single term can fail. With $a_1=2,a_2=1$, the second term is $\\dfrac14<\\dfrac12$."]],
+  [["对 $n$ 归纳：假设 $n$ 成立，只要证新的一项 $\\dfrac{a_{n+1}}{(n+1)^2}\\ge\\dfrac1{n+1}$。", "Induct on $n$: it is enough that the new term satisfies $\\dfrac{a_{n+1}}{(n+1)^2}\\ge\\dfrac1{n+1}$."], ["$a_{n+1}$ 可能小于 $n+1$，新的一项就不够大。", "$a_{n+1}$ may be smaller than $n+1$, and then the new term is too small."]],
+  [["用均值不等式 $\\sum\\dfrac{a_k}{k^2}\\ge n\\sqrt[n]{\\prod\\dfrac{a_k}{k^2}}$，再用 $\\prod a_k\\ge n!$。", "Use AM–GM, $\\sum\\dfrac{a_k}{k^2}\\ge n\\sqrt[n]{\\prod\\dfrac{a_k}{k^2}}$, and then $\\prod a_k\\ge n!$."], ["只得到下界 $\\dfrac n{\\sqrt[n]{n!}}$，而它不超过 $\\sum\\dfrac1k$，差了一截。", "The bound you get is $\\dfrac n{\\sqrt[n]{n!}}$, which is at most $\\sum\\dfrac1k$, so it falls short."]]
+ ],
+ "steps": [
+  {"ask": ["把 $\\sum\\dfrac{a_k}{k^2}$ 和哪个和相乘，柯西会给出 $\\left(\\sum\\dfrac1k\\right)^2$？", "Multiply $\\sum\\dfrac{a_k}{k^2}$ by which sum so that Cauchy gives $\\left(\\sum\\dfrac1k\\right)^2$?"],
+   "ok": "$\\sum\\dfrac1{a_k}$", "why": ["$\\sqrt{\\dfrac{a_k}{k^2}\\cdot\\dfrac1{a_k}}=\\dfrac1k$，$a_k$ 正好约掉。", "$\\sqrt{\\dfrac{a_k}{k^2}\\cdot\\dfrac1{a_k}}=\\dfrac1k$, so $a_k$ cancels."],
+   "no": [["$\\sum a_k$", ["得到的是 $\\left(\\sum\\dfrac{a_k}k\\right)^2$，$a_k$ 还在。", "This gives $\\left(\\sum\\dfrac{a_k}k\\right)^2$; the $a_k$ stay."]], ["$\\sum\\dfrac1{a_k^2}$", ["得到 $\\left(\\sum\\dfrac1{k\\sqrt{a_k}}\\right)^2$，$a_k$ 没有约干净。", "This gives $\\left(\\sum\\dfrac1{k\\sqrt{a_k}}\\right)^2$; the $a_k$ do not cancel."]]]},
+  {"ask": ["把 $a_1,\\dots,a_n$ 从小到大排成 $b_1<b_2<\\dots<b_n$。关于 $b_k$ 能说什么？", "Sort $a_1,\\dots,a_n$ as $b_1<b_2<\\dots<b_n$. What can we say about $b_k$?"],
+   "ok": "$b_k\\ge k$", "why": ["$b_1\\ge1$，互不相同的整数每次至少加 1。", "$b_1\\ge1$, and distinct integers go up by at least 1 each time."],
+   "no": [["$b_k=k$", ["题目没有说 $a_1,\\dots,a_n$ 正好是 $1$ 到 $n$，比如可以是 $3,7,20$。", "Nothing says $a_1,\\dots,a_n$ are exactly $1$ to $n$. They could be $3,7,20$."]], ["$b_k\\ge a_k$", ["$a_1=5,a_2=1$ 时 $b_1=1<a_1$。", "With $a_1=5,a_2=1$ we get $b_1=1<a_1$."]]]},
+  {"ask": ["$\\sum\\limits_{k=1}^n\\dfrac1{a_k}$ 和 $\\sum\\limits_{k=1}^n\\dfrac1k$ 谁大？", "How do $\\sum\\limits_{k=1}^n\\dfrac1{a_k}$ and $\\sum\\limits_{k=1}^n\\dfrac1k$ compare?"],
+   "ok": "$\\sum\\dfrac1{a_k}\\le\\sum\\dfrac1k$", "why": ["换次序不改变和：$\\sum\\dfrac1{a_k}=\\sum\\dfrac1{b_k}$，而 $\\dfrac1{b_k}\\le\\dfrac1k$。", "Reordering keeps the sum: $\\sum\\dfrac1{a_k}=\\sum\\dfrac1{b_k}$, and $\\dfrac1{b_k}\\le\\dfrac1k$."],
+   "no": [["$\\sum\\dfrac1{a_k}\\ge\\sum\\dfrac1k$", ["$b_k\\ge k$ 取倒数要变方向。", "Taking reciprocals of $b_k\\ge k$ reverses the inequality."]], [["要看 $a_k$ 的次序，不能比较", "It depends on the order of the $a_k$"], ["$\\sum\\dfrac1{a_k}$ 和次序无关。", "$\\sum\\dfrac1{a_k}$ does not depend on the order."]]]},
+  {"ask": ["设 $H=\\sum\\dfrac1k$。怎样合起来？", "Let $H=\\sum\\dfrac1k$. How do the pieces combine?"],
+   "ok": "$\\sum\\dfrac{a_k}{k^2}\\ge\\dfrac{H^2}{\\sum1/a_k}\\ge\\dfrac{H^2}H=H$", "why": ["分母换成更大的 $H$，分数变小，方向正好一致。", "Replacing the denominator by the larger $H$ makes the fraction smaller, so the directions agree."],
+   "no": [["$\\sum\\dfrac{a_k}{k^2}\\ge H^2-\\sum\\dfrac1{a_k}\\ge H^2-H$", ["柯西是两个和相乘，要用除法。$H^2-H$ 也不是要证的 $H$。", "Cauchy is about a product, so divide. Also $H^2-H$ is not the required $H$."]], ["$\\sum\\dfrac{a_k}{k^2}\\ge H^2\\sum\\dfrac1{a_k}\\ge H^2\\cdot H=H^3$", ["柯西给出的是 $H^2$ 除以 $\\sum\\dfrac1{a_k}$，不是相乘。", "Cauchy gives $H^2$ divided by $\\sum\\dfrac1{a_k}$, not multiplied."]]]}
+ ]
+}

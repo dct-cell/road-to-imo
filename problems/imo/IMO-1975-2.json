@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1975-2", "sub": "N", "kind": "p", "d": 3.98, "r": 0, "min": 11, "tags": ["MOD", "DIV"],
+ "source": {"series": "IMO", "year": 1975, "no": "2"},
+ "text": ["设 $a_1,a_2,a_3,\\dots$ 是严格递增的正整数无穷数列。证明：对每个 $p\\ge1$，都有无穷多个 $a_m$ 可以写成 $$a_m=xa_p+ya_q,$$ 其中 $x,y$ 是正整数，$q>p$。", "Let $a_1,a_2,a_3,\\dots$ be an infinite increasing sequence of positive integers. Prove that for every $p\\ge1$ there are infinitely many $a_m$ which can be written in the form $$a_m=xa_p+ya_q$$ with $x,y$ positive integers and $q>p$."],
+ "hint": ["如果 $y=1$，$a_m$ 和 $a_q$ 要满足什么关系？", "If $y=1$, how must $a_m$ and $a_q$ be related?"],
+ "way": ["取 $y=1$，把数列按余数分类，再用抽屉原理。", "Take $y=1$, sort the sequence by residues, and use the pigeonhole principle."],
+ "traps": [
+  [["固定 $x=y=1$，找无穷多个 $a_m=a_p+a_q$。", "Fix $x=y=1$ and look for infinitely many $a_m=a_p+a_q$."], ["数列 $1,2,4,8,\\dots$ 中，两个不同的项相加不再是数列的项。", "In $1,2,4,8,\\dots$ the sum of two different terms is never a term."]],
+  [["固定 $q=p+1$，证明足够大的项都能表示。", "Fix $q=p+1$ and show that all large terms can be represented."], ["若 $a_p=2,a_{p+1}=4$，后面全是奇数，就一项也表示不了。", "If $a_p=2$, $a_{p+1}=4$ and all later terms are odd, no term can be represented."]],
+  [["比较数列的增长速度，用大小估计选出 $x,y$。", "Compare growth rates and choose $x,y$ by size estimates."], ["需要的是恰好相等，这取决于整除。只看大小得不到等式。", "Exact equality is needed, and that depends on divisibility. Size alone cannot give it."]]
+ ],
+ "steps": [
+  {"ask": ["固定 $p$，想用 $y=1$ 写出 $a_m=xa_p+a_q$。数列应该按模哪个数分类？", "Fix $p$. We want $a_m=xa_p+a_q$ with $y=1$. Modulo which number should the sequence be sorted?"],
+   "ok": "$a_p$", "why": ["$a_m-a_q=xa_p$，就是要 $a_m\\equiv a_q\\pmod{a_p}$。", "$a_m-a_q=xa_p$ means $a_m\\equiv a_q\\pmod{a_p}$."],
+   "no": [["$a_q$", ["$q$ 还没有选定。而且差 $a_m-a_q$ 要被 $a_p$ 整除，不是被 $a_q$。", "$q$ is not chosen yet. Also $a_m-a_q$ must be divisible by $a_p$, not by $a_q$."]], ["$p$", ["$p$ 只是下标，式子里出现的是 $a_p$。", "$p$ is only an index. The number in the formula is $a_p$."]]]},
+  {"ask": ["模 $a_p$ 只有 $a_p$ 种余数，数列有无穷多项。能保证什么？", "There are only $a_p$ residues modulo $a_p$, and the sequence is infinite. What is guaranteed?"],
+   "ok": ["至少有一种余数含无穷多项", "Some residue contains infinitely many terms"], "why": ["如果每种余数都只含有限项，加起来也只有有限项。", "If every residue held finitely many terms, the whole sequence would be finite."],
+   "no": [[["每一种余数都含无穷多项", "Every residue contains infinitely many terms"], ["全是偶数的数列，模 2 余 1 的一项也没有。", "A sequence of even numbers has no term with residue 1 modulo 2."]], [["余数 0 一定含无穷多项", "Residue 0 contains infinitely many terms"], ["$a_p=2$ 而后面全是奇数时，余 0 的只有有限项。", "If $a_p=2$ and all later terms are odd, only finitely many have residue 0."]]]},
+  {"ask": ["在这个有无穷多项的余数类里，$q$ 和 $m$ 怎样选？", "Inside this infinite residue class, how do we choose $q$ and $m$?"],
+   "ok": ["固定一个 $q>p$，$m$ 取类里所有更大的下标", "Fix one $q>p$ and let $m$ run over all larger indices in the class"], "why": ["类里有无穷多个下标，所以找得到 $q>p$，比 $q$ 大的 $m$ 也有无穷多个。", "The class has infinitely many indices, so some $q>p$ exists, and infinitely many $m$ exceed it."],
+   "no": [[["直接取 $q=p$，$m$ 取类里所有更大的下标", "Take $q=p$ and let $m$ run over all larger indices in the class"], ["题目要求 $q>p$，而且 $a_p$ 不一定在这个类里。", "We need $q>p$, and $a_p$ might not be in this class."]], [["固定一个 $m$，$q$ 取类里所有更大的下标", "Fix one $m$ and let $q$ run over all larger indices in the class"], ["这样 $a_q>a_m$，$x$ 是负数。而且要的是无穷多个 $a_m$。", "Then $a_q>a_m$ and $x$ is negative. Also we need infinitely many $a_m$."]]]},
+  {"ask": ["对这样的 $q$ 和 $m$，$x,y$ 取什么？", "For such $q$ and $m$, what are $x$ and $y$?"],
+   "ok": "$x=\\frac{a_m-a_q}{a_p},\\ y=1$", "why": ["$a_m\\equiv a_q\\pmod{a_p}$，所以 $x$ 是整数。数列递增，$m>q$，所以 $x>0$。", "$a_m\\equiv a_q\\pmod{a_p}$ makes $x$ an integer, and $m>q$ in an increasing sequence makes it positive."],
+   "no": [["$x=1,\\ y=\\frac{a_m-a_p}{a_q}$", ["只知道差能被 $a_p$ 整除，不知道能不能被 $a_q$ 整除。", "We only know divisibility by $a_p$, not by $a_q$."]], ["$x=\\frac{a_m+a_q}{a_p},\\ y=1$", ["这样 $xa_p+a_q=a_m+2a_q$，不等于 $a_m$。", "Then $xa_p+a_q=a_m+2a_q$, which is not $a_m$."]]]}
+ ]
+}

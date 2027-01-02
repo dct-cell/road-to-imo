@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1964-4", "sub": "C", "kind": "p", "d": 3.19, "r": 0, "min": 10, "tags": ["GRAPH", "COMB"],
+ "source": {"series": "IMO", "year": 1964, "no": "4"},
+ "text": ["十七个人互相通信，每个人都和其余所有人通信。他们的信里一共只讨论三个主题，每两个人之间只讨论其中一个主题。证明：至少有三个人，他们两两之间讨论的是同一个主题。", "Seventeen people correspond by mail, each one with all the others. Only three different topics are discussed in their letters, and each pair deals with only one of these topics. Prove that there are at least three people who write to each other about the same topic."],
+ "hint": ["先盯住一个人，看他的十六封信。同一主题的有多少？", "Watch one person and the sixteen people they write to. How many share a topic?"],
+ "way": ["画成三种颜色的边。盯住一个点，颜色从三种减到两种，再减到一种。", "Draw edges in three colours. Fix a point and cut the colours from three to two, then to one."],
+ "traps": [
+  [["一共 136 条边，总有一色至少 46 条边，边这么多就会有三角形。", "There are 136 edges, so one colour has at least 46. That many edges must contain a triangle."], ["把人分成 8 和 9 两组，只连组间的边，有 72 条边，却没有三角形。", "Split the people into groups of 8 and 9 and join only across groups. That is 72 edges without a triangle."]],
+  [["某人至少和 6 个人谈同一主题，所以这 6 个人之间也谈这个主题。", "Someone shares a topic with at least 6 people, so those 6 also share it with each other."], ["$V$ 和 $X$、$V$ 和 $Y$ 同主题，不说明 $X$ 和 $Y$ 也同主题。", "$V$ sharing a topic with $X$ and with $Y$ says nothing about the topic of $X$ and $Y$."]],
+  [["先证明 16 个人时结论就成立，再多加一个人。", "Prove it already for 16 people, then add one more."], ["16 个人时不成立。有一种三色染法，不出现同色三角形。", "It is false for 16 people. There is a 3-colouring with no one-coloured triangle."]]
+ ],
+ "steps": [
+  {"ask": ["把人看成点，主题看成边的颜色。任取一点 $V$，它连出 16 条边。最多能保证几条同色？", "People are points and topics are edge colours. Take any point $V$ with its 16 edges. How many edges of one colour can we guarantee at best?"],
+   "ok": ["$6$ 条", "$6$"], "why": ["每种颜色都不超过 5 条的话，一共最多 15 条。", "With at most 5 of each colour there would be at most 15 edges."],
+   "no": [[["$5$ 条", "$5$"], ["三种颜色各 5 条只有 15 条。第 16 条会让一种颜色到 6 条。", "Five of each colour is only 15. The 16th edge brings one colour to 6."]], [["$8$ 条", "$8$"], ["这是两种颜色时的结果。三种颜色可以分成 6、5、5。", "That is the answer for two colours. Three colours can split as 6, 5, 5."]]]},
+  {"ask": ["设 $V$ 到 $V_1,\\dots,V_6$ 都是红边。接下来怎样分情况？", "Let the edges from $V$ to $V_1,\\dots,V_6$ be red. How do we split into cases?"],
+   "ok": ["六点间有红边就得到红三角形；没有红边，六点间只剩两种颜色", "A red edge among the six gives a red triangle; with none, only two colours remain among them"], "why": ["红边 $V_iV_j$ 和 $V$ 组成红三角形。没有红边就少了一种颜色。", "A red edge $V_iV_j$ makes a red triangle with $V$. Without red edges we have lost a colour."],
+   "no": [[["六点间有红边就得到红三角形；没有红边，六点间的边全是同一种颜色", "A red edge among the six gives a red triangle; with none, all edges among them have one colour"], ["不是红色，还可能是另外两种颜色中的任一种。", "Not red still leaves two possible colours."]], [["六点间要有三条红边才得到红三角形；否则六点间只剩两种颜色", "We need three red edges among the six for a red triangle; otherwise only two colours remain"], ["一条红边 $V_iV_j$ 就够了，另外两条边是 $VV_i$ 和 $VV_j$。", "One red edge $V_iV_j$ is enough. The other two sides are $VV_i$ and $VV_j$."]]]},
+  {"ask": ["设六点间只有蓝、绿两色。$V_1$ 到另外 5 点的边，最多能保证几条同色？", "Now the six points use only blue and green. Of the 5 edges from $V_1$ to the others, how many of one colour can we guarantee at best?"],
+   "ok": ["$3$ 条", "$3$"], "why": ["两种颜色都不超过 2 条的话，最多 4 条。", "With at most 2 of each colour there would be at most 4 edges."],
+   "no": [[["$2$ 条", "$2$"], ["两色各 2 条只有 4 条，第 5 条逼出 3 条同色。", "Two of each is only 4. The 5th edge forces 3 of one colour."]], [["$4$ 条", "$4$"], ["可以是 3 条蓝、2 条绿，保证不了 4 条。", "It could be 3 blue and 2 green, so 4 is not guaranteed."]]]},
+  {"ask": ["设 $V_1$ 到 $X,Y,Z$ 都是蓝边。怎样收尾？", "Let the edges from $V_1$ to $X,Y,Z$ be blue. How do we finish?"],
+   "ok": ["$X,Y,Z$ 间有蓝边就得到蓝三角形，没有蓝边 $XYZ$ 就是绿三角形", "A blue edge among $X,Y,Z$ gives a blue triangle; with none, $XYZ$ is a green triangle"], "why": ["蓝边和 $V_1$ 组成蓝三角形。没有蓝边，三条边都只能是绿色。", "A blue edge forms a blue triangle with $V_1$. Without one, all three edges are green."],
+   "no": [[["$X,Y,Z$ 间一定有蓝边，它和 $V_1$ 组成蓝三角形", "There must be a blue edge among $X,Y,Z$, and it forms a blue triangle with $V_1$"], ["三条边可能都是绿色。这时要用三角形 $XYZ$ 自己。", "All three may be green. Then triangle $XYZ$ itself is needed."]], [["$X,Y,Z$ 间一定没有蓝边，所以 $XYZ$ 是绿三角形", "There can be no blue edge among $X,Y,Z$, so $XYZ$ is a green triangle"], ["蓝边可能有。有的话得到的是蓝三角形。", "A blue edge is possible. Then we get a blue triangle instead."]]]}
+ ]
+}

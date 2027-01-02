@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1997-4", "sub": "C", "kind": "p", "d": 3.28, "r": 0, "min": 10, "tags": ["COMB", "COUNT"],
+ "source": {"series": "IMO", "year": 1997, "no": "4"},
+ "text": ["一个 $n\\times n$ 矩阵的元素都取自集合 $S=\\{1,2,\\dots,2n-1\\}$。如果对每个 $i=1,2,\\dots,n$，第 $i$ 行和第 $i$ 列合起来包含 $S$ 的所有元素，就称它为银矩阵。证明：\n(a) $n=1997$ 时不存在银矩阵；\n(b) 有无穷多个 $n$ 存在银矩阵。", "An $n\\times n$ matrix whose entries come from the set $S=\\{1,2,\\dots,2n-1\\}$ is called a silver matrix if, for each $i=1,2,\\dots,n$, the $i$th row and the $i$th column together contain all elements of $S$. Show that\n(a) there is no silver matrix for $n=1997$;\n(b) silver matrices exist for infinitely many values of $n$."],
+ "hint": ["第 $i$ 行加第 $i$ 列一共几个格？数一个固定的数出现几次。", "How many cells are in row $i$ and column $i$ together? Count how often one fixed number appears."],
+ "way": ["把第 $i$ 行和第 $i$ 列看成一个十字，数每个数在对角线上的次数，再用倍增构造。", "Treat row $i$ and column $i$ as a cross, count diagonal occurrences, then construct by doubling."],
+ "traps": [
+  [["一共 $n^2$ 个格、$2n-1$ 个数，用抽屉原理说明某个数出现太多次。", "There are $n^2$ cells and $2n-1$ numbers, so by pigeonhole some number appears too often."], ["出现多次并不违规。这样也看不出 1997 的奇偶起了什么作用。", "Appearing often breaks no rule, and the parity of 1997 is never used."]],
+  [["银矩阵就是拉丁方，引用拉丁方的存在性就行。", "A silver matrix is a Latin square, so quote results on Latin squares."], ["拉丁方只有 $n$ 种符号。这里有 $2n-1$ 个数，单独一行放不下。", "A Latin square has only $n$ symbols. Here there are $2n-1$ numbers, too many for one row."]],
+  [["从 $n$ 阶银矩阵加一行一列，归纳得到所有阶数都存在。", "Add one row and one column to a silver matrix and get every order by induction."], ["大于 1 的奇数阶都不存在，所以这样的归纳不可能成功。", "No odd order above 1 exists, so this induction must fail."]]
+ ],
+ "steps": [
+  {"ask": ["把第 $i$ 行和第 $i$ 列合起来叫第 $i$ 个十字。每个数在一个十字里出现几次？", "Call row $i$ together with column $i$ the $i$th cross. How many times does each number appear in a cross?"],
+   "ok": ["恰好 1 次", "Exactly once"], "why": ["十字有 $n+n-1=2n-1$ 个格，要装下 $2n-1$ 个不同的数。", "A cross has $n+n-1=2n-1$ cells and must hold $2n-1$ different numbers."],
+   "no": [[["至少 1 次，可以重复", "At least once, with repeats possible"], ["格数正好是 $2n-1$，有重复就会缺数。", "There are exactly $2n-1$ cells, so a repeat would leave a number out."]], [["恰好 2 次，行和列各 1 次", "Exactly twice, once in the row and once in the column"], ["十字只有 $2n-1$ 个格，放不下每个数两次。", "A cross has only $2n-1$ cells, too few for two of each."]]]},
+  {"ask": ["数 $s$ 在整个矩阵里出现 $t$ 次，其中在对角线上 $d$ 次。对 $n$ 个十字计数，得到什么？", "A number $s$ appears $t$ times in the matrix, $d$ of them on the diagonal. Counting over all $n$ crosses gives what?"],
+   "ok": "$2(t-d)+d=n$", "why": ["不在对角线上的格属于两个十字，对角线上的格只属于一个。", "An off-diagonal cell lies in two crosses, a diagonal cell in only one."],
+   "no": [["$2t=n$", ["对角线上的格只属于一个十字，不能算两次。", "A diagonal cell lies in only one cross, so it is not counted twice."]], ["$(t-d)+2d=n$", ["弄反了。$(i,j)$（$i\\ne j$）在第 $i$ 个和第 $j$ 个十字里，要算两次。", "Swapped. A cell $(i,j)$ with $i\\ne j$ lies in crosses $i$ and $j$, so it counts twice."]]]},
+  {"ask": ["$n=1997$ 是奇数。为什么矛盾？", "$n=1997$ is odd. Why is this a contradiction?"],
+   "ok": ["每个数都在对角线上，但 $2n-1>n$", "Every number is on the diagonal, but $2n-1>n$"], "why": ["$n-d$ 是偶数，所以 $d$ 是奇数，$d\\ge1$。$2n-1$ 个数都要占对角线上的格，只有 $n$ 个格。", "$n-d$ is even, so $d$ is odd and $d\\ge1$. All $2n-1$ numbers need a diagonal cell, but there are only $n$."],
+   "no": [[["每个数都不在对角线上，对角线就空了", "No number is on the diagonal, so the diagonal is empty"], ["$n$ 是奇数时 $d$ 是奇数，不会是 0。", "When $n$ is odd, $d$ is odd, so it is not 0."]], [["每个数出现 $\\frac n2$ 次，但 $\\frac n2$ 不是整数", "Every number appears $\\frac n2$ times, which is not an integer"], ["次数是 $t=\\frac{n+d}2$，和 $d$ 有关，不是 $\\frac n2$。", "The count is $t=\\frac{n+d}2$, which depends on $d$. It is not $\\frac n2$."]]]},
+  {"ask": ["(b) 设 $M$ 是 $n$ 阶银矩阵，造 $2n$ 阶的 $\\begin{pmatrix}M&X\\\\Y&M\\end{pmatrix}$。$X,Y$ 怎么填？（$n$ 阶拉丁方：每行每列都恰好含那 $n$ 个数。）", "For (b) let $M$ be a silver matrix of order $n$ and build $\\begin{pmatrix}M&X\\\\Y&M\\end{pmatrix}$. How are $X,Y$ filled? (In a Latin square every row and column holds all its $n$ numbers.)"],
+   "ok": ["$X$ 是 $2n$ 到 $3n-1$ 的拉丁方，$Y$ 是 $3n$ 到 $4n-1$ 的拉丁方", "$X$ a Latin square on $2n$ to $3n-1$, $Y$ one on $3n$ to $4n-1$"], "why": ["每个十字由三部分组成：$M$ 的一个十字，$X$ 的一行或一列，$Y$ 的一列或一行，正好 $1$ 到 $4n-1$。", "Each cross consists of a cross of $M$, a row or column of $X$, and a column or row of $Y$: exactly $1$ to $4n-1$."],
+   "no": [[["$X$ 和 $Y$ 都是 $2n$ 到 $3n-1$ 的拉丁方", "$X$ and $Y$ both Latin squares on $2n$ to $3n-1$"], ["十字里 $2n$ 到 $3n-1$ 出现两次，$3n$ 到 $4n-1$ 没有。", "Then $2n$ to $3n-1$ appear twice in a cross and $3n$ to $4n-1$ never."]], [["$X$ 的每行都依次是 $2n$ 到 $3n-1$，$Y$ 的每行都依次是 $3n$ 到 $4n-1$", "Every row of $X$ is $2n$ to $3n-1$ in order, every row of $Y$ is $3n$ to $4n-1$ in order"], ["这样每一列都是同一个数重复，十字里会缺数。", "Then each column repeats a single number, so crosses miss some numbers."]]]},
+  {"ask": ["从哪里开始，得到哪些 $n$？", "Where do we start, and which $n$ do we get?"],
+   "ok": ["从 $(1)$ 开始，得到 $n=1,2,4,8,\\dots$", "Start from $(1)$ and get $n=1,2,4,8,\\dots$"], "why": ["$n=1$ 时 $S=\\{1\\}$，矩阵 $(1)$ 就是银矩阵。每次阶数翻倍，有无穷多个。", "For $n=1$, $S=\\{1\\}$ and $(1)$ is silver. The order doubles each time, giving infinitely many."],
+   "no": [[["从 $(1)$ 开始，得到 $n=1,2,3,4,\\dots$", "Start from $(1)$ and get $n=1,2,3,4,\\dots$"], ["构造是翻倍，不是加 1。$n=3$ 由 (a) 的证明就不存在。", "The construction doubles the order. By the argument in (a), $n=3$ is impossible."]], [["从 $n=3$ 开始，得到 $n=3,6,12,\\dots$", "Start from $n=3$ and get $n=3,6,12,\\dots$"], ["$n=3$ 是大于 1 的奇数，没有银矩阵，起点就不存在。", "$3$ is odd and above 1, so there is no silver matrix to start from."]]]}
+ ]
+}

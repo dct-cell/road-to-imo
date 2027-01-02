@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1971-6", "sub": "C", "kind": "p", "d": 3.0, "r": 0, "min": 10, "tags": ["COMB", "INEQ"],
+ "source": {"series": "IMO", "year": 1971, "no": "6"},
+ "text": ["设 $A=(a_{ij})$（$i,j=1,2,\\dots,n$）是一个方阵，元素都是非负整数。已知只要某个元素 $a_{ij}=0$，第 $i$ 行与第 $j$ 列所有元素之和就不小于 $n$。证明矩阵中所有元素之和不小于 $\\frac{n^2}2$。", "Let $A=(a_{ij})$ $(i,j=1,2,\\dots,n)$ be a square matrix whose elements are non-negative integers. Suppose that whenever an element $a_{ij}=0$, the sum of the elements in the $i$th row and the $j$th column is $\\ge n$. Prove that the sum of all the elements of the matrix is $\\ge\\frac{n^2}2$."],
+ "hint": ["看和最小的那一行或那一列。它里面 0 多不多？", "Look at the row or column with the smallest sum. How many zeros does it have?"],
+ "way": ["取和最小的一行（或列），用它里面的 0 逼出很多和很大的列。", "Take the row or column with least sum. Its zeros force many columns to have large sums."],
+ "traps": [
+  [["对 $n$ 归纳：去掉第 1 行和第 1 列，对剩下的矩阵用假设。", "Use induction: delete row 1 and column 1 and apply the hypothesis to the rest."], ["去掉的元素可能很大，剩下的矩阵不一定满足 $n-1$ 时的条件。", "The deleted entries may be large, so the smaller matrix may break the condition for $n-1$."]],
+  [["交换行使主对角线全是 0，再把 $n$ 个不等式相加。", "Permute rows so that the main diagonal is all 0, then add the $n$ inequalities."], ["0 可能不够。元素全是 1 的矩阵里一个 0 都没有。", "There may be too few zeros. A matrix of all 1s has none."]],
+  [["证明每一行的和都至少是 $\\frac n2$，再把 $n$ 行相加。", "Show that every row has sum at least $\\frac n2$ and add the $n$ rows."], ["某一行可以全是 0，只要每一列的和都不小于 $n$。", "A row can be all zeros, provided every column sum is at least $n$."]]
+ ],
+ "steps": [
+  {"ask": ["设所有行和、列和中最小的是 $m$，矩阵元素总和是 $S$。如果 $m\\ge\\frac n2$，结论是什么？", "Let $m$ be the smallest of all row sums and column sums, and let $S$ be the total. What if $m\\ge\\frac n2$?"],
+   "ok": ["$S\\ge nm\\ge\\frac{n^2}2$，这种情形证完", "$S\\ge nm\\ge\\frac{n^2}2$, and this case is done"], "why": ["$S$ 是 $n$ 个行和相加，每个都不小于 $m$。", "$S$ is the sum of $n$ row sums, each at least $m$."],
+   "no": [[["$S\\ge2nm\\ge n^2$，比要证的还强", "$S\\ge2nm\\ge n^2$, stronger than required"], ["行和与列和一起加，每个元素算了两次，得到的是 $2S\\ge2nm$。", "Adding rows and columns counts each entry twice, which gives $2S\\ge2nm$."]], [["$S\\ge nm$，但还要用 0 的条件才够", "$S\\ge nm$, but the zero condition is still needed"], ["$nm\\ge\\frac{n^2}2$ 已经是结论，不用再看 0。", "$nm\\ge\\frac{n^2}2$ is already the claim. Zeros are not needed here."]]]},
+  {"ask": ["下面设 $m<\\frac n2$，并设第 1 行的和是 $m$（是列就转置）。第 1 行有 $k$ 个正数，$k$ 和 $m$ 有什么关系？", "Now let $m<\\frac n2$ and let row 1 have sum $m$ (transpose if it is a column). Row 1 has $k$ positive entries. How are $k$ and $m$ related?"],
+   "ok": "$k\\le m$", "why": ["正整数至少是 1，$k$ 个加起来至少是 $k$。", "Each positive integer is at least 1, so $k$ of them add to at least $k$."],
+   "no": [["$k\\ge m$", ["一个正数可以很大。一行是 $3,0,0,\\dots$ 时 $k=1,m=3$。", "One entry can be large. For a row $3,0,0,\\dots$ we have $k=1,m=3$."]], ["$k=m$", ["只有正数都是 1 时才相等。", "Equality holds only if every positive entry is 1."]]]},
+  {"ask": ["第 1 行有 $n-k$ 个 0。对这些 0 所在的列，题设保证列和至少是多少？", "Row 1 has $n-k$ zeros. For the columns through these zeros, what column sum does the condition guarantee?"],
+   "ok": "$n-m$", "why": ["这个 0 所在的行和是 $m$，行和加列和不小于 $n$。", "The row through this zero has sum $m$, and row sum plus column sum is at least $n$."],
+   "no": [["$n$", ["$n$ 是行和加列和的下界，要减去行和 $m$。", "$n$ bounds row sum plus column sum. Subtract the row sum $m$."]], ["$n-k$", ["要减的是第 1 行的和 $m$，不是正数的个数 $k$。", "Subtract the sum $m$ of row 1, not the number $k$ of positive entries."]]]},
+  {"ask": ["另外 $k$ 列的和都不小于 $m$。按列相加，$S$ 至少是多少？", "The other $k$ columns have sums at least $m$. Adding by columns, what is the bound on $S$?"],
+   "ok": "$(n-k)(n-m)+km$", "why": ["$n-k$ 列各不小于 $n-m$，$k$ 列各不小于 $m$。", "There are $n-k$ columns with sum at least $n-m$ and $k$ columns with sum at least $m$."],
+   "no": [["$k(n-m)+(n-k)m$", ["和不小于 $n-m$ 的是有 0 的那 $n-k$ 列，配反了。", "The bound $n-m$ belongs to the $n-k$ columns with a zero in row 1. These are swapped."]], ["$(n-k)(n-m)+kn$", ["那 $k$ 列第 1 行不是 0，只知道列和不小于最小值 $m$。", "Those $k$ columns have no zero in row 1, so we only know that their sums are at least $m$."]]]},
+  {"ask": ["这个下界等于 $n(n-m)-k(n-2m)$，$k$ 取最大值 $m$ 时最小。最小值是多少？", "This bound equals $n(n-m)-k(n-2m)$, which is least when $k$ takes its largest value $m$. What is that least value?"],
+   "ok": "$\\frac{n^2+(n-2m)^2}2$", "why": ["代入 $k=m$ 得 $(n-m)^2+m^2$，就是这个式子，不小于 $\\frac{n^2}2$。", "Putting $k=m$ gives $(n-m)^2+m^2$, which equals this expression and is at least $\\frac{n^2}2$."],
+   "no": [["$\\frac{n^2-(n-2m)^2}2$", ["这等于 $2m(n-m)$。代入 $k=m$ 得到的是平方和 $(n-m)^2+m^2$。", "This equals $2m(n-m)$, but $k=m$ gives the sum of squares $(n-m)^2+m^2$."]], ["$\\frac{(n-m)^2+m^2}2$", ["代入 $k=m$ 得 $(n-m)^2+m^2$，没有除以 2。", "Putting $k=m$ gives $(n-m)^2+m^2$, with no division by 2."]]]}
+ ]
+}

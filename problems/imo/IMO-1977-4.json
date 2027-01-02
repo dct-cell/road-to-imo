@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1977-4", "sub": "A", "kind": "p", "d": 2.3, "r": 0, "min": 9, "tags": ["TRIG", "INEQ"],
+ "source": {"series": "IMO", "year": 1977, "no": "4"},
+ "text": ["给定实数 $a,b,A,B$，设 $$f(\\theta)=1-a\\cos\\theta-b\\sin\\theta-A\\cos2\\theta-B\\sin2\\theta.$$ 证明：如果对所有实数 $\\theta$ 都有 $f(\\theta)\\ge0$，那么 $a^2+b^2\\le2$，$A^2+B^2\\le1$。", "Four real constants $a,b,A,B$ are given, and $$f(\\theta)=1-a\\cos\\theta-b\\sin\\theta-A\\cos2\\theta-B\\sin2\\theta.$$ Prove that if $f(\\theta)\\ge0$ for all real $\\theta$, then $a^2+b^2\\le2$ and $A^2+B^2\\le1$."],
+ "hint": ["把两个不同角度处的 $f$ 相加，能消掉一部分项。", "Add the values of $f$ at two different angles so that some terms cancel."],
+ "way": ["取相差 $\\pi$ 和相差 $\\dfrac\\pi2$ 的两个角相加，分别消掉 $\\theta$ 项和 $2\\theta$ 项。", "Add $f$ at angles $\\pi$ apart and $\\dfrac\\pi2$ apart, to cancel the $\\theta$ terms and the $2\\theta$ terms in turn."],
+ "traps": [
+  [["代入 $\\theta=0,\\dfrac\\pi2,\\pi,\\dfrac{3\\pi}2$，把得到的不等式组合起来。", "Put $\\theta=0,\\dfrac\\pi2,\\pi,\\dfrac{3\\pi}2$ and combine the resulting inequalities."], ["这四个角处 $\\sin2\\theta=0$，$B$ 根本没有出现。", "At these four angles $\\sin2\\theta=0$, so $B$ never appears."]],
+  [["把 $f$ 在 $[0,2\\pi]$ 上积分，由积分不小于 0 得出结论。", "Integrate $f$ over $[0,2\\pi]$ and use that the integral is not negative."], ["四个三角项的积分都是 0，只剩 $2\\pi\\ge0$。", "All four trigonometric terms integrate to 0, leaving only $2\\pi\\ge0$."]],
+  [["令 $a=b=0$ 得到一个结论，再令 $A=B=0$ 得到另一个。", "Set $a=b=0$ to get one claim, then $A=B=0$ to get the other."], ["$a,b,A,B$ 是给定的常数，不能改成 0。两部分会互相影响。", "$a,b,A,B$ are given constants and cannot be set to 0. The two parts interact."]]
+ ],
+ "steps": [
+  {"ask": ["$f(\\theta)+f(\\theta+\\pi)$ 等于什么？", "What is $f(\\theta)+f(\\theta+\\pi)$?"],
+   "ok": "$2-2A\\cos2\\theta-2B\\sin2\\theta$", "why": ["加 $\\pi$ 后 $\\cos\\theta,\\sin\\theta$ 变号，$\\cos2\\theta,\\sin2\\theta$ 不变。", "Adding $\\pi$ flips the signs of $\\cos\\theta,\\sin\\theta$ and leaves $\\cos2\\theta,\\sin2\\theta$ unchanged."],
+   "no": [["$2-2a\\cos\\theta-2b\\sin\\theta$", ["消掉的是 $\\theta$ 项，留下的是 $2\\theta$ 项。", "The $\\theta$ terms cancel; the $2\\theta$ terms stay."]], ["$1-2A\\cos2\\theta-2B\\sin2\\theta$", ["常数项也加了两次，是 2。", "The constant is added twice as well, giving 2."]]]},
+  {"ask": ["于是 $A\\cos2\\theta+B\\sin2\\theta\\le1$ 对所有 $\\theta$ 成立。怎样得到 $A^2+B^2\\le1$？", "So $A\\cos2\\theta+B\\sin2\\theta\\le1$ for all $\\theta$. How does $A^2+B^2\\le1$ follow?"],
+   "ok": ["左边的最大值是 $\\sqrt{A^2+B^2}$", "The left side has maximum $\\sqrt{A^2+B^2}$"], "why": ["$(\\cos2\\theta,\\sin2\\theta)$ 可以取遍单位圆，和 $(A,B)$ 同向时取到最大。", "$(\\cos2\\theta,\\sin2\\theta)$ runs over the whole unit circle; the maximum occurs when it points along $(A,B)$."],
+   "no": [[["左边的最大值是 $|A|+|B|$", "The left side has maximum $|A|+|B|$"], ["$\\cos2\\theta$ 和 $\\sin2\\theta$ 不能同时等于 1。", "$\\cos2\\theta$ and $\\sin2\\theta$ cannot both equal 1."]], [["代入 $2\\theta=0$ 和 $2\\theta=\\dfrac\\pi2$，得 $A\\le1$，$B\\le1$", "Put $2\\theta=0$ and $2\\theta=\\dfrac\\pi2$ to get $A\\le1$, $B\\le1$"], ["只有这两条推不出来，$A=B=1$ 时平方和是 2。", "These two are not enough: $A=B=1$ gives $A^2+B^2=2$."]]]},
+  {"ask": ["再证 $a^2+b^2\\le2$，要消掉 $2\\theta$ 项。把哪两个值相加？", "For $a^2+b^2\\le2$, we want to cancel the $2\\theta$ terms. Which two values should we add?"],
+   "ok": "$f(\\theta)+f\\left(\\theta+\\dfrac\\pi2\\right)$", "why": ["角加 $\\dfrac\\pi2$，$2\\theta$ 就加 $\\pi$，$\\cos2\\theta,\\sin2\\theta$ 都变号。", "Adding $\\dfrac\\pi2$ to the angle adds $\\pi$ to $2\\theta$, which flips $\\cos2\\theta$ and $\\sin2\\theta$."],
+   "no": [["$f(\\theta)+f(-\\theta)$", ["这样只消掉正弦项，$A\\cos2\\theta$ 还在。", "This cancels only the sine terms; $A\\cos2\\theta$ stays."]], ["$f(\\theta)+f\\left(\\theta+\\dfrac\\pi4\\right)$", ["$2\\theta$ 只加了 $\\dfrac\\pi2$，正弦余弦互换，消不掉。", "$2\\theta$ grows by only $\\dfrac\\pi2$, which swaps sine and cosine without cancelling."]]]},
+  {"ask": ["得到 $(a+b)\\cos\\theta+(b-a)\\sin\\theta\\le2$。左边的最大值是多少？", "This gives $(a+b)\\cos\\theta+(b-a)\\sin\\theta\\le2$. What is the maximum of the left side?"],
+   "ok": "$\\sqrt{2(a^2+b^2)}$", "why": ["$(a+b)^2+(b-a)^2=2(a^2+b^2)$。它不超过 2，所以 $a^2+b^2\\le2$。", "$(a+b)^2+(b-a)^2=2(a^2+b^2)$. It is at most 2, so $a^2+b^2\\le2$."],
+   "no": [["$\\sqrt{a^2+b^2}$", ["系数是 $a+b$ 和 $b-a$，平方和是 $2(a^2+b^2)$。", "The coefficients are $a+b$ and $b-a$, whose squares add to $2(a^2+b^2)$."]], ["$2\\sqrt{a^2+b^2}$", ["开方时 2 也要开：$\\sqrt2\\cdot\\sqrt{a^2+b^2}$。", "The factor 2 is under the root: $\\sqrt2\\cdot\\sqrt{a^2+b^2}$."]]]}
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "key": "IMO-1966-6", "sub": "A", "kind": "p", "d": 2.8, "r": 0, "min": 10, "tags": ["INEQ", "EUCLID"],
+ "source": {"series": "IMO", "year": 1966, "no": "6"},
+ "text": ["在 $\\triangle ABC$ 的边 $BC,CA,AB$ 内部各任取一点，依次记为 $K,L,M$。证明：$\\triangle AML,\\triangle BKM,\\triangle CLK$ 中至少有一个的面积不超过 $\\triangle ABC$ 面积的 $\\dfrac14$。", "Points $K,L,M$ are chosen in the interior of the sides $BC,CA,AB$ of triangle $ABC$ respectively. Prove that at least one of the triangles $AML,BKM,CLK$ has area less than or equal to one quarter of the area of triangle $ABC$."],
+ "hint": ["用分点的比例表示三个小面积，再想哪个量能同时管住它们。", "Express the three areas by the ratios on the sides, then look for one quantity that controls all three."],
+ "way": ["设边上的比例为 $x,y,z$，把三个面积比相乘，再用 $t(1-t)\\le\\dfrac14$。", "Let $x,y,z$ be the ratios on the sides, multiply the three area ratios, and use $t(1-t)\\le\\dfrac14$."],
+ "traps": [
+  [["证明中间的 $\\triangle KLM$ 至少占 $\\dfrac14$，剩下三块总和就不超过 $\\dfrac34$。", "Show that the middle triangle $KLM$ takes at least $\\dfrac14$, so the other three total at most $\\dfrac34$."], ["$K,L$ 都靠近 $C$ 时，$\\triangle KLM$ 的面积接近 0。", "When $K$ and $L$ are both near $C$, the area of $KLM$ is close to 0."]],
+  [["用仿射变换化成正三角形，再由对称不妨设 $x=y=z$。", "Map to an equilateral triangle by an affine map, then assume $x=y=z$ by symmetry."], ["三个点各自任取，$x,y,z$ 互不相干，不能设成相等。", "The three points are chosen independently, so $x,y,z$ need not be equal."]],
+  [["逐个证明三个小三角形的面积都不超过 $\\dfrac14$。", "Show one by one that each small triangle has at most $\\dfrac14$ of the area."], ["$M$ 靠近 $B$、$L$ 靠近 $C$ 时，$\\triangle AML$ 几乎是整个三角形。", "With $M$ near $B$ and $L$ near $C$, triangle $AML$ is almost the whole triangle."]]
+ ],
+ "steps": [
+  {"ask": ["设 $\\triangle ABC$ 的面积为 $S$，$x=\\dfrac{AM}{AB}$，$y=\\dfrac{BK}{BC}$，$z=\\dfrac{CL}{CA}$。$\\triangle AML$ 的面积是 $S$ 的几倍？", "Let $S$ be the area of $ABC$, and $x=\\dfrac{AM}{AB}$, $y=\\dfrac{BK}{BC}$, $z=\\dfrac{CL}{CA}$. What fraction of $S$ is the area of $AML$?"],
+   "ok": "$x(1-z)$", "why": ["两个三角形共用角 $A$，面积比是 $\\dfrac{AM}{AB}\\cdot\\dfrac{AL}{AC}$，而 $\\dfrac{AL}{AC}=1-z$。", "The triangles share the angle $A$, so the ratio is $\\dfrac{AM}{AB}\\cdot\\dfrac{AL}{AC}$, and $\\dfrac{AL}{AC}=1-z$."],
+   "no": [["$xz$", ["$z$ 是 $CL$ 占的比例。从 $A$ 量起，$AL$ 占 $1-z$。", "$z$ is the share of $CL$. Measured from $A$, $AL$ has share $1-z$."]], ["$(1-x)z$", ["$1-x$ 对应 $BM$，$z$ 对应 $CL$，都不是从 $A$ 量起。", "$1-x$ belongs to $BM$ and $z$ to $CL$; neither is measured from $A$."]]]},
+  {"ask": ["另外两个比是 $y(1-x)$ 和 $z(1-y)$。要说明三个比不会都大于 $\\dfrac14$，估计哪个量？", "The other two ratios are $y(1-x)$ and $z(1-y)$. To show the three are not all above $\\dfrac14$, which quantity should we bound?"],
+   "ok": ["三个比的乘积", "The product of the three ratios"], "why": ["乘起来以后，$x$ 和 $1-x$ 凑在一起，$y,z$ 也一样。", "In the product, $x$ meets $1-x$, and the same happens for $y$ and $z$."],
+   "no": [[["三个比的和", "The sum of the three ratios"], ["和可以接近 1，比如 $x$ 接近 1、$z$ 接近 0。它不一定小于 $\\dfrac34$。", "The sum can be close to 1, for example with $x$ near 1 and $z$ near 0. It need not stay below $\\dfrac34$."]], [["三个比里最大的一个", "The largest of the three ratios"], ["最大的可以接近 1。要找的是某一个不大。", "The largest can be close to 1. We need some ratio to be small."]]]},
+  {"ask": ["这个乘积的最大值是多少？", "What is the largest possible value of this product?"],
+   "ok": "$\\dfrac1{64}$", "why": ["乘积是 $x(1-x)\\cdot y(1-y)\\cdot z(1-z)$，每一组都不超过 $\\dfrac14$。", "The product is $x(1-x)\\cdot y(1-y)\\cdot z(1-z)$, and each pair is at most $\\dfrac14$."],
+   "no": [["$\\dfrac1{27}$", ["这是把三个数的和当成 1 的均值估计。这里每组 $t(1-t)\\le\\dfrac14$，能压得更低。", "That is AM–GM with the three ratios adding to 1. Here each pair $t(1-t)\\le\\dfrac14$ gives a smaller bound."]], ["$\\dfrac1{128}$", ["$x=y=z=\\dfrac12$ 时乘积是 $\\dfrac1{64}$，已经超过它。", "At $x=y=z=\\dfrac12$ the product is $\\dfrac1{64}$, which already exceeds this."]]]},
+  {"ask": ["由此怎样得到结论？", "How does the conclusion follow?"],
+   "ok": ["三个比都大于 $\\dfrac14$ 的话，乘积大于 $\\dfrac1{64}$，矛盾", "If all three exceeded $\\dfrac14$, the product would exceed $\\dfrac1{64}$"], "why": ["所以至少有一个比不超过 $\\dfrac14$。", "So at least one ratio is at most $\\dfrac14$."],
+   "no": [[["乘积不超过 $\\dfrac1{64}$，所以每个比都不超过 $\\dfrac14$", "The product is at most $\\dfrac1{64}$, so every ratio is at most $\\dfrac14$"], ["一个大、两个小，乘积也能很小。", "One large and two small ratios also give a small product."]], [["乘积不超过 $\\dfrac1{64}$，所以恰好有一个比不超过 $\\dfrac14$", "The product is at most $\\dfrac1{64}$, so exactly one ratio is at most $\\dfrac14$"], ["三点都取中点时，三个比都等于 $\\dfrac14$。", "When all three points are midpoints, all three ratios equal $\\dfrac14$."]]]}
+ ],
+ "fig": {
+  "pts": {"A": [1.5, 3.6], "B": [0.0, 0.0], "C": [5.0, 0.0], "K": [1.8, 0.0], "L": [3.075, 1.98], "M": [0.87, 2.088]},
+  "fill": ["AML", "BKM", "CLK"],
+  "seg": ["AB", "BC", "CA", "KL", "LM", "MK"],
+  "facts": [["col", "B", "K", "C"], ["col", "C", "L", "A"], ["col", "A", "M", "B"]]
+ }
+}

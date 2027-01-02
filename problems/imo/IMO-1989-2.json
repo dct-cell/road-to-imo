@@ -1,0 +1,38 @@
+{
+ "key": "IMO-1989-2", "sub": "G", "kind": "p", "d": 3.2277, "r": 0, "min": 10, "tags": ["EUCLID", "INEQ"],
+ "source": {"series": "IMO", "year": 1989, "no": "2"},
+ "text": ["锐角三角形 $ABC$ 中，$\\angle A$ 的平分线再次交外接圆于 $A_1$，$B_1,C_1$ 同样定义。直线 $AA_1$ 与 $\\angle B,\\angle C$ 的外角平分线交于 $A_0$，$B_0,C_0$ 同样定义。证明：\n(1) $\\triangle A_0B_0C_0$ 的面积是六边形 $AC_1BA_1CB_1$ 面积的两倍；\n(2) $\\triangle A_0B_0C_0$ 的面积至少是 $\\triangle ABC$ 面积的四倍。", "In an acute-angled triangle $ABC$ the internal bisector of angle $A$ meets the circumcircle of the triangle again at $A_1$. Points $B_1$ and $C_1$ are defined similarly. Let $A_0$ be the point of intersection of the line $AA_1$ with the external bisectors of angles $B$ and $C$. Points $B_0$ and $C_0$ are defined similarly. Prove that:\n(i) the area of the triangle $A_0B_0C_0$ is twice the area of the hexagon $AC_1BA_1CB_1$;\n(ii) the area of the triangle $A_0B_0C_0$ is at least four times the area of the triangle $ABC$."],
+ "hint": ["设内心为 $I$。$A_1$ 在线段 $IA_0$ 的什么位置？", "Let $I$ be the incentre. Where does $A_1$ sit on the segment $IA_0$?"],
+ "way": ["先证 $A_1$ 是 $IA_0$ 的中点，从内心切开比面积，再用垂心的对称点比较。", "Show $A_1$ is the midpoint of $IA_0$, cut from the incentre, then compare with reflections of the orthocentre."],
+ "traps": [
+  [["证明 $A,B,C$ 是 $\\triangle A_0B_0C_0$ 三边的中点，面积比就是 4。", "Show that $A,B,C$ are the midpoints of the sides of $A_0B_0C_0$, so the ratio is 4."], ["$A,B,C$ 是 $\\triangle A_0B_0C_0$ 的三个垂足，只有正三角形时才是中点。", "$A,B,C$ are the feet of the altitudes of $A_0B_0C_0$. They are midpoints only in the equilateral case."]],
+  [["证明 $A_1,B_1,C_1$ 是 $\\triangle A_0B_0C_0$ 三边的中点，用中位线算面积。", "Show that $A_1,B_1,C_1$ are the midpoints of the sides of $A_0B_0C_0$ and use midlines."], ["$A_1$ 是 $IA_0$ 的中点，在三角形内部，不在边上。", "$A_1$ is the midpoint of $IA_0$. It lies inside the triangle, not on a side."]],
+  [["第二问逐块证明 $\\triangle A_1BC,\\triangle B_1CA,\\triangle C_1AB$ 都不小于 $\\triangle ABC$ 的三分之一。", "For (ii), show that each of $A_1BC$, $B_1CA$, $C_1AB$ is at least one third of $ABC$."], ["单独一块可以很小。$\\angle A$ 很小时，$\\triangle A_1BC$ 几乎是扁的。", "A single piece can be tiny. When $\\angle A$ is small, $A_1BC$ is almost flat."]]
+ ],
+ "steps": [
+  {"ask": ["$I$ 是内心，$A_0$ 在 $\\angle B,\\angle C$ 的外角平分线上。$I,B,A_0,C$ 四点有什么关系？", "$I$ is the incentre and $A_0$ lies on the external bisectors at $B$ and $C$. How are $I,B,A_0,C$ related?"],
+   "ok": ["共圆，$IA_0$ 是直径", "Concyclic, with diameter $IA_0$"], "why": ["同一个角的内外平分线互相垂直，所以 $\\angle IBA_0=\\angle ICA_0=90^\\circ$。", "Internal and external bisectors of an angle are perpendicular, so $\\angle IBA_0=\\angle ICA_0=90^\\circ$."],
+   "no": [[["共圆，$BC$ 是直径", "Concyclic, with diameter $BC$"], ["直角在 $B$ 和 $C$ 处，它们对着的是 $IA_0$。", "The right angles are at $B$ and $C$, and they face $IA_0$."]], [["构成平行四边形，$BC$ 平分 $IA_0$", "They form a parallelogram, and $BC$ bisects $IA_0$"], ["对角是两个直角，但 $BI$ 和 $CA_0$ 一般不平行。", "Two opposite angles are right angles, but $BI$ and $CA_0$ are not parallel in general."]]]},
+  {"ask": ["$A_1$ 在线段 $IA_0$ 的什么位置？", "Where is $A_1$ on the segment $IA_0$?"],
+   "ok": ["中点，因为 $A_1I=A_1B=A_1C$", "The midpoint, because $A_1I=A_1B=A_1C$"], "why": ["$\\angle A_1IB=\\angle A_1BI=\\dfrac{\\angle A+\\angle B}2$，所以 $A_1I=A_1B$，同理等于 $A_1C$。它就是上面那个圆的圆心。", "$\\angle A_1IB=\\angle A_1BI=\\dfrac{\\angle A+\\angle B}2$, so $A_1I=A_1B$, and likewise $A_1C$. So $A_1$ is the centre of that circle."],
+   "no": [[["三等分点，因为 $AI:IA_1=2:1$", "A trisection point, because $AI:IA_1=2:1$"], ["$2:1$ 是重心分中线的比，和内心无关。", "$2:1$ belongs to the centroid on a median, not to the incentre."]], [["$BC$ 与 $IA_0$ 的交点，因为 $A_1$ 平分弧 $BC$", "Where $BC$ meets $IA_0$, because $A_1$ bisects arc $BC$"], ["$A_1$ 在圆弧上，不在弦 $BC$ 上。", "$A_1$ is on the arc, not on the chord $BC$."]]]},
+  {"ask": ["从 $I$ 把六边形切成六块。$\\triangle IBA_1$ 是 $\\triangle IBA_0$ 的几分之几？", "Cut the hexagon into six pieces from $I$. What fraction of $\\triangle IBA_0$ is $\\triangle IBA_1$?"],
+   "ok": "$\\dfrac12$", "why": ["两者共用从 $B$ 引出的高，底 $IA_1$ 是 $IA_0$ 的一半。六块都这样，加起来就是第一问。", "They share the height from $B$, and $IA_1$ is half of $IA_0$. Adding the six pieces gives (i)."],
+   "no": [["$\\dfrac14$", ["它们不相似，只是底减半，高不变。", "They are not similar. Only the base is halved; the height is the same."]], ["$\\dfrac13$", ["$A_1$ 是 $IA_0$ 的中点，不是三等分点。", "$A_1$ is the midpoint of $IA_0$, not a trisection point."]]]},
+  {"ask": ["六边形比 $\\triangle ABC$ 多出 $\\triangle A_1BC,\\triangle B_1CA,\\triangle C_1AB$。第二问只需证这三块之和不小于什么？", "The hexagon is $\\triangle ABC$ plus $A_1BC$, $B_1CA$ and $C_1AB$. For (ii), these three must total at least what?"],
+   "ok": ["$\\triangle ABC$ 的面积", "The area of $ABC$"], "why": ["第一问说大三角形是六边形的两倍，所以六边形要不小于 $\\triangle ABC$ 的两倍。", "By (i) the big triangle is twice the hexagon, so the hexagon must be at least twice $ABC$."],
+   "no": [[["$\\triangle ABC$ 面积的 2 倍", "Twice the area of $ABC$"], ["2 倍是整个六边形的要求，里面已经有一个 $\\triangle ABC$。", "Twice is needed for the whole hexagon, which already contains $ABC$ once."]], [["$\\triangle ABC$ 面积的一半", "Half the area of $ABC$"], ["那样六边形只有 $1.5$ 倍，大三角形只有 $3$ 倍。", "That gives a hexagon of only $1.5$ times and a big triangle of only $3$ times."]]]},
+  {"ask": ["设 $H$ 是垂心，它关于 $BC$ 的对称点 $H'$ 在外接圆上。用 $[\\,\\cdot\\,]$ 表示面积，$[A_1BC]$ 和 $[HBC]$ 怎样比？", "Let $H$ be the orthocentre. Its reflection $H'$ in $BC$ lies on the circumcircle. Write $[\\,\\cdot\\,]$ for area. How do $[A_1BC]$ and $[HBC]$ compare?"],
+   "ok": "$[A_1BC]\\ge[H'BC]=[HBC]$", "why": ["$A_1$ 是弧 $BC$ 的中点，离 $BC$ 最远。锐角三角形的 $H$ 在内部，三块 $\\triangle HBC$ 等加起来正好是 $\\triangle ABC$。", "$A_1$ is the midpoint of arc $BC$, the point farthest from $BC$. In an acute triangle $H$ is inside, and $HBC$ and its two partners add up to $ABC$."],
+   "no": [["$[A_1BC]=[H'BC]=[HBC]$", ["两点都在弧上，但到 $BC$ 的距离不同，只有 $AB=AC$ 时重合。", "Both points are on the arc, but at different distances from $BC$. They coincide only if $AB=AC$."]], ["$[A_1BC]\\le[H'BC]=[HBC]$", ["弧上离弦最远的是弧中点 $A_1$，不是 $H'$。", "The point of the arc farthest from the chord is its midpoint $A_1$, not $H'$."]]]}
+ ],
+ "fig": {
+  "pts": {"A": [1.35, 3.7], "B": [0.0, 0.0], "C": [4.5, 0.0], "A_1": [2.25, -1.31097], "B_1": [4.2193, 2.9519], "C_1": [-0.17963, 2.16183], "A_0": [2.71034, -3.87402], "B_0": [6.64893, 4.65172], "C_0": [-2.14893, 3.07157], "I": [1.78966, 1.25208]},
+  "hide": ["I"],
+  "circ": [["A", "B", "C"]],
+  "fill": [["A", "C_1", "B", "A_1", "C", "B_1"]],
+  "seg": ["AB", "BC", "CA", ["A", "C_1"], ["C_1", "B"], ["B", "A_1"], ["A_1", "C"], ["C", "B_1"], ["B_1", "A"], ["A_0", "B_0"], ["B_0", "C_0"], ["C_0", "A_0"]],
+  "dash": [["A", "A_0"], ["B", "B_0"], ["C", "C_0"]],
+  "facts": [["cyc", "A", "B", "C", "A_1", "B_1", "C_1"], ["angeq", ["B", "A", "A_1"], ["A_1", "A", "C"]], ["angeq", ["C", "B", "B_1"], ["B_1", "B", "A"]], ["angeq", ["A", "C", "C_1"], ["C_1", "C", "B"]], ["col", "A", "I", "A_1", "A_0"], ["col", "B", "I", "B_1", "B_0"], ["col", "C", "I", "C_1", "C_0"], ["perp", ["B", "I"], ["B", "A_0"]], ["perp", ["C", "I"], ["C", "A_0"]], ["perp", ["A", "I"], ["A", "B_0"]], ["col", "B_0", "A", "C_0"], ["col", "C_0", "B", "A_0"], ["col", "A_0", "C", "B_0"], ["mid", "A_1", ["I", "A_0"]], ["mid", "B_1", ["I", "B_0"]], ["mid", "C_1", ["I", "C_0"]]]
+ }
+}

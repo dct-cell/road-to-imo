@@ -1,0 +1,177 @@
+{
+ "key": "IMO-1962-2",
+ "sub": "A",
+ "kind": "p",
+ "d": 1.2,
+ "r": 0,
+ "min": 9,
+ "tags": [
+  "INEQ",
+  "EQ"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1962,
+  "no": "2"
+ },
+ "text": [
+  "求所有满足不等式 $$\\sqrt{3-x}-\\sqrt{x+1}>\\frac12$$ 的实数 $x$。",
+  "Determine all real numbers $x$ which satisfy the inequality $$\\sqrt{3-x}-\\sqrt{x+1}>\\frac12.$$"
+ ],
+ "hint": [
+  "先让两边都不是负数，再平方。",
+  "Make both sides non-negative before you square."
+ ],
+ "way": [
+  "先定范围，再移项，保证两边非负，平方两次化成二次不等式。",
+  "Fix the domain, rearrange so both sides are non-negative, and square twice to reach a quadratic."
+ ],
+ "traps": [
+  [
+   [
+    "不管左边正负，直接平方成 $\\left(\\sqrt{3-x}-\\sqrt{x+1}\\right)^2>\\frac14$ 再解。",
+    "Ignore the sign of the left side and square: solve $\\left(\\sqrt{3-x}-\\sqrt{x+1}\\right)^2>\\frac14$."
+   ],
+   [
+    "左边的差可能是负数。$x=3$ 时差是 $-2$，平方后却满足。",
+    "The difference can be negative. At $x=3$ it is $-2$, yet its square passes."
+   ]
+  ],
+  [
+   [
+    "把两个根号合成一个：$\\sqrt{(3-x)-(x+1)}>\\frac12$，再平方。",
+    "Merge the two roots into $\\sqrt{(3-x)-(x+1)}>\\frac12$ and square."
+   ],
+   [
+    "根号的差不等于差的根号。$x=0.5$ 满足合并后的式子，但原式左边只有约 $0.36$。",
+    "A difference of roots is not the root of the difference. $x=0.5$ passes here, but the original left side is about $0.36$."
+   ]
+  ],
+  [
+   [
+    "左边等于 $\\frac{2-2x}{\\sqrt{3-x}+\\sqrt{x+1}}$，分母至多 $2\\sqrt2$，由此解出 $x$。",
+    "The left side is $\\frac{2-2x}{\\sqrt{3-x}+\\sqrt{x+1}}$ with denominator at most $2\\sqrt2$. Solve from that."
+   ],
+   [
+    "只得到充分条件 $x<1-\\frac{\\sqrt2}2\\approx0.293$，漏掉了 $x=0.3$。",
+    "This is only sufficient: $x<1-\\frac{\\sqrt2}2\\approx0.293$. It misses $x=0.3$."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "$x$ 可以取哪些值，原式才有意义？",
+    "For which $x$ is the expression defined?"
+   ],
+   "ok": "$-1\\le x\\le3$",
+   "why": [
+    "$3-x\\ge0$ 且 $x+1\\ge0$。",
+    "We need $3-x\\ge0$ and $x+1\\ge0$."
+   ],
+   "no": [
+    [
+     "$-1<x<3$",
+     [
+      "根号里可以是 0，端点不能丢。",
+      "A square root of 0 is fine, so the endpoints stay."
+     ]
+    ],
+    [
+     "$-3\\le x\\le1$",
+     [
+      "两个不等式的符号都反了。$x=2$ 时两个根号都有意义。",
+      "Both signs are reversed. At $x=2$ both roots are defined."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "移项成 $\\sqrt{3-x}>\\sqrt{x+1}+\\frac12$，两边平方再整理，得到什么？",
+    "Rewrite as $\\sqrt{3-x}>\\sqrt{x+1}+\\frac12$, square and simplify. What do you get?"
+   ],
+   "ok": "$\\dfrac74-2x>\\sqrt{x+1}$",
+   "why": [
+    "两边都非负，平方是等价的。$3-x>x+1+\\sqrt{x+1}+\\frac14$。",
+    "Both sides are non-negative, so squaring is an equivalence: $3-x>x+1+\\sqrt{x+1}+\\frac14$."
+   ],
+   "no": [
+    [
+     "$\\dfrac74-2x>\\dfrac12\\sqrt{x+1}$",
+     [
+      "交叉项是 $2\\cdot\\frac12\\sqrt{x+1}$，系数是 1。",
+      "The cross term is $2\\cdot\\frac12\\sqrt{x+1}$, with coefficient 1."
+     ]
+    ],
+    [
+     "$\\dfrac74-2x>0$",
+     [
+      "平方右边时漏了交叉项 $\\sqrt{x+1}$。",
+      "The cross term $\\sqrt{x+1}$ is missing from the square."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "还要再平方一次。这次必须先保证什么？",
+    "We must square once more. What has to hold first?"
+   ],
+   "ok": "$x<\\dfrac78$",
+   "why": [
+    "左边大于一个非负数，所以 $\\frac74-2x>0$。",
+    "The left side exceeds a non-negative number, so $\\frac74-2x>0$."
+   ],
+   "no": [
+    [
+     [
+      "不用保证什么，右边本来就非负",
+      "Nothing, as the right side is already non-negative"
+     ],
+     [
+      "左边也要看。$x=3$ 时左边是 $-\\frac{17}4$，平方后却大于 4。",
+      "The left side matters too. At $x=3$ it is $-\\frac{17}4$, whose square exceeds 4."
+     ]
+    ],
+    [
+     "$x>\\dfrac78$",
+     [
+      "那样 $\\frac74-2x<0$，不可能大于根号。",
+      "Then $\\frac74-2x<0$, which cannot exceed a square root."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "再平方，得 $4x^2-8x+\\frac{33}{16}>0$。和前面的限制合起来，解是什么？",
+    "Squaring gives $4x^2-8x+\\frac{33}{16}>0$. Combined with the earlier conditions, what is the solution?"
+   ],
+   "ok": "$-1\\le x<1-\\dfrac{\\sqrt{31}}8$",
+   "why": [
+    "两根是 $1\\pm\\frac{\\sqrt{31}}8$。$x<\\frac78$ 只留下小根左边的部分。",
+    "The roots are $1\\pm\\frac{\\sqrt{31}}8$. With $x<\\frac78$ only the part left of the smaller root survives."
+   ],
+   "no": [
+    [
+     [
+      "$x<1-\\dfrac{\\sqrt{31}}8$ 或 $x>1+\\dfrac{\\sqrt{31}}8$",
+      "$x<1-\\dfrac{\\sqrt{31}}8$ or $x>1+\\dfrac{\\sqrt{31}}8$"
+     ],
+     [
+      "忘了 $x\\ge-1$ 和 $x<\\frac78$。",
+      "This forgets $x\\ge-1$ and $x<\\frac78$."
+     ]
+    ],
+    [
+     "$1-\\dfrac{\\sqrt{31}}8<x<\\dfrac78$",
+     [
+      "开口向上，两根之间是负的。",
+      "The parabola opens upwards, so it is negative between the roots."
+     ]
+    ]
+   ]
+  }
+ ]
+}

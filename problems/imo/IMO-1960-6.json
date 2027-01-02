@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1960-6", "sub": "G", "kind": "p", "d": 2.5, "r": 0, "min": 10, "tags": ["SOLID", "INEQ"],
+ "source": {"series": "IMO", "year": 1960, "no": "6"},
+ "text": ["一个圆锥有内切球，球与圆锥的底面和侧面都相切。一个圆柱外切于这个球，它的一个底面在圆锥的底面所在的平面上。设圆锥的体积是 $V_1$，圆柱的体积是 $V_2$。\n(a) 证明 $V_1\\ne V_2$。\n(b) 求使 $V_1=kV_2$ 成立的最小的 $k$，并在这时作出圆锥底面直径对圆锥顶点所张的角。\n图是过轴的截面，$S$ 是圆锥顶点，$O$ 是球心，$AB$ 是底面直径。", "A right circular cone has an inscribed sphere that touches its base and its lateral surface. A cylinder is circumscribed about the sphere, with one of its bases in the plane of the base of the cone. Let $V_1$ be the volume of the cone and $V_2$ the volume of the cylinder.\n(a) Prove that $V_1\\ne V_2$.\n(b) Find the smallest $k$ for which $V_1=kV_2$, and in this case construct the angle subtended at the vertex of the cone by a diameter of its base.\nThe figure is a section through the axis: $S$ is the vertex of the cone, $O$ the centre of the sphere, and $AB$ a diameter of the base."],
+ "hint": ["只看过轴的截面。用球半径当单位，体积比就只和圆锥的高有关。", "Look only at the axial section. With the sphere's radius as unit, the ratio depends only on the height of the cone."],
+ "way": ["用球半径和圆锥的高表示体积比，再求这个一元函数的最小值。", "Write the volume ratio in terms of the sphere's radius and the cone's height, then minimise a function of one variable."],
+ "traps": [
+  [["证明圆柱整个装在圆锥里面，所以 $V_1$ 一定更大。", "Show that the cylinder fits inside the cone, so $V_1$ is larger."], ["圆柱装不进去。在球顶的高度，圆锥截面的半径是 $r^2/R$，比 $r$ 小。", "It does not fit. At the height of the top of the sphere, the cone has radius $r^2/R<r$."]],
+  [["让圆锥越来越扁，体积比越来越小，所以没有最小的 $k$。", "Flatten the cone more and more. The ratio keeps falling, so there is no least $k$."], ["高趋于 $2r$ 时，底面半径趋于无穷大，体积比也趋于无穷大。", "As the height tends to $2r$, the base radius tends to infinity, and so does the ratio."]],
+  [["截面是等边三角形时最对称，用它算出最小的 $k$。", "The equilateral section is the most symmetric, so use it to compute the least $k$."], ["这时 $h=3r$，体积比是 $\\dfrac32$。它不是最小的，$h=4r$ 时只有 $\\dfrac43$。", "Then $h=3r$ and the ratio is $\\dfrac32$. That is not least: $h=4r$ gives $\\dfrac43$."]]
+ ],
+ "fig": {"pts": {"S": [0, 3.2], "A": [-1.632993, 0], "B": [1.632993, 0], "O": [0, 1], "P": [-1, 0], "Q": [1, 0], "U": [1, 2], "W": [-1, 2]}, "seg": ["SA", "SB", "AB", "PW", "WU", "UQ"], "circ": [["O", 1]], "hide": ["P", "Q", "U", "W"], "facts": [["eq", "SA", "SB"], ["tan", "SA", ["O", 1]], ["tan", "SB", ["O", 1]], ["tan", "AB", ["O", 1]], ["tan", "PW", ["O", 1]], ["tan", "UQ", ["O", 1]], ["tan", "WU", ["O", 1]], ["perp", "PW", "AB"], ["perp", "UQ", "AB"], ["para", "WU", "AB"], ["col", "A", "P", "Q", "B"]]},
+ "steps": [
+  {"ask": ["设球半径是 $r$，圆锥的高是 $h$，底面半径是 $R$。它们有什么关系？", "Let the sphere have radius $r$ and the cone height $h$ and base radius $R$. How are they related?"],
+   "ok": "$R^2=\\dfrac{r^2h}{h-2r}$", "why": ["$SO=h-r$，$O$ 到母线的距离是 $r$。由相似，$\\dfrac Rh=\\dfrac{r}{\\sqrt{(h-r)^2-r^2}}$，平方后化简。", "$SO=h-r$ and $O$ is at distance $r$ from the slant side. By similarity $\\dfrac Rh=\\dfrac{r}{\\sqrt{(h-r)^2-r^2}}$. Square and simplify."],
+   "no": [["$R^2=\\dfrac{r^2h}{h-r}$", ["$(h-r)^2-r^2=h(h-2r)$，约去 $h$ 后分母是 $h-2r$。", "$(h-r)^2-r^2=h(h-2r)$, so after cancelling $h$ the denominator is $h-2r$."]], ["$R^2=\\dfrac{r^2(h-2r)}{h}$", ["这会得到 $R<r$。底面半径一定比球半径大，分式颠倒了。", "This would give $R<r$, but the base is wider than the sphere. The fraction is upside down."]]]},
+  {"ask": ["令 $t=h/r$。$V_1/V_2$ 等于什么？", "Put $t=h/r$. What is $V_1/V_2$?"],
+   "ok": "$\\dfrac{t^2}{6(t-2)}$", "why": ["$V_1=\\dfrac{\\pi R^2h}{3}=\\dfrac{\\pi r^2h^2}{3(h-2r)}$，$V_2=\\pi r^2\\cdot2r$。", "$V_1=\\dfrac{\\pi R^2h}{3}=\\dfrac{\\pi r^2h^2}{3(h-2r)}$ and $V_2=\\pi r^2\\cdot2r$."],
+   "no": [["$\\dfrac{t^2}{2(t-2)}$", ["圆锥的体积有系数 $\\dfrac13$。", "The volume of a cone carries a factor $\\dfrac13$."]], ["$\\dfrac{t^2}{3(t-2)}$", ["圆柱的高是球的直径 $2r$，不是 $r$。", "The height of the cylinder is the diameter $2r$, not $r$."]]]},
+  {"ask": ["$t>2$ 时，$\\dfrac{t^2}{t-2}$ 的最小值是多少？", "For $t>2$, what is the least value of $\\dfrac{t^2}{t-2}$?"],
+   "ok": ["$8$，在 $t=4$ 时取到", "$8$, attained at $t=4$"], "why": ["令 $u=t-2$，它等于 $u+\\dfrac4u+4\\ge8$。所以 $\\dfrac{V_1}{V_2}\\ge\\dfrac43>1$，$k=\\dfrac43$。", "With $u=t-2$ it equals $u+\\dfrac4u+4\\ge8$. So $\\dfrac{V_1}{V_2}\\ge\\dfrac43>1$ and $k=\\dfrac43$."],
+   "no": [[["$4$，在 $t=4$ 时取到", "$4$, attained at $t=4$"], ["令 $u=t-2$，它等于 $u+\\dfrac4u+4$。别漏了最后的 $4$。", "With $u=t-2$ it equals $u+\\dfrac4u+4$. Do not drop the last $4$."]], [["$9$，在 $t=3$ 时取到", "$9$, attained at $t=3$"], ["$t=4$ 时的值是 $8$，更小。", "At $t=4$ the value is $8$, which is smaller."]]]},
+  {"ask": ["取最小值时 $h=4r$。圆锥顶角的一半 $\\theta$ 满足什么？", "At the minimum $h=4r$. What does the half-angle $\\theta$ at the vertex satisfy?"],
+   "ok": "$\\sin\\theta=\\dfrac13$", "why": ["$SO=3r$，$O$ 到母线的垂线长 $r$，所以 $\\sin\\theta=\\dfrac{r}{3r}$。", "$SO=3r$ and the perpendicular from $O$ to the slant side is $r$, so $\\sin\\theta=\\dfrac{r}{3r}$."],
+   "no": [["$\\sin\\theta=\\dfrac14$", ["斜边是顶点到球心的距离 $h-r=3r$，不是高 $4r$。", "The hypotenuse is $SO=h-r=3r$, not the height $4r$."]], ["$\\tan\\theta=\\dfrac13$", ["半径垂直于母线，$3r$ 是斜边。这个比值是正弦。", "The radius is perpendicular to the slant side and $3r$ is the hypotenuse. The ratio is a sine."]]]},
+  {"ask": ["怎样用尺规作出整个顶角？", "How do we construct the whole vertex angle?"],
+   "ok": ["作直角三角形，一条直角边长 $1$、斜边长 $3$，把 $1$ 所对的角加倍", "Draw a right triangle with a leg $1$ and hypotenuse $3$, then double the angle opposite the $1$"], "why": ["这个角的正弦是 $\\dfrac13$，正好是 $\\theta$。顶角是 $2\\theta$。", "That angle has sine $\\dfrac13$, so it is $\\theta$. The vertex angle is $2\\theta$."],
+   "no": [[["作直角三角形，两条直角边长 $1$ 和 $3$，把 $1$ 所对的角加倍", "Draw a right triangle with legs $1$ and $3$, then double the angle opposite the $1$"], ["这个角的正切是 $\\dfrac13$，比 $\\theta$ 小。", "That angle has tangent $\\dfrac13$, so it is smaller than $\\theta$."]], [["作直角三角形，一条直角边长 $1$、斜边长 $3$，$1$ 所对的角就是顶角", "Draw a right triangle with a leg $1$ and hypotenuse $3$. The angle opposite the $1$ is the vertex angle"], ["这只是 $\\theta$。两条母线之间的角是 $2\\theta$。", "That is only $\\theta$. The angle between the two slant sides is $2\\theta$."]]]}
+ ]
+}

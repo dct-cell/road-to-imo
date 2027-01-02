@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1974-6", "sub": "N", "kind": "p", "d": 2.4, "r": 0, "min": 9, "tags": ["POLY", "DIV"],
+ "source": {"series": "IMO", "year": 1974, "no": "6"},
+ "text": ["设 $P$ 是整系数多项式，不是常数，次数为 $\\deg P$。$n(P)$ 表示满足 $(P(k))^2=1$ 的不同整数 $k$ 的个数。证明：$n(P)-\\deg P\\le2$。", "Let $P$ be a non-constant polynomial with integer coefficients, and let $\\deg P$ be its degree. Let $n(P)$ be the number of distinct integers $k$ such that $(P(k))^2=1$. Prove that $n(P)-\\deg P\\le2$."],
+ "hint": ["一个 $k$ 使 $P=1$，另一个使 $P=-1$，它们能相差多少？", "If $P=1$ at one integer and $P=-1$ at another, how far apart can they be?"],
+ "way": ["按 $P(k)=\\pm1$ 分两类，用 $k-m\\mid P(k)-P(m)$ 限制其中一类。", "Split the $k$ by $P(k)=\\pm1$, and use $k-m\\mid P(k)-P(m)$ to restrict one class."],
+ "traps": [
+  [["$P(k)=1$ 和 $P(k)=-1$ 各最多 $\\deg P$ 个解，加起来就够了。", "$P(k)=1$ and $P(k)=-1$ have at most $\\deg P$ solutions each. Add them up."], ["这只给出 $n(P)\\le2\\deg P$，次数大于 2 时不够。", "This gives only $n(P)\\le2\\deg P$, which is too weak for degree above 2."]],
+  [["证明 $P(k)=1$ 和 $P(k)=-1$ 都最多有 2 个整数解，所以总数不超过 4。", "Show that $P(k)=1$ and $P(k)=-1$ have at most 2 integer solutions each, so the total is at most 4."], ["不对。$P(x)=x(x-1)(x-2)+1$ 在 $0,1,2$ 处都等于 1。", "False. $P(x)=x(x-1)(x-2)+1$ equals 1 at $0,1,2$."]],
+  [["证明满足条件的整数是一串连续整数，再估计这一串的长度。", "Show that the integers in question are consecutive, then bound the length of the run."], ["不一定连续。$P(x)=x(x-10)+1$ 在 0 和 10 处等于 1，在 1 处是 $-8$。", "They need not be consecutive. $P(x)=x(x-10)+1$ equals 1 at 0 and 10, but $-8$ at 1."]]
+ ],
+ "steps": [
+  {"ask": ["整数 $k,m$ 满足 $P(k)=1$，$P(m)=-1$。$k-m$ 有什么限制？", "Integers $k,m$ satisfy $P(k)=1$ and $P(m)=-1$. What restricts $k-m$?"],
+   "ok": ["$k-m$ 整除 $2$", "$k-m$ divides $2$"], "why": ["$P$ 是整系数，$k-m$ 整除每个 $k^j-m^j$，所以整除 $P(k)-P(m)=2$。", "$P$ has integer coefficients and $k-m$ divides every $k^j-m^j$, so it divides $P(k)-P(m)=2$."],
+   "no": [[["$k-m$ 是偶数", "$k-m$ is even"], ["方向反了。是 $k-m$ 整除 2，可以是 $\\pm1$。", "Wrong way round. $k-m$ divides 2, so it can be $\\pm1$."]], [["$k-m$ 整除 $\\deg P$", "$k-m$ divides $\\deg P$"], ["差整除的是 $P(k)-P(m)$，和次数无关。", "The difference divides $P(k)-P(m)$. The degree plays no role."]]]},
+  {"ask": ["把所有满足条件的整数放在一起，挑一个 $t$ 作参照，和它异号的那一类（$P(k)=-P(t)$）就被限制了。怎样挑最好？", "Collect all the integers in question and pick one, $t$, as reference; it restricts the class with $P(k)=-P(t)$. Which choice is best?"],
+   "ok": ["最小的那个", "The smallest one"], "why": ["这样别的 $k$ 都比 $t$ 大，$k-t$ 只能是正的因数。", "Then every other $k$ is larger than $t$, so $k-t$ is a positive divisor."],
+   "no": [[["绝对值最小的那个", "The one of smallest absolute value"], ["异号的 $k$ 可能在 $t$ 的两侧，$t\\pm1,t\\pm2$ 都要算。", "The opposite class may lie on both sides of $t$, leaving $t\\pm1$ and $t\\pm2$."]], [["最靠近中间的那个", "The one nearest the middle"], ["两侧都可能有异号的 $k$，最多 4 个，多了一倍。", "Members of the other class may lie on both sides, up to 4 of them, twice as many."]]]},
+  {"ask": ["$t$ 取最小的。$P(k)=-P(t)$ 的 $k$ 可能是哪些？", "Let $t$ be the smallest. Which $k$ can satisfy $P(k)=-P(t)$?"],
+   "ok": "$t+1,\\ t+2$", "why": ["$k-t$ 是正整数，又整除 2。", "$k-t$ is a positive integer dividing 2."],
+   "no": [["$t\\pm1,\\ t\\pm2$", ["$t$ 最小，$t-1$ 和 $t-2$ 不在里面。", "$t$ is the smallest, so $t-1$ and $t-2$ are excluded."]], ["$t+1,\\ t+2,\\ \\dots,\\ t+\\deg P$", ["$k-t$ 要整除 2，$t+3$ 就不行了。", "$k-t$ must divide 2, so $t+3$ already fails."]]]},
+  {"ask": ["设 $d=\\deg P$。两类合起来怎样数？", "Let $d=\\deg P$. How do we count the two classes together?"],
+   "ok": ["与 $t$ 同值的最多 $d$ 个，异号的最多 2 个", "At most $d$ with the value $P(t)$, at most 2 with the opposite"], "why": ["$P(x)-P(t)$ 是 $d$ 次多项式，最多 $d$ 个根。所以 $n(P)\\le d+2$。", "$P(x)-P(t)$ has degree $d$, hence at most $d$ roots. So $n(P)\\le d+2$."],
+   "no": [[["与 $t$ 同值的最多 2 个，异号的最多 $d$ 个", "At most 2 with the value $P(t)$, at most $d$ with the opposite"], ["说反了。整除 2 限制的是异号的一类，同值的差整除 0，没有限制。", "Reversed. Dividing 2 restricts the opposite class; for equal values the difference divides 0, which says nothing."]], [["与 $t$ 同值的最多 2 个，异号的也最多 2 个", "At most 2 with the value $P(t)$, at most 2 with the opposite"], ["同值的可以更多，比如 $x(x-1)(x-2)+1$ 有三个 1。", "The same value can occur more often: $x(x-1)(x-2)+1$ equals 1 three times."]]]}
+ ]
+}

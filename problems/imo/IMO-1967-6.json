@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1967-6", "sub": "A", "kind": "p", "d": 3.4, "r": 0, "min": 10, "tags": ["SEQ", "DIV"],
+ "source": {"series": "IMO", "year": 1967, "no": "6"},
+ "text": ["一次运动会连续开了 $n$ 天（$n>1$），共发出 $m$ 枚奖牌。第一天发 $1$ 枚，再发余下 $m-1$ 枚的 $\\dfrac17$；第二天发 $2$ 枚，再发此时余下的 $\\dfrac17$；以后每天照此进行。第 $n$ 天是最后一天，发出剩下的 $n$ 枚。运动会开了几天？共发出多少枚奖牌？", "In a sports contest, $m$ medals were awarded on $n$ successive days ($n>1$). On the first day, one medal and $\\dfrac17$ of the remaining $m-1$ medals were awarded. On the second day, two medals and $\\dfrac17$ of the now remaining medals were awarded; and so on. On the $n$-th and last day, the remaining $n$ medals were awarded. How many days did the contest last, and how many medals were awarded altogether?"],
+ "hint": ["写出每天剩余枚数的递推式，先找它的一个简单解。", "Write a recurrence for the medals left each day, and find one simple solution of it first."],
+ "way": ["设第 $k$ 天后剩 $r_k$ 枚，解出递推式，再用整除把 $n$ 定下来。", "Let $r_k$ medals remain after day $k$, solve the recurrence, then use divisibility to fix $n$."],
+ "traps": [
+  [["$m-1$ 是 7 的倍数，就从 $8,15,22,\\dots$ 一个个试，试到一个成立的为止。", "Since $m-1$ is a multiple of 7, try $8,15,22,\\dots$ until one value works."], ["试出一个答案，不能说明没有别的答案。", "Finding one answer does not show that there are no others."]],
+  [["从最后两天倒推，由枚数是整数得出 $6\\mid n$，所以 $n=6$。", "Work back from the last two days. Whole numbers force $6\\mid n$, hence $n=6$."], ["$6\\mid n$ 还留着 $n=12,18,\\dots$，要再往前推才能排除。", "$6\\mid n$ still allows $n=12,18,\\dots$; two days are not enough to exclude them."]],
+  [["设每天发的枚数一样多，列方程求出 $m$ 和 $n$。", "Assume the same number is awarded every day and solve for $m$ and $n$."], ["题目没有说每天一样多。这是结果，不能当条件用。", "The problem does not say the daily numbers are equal. That is a result, not a condition."]]
+ ],
+ "steps": [
+  {"ask": ["设第 $k$ 天结束后剩 $r_k$ 枚，$r_0=m$。$r_k$ 和 $r_{k-1}$ 有什么关系？", "Let $r_k$ be the number of medals left after day $k$, with $r_0=m$. How are $r_k$ and $r_{k-1}$ related?"],
+   "ok": "$r_k=\\dfrac67(r_{k-1}-k)$", "why": ["先拿走 $k$ 枚，再拿走余下的 $\\dfrac17$，留下 $\\dfrac67$。最后一天也符合，剩 0。", "Take away $k$, then $\\dfrac17$ of the rest, so $\\dfrac67$ of it stays. The last day fits too, with 0 left."],
+   "no": [["$r_k=\\dfrac67r_{k-1}-k$", ["顺序反了。是先发 $k$ 枚，再算 $\\dfrac17$。", "Wrong order. The $k$ medals go first, then the $\\dfrac17$ is taken."]], ["$r_k=\\dfrac17(r_{k-1}-k)$", ["$\\dfrac17$ 是发掉的，留下的是 $\\dfrac67$。", "$\\dfrac17$ is what is awarded; $\\dfrac67$ is left."]]]},
+  {"ask": ["哪个关于 $k$ 的一次式满足这个递推？", "Which linear expression in $k$ satisfies this recurrence?"],
+   "ok": "$36-6k$", "why": ["代入：$\\dfrac67\\bigl(36-6(k-1)-k\\bigr)=\\dfrac67(42-7k)=36-6k$。", "Check: $\\dfrac67\\bigl(36-6(k-1)-k\\bigr)=\\dfrac67(42-7k)=36-6k$."],
+   "no": [["$42-6k$", ["代入右边得 $\\dfrac67(48-7k)$，和 $42-6k$ 不等。", "The right side becomes $\\dfrac67(48-7k)$, not $42-6k$."]], ["$36-7k$", ["代入右边得 $\\dfrac67(43-8k)$，和 $36-7k$ 不等。", "The right side becomes $\\dfrac67(43-8k)$, not $36-7k$."]]]},
+  {"ask": ["于是 $r_k=36-6k+(m-36)\\left(\\dfrac67\\right)^k$。由 $r_n=0$ 得到什么？", "So $r_k=36-6k+(m-36)\\left(\\dfrac67\\right)^k$. What does $r_n=0$ give?"],
+   "ok": "$(m-36)6^{n-1}=(n-6)7^n$", "why": ["$(m-36)\\cdot\\dfrac{6^n}{7^n}=6(n-6)$，两边约去一个 6。", "$(m-36)\\cdot\\dfrac{6^n}{7^n}=6(n-6)$; cancel one factor 6."],
+   "no": [["$(m-36)6^n=(n-6)7^n$", ["右边是 $6n-36=6(n-6)$，漏了一个 6。", "The right side is $6n-36=6(n-6)$, so a factor 6 is missing."]], ["$(m-36)7^n=(n-6)6^{n-1}$", ["$\\left(\\dfrac67\\right)^n$ 的分母是 $7^n$，去分母后它在右边。", "$7^n$ is the denominator of $\\left(\\dfrac67\\right)^n$, so it ends up on the right."]]]},
+  {"ask": ["6 和 7 互素，所以 $6^{n-1}\\mid n-6$。由此得到什么？", "6 and 7 are coprime, so $6^{n-1}\\mid n-6$. What follows?"],
+   "ok": ["$n>1$ 时 $|n-6|<6^{n-1}$，只能 $n=6$", "For $n>1$, $|n-6|<6^{n-1}$, so $n=6$"], "why": ["$n=2$ 时 $4<6$，$n$ 更大时差得更多。倍数只能是 0，于是 $n=6$，$m=36$。", "At $n=2$ we have $4<6$, and the gap grows with $n$. The only possible multiple is 0, so $n=6$ and $m=36$."],
+   "no": [[["$n-6$ 是 6 的倍数，所以 $n$ 是 6 的任意倍数", "$n-6$ is a multiple of 6, so $n$ is any multiple of 6"], ["要被 $6^{n-1}$ 整除。$n=12$ 时 $6^{11}\\nmid6$。", "The divisor is $6^{n-1}$. For $n=12$, $6^{11}\\nmid6$."]], [["$n>1$ 时 $|n-6|<6^{n-1}$，所以没有解", "For $n>1$, $|n-6|<6^{n-1}$, so there is no solution"], ["0 也是 $6^{n-1}$ 的倍数，$n=6$ 可以。", "0 is also a multiple of $6^{n-1}$, so $n=6$ is possible."]]]},
+  {"ask": ["用 $m=36,n=6$ 验算。第 $k$ 天发多少枚？", "Check $m=36$, $n=6$. How many medals are awarded on day $k$?"],
+   "ok": ["每天都是 6 枚", "6 every day"], "why": ["那天开始时有 $42-6k$ 枚，先发 $k$ 枚，余 $7(6-k)$，再发 $6-k$ 枚。6 天正好发完。", "The day starts with $42-6k$. After $k$ medals, $7(6-k)$ remain, and $6-k$ more are awarded. Six days use up all 36."],
+   "no": [[["$6-k$ 枚", "$6-k$"], ["这只是 $\\dfrac17$ 的部分，还有先发的 $k$ 枚。", "That is only the $\\dfrac17$ part. The first $k$ medals are missing."]], [["$k$ 枚", "$k$"], ["还要加上余下 $7(6-k)$ 枚的 $\\dfrac17$。", "Add $\\dfrac17$ of the remaining $7(6-k)$."]]]}
+ ]
+}

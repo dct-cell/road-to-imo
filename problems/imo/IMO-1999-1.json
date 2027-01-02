@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1999-1", "sub": "G", "kind": "p", "d": 2.24, "r": 0, "min": 9, "tags": ["TRANS", "EUCLID"],
+ "source": {"series": "IMO", "year": 1999, "no": "1"},
+ "text": ["求平面上所有满足下述条件的有限点集 $S$，$S$ 至少含三个点：对 $S$ 中任意两个不同的点 $A,B$，线段 $AB$ 的垂直平分线是 $S$ 的对称轴。", "Determine all finite sets $S$ of at least three points in the plane which satisfy the following condition: for any two distinct points $A$ and $B$ in $S$, the perpendicular bisector of the line segment $AB$ is an axis of symmetry for $S$."],
+ "hint": ["对称轴都经过同一个点。是哪个点？", "All the axes pass through one common point. Which one?"],
+ "way": ["先用重心证明所有点共圆，再用一次反射比较相邻的边。", "Use the centroid to show that the points are concyclic, then compare neighbouring sides by one reflection."],
+ "traps": [
+  [["取 $S$ 中任意三点，它们应构成正三角形，所以 $S$ 只能有三个点。", "Any three points of $S$ must form an equilateral triangle, so $S$ has only three points."], ["正方形的四个顶点也满足条件，任三点是直角三角形。", "The vertices of a square also work, and any three of them form a right triangle."]],
+  [["对称轴很多，所以 $S$ 是圆周上任意一些点。", "There are many axes, so $S$ is any set of points on a circle."], ["不行。一般的直角三角形三顶点共圆，直角边的中垂线就不是对称轴。", "No. The vertices of a general right triangle lie on a circle, but its perpendicular bisectors are not axes."]],
+  [["只要相邻两点的中垂线是对称轴就行，所以菱形的顶点也满足条件。", "Only bisectors of neighbouring points matter, so the vertices of a rhombus also work."], ["条件是对任意两点。非正方形的菱形连邻边的中垂线都不是对称轴。", "The condition covers every pair. In a non-square rhombus even the side bisectors are not axes."]]
+ ],
+ "steps": [
+  {"ask": ["设 $G$ 是 $S$ 的重心。$G$ 与那些垂直平分线有什么关系？", "Let $G$ be the centroid of $S$. How does $G$ relate to these perpendicular bisectors?"],
+   "ok": ["$G$ 在每一条上，所以 $S$ 的点到 $G$ 距离都相等", "$G$ lies on each of them, so all points of $S$ are equally far from $G$"], "why": ["反射把 $S$ 变成自己，重心不动，所以重心在对称轴上。于是 $GA=GB$ 对任意两点成立，$S$ 的点共圆。", "A reflection that keeps $S$ also keeps its centroid, so $G$ is on the axis. Thus $GA=GB$ for every pair, and $S$ lies on a circle."],
+   "no": [[["$G$ 只在其中一部分上，要看 $S$ 有奇数个还是偶数个点", "$G$ lies on only some of them, depending on whether $S$ has an odd or even number of points"], ["每条都是 $S$ 的对称轴，对称轴总经过重心，与点数无关。", "Each one is an axis of $S$, and every axis passes through the centroid whatever the number of points."]],
+    [["$G$ 在每一条上，所以 $G$ 也是 $S$ 中的一个点", "$G$ lies on each of them, so $G$ is itself a point of $S$"], ["若 $G\\in S$，则其他点到 $G$ 的距离都等于 0，不可能。", "If $G\\in S$, all other points would be at distance 0 from $G$."]]]},
+  {"ask": ["$S$ 的点按圆周顺序记为 $A_1,A_2,\\dots,A_n$。关于 $A_1A_3$ 的垂直平分线反射，$A_2$ 变到哪里？", "Label the points of $S$ around the circle as $A_1,A_2,\\dots,A_n$. Where does $A_2$ go under reflection in the perpendicular bisector of $A_1A_3$?"],
+   "ok": ["$A_2$ 自己", "$A_2$ itself"], "why": ["反射把含 $A_2$ 的弧 $A_1A_3$ 变成自己，而这段弧内只有 $A_2$ 一个 $S$ 的点。所以 $A_1A_2=A_2A_3$。", "The arc $A_1A_3$ through $A_2$ maps to itself, and $A_2$ is the only point of $S$ inside it. So $A_1A_2=A_2A_3$."],
+   "no": [[["$A_n$，也就是 $A_1$ 的另一个邻点", "$A_n$, the other neighbour of $A_1$"], ["这条反射把 $A_1$ 和 $A_3$ 互换。$A_2$ 仍在它们之间的那段弧上。", "This reflection swaps $A_1$ and $A_3$. The image of $A_2$ stays on the arc between them."]],
+    [["$A_4$，也就是 $A_3$ 的另一个邻点", "$A_4$, the other neighbour of $A_3$"], ["$A_4$ 在另一段弧上，$n\\ge4$ 时和 $A_2$ 分在 $A_1A_3$ 两侧。", "$A_4$ is on the other arc, on the other side of $A_1A_3$ when $n\\ge4$."]]]},
+  {"ask": ["同理 $A_1A_2=A_2A_3=\\cdots=A_nA_1$。为什么 $A_1A_2\\cdots A_n$ 是正多边形？", "In the same way $A_1A_2=A_2A_3=\\cdots=A_nA_1$. Why is $A_1A_2\\cdots A_n$ regular?"],
+   "ok": ["各边相等且顶点共圆，所以顶点把圆周 $n$ 等分", "The sides are equal and the vertices lie on a circle, so they divide it into $n$ equal arcs"], "why": ["同一个圆里，相邻顶点间的弦相等，对应的圆心角就相等。", "In one circle, equal chords between neighbours have equal central angles."],
+   "no": [[["各边相等的凸多边形就是正多边形，用不到共圆", "A convex polygon with equal sides is regular, so the circle is not needed"], ["菱形四边相等，一般不是正方形。共圆这个条件不能少。", "A rhombus has equal sides but is not a square in general. The circle is needed."]],
+    [["各边相等，又有一条对称轴，所以各个内角也相等", "The sides are equal and there is an axis of symmetry, so all angles are equal"], ["菱形各边相等，也有对称轴，内角却可以不等。", "A rhombus has equal sides and axes of symmetry, yet its angles can differ."]]]},
+  {"ask": ["反过来，正 $n$ 边形（$n\\ge3$）的顶点集满足条件吗？", "Conversely, does the vertex set of a regular $n$-gon ($n\\ge3$) satisfy the condition?"],
+   "ok": ["满足：关于 $A_iA_j$ 中垂线的反射把 $A_k$ 变成 $A_{i+j-k}$", "Yes: reflection in the bisector of $A_iA_j$ sends $A_k$ to $A_{i+j-k}$"], "why": ["下标按模 $n$ 看，像仍是顶点。所以答案是所有正 $n$ 边形的顶点集，$n\\ge3$。", "Indices are modulo $n$, so the image is again a vertex. The answer is the vertex set of any regular $n$-gon with $n\\ge3$."],
+   "no": [[["只在 $n$ 为奇数时满足：$n$ 为偶数时有的中垂线不过顶点", "Only for odd $n$: for even $n$ some bisectors pass through no vertex"], ["对称轴不必过顶点。正方形一边的中垂线就是对称轴。", "An axis need not pass through a vertex. The bisector of a side of a square is an axis."]],
+    [["只在 $A_i,A_j$ 相邻时成立，不相邻时中垂线不是对称轴", "Only when $A_i,A_j$ are neighbours: other bisectors are not axes"], ["不相邻时中垂线同样过中心，反射后顶点仍落在顶点上。", "Other bisectors also pass through the centre, and vertices still land on vertices."]]]}
+ ]
+}

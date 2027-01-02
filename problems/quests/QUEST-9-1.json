@@ -1,0 +1,23 @@
+{
+ "key": "QUEST-9-1", "sub": "N", "kind": "p", "d": 1.7, "r": 0, "min": 7, "tags": ["MOD"],
+ "source": {"series": ["保加利亚春季数学竞赛", "Bulgarian Spring Mathematical Tournament"], "year": 2019, "no": 4},
+ "text": ["有 22 个抽屉排成一排。从第二个起，每个抽屉里的文件夹，要么比前一个多 5 个，要么比前一个少 6 个。这些抽屉里能不能一共正好有 1000 个文件夹？", "Twenty-two drawers stand in a row. From the second one on, each drawer holds either 5 more folders or 6 fewer folders than the drawer before it. Can the drawers hold exactly 1000 folders in total?"],
+ "hint": ["多 5 和少 6，差了多少？看看除以这个数的余数。", "How far apart are 5 more and 6 fewer? Look at remainders on division by that number."],
+ "way": ["找一个除数，让两种变化的余数一样，再算总和的余数。", "Find a divisor for which both changes look the same, then find the remainder of the total."],
+ "traps": [
+  [["平均每个抽屉约 45.5 个，不是整数，所以不能。", "The average is about 45.5 per drawer, not a whole number, so it is impossible."], ["每个抽屉可以不一样多，平均数不用是整数。", "The drawers can hold different numbers, so the average need not be whole."]],
+  [["看总和是奇数还是偶数。", "Check whether the total is odd or even."], ["多 5 会改变奇偶，少 6 不会，总和的奇偶定不下来。", "Five more changes the parity and six fewer does not, so the parity of the total is not fixed."]],
+  [["多试几种放法，都凑不出 1000，就说不能。", "Try several arrangements. If none gives 1000, say it is impossible."], ["放法太多，试不完。没试到不等于没有。", "There are far too many arrangements. Not finding one does not mean there is none."]]
+ ],
+ "steps": [
+  {"ask": ["多 5 个和少 6 个，除以哪个数时，余数的变化一样？", "On division by which number do 5 more and 6 fewer change the remainder in the same way?"],
+   "ok": "$11$", "why": ["$5-(-6)=11$。少 6 个和多 5 个正好差一个 11。", "$5-(-6)=11$. Six fewer and five more differ by exactly 11."],
+   "no": [["$5$", ["多 5 时余数不变，少 6 时余数会变。", "Five more keeps the remainder, but six fewer changes it."]], ["$6$", ["少 6 时余数不变，多 5 时余数会变。", "Six fewer keeps the remainder, but five more changes it."]]]},
+  {"ask": ["设第一个抽屉有 $a$ 个。只看除以 11 的余数，22 个抽屉就像 $a,\\ a+5,\\ a+10,\\dots,a+5\\cdot21$。总和除以 11 余几？", "Let the first drawer hold $a$. As far as remainders by 11 go, the drawers are like $a,\\ a+5,\\ a+10,\\dots,a+5\\cdot21$. What remainder does the total leave?"],
+   "ok": ["余 $0$", "$0$"], "why": ["总和是 $22a+5(1+2+\\dots+21)=22a+5\\cdot231$，$231=11\\cdot21$。", "The total is $22a+5(1+2+\\dots+21)=22a+5\\cdot231$, and $231=11\\cdot21$."],
+   "no": [[["余 $5$", "$5$"], ["$5$ 要乘 $1+2+\\dots+21=231$，它是 11 的倍数。", "The $5$ is multiplied by $1+2+\\dots+21=231$, a multiple of 11."]], [["要看 $a$ 是多少", "It depends on $a$"], ["一共有 $22a$，不管 $a$ 是多少，都是 11 的倍数。", "There are $22a$ in all, a multiple of 11 whatever $a$ is."]]]},
+  {"ask": ["1000 行不行？", "So is 1000 possible?"],
+   "ok": ["不行，$1000$ 除以 $11$ 余 $10$", "No. $1000$ leaves $10$ on division by $11$"], "why": ["$11\\cdot90=990$。总和一定是 11 的倍数，1000 不是。", "$11\\cdot90=990$. The total must be a multiple of 11, and 1000 is not."],
+   "no": [[["行，$1000$ 正好是 $11$ 的倍数", "Yes. $1000$ is a multiple of $11$"], ["$11\\cdot91=1001$，差 1。", "$11\\cdot91=1001$, which is 1 too many."]], [["行，第一个抽屉选对就可以", "Yes, if the first drawer is chosen well"], ["第一个放多少，总和都是 11 的倍数。", "Whatever the first drawer holds, the total is a multiple of 11."]]]}
+ ]
+}

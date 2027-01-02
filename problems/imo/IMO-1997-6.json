@@ -1,0 +1,216 @@
+{
+ "key": "IMO-1997-6",
+ "sub": "C",
+ "kind": "p",
+ "d": 3.4,
+ "r": 0,
+ "min": 10,
+ "tags": [
+  "COUNT",
+  "SEQ"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1997,
+  "no": "6"
+ },
+ "text": [
+  "对正整数 $n$，$f(n)$ 表示把 $n$ 写成若干个 2 的非负整数次幂之和的方法数。只有加数次序不同的写法算同一种。例如 $f(4)=4$，因为 4 有四种写法：$4$；$2+2$；$2+1+1$；$1+1+1+1$。证明：对任意整数 $n\\ge3$， $$2^{n^2/4}<f(2^n)<2^{n^2/2}.$$",
+  "For each positive integer $n$, let $f(n)$ denote the number of ways of representing $n$ as a sum of powers of 2 with non-negative integer exponents. Representations which differ only in the ordering of their summands are considered to be the same. For instance, $f(4)=4$, because 4 can be represented in four ways: $4$; $2+2$; $2+1+1$; $1+1+1+1$. Prove that, for any integer $n\\ge3$, $$2^{n^2/4}<f(2^n)<2^{n^2/2}.$$"
+ ],
+ "hint": [
+  "按写法里有没有 1 分类，先找递推。",
+  "Split by whether a 1 appears and find a recurrence."
+ ],
+ "way": [
+  "按有没有加数 1 得到递推，累加成求和式，再分别估计上下界。",
+  "Split by whether a 1 is used, sum the recurrence, then bound the sum from both sides."
+ ],
+ "traps": [
+  [
+   [
+    "共有 $n+1$ 种幂，每种至多用 $2^n$ 次，由此估计上界。",
+    "There are $n+1$ powers, each used at most $2^n$ times. Bound from above with that."
+   ],
+   [
+    "得到 $(2^n+1)^{n+1}$，超过 $2^{n^2}$，比要证的大太多。",
+    "This gives $(2^n+1)^{n+1}$, above $2^{n^2}$, far too large."
+   ]
+  ],
+  [
+   [
+    "用母函数 $\\prod\\frac1{1-x^{2^i}}$，直接写出系数 $f(2^n)$ 的公式。",
+    "Use the generating function $\\prod\\frac1{1-x^{2^i}}$ and write down a formula for $f(2^n)$."
+   ],
+   [
+    "母函数没错，但它的系数没有能直接比较大小的简单公式。",
+    "The generating function is right, but its coefficients have no simple formula to compare."
+   ]
+  ],
+  [
+   [
+    "下界只用单调性：把求和式的每一项都换成最小的一项。",
+    "For the lower bound use monotonicity only, replacing every term of the sum by the smallest."
+   ],
+   [
+    "最小项是 $f(0)=1$，只得到 $2^{n-1}+1$，远小于 $2^{n^2/4}$。",
+    "The smallest is $f(0)=1$, giving only $2^{n-1}+1$, far below $2^{n^2/4}$."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "规定 $f(0)=1$。把 $2k$ 的写法按有没有加数 1 分两类，得到什么？",
+    "Put $f(0)=1$. Split the representations of $2k$ by whether a 1 is used. What do we get?"
+   ],
+   "ok": "$f(2k)=f(k)+f(2k-2)$",
+   "why": [
+    "没有 1 的，每项除以 2，是 $k$ 的写法。有 1 的至少有两个 1，去掉两个。",
+    "Without a 1, halve every summand to get a representation of $k$. Otherwise there are at least two 1s, so remove two."
+   ],
+   "no": [
+    [
+     "$f(2k)=f(k)+f(k-1)$",
+     [
+      "去掉两个 1 后是 $2k-2$ 的写法，不能再除以 2。$f(4)=4$，这里得 3。",
+      "Removing two 1s leaves a representation of $2k-2$, which cannot be halved. $f(4)=4$, but this gives 3."
+     ]
+    ],
+    [
+     "$f(2k)=2f(k)$",
+     [
+      "两类不一样多。$f(6)=6$，$2f(3)=4$。",
+      "The two classes differ in size. $f(6)=6$ but $2f(3)=4$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "把递推式从 $k=1$ 加到 $k=m$，$f(2m)$ 等于什么？",
+    "Add the recurrence from $k=1$ to $k=m$. What is $f(2m)$?"
+   ],
+   "ok": "$f(0)+f(1)+\\cdots+f(m)$",
+   "why": [
+    "$f(2k)-f(2k-2)=f(k)$，累加后左边剩 $f(2m)-f(0)$。",
+    "$f(2k)-f(2k-2)=f(k)$. The left side adds up to $f(2m)-f(0)$."
+   ],
+   "no": [
+    [
+     "$f(1)+f(2)+\\cdots+f(m)$",
+     [
+      "左边剩 $f(2m)-f(0)$，漏了 $f(0)=1$。",
+      "The left side is $f(2m)-f(0)$, so $f(0)=1$ is missing."
+     ]
+    ],
+    [
+     "$f(0)+f(2)+\\cdots+f(2m)$",
+     [
+      "右边加的是 $f(k)$，不是 $f(2k)$。",
+      "The terms added are $f(k)$, not $f(2k)$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$f$ 不减，$f(2^n)=f(0)+\\cdots+f(2^{n-1})$。对所有 $n\\ge3$，由此能断定 $f(2^n)$ 不超过什么？",
+    "$f$ never decreases and $f(2^n)=f(0)+\\cdots+f(2^{n-1})$. Which upper bound holds for every $n\\ge3$?"
+   ],
+   "ok": "$(2^{n-1}+1)f(2^{n-1})$",
+   "why": [
+    "$n\\ge3$ 时 $2^{n-1}+1<2^{n-\\frac12}$，又 $f(4)=4=2^{2^2/2}$，归纳得 $f(2^n)<2^{n^2/2}$。",
+    "For $n\\ge3$, $2^{n-1}+1<2^{n-\\frac12}$. With $f(4)=4=2^{2^2/2}$, induction gives $f(2^n)<2^{n^2/2}$."
+   ],
+   "no": [
+    [
+     "$(2^{n-1}+1)f(2^{n-2})$",
+     [
+      "最大的一项是 $f(2^{n-1})$。$n=5$ 时 $202>17\\cdot10$。",
+      "The largest term is $f(2^{n-1})$. For $n=5$, $202>17\\cdot10$."
+     ]
+    ],
+    [
+     "$2^{n-2}f(2^{n-1})$",
+     [
+      "共有 $2^{n-1}+1$ 项，这里少算了一半。$n=3$ 时 $10>2\\cdot4$。",
+      "There are $2^{n-1}+1$ terms, and half are missing here. For $n=3$, $10>2\\cdot4$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "下界要更细。$r$ 是偶数，$1\\le k\\le r$。$f(r+k)+f(r-k+1)$ 和 $2f(r)$ 比，哪个大？",
+    "The lower bound needs more care. For even $r$ and $1\\le k\\le r$, compare $f(r+k)+f(r-k+1)$ with $2f(r)$."
+   ],
+   "ok": [
+    "前者不小于后者，因为增量越来越大",
+    "The first is at least the second, as the increments grow"
+   ],
+   "why": [
+    "$f(2j)-f(2j-1)=f(j)$ 随 $j$ 不减，$f(2j+1)=f(2j)$。从 $r$ 往上加的不少于往下减的。",
+    "$f(2j)-f(2j-1)=f(j)$ never decreases and $f(2j+1)=f(2j)$. Going up from $r$ gains at least what going down loses."
+   ],
+   "no": [
+    [
+     [
+      "前者不大于后者，因为增量越来越小",
+      "The first is at most the second, as the increments shrink"
+     ],
+     [
+      "增量是 $f(j)$，随 $j$ 变大。$r=2,k=2$ 时 $4+1>2\\cdot2$。",
+      "The increments are $f(j)$, which grow. For $r=2,k=2$, $4+1>2\\cdot2$."
+     ]
+    ],
+    [
+     [
+      "两者总相等，因为关于 $r$ 左右对称",
+      "They are always equal, by symmetry about $r$"
+     ],
+     [
+      "增量不是常数，不对称。$r=2,k=2$ 时 $5\\ne4$。",
+      "The increments are not constant, so there is no symmetry. For $r=2,k=2$, $5\\ne4$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "取 $r=2^{n-2}$，对 $k=1,\\ldots,r$ 相加，得 $f(2^n)>2^{n-1}f(2^{n-2})$。归纳证下界时，起点要验证什么？",
+    "Take $r=2^{n-2}$ and add over $k=1,\\ldots,r$ to get $f(2^n)>2^{n-1}f(2^{n-2})$. Which starting cases does the induction need?"
+   ],
+   "ok": [
+    "$n=1$ 和 $n=2$",
+    "$n=1$ and $n=2$"
+   ],
+   "why": [
+    "每次退两步。$f(2)=2>2^{1/4}$，$f(4)=4>2$。又 $n-1+\\frac{(n-2)^2}4=\\frac{n^2}4$，下界得证。",
+    "Each step goes back by two. $f(2)=2>2^{1/4}$ and $f(4)=4>2$. Since $n-1+\\frac{(n-2)^2}4=\\frac{n^2}4$, the bound follows."
+   ],
+   "no": [
+    [
+     [
+      "只要 $n=1$",
+      "Only $n=1$"
+     ],
+     [
+      "从 1 只能推到 3、5、7，偶数推不到。",
+      "From 1 we reach 3, 5, 7 and so on, but no even $n$."
+     ]
+    ],
+    [
+     [
+      "只要 $n=3$",
+      "Only $n=3$"
+     ],
+     [
+      "从 3 推到 5、7，$n=4$ 要用 $n=2$。",
+      "From 3 we reach 5 and 7. The case $n=4$ needs $n=2$."
+     ]
+    ]
+   ]
+  }
+ ]
+}

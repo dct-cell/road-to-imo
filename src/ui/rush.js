@@ -31,5 +31,6 @@ const Rush=(()=>{
    Kit.side('rushShare',t('分享','Share'))+Kit.main('rush',t('再闯一次','Go again')))
  }
  const share=()=>Daily.send(t(`我在走向IMO 闯到第 ${won} 关，你能到几关？`,`I cleared ${won} in Road to the IMO. Can you beat that?`)+'\nhttps://dct-cell.github.io/road-to-imo/');
- return {start,go,judge,bar,end,share,live,level,best,round:()=>round,over:()=>hearts<1}
+ const accept=n=>{if(Number.isSafeInteger(n)&&n>best()&&n<10000)storeLocal(key,String(n))};
+ return {packet:best,accept,start,go,judge,bar,end,share,live,level,best,round:()=>round,over:()=>hearts<1}
 })();

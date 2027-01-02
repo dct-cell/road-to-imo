@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1969-1", "sub": "N", "kind": "p", "d": 2.0, "r": 0, "min": 9, "tags": ["DIV", "POLY"],
+ "source": {"series": "IMO", "year": 1969, "no": "1"},
+ "text": ["证明：存在无穷多个自然数 $a$ 具有下面的性质：对任意自然数 $n$，$z=n^4+a$ 都不是素数。", "Prove that there are infinitely many natural numbers $a$ with the following property: the number $z=n^4+a$ is not prime for any natural number $n$."],
+ "hint": ["挑特别的 $a$，让 $n^4+a$ 总能分解因式。", "Choose special $a$ so that $n^4+a$ always factorises."],
+ "way": ["取 $a=4m^4$，配方后用平方差分解，再保证两个因子都大于 1。", "Take $a=4m^4$, factorise by completing the square, and make sure both factors exceed 1."],
+ "traps": [
+  [["取 $a$ 为偶数，那么 $n^4+a$ 总是偶数，不是素数。", "Take $a$ even, so that $n^4+a$ is always even and not prime."], ["$n$ 是奇数时 $n^4+a$ 是奇数。比如 $1+2=3$ 是素数。", "For odd $n$ the number $n^4+a$ is odd. For example $1+2=3$ is prime."]],
+  [["取 $a$ 为 5 的倍数，再用费马小定理说明 $5\\mid n^4+a$。", "Take $a$ a multiple of 5 and use Fermat to get $5\\mid n^4+a$."], ["$5\\nmid n$ 时 $n^4\\equiv1\\pmod 5$，所以 $n^4+a\\equiv1$，不被 5 整除。", "If $5\\nmid n$ then $n^4\\equiv1\\pmod 5$, so $n^4+a\\equiv1$ and 5 does not divide it."]],
+  [["对每个 $n$ 挑一个合适的 $a$，让 $n^4+a$ 是合数，再把这些 $a$ 收集起来。", "For each $n$ pick an $a$ making $n^4+a$ composite, and collect these values of $a$."], ["顺序反了。同一个 $a$ 要对所有 $n$ 都管用。", "The order is reversed. One $a$ must work for all $n$ at once."]]
+ ],
+ "steps": [
+  {"ask": ["想让 $n^4+a$ 对每个 $n$ 都能分解，$a$ 取什么形式？", "Which form of $a$ makes $n^4+a$ factorise for every $n$?"],
+   "ok": "$a=4m^4$", "why": ["$n^4+4m^4+4m^2n^2$ 是完全平方，补上再减掉的 $4m^2n^2$ 也是平方。", "$n^4+4m^4+4m^2n^2$ is a perfect square, and the added term $4m^2n^2$ is a square too."],
+   "no": [["$a=m^4$", ["$m=2,n=1$ 时是 17，素数。补上的 $2m^2n^2$ 不是平方。", "$m=2,n=1$ gives 17, a prime. The term to add, $2m^2n^2$, is not a square."]], ["$a=4m^2$", ["$m=3,n=1$ 时是 37，素数。补上的 $4mn^2$ 一般不是平方。", "$m=3,n=1$ gives 37, a prime. The term to add, $4mn^2$, is not a square in general."]]]},
+  {"ask": ["$n^4+4m^4$ 怎样分解？", "How does $n^4+4m^4$ factorise?"],
+   "ok": "$(n^2-2mn+2m^2)(n^2+2mn+2m^2)$", "why": ["$(n^2+2m^2)^2-(2mn)^2$，用平方差。", "Use the difference of squares on $(n^2+2m^2)^2-(2mn)^2$."],
+   "no": [["$(n^2-2m^2)(n^2+2m^2)$", ["乘出来是 $n^4-4m^4$，符号不对。", "This multiplies out to $n^4-4m^4$, with the wrong sign."]], ["$(n^2-mn+2m^2)(n^2+mn+2m^2)$", ["乘出来多了 $3m^2n^2$。", "This multiplies out with an extra $3m^2n^2$."]]]},
+  {"ask": ["只有两个因子都大于 1 才能说是合数。较小的因子怎么写，才看得出它的下界？", "It is composite only if both factors exceed 1. How should the smaller one be written to show a lower bound?"],
+   "ok": "$n^2-2mn+2m^2=(n-m)^2+m^2$", "why": ["平方不小于 0，所以它至少是 $m^2$。", "A square is at least 0, so the factor is at least $m^2$."],
+   "no": [["$n^2-2mn+2m^2=(n-m)^2+2m^2$", ["$(n-m)^2$ 已经用掉一个 $m^2$，只剩一个。", "$(n-m)^2$ already uses one $m^2$, so only one is left."]], ["$n^2-2mn+2m^2=(n-2m)^2-2m^2$", ["$(n-2m)^2$ 的中间项是 $-4mn$，不相等。", "$(n-2m)^2$ has middle term $-4mn$, so this is not equal."]]]},
+  {"ask": ["$m$ 取哪些值，就能完成证明？", "Which values of $m$ finish the proof?"],
+   "ok": ["所有 $m\\ge2$", "All $m\\ge2$"], "why": ["两个因子都至少是 $m^2\\ge4$。$m$ 有无穷多个，$a=4m^4$ 也有无穷多个。", "Both factors are at least $m^2\\ge4$. There are infinitely many $m$, hence infinitely many $a=4m^4$."],
+   "no": [[["所有 $m\\ge1$", "All $m\\ge1$"], ["$m=1,n=1$ 时 $n^4+4=5$ 是素数。", "$m=1,n=1$ gives $n^4+4=5$, a prime."]], [["所有 $m>n$", "All $m>n$"], ["$a$ 要先定好，再对所有 $n$ 成立，$m$ 不能跟着 $n$ 变。", "$a$ is fixed first and must work for every $n$, so $m$ cannot depend on $n$."]]]}
+ ]
+}

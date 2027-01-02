@@ -1,13 +1,14 @@
-// 每一道精选题：先答错、看理由、重做、答对、拿满分、看讲解。中英文各走一遍。
+// 每一道手写的题（精选、历届 IMO、委托）：走不通的思路逐个点开看理由，再每步先答错、看理由、重做、答对、拿满分、看讲解。中英文各走一遍。
 import {start} from './lib.mjs';
 const {open,check,finish}=await start();
-await Promise.all([[false,1440,900],[true,390,844]].map(async([en,w,h])=>{
+const part=6;
+await Promise.all([[false,1440,900],[true,390,844]].flatMap(x=>[...Array(part).keys()].map(k=>[...x,k])).map(async([en,w,h,k])=>{
 const page=await open({w,h});
-const out=await page.evaluate(async en=>{
+const out=await page.evaluate(async([en,k,part])=>{
  changeLang(en);const bad=[],done=[];
  const nap=ms=>new Promise(r=>setTimeout(r,ms)),wait=async f=>{for(let i=0;i<100&&!f();i++)await nap(20)};
  const tap=async i=>{const q=[...document.querySelectorAll('.option')];if(q.length<3||q.some(x=>x.disabled))bad.push('options not ready');q[i].click();await wait(()=>!locked);await nap(0)};
- for(const m of CURATED){
+ for(const m of CURATED.filter((_,i)=>i%part===k)){
   game=null;ui='lab';lab={grade:12,girl:true,id:'CHN',index:0,mode:'coach'};
   game=labProfile();await beginPaper({n:'错题重做',enName:'Review drill',revisit:m.id,drill:true,practice:true,train:true,m:1,papers:[m.kind==='p'?'60|1p7':'12|1q1'],level:2});
   await wait(()=>game?.phase==='exam'&&currentRecord(currentQ())&&document.querySelector('#stepView'));
@@ -18,7 +19,13 @@ const out=await page.evaluate(async en=>{
    if(/\$|\\[a-z]|undefined|\[object/.test(t))bad.push(m.aid+' raw text '+w+': '+t.match(/.{0,20}(\$|\\[a-z]|undefined|\[object).{0,20}/)[0]);
    if(en&&/[\u4e00-\u9fff]/.test(t))bad.push(m.aid+' 中文 in EN '+w+': '+t.match(/.{0,10}[\u4e00-\u9fff]+/)[0]);
    for(const o of v.querySelectorAll('.option .mat'))if(o.scrollWidth>o.clientWidth+2)bad.push(m.aid+' option overflow '+w+' '+o.scrollWidth+'>'+o.clientWidth)};
-  if(currentRoute(a)?.steps.length!==currentText(a).routes[0].steps.length)bad.push(m.aid+' steps');
+  const all=currentText(a).routes,good=all.findIndex(r=>!r.dead);
+  if(a.path<0){
+   look('start');const choices=document.querySelectorAll('[data-act^="route:"]').length;if(choices!==all.length||all.length<3)bad.push(m.aid+' 思路只有 '+choices);
+   for(const i of all.keys())if(all[i].dead){await control('route:'+i);look('dead'+i);if(!document.querySelector('.done .mat')?.textContent.trim())bad.push(m.aid+' 思路 '+i+' 没有理由');await control('returnEntry')}
+   await control('route:'+good);await wait(()=>document.querySelector('.option'))
+  }
+  if(currentRoute(a)?.steps.length!==all[good].steps.length)bad.push(m.aid+' steps');
   while(nextItem(a)&&n++<9){
    const s=nextItem(a),j=written(a).length,o=layoutStep(a,s,a.path,j);
    if(o.length<3)bad.push(m.aid+' 只有 '+o.length+' 个选项 step '+j);
@@ -34,8 +41,8 @@ const out=await page.evaluate(async en=>{
   if(!document.querySelector('.review .draft'))bad.push(m.aid+' no review');
  }
  return {done:done.length,bad}
-},en);
-check(out.done===await page.evaluate(()=>CURATED.length)&&!out.bad.length,`${en?'英文手机':'中文电脑'}：${out.done} 道题都能走到满分 ${out.bad.slice(0,8).join('；')}`);
+},[en,k,part]);
+check(out.done===await page.evaluate(([k,part])=>CURATED.filter((_,i)=>i%part===k).length,[k,part])&&!out.bad.length,`${en?'英文手机':'中文电脑'}：${out.done} 道题都能走到满分 ${out.bad.slice(0,8).join('；')}`);
 check(!page.errors.length&&!page.missing.length,`${en?'英文手机':'中文电脑'}：没有报错 `+page.errors.slice(0,3).join(' '))
 }));
 await finish();

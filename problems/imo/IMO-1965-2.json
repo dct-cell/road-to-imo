@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1965-2", "sub": "A", "kind": "p", "d": 4.0, "r": 0, "min": 11, "tags": ["LINEAR", "INEQ"],
+ "source": {"series": "IMO", "year": 1965, "no": "2"},
+ "text": ["考虑关于 $x_1,x_2,x_3$ 的方程组\n$$\\begin{cases}a_{11}x_1+a_{12}x_2+a_{13}x_3=0\\\\a_{21}x_1+a_{22}x_2+a_{23}x_3=0\\\\a_{31}x_1+a_{32}x_2+a_{33}x_3=0\\end{cases}$$\n系数满足：\n(a) $a_{11},a_{22},a_{33}$ 是正数；\n(b) 其余系数都是负数；\n(c) 每个方程的系数之和是正数。\n证明方程组只有解 $x_1=x_2=x_3=0$。", "Consider the system of equations\n$$\\begin{cases}a_{11}x_1+a_{12}x_2+a_{13}x_3=0\\\\a_{21}x_1+a_{22}x_2+a_{23}x_3=0\\\\a_{31}x_1+a_{32}x_2+a_{33}x_3=0\\end{cases}$$\nwith unknowns $x_1,x_2,x_3$. The coefficients satisfy:\n(a) $a_{11},a_{22},a_{33}$ are positive;\n(b) all other coefficients are negative;\n(c) in each equation the sum of the coefficients is positive.\nProve that the only solution is $x_1=x_2=x_3=0$."],
+ "hint": ["假设有非零解，盯住绝对值最大的那个未知数。", "Suppose there is a nonzero solution and watch the unknown with the largest absolute value."],
+ "way": ["反设有非零解，取绝对值最大的未知数，用它所在的那个方程推矛盾。", "Suppose a nonzero solution exists, take the unknown of largest absolute value, and use its equation."],
+ "traps": [
+  [["展开系数行列式，说明六项全是正的，所以行列式不为 0。", "Expand the determinant and show that all six terms are positive, so it is not 0."], ["只有 $a_{11}a_{22}a_{33}$ 是正的，另外五项全是负的，看不出符号。", "Only $a_{11}a_{22}a_{33}$ is positive. The other five terms are negative, so the sign is unclear."]],
+  [["三个方程相加，新系数都是正的，所以未知数只能全是 0。", "Add the three equations. The new coefficients are positive, so all unknowns are 0."], ["条件给的是每行的和为正，相加得到的是每列的和。而且一个方程定不出三个未知数。", "The condition is about row sums, but adding gives column sums. One equation cannot fix three unknowns anyway."]],
+  [["代入 $x_1=x_2=x_3=1$，左边都是正数不等于 0，所以没有非零解。", "Put $x_1=x_2=x_3=1$. Each left side is positive, so no nonzero solution exists."], ["这只排除了三个数相等的解，别的非零解没有管。", "This only rules out solutions with equal unknowns."]]
+ ],
+ "steps": [
+  {"ask": ["设 $(x_1,x_2,x_3)$ 是非零解。该看哪一个方程？", "Let $(x_1,x_2,x_3)$ be a nonzero solution. Which equation should you look at?"],
+   "ok": ["第 $i$ 个，其中 $|x_i|$ 是三个里最大的", "The $i$-th, where $|x_i|$ is the largest of the three"], "why": ["这样另外两项里的未知数都能用 $|x_i|$ 控制住。", "Then the other two unknowns are controlled by $|x_i|$."],
+   "no": [[["第 $i$ 个，其中 $|x_i|$ 是三个里最小的", "The $i$-th, where $|x_i|$ is the smallest of the three"], ["另外两个未知数可能大得多，正系数项压不住它们。", "The other unknowns may be far larger, and the positive term cannot beat them."]],
+    [["第 $i$ 个，其中 $a_{ii}$ 是三个里最大的", "The $i$-th, where $a_{ii}$ is the largest of the three"], ["$a_{ii}$ 大不说明 $|x_i|$ 大，估计不了另外两项。", "A large $a_{ii}$ says nothing about $|x_i|$, so the other terms stay out of control."]]]},
+  {"ask": ["设另外两个下标是 $j,k$。条件 (b)(c) 说明第 $i$ 行的系数满足？", "Let $j,k$ be the other two indices. What do (b) and (c) say about row $i$?"],
+   "ok": "$a_{ii}>|a_{ij}|+|a_{ik}|$", "why": ["$a_{ij},a_{ik}<0$，所以 $a_{ii}+a_{ij}+a_{ik}>0$ 就是这个式子。", "As $a_{ij},a_{ik}<0$, this is the same as $a_{ii}+a_{ij}+a_{ik}>0$."],
+   "no": [["$a_{ii}=|a_{ij}|+|a_{ik}|$", ["行和是正数，不是 0，所以没有等号。", "The row sum is positive, not 0, so equality fails."]],
+    ["$a_{ii}<|a_{ij}|+|a_{ik}|$", ["这等于说行和为负，和 (c) 相反。", "That would make the row sum negative, against (c)."]]]},
+  {"ask": ["把第 $i$ 个方程写成 $a_{ii}x_i=-a_{ij}x_j-a_{ik}x_k$，两边取绝对值，得到？", "Write equation $i$ as $a_{ii}x_i=-a_{ij}x_j-a_{ik}x_k$ and take absolute values. What follows?"],
+   "ok": "$a_{ii}|x_i|\\le(|a_{ij}|+|a_{ik}|)\\,|x_i|$", "why": ["三角不等式，再用 $|x_j|,|x_k|\\le|x_i|$。", "Use the triangle inequality and $|x_j|,|x_k|\\le|x_i|$."],
+   "no": [["$a_{ii}|x_i|=|a_{ij}|\\,|x_j|+|a_{ik}|\\,|x_k|$", ["$x_j,x_k$ 可能异号，和的绝对值只能说不超过绝对值的和。", "$x_j$ and $x_k$ may have opposite signs, so only $\\le$ is certain."]],
+    ["$a_{ii}|x_i|\\le|a_{ij}|+|a_{ik}|$", ["漏了 $|x_j|,|x_k|$。它们不一定小于等于 1。", "The factors $|x_j|,|x_k|$ are missing, and they need not be at most 1."]]]},
+  {"ask": ["为什么这就矛盾了？", "Why is this a contradiction?"],
+   "ok": ["$|x_i|>0$，约去后得 $a_{ii}\\le|a_{ij}|+|a_{ik}|$，与前面相反", "$|x_i|>0$, so cancel it to get $a_{ii}\\le|a_{ij}|+|a_{ik}|$, the opposite of before"], "why": ["非零解里最大的绝对值一定大于 0，可以约去。所以只有零解，而零解显然成立。", "In a nonzero solution the largest absolute value is positive, so we may cancel. Only the zero solution remains, and it clearly works."],
+   "no": [[["三个绝对值只能都相等，代回方程后每行系数和是 0，与 (c) 相反", "The three absolute values must be equal, so each row sum is 0, against (c)"], ["推不出三个绝对值相等，绝对值相等时符号也可能不同。", "Nothing forces equal absolute values, and the signs could still differ."]],
+    [["这说明系数行列式等于 0，所以方程组只有零解，与反设相反", "This makes the determinant 0, so only the zero solution exists, against the assumption"], ["行列式为 0 时恰恰有非零解，说反了。", "A zero determinant means nonzero solutions do exist. This is backwards."]]]}
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1993-6", "sub": "C", "kind": "p", "d": 4.4, "r": 0, "min": 11, "tags": ["COMB", "SEQ"],
+ "source": {"series": "IMO", "year": 1993, "no": "6"},
+ "text": ["$n$ 盏灯 $L_0,L_1,\\dots,L_{n-1}$ 围成一圈（$n>1$），约定 $L_{n+k}=L_k$。每盏灯只有亮和灭两种状态。依次进行操作 $s_0,s_1,s_2,\\dots$：操作 $s_i$ 时，如果 $L_{i-1}$ 亮着，就切换 $L_i$ 的状态（亮变灭，灭变亮）；否则什么也不做。开始时所有灯都亮。证明：\n(a) 存在正整数 $M(n)$，使得 $M(n)$ 次操作后所有灯又都亮着；\n(b) 若 $n=2^k$，可以取 $M(n)=n^2-1$；\n(c) 若 $n=2^k+1$，可以取 $M(n)=n^2-n+1$。", "There are $n$ lamps $L_0,L_1,\\dots,L_{n-1}$ in a circle ($n>1$), where we write $L_{n+k}=L_k$. A lamp is at all times either on or off. Perform steps $s_0,s_1,s_2,\\dots$ as follows: at step $s_i$, if $L_{i-1}$ is lit, switch $L_i$ from on to off or vice versa; otherwise do nothing. Initially all lamps are on. Show that:\n(a) there is a positive integer $M(n)$ such that after $M(n)$ steps all the lamps are on again;\n(b) if $n=2^k$, we can take $M(n)=n^2-1$;\n(c) if $n=2^k+1$, we can take $M(n)=n^2-n+1$."],
+ "hint": ["亮记 $1$，灭记 $0$，按模 $2$ 计算。把每次操作后那盏灯的状态排成一个数列。", "Write $1$ for on and $0$ for off and work mod $2$. List the state of the lamp just handled at each step as a sequence."],
+ "way": ["把状态写成模 $2$ 的递推数列，反复代入，找出周期。", "Write the states as a recurrence mod $2$, substitute it into itself and read off the period."],
+ "traps": [
+  [["状态只有有限种，总会重复，重复时就回到了开头。", "There are finitely many states, so one repeats, and then we are back at the start."], ["只说明会进入循环，开头那个状态可能不在循环里。还要用可逆。", "This only shows that a cycle is reached. The start might lie outside it. You also need reversibility."]],
+  [["除全灭外有 $2^n-1$ 种状态，所以走 $2^n-1$ 步总能回到全亮。", "Apart from all-off there are $2^n-1$ states, so $2^n-1$ steps always return to all-on."], ["循环不一定走遍所有状态。$n=5$ 时周期是 $21$，不整除 $31$。", "The cycle need not visit every state. For $n=5$ the period is $21$, which does not divide $31$."]],
+  [["每盏灯切换两次就复原，所以绕两圈、$2n$ 步后全亮。", "Each lamp is restored after two switches, so two rounds, $2n$ steps, suffice."], ["一盏灯切不切换要看前一盏，不是每轮都切换。$n=2$ 时周期是 $3$。", "Whether a lamp switches depends on the one before it. It does not switch every round. For $n=2$ the period is $3$."]]
+ ],
+ "steps": [
+  {"ask": ["设 $a_i$ 是操作 $s_i$ 之后 $L_i$ 的状态，并令 $a_{-n}=\\dots=a_{-1}=1$。$a_i$ 满足什么（模 $2$）？", "Let $a_i$ be the state of $L_i$ just after step $s_i$, and put $a_{-n}=\\dots=a_{-1}=1$. What does $a_i$ satisfy mod $2$?"],
+   "ok": "$a_i=a_{i-n}+a_{i-1}$", "why": ["$L_i$ 原来的状态是 $a_{i-n}$，前一盏现在的状态是 $a_{i-1}$。前一盏亮就加 $1$。", "The old state of $L_i$ is $a_{i-n}$ and the lamp before it is now in state $a_{i-1}$. If that lamp is on, add $1$."],
+   "no": [["$a_i=a_{i-n}\\cdot a_{i-1}$", ["前一盏灭时 $L_i$ 应该不变，乘法却会得到 $0$。", "If the previous lamp is off, $L_i$ should stay the same, but the product gives $0$."]], ["$a_i=a_{i-n}+a_{i-n-1}$", ["$a_{i-n-1}$ 是前一盏上一轮的状态。它刚在 $s_{i-1}$ 更新过。", "$a_{i-n-1}$ is the previous lamp's state one round ago. It was just updated at $s_{i-1}$."]]]},
+  {"ask": ["(a) 连续 $n$ 个 $a$ 值就是全部灯的状态。为什么一定会回到全亮？", "(a) Any $n$ consecutive values of $a$ give the states of all lamps. Why must all-on come back?"],
+   "ok": ["状态只有有限种，而且由后面能唯一倒推前面", "There are finitely many states, and each state determines the one before it"], "why": ["$a_{i-n}=a_i+a_{i-1}$，可以倒推。所以没有「只进不出」的开头，初始状态在循环里。", "$a_{i-n}=a_i+a_{i-1}$ runs the sequence backwards. So the start lies on the cycle itself."],
+   "no": [[["状态只有有限种，所以总有两个时刻的状态相同", "There are finitely many states, so two moments share the same state"], ["这只说明后面会循环，没说明循环里有开头的全亮。", "This shows that the sequence eventually cycles, not that the cycle contains the start."]], [["每盏灯切换的次数都是偶数，所以都会复原", "Every lamp is switched an even number of times, so all are restored"], ["切换次数的奇偶不断在变，这正是要证明的事。", "The parity of the switches keeps changing. This is what has to be proved."]]]},
+  {"ask": ["倒推后，递推对所有整数 $i$ 成立。把 $a_i=a_{i-1}+a_{i-n}$ 右边两项各再展开一次，得到什么？", "Running backwards, the recurrence holds for all integers $i$. Expand both terms of $a_i=a_{i-1}+a_{i-n}$ once more. What do you get?"],
+   "ok": "$a_i=a_{i-2}+a_{i-2n}$", "why": ["$(a_{i-2}+a_{i-1-n})+(a_{i-n-1}+a_{i-2n})$，中间两项相同，模 $2$ 抵消。", "$(a_{i-2}+a_{i-1-n})+(a_{i-n-1}+a_{i-2n})$. The two middle terms are equal and cancel mod $2$."],
+   "no": [["$a_i=a_{i-2}+a_{i-n-1}+a_{i-2n}$", ["$a_{i-n-1}$ 出现了两次，模 $2$ 是 $0$。", "$a_{i-n-1}$ appears twice, which is $0$ mod $2$."]], ["$a_i=a_{i-2}+a_{i-n-2}$", ["$a_{i-n}$ 展开后是 $a_{i-n-1}+a_{i-2n}$，不是 $a_{i-n-2}$。", "$a_{i-n}$ expands to $a_{i-n-1}+a_{i-2n}$, not to $a_{i-n-2}$."]]]},
+  {"ask": ["重复 $k$ 次，得 $a_i=a_{i-2^k}+a_{i-2^kn}$。(b) 中 $n=2^k$，与原递推比较，得到什么？", "After $k$ rounds $a_i=a_{i-2^k}+a_{i-2^kn}$. In (b) $n=2^k$. Compare with the original recurrence. What follows?"],
+   "ok": "$a_{i-1}=a_{i-n^2}$", "why": ["$a_{i-1}+a_{i-n}=a_i=a_{i-n}+a_{i-n^2}$，消去 $a_{i-n}$。下标差 $n^2-1$，就是周期。", "$a_{i-1}+a_{i-n}=a_i=a_{i-n}+a_{i-n^2}$. Cancel $a_{i-n}$. The indices differ by $n^2-1$, which is a period."],
+   "no": [["$a_i=a_{i-n^2}$", ["消去 $a_{i-n}$ 后，左边剩的是 $a_{i-1}$，不是 $a_i$。", "After cancelling $a_{i-n}$ the left side is $a_{i-1}$, not $a_i$."]], ["$a_{i-1}=a_{i-2n}$", ["$2^kn=n\\cdot n=n^2$，不是 $2n$。", "$2^kn=n\\cdot n=n^2$, not $2n$."]]]},
+  {"ask": ["(c) 中 $n=2^k+1$，所以 $a_i=a_{i-(n-1)}+a_{i-(n-1)n}$。再用一次原递推，得到什么？", "In (c) $n=2^k+1$, so $a_i=a_{i-(n-1)}+a_{i-(n-1)n}$. Use the original recurrence once more. What follows?"],
+   "ok": "$a_{i+1}=a_{i-n(n-1)}$", "why": ["原递推是 $a_{i+1}=a_i+a_{i-(n-1)}$。下标差 $n(n-1)+1=n^2-n+1$，就是周期。", "The recurrence says $a_{i+1}=a_i+a_{i-(n-1)}$. The indices differ by $n(n-1)+1=n^2-n+1$, which is a period."],
+   "no": [["$a_i=a_{i-n(n-1)}$", ["$a_i+a_{i-(n-1)}$ 等于 $a_{i+1}$，不是 $a_i$。", "$a_i+a_{i-(n-1)}$ equals $a_{i+1}$, not $a_i$."]], ["$a_{i-1}=a_{i-n(n-1)}$", ["$a_{i-1}=a_i+a_{i-n}$，而这里是 $a_{i-(n-1)}$，下标差一。", "$a_{i-1}=a_i+a_{i-n}$, but here we have $a_{i-(n-1)}$. The index is off by one."]]]}
+ ]
+}

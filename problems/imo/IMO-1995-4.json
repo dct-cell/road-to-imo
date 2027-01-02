@@ -1,0 +1,49 @@
+{
+ "key": "IMO-1995-4", "sub": "A", "kind": "p", "d": 3.5, "r": 0, "min": 11, "tags": ["SEQ", "EQ"],
+ "source": {"series": "IMO", "year": 1995, "no": "4"},
+ "text": ["正实数数列 $x_0,x_1,\\ldots,x_{1995}$ 满足 $x_0=x_{1995}$，并且对 $i=1,2,\\ldots,1995$ 有 $$x_{i-1}+\\frac2{x_{i-1}}=2x_i+\\frac1{x_i}.$$ 求 $x_0$ 的最大值。", "Find the maximum value of $x_0$ for which there exists a sequence $x_0,x_1,\\ldots,x_{1995}$ of positive reals with $x_0=x_{1995}$, such that for $i=1,2,\\ldots,1995$, $$x_{i-1}+\\frac2{x_{i-1}}=2x_i+\\frac1{x_i}.$$"],
+ "hint": ["把递推式当成关于 $x_i$ 的二次方程，能因式分解。", "Read the relation as a quadratic in $x_i$. It factorises."],
+ "way": ["分解出每步只有两种走法，再看以 2 为底的指数怎么变。", "Factorise to see that each step has two options, then follow the exponent in base 2."],
+ "traps": [
+  [["把 1995 个等式全部相加，由 $x_0=x_{1995}$ 消项，求出 $x_0$ 的范围。", "Add all 1995 equations, cancel using $x_0=x_{1995}$, and bound $x_0$."], ["相加只得到 $\\sum x_i=\\sum\\frac1{x_i}$，管不住单独一个 $x_0$。", "The sum only gives $\\sum x_i=\\sum\\frac1{x_i}$, which does not control $x_0$ alone."]],
+  [["由递推式解出 $x_i=\\frac{x_{i-1}}2$，一直除下去求 $x_0$。", "Solve to get $x_i=\\frac{x_{i-1}}2$ and keep halving."], ["漏了另一个解 $x_i=\\frac1{x_{i-1}}$。只减半的话回不到 $x_0$。", "The other solution $x_i=\\frac1{x_{i-1}}$ is lost. Halving alone never returns to $x_0$."]],
+  [["设所有 $x_i$ 都相等，解出 $x_0$，这就是最大值。", "Take all $x_i$ equal and solve for $x_0$. That is the maximum."], ["这样只得到 $x_0=1$。数列不必是常数，$x_0$ 可以大得多。", "That gives only $x_0=1$. The sequence need not be constant and $x_0$ can be far larger."]]
+ ],
+ "steps": [
+  {"ask": ["递推式两边乘 $x_{i-1}x_i$，整理后怎样分解？", "Multiply the relation by $x_{i-1}x_i$ and rearrange. How does it factorise?"],
+   "ok": "$(x_{i-1}-2x_i)(x_{i-1}x_i-1)=0$",
+   "why": ["所以每一步 $x_i=\\frac{x_{i-1}}2$ 或 $x_i=\\frac1{x_{i-1}}$。", "So at each step $x_i=\\frac{x_{i-1}}2$ or $x_i=\\frac1{x_{i-1}}$."],
+   "no": [
+    ["$(x_{i-1}-2x_i)(x_{i-1}x_i+1)=0$", ["展开后 $x_{i-1}$ 前面是加号，原来移项后是减号。", "Expanding gives $+x_{i-1}$, but the relation has $-x_{i-1}$."]],
+    ["$(2x_{i-1}-x_i)(x_{i-1}x_i-1)=0$", ["系数 2 放错了。展开得到 $2x_{i-1}^2x_i$，原式是 $x_{i-1}^2x_i$。", "The 2 is misplaced. This gives $2x_{i-1}^2x_i$, but we need $x_{i-1}^2x_i$."]]
+   ]},
+  {"ask": ["设 $x_i=2^{t_i}$。每走一步，$t$ 怎么变？", "Write $x_i=2^{t_i}$. What can happen to $t$ in one step?"],
+   "ok": ["减 1，或者变号", "It drops by 1, or it changes sign"],
+   "why": ["除以 2 就是指数减 1，取倒数就是指数变号。", "Halving lowers the exponent by 1. Taking the reciprocal negates it."],
+   "no": [
+    [["减半，或者变号", "It halves, or it changes sign"], ["$x$ 减半时，指数是减 1，不是减半。", "When $x$ halves, the exponent drops by 1. It does not halve."]],
+    [["减 1，或者变成 $\\dfrac1t$", "It drops by 1, or it becomes $\\dfrac1t$"], ["$\\frac1{2^t}=2^{-t}$，指数变号，不是取倒数。", "$\\frac1{2^t}=2^{-t}$, so the exponent is negated, not inverted."]]
+   ]},
+  {"ask": ["设变号 $r$ 次，减 1 共 $1995-r$ 次，最后回到 $t_0$。为什么 $r$ 不能是偶数？", "Suppose there are $r$ sign changes and $1995-r$ drops, and we return to $t_0$. Why can $r$ not be even?"],
+   "ok": ["那样净变化是奇数个 $\\pm1$ 之和，不会是 0", "The net change would be a sum of an odd number of $\\pm1$s, never 0"],
+   "why": ["$r$ 是偶数时 $t_{1995}=t_0+c$，$c$ 是 $1995-r$ 个 $\\pm1$ 之和。奇数个奇数相加是奇数。", "For even $r$, $t_{1995}=t_0+c$ with $c$ a sum of $1995-r$ terms $\\pm1$. An odd number of odd terms has an odd sum."],
+   "no": [
+    [["那样 $t_{1995}=-t_0+c$，回不到 $t_0$", "Then $t_{1995}=-t_0+c$, which cannot return to $t_0$"], ["变号偶数次，$t_0$ 前面是正号。", "After an even number of sign changes, $t_0$ keeps its plus sign."]],
+    [["总步数 1995 是奇数，所以变号次数也是奇数", "The total 1995 is odd, so the number of sign changes is odd"], ["只知道两种次数之和是奇数，还不知道哪个是奇数。", "We only know the two counts add to an odd number, not which one is odd."]]
+   ]},
+  {"ask": ["所以 $r$ 是奇数，$t_0=-t_0+c$。$t_0$ 最大是多少？", "So $r$ is odd and $t_0=-t_0+c$. How large can $t_0$ be?"],
+   "ok": "$997$",
+   "why": ["$2t_0=c\\le1995-r\\le1994$。", "$2t_0=c\\le1995-r\\le1994$."],
+   "no": [
+    ["$\\dfrac{1995}2$", ["$r$ 是奇数，至少变号一次，减 1 最多 1994 次。", "Since $r$ is odd there is at least one sign change, so at most 1994 drops."]],
+    ["$1994$", ["$2t_0\\le1994$，还要除以 2。", "$2t_0\\le1994$, so we still divide by 2."]]
+   ]},
+  {"ask": ["怎样走才能取到 $x_0=2^{997}$？", "Which sequence reaches $x_0=2^{997}$?"],
+   "ok": ["先除以 2 共 1994 次，最后取一次倒数", "Halve 1994 times, then take one reciprocal"],
+   "why": ["$2^{997}\\to2^{-997}\\to2^{997}$，正好回来。最大值是 $2^{997}$。", "$2^{997}\\to2^{-997}\\to2^{997}$, back to the start. The maximum is $2^{997}$."],
+   "no": [
+    [["先除以 2 共 997 次，再取 998 次倒数", "Halve 997 times, then take 998 reciprocals"], ["除 997 次后是 1，取倒数还是 1，回不来。", "After 997 halvings we are at 1, and reciprocals leave it at 1."]],
+    [["先取一次倒数，再除以 2 共 1994 次", "Take one reciprocal, then halve 1994 times"], ["取倒数后是 $2^{-997}$，再除只会更小。", "The reciprocal is $2^{-997}$, and halving makes it smaller still."]]
+   ]}
+ ]
+}

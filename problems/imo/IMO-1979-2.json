@@ -1,0 +1,31 @@
+{
+ "key": "IMO-1979-2", "sub": "C", "kind": "p", "d": 3.58, "r": 0, "min": 11, "tags": ["GRAPH", "COMB"],
+ "source": {"series": "IMO", "year": 1979, "no": "2"},
+ "text": ["棱柱的上、下底面是五边形 $A_1A_2A_3A_4A_5$ 和 $B_1B_2B_3B_4B_5$。两个五边形的每条边，以及每条线段 $A_iB_j$（$i,j=1,\\dots,5$），都染成红色或绿色。凡是以棱柱的顶点为顶点、三边都染了色的三角形，都有两条边颜色不同。证明：上、下底面的 10 条边颜色全部相同。", "A prism with pentagons $A_1A_2A_3A_4A_5$ and $B_1B_2B_3B_4B_5$ as top and bottom faces is given. Each side of the two pentagons and each of the segments $A_iB_j$ ($i,j=1,\\dots,5$) is coloured red or green. Every triangle whose vertices are vertices of the prism and whose sides have all been coloured has two sides of different colours. Prove that all 10 sides of the top and bottom faces have the same colour."],
+ "hint": ["一个顶点向另一底面连 5 条线，至少 3 条同色。这 3 个端点里有相邻的吗？", "Each vertex sends 5 segments to the other face, so at least 3 share a colour. Are any of those 3 endpoints adjacent?"],
+ "way": ["先证明每个底面的五条边同色，再证明两个底面颜色不能相反。", "First show that each face has one colour, then show that the two faces cannot have opposite colours."],
+ "traps": [
+  [["十个顶点的完全图染两种颜色必有同色三角形，所以这种染法不存在。", "A two-coloured complete graph on ten vertices has a one-colour triangle, so no such colouring exists."], ["底面的对角线没有染色，这不是完全图。合要求的染法是有的。", "The diagonals of the two faces are uncoloured, so the graph is not complete. Valid colourings exist."]],
+  [["五边形的边数是奇数，不能红绿交替，所以五条边只能全部同色。", "A pentagon has an odd number of sides, so colours cannot alternate and all five must agree."], ["不能交替只说明有两条邻边同色，不说明全部同色。", "That only shows that some two neighbouring sides agree, not all five."]],
+  [["先证明每个顶点向另一底面连出的 5 条线都同色，再推出底面同色。", "First show that the 5 segments from each vertex to the other face share one colour, then deduce the result."], ["这 5 条线不必同色。底面全红、只有 $A_1B_1$ 红、其余连线全绿，也满足条件。", "They need not. Colour both faces and $A_1B_1$ red and all other segments green: every condition holds."]]
+ ],
+ "steps": [
+  {"ask": ["假设上底面的边不全同色，就有顶点 $A$ 的两条底面边一红一绿。$A$ 到下底面的 5 条线里至少 3 条同色。这 3 个端点有什么特点？", "Suppose the top sides are not all one colour. Then some vertex $A$ has one red and one green side. Of its 5 segments to the bottom, at least 3 share a colour. What is true of their 3 endpoints?"],
+   "ok": ["其中必有两个在下底面相邻", "Some two of them are adjacent on the bottom face"], "why": ["五边形上两两不相邻的顶点最多 2 个，3 个点里必有相邻的。", "A pentagon has at most 2 vertices that are pairwise non-adjacent."],
+   "no": [[["它们两两都在下底面相邻", "Any two of them are adjacent on the bottom face"], ["五边形里没有三个两两相邻的顶点。", "No three vertices of a pentagon are pairwise adjacent."]],
+    [["它们可能两两都不相邻", "Possibly no two of them are adjacent"], ["两两不相邻的 3 点至少需要六边形。", "Three pairwise non-adjacent vertices need at least a hexagon."]]]},
+  {"ask": ["设相邻的是 $B,B'$，且 $AB,AB'$ 都是红色。取红色底面边 $AA'$。另外三条线 $A'B,A'B',BB'$ 是什么颜色？", "Let $B,B'$ be adjacent with $AB,AB'$ red. Take the red top side $AA'$. What colours must $A'B,A'B',BB'$ have?"],
+   "ok": ["三条都是绿色，于是三角形 $A'BB'$ 全绿，矛盾", "All three green, so triangle $A'BB'$ is all green, a contradiction"], "why": ["分别看三角形 $AA'B$、$AA'B'$、$ABB'$，各已有两条红边。所以上底面五条边同色，下底面同理。", "Triangles $AA'B$, $AA'B'$, $ABB'$ each have two red sides already. So the top sides share one colour, and likewise the bottom."],
+   "no": [[["$A'B,A'B'$ 绿，$BB'$ 红，这样就没有同色三角形", "$A'B,A'B'$ green and $BB'$ red, which avoids any one-colour triangle"], ["三角形 $ABB'$ 就三边全红了。", "Then triangle $ABB'$ is all red."]],
+    [["$A'B,A'B'$ 红，$BB'$ 绿，这样就没有同色三角形", "$A'B,A'B'$ red and $BB'$ green, which avoids any one-colour triangle"], ["三角形 $AA'B$ 就三边全红了。", "Then triangle $AA'B$ is all red."]]]},
+  {"ask": ["再假设上底面全红、下底面全绿。只看 $A_i$ 和下底面的边构成的三角形，$A_i$ 向下最多连几条绿线？", "Now suppose the top is all red and the bottom all green. Looking only at triangles formed by $A_i$ and a bottom side, how many green segments can $A_i$ send down?"],
+   "ok": ["2 条", "2"], "why": ["3 条绿线必有两个相邻端点，与绿色的底边构成全绿三角形。", "Three green segments would have two adjacent endpoints, and the bottom side between them is green."],
+   "no": [[["1 条", "1"], ["两条绿线的端点不相邻时，不构成染好色的三角形。", "Two green segments with non-adjacent endpoints form no coloured triangle."]],
+    [["3 条", "3"], ["3 个端点里必有两个相邻，会出现全绿三角形。", "Two of the 3 endpoints are adjacent, which gives an all-green triangle."]]]},
+  {"ask": ["所以每个 $A_i$ 至少向下连 3 条红线。矛盾在哪里？", "So each $A_i$ sends at least 3 red segments down. Where is the contradiction?"],
+   "ok": ["$A_1,A_2$ 有公共的红端点 $B_j$，三角形 $A_1A_2B_j$ 全红", "$A_1,A_2$ share a red endpoint $B_j$, so triangle $A_1A_2B_j$ is all red"], "why": ["$3+3>5$，必有公共端点，而 $A_1A_2$ 是红的。所以两个底面颜色相同。", "$3+3>5$ forces a common endpoint, and $A_1A_2$ is red. So both faces have the same colour."],
+   "no": [[["$A_1$ 的红端点有两个相邻，记为 $B,B'$，三角形 $A_1BB'$ 全红", "Two red endpoints $B,B'$ of $A_1$ are adjacent, so triangle $A_1BB'$ is all red"], ["下底面全是绿色，$BB'$ 是绿的。", "The bottom is all green, so $BB'$ is green."]],
+    [["$A_1,A_3$ 有公共的红端点 $B_j$，三角形 $A_1A_3B_j$ 全红", "$A_1,A_3$ share a red endpoint $B_j$, so triangle $A_1A_3B_j$ is all red"], ["$A_1A_3$ 是底面的对角线，没有染色。", "$A_1A_3$ is a diagonal of the face and has no colour."]]]}
+ ],
+ "fig": {"pts": {"A_1": [0.93937, 0.3429, 1.5], "B_1": [0.93937, 0.3429, 0.0], "A_2": [-0.03583, 0.99936, 1.5], "B_2": [-0.03583, 0.99936, 0.0], "A_3": [-0.96152, 0.27474, 1.5], "B_3": [-0.96152, 0.27474, 0.0], "A_4": [-0.55842, -0.82956, 1.5], "B_4": [-0.55842, -0.82956, 0.0], "A_5": [0.6164, -0.78744, 1.5], "B_5": [0.6164, -0.78744, 0.0]}, "seg": [["A_1", "A_2"], ["A_2", "A_3"], ["A_3", "A_4"], ["A_4", "A_5"], ["A_5", "A_1"], ["B_3", "B_4"], ["A_3", "B_3"], ["B_4", "B_5"], ["A_4", "B_4"], ["A_5", "B_5"]], "dash": [["B_1", "B_2"], ["A_1", "B_1"], ["B_2", "B_3"], ["A_2", "B_2"], ["B_5", "B_1"]], "facts": [["eq", ["A_1", "A_2"], ["A_1", "A_2"]], ["eq", ["A_1", "A_2"], ["A_2", "A_3"]], ["eq", ["A_1", "A_2"], ["A_3", "A_4"]], ["eq", ["A_1", "A_2"], ["A_4", "A_5"]], ["eq", ["A_1", "A_2"], ["A_5", "A_1"]], ["eq", ["A_1", "A_2"], ["B_1", "B_2"]], ["eq", ["A_1", "A_2"], ["B_2", "B_3"]], ["eq", ["A_1", "A_2"], ["B_3", "B_4"]], ["eq", ["A_1", "A_2"], ["B_4", "B_5"]], ["eq", ["A_1", "A_2"], ["B_5", "B_1"]], ["para", ["A_1", "B_1"], ["A_2", "B_2"]], ["para", ["A_1", "B_1"], ["A_3", "B_3"]], ["para", ["A_1", "B_1"], ["A_4", "B_4"]], ["para", ["A_1", "B_1"], ["A_5", "B_5"]]]}
+}

@@ -1,0 +1,36 @@
+{
+ "key": "IMO-1960-7", "sub": "G", "kind": "p", "d": 5.02, "r": 0, "min": 11, "tags": ["EUCLID", "EQ"],
+ "source": {"series": "IMO", "year": 1960, "no": "7"},
+ "text": ["等腰梯形 $ABCD$ 的两底 $AB=a$、$CD=c$，高为 $h$。\n(a) 在它的对称轴上，求所有的点 $P$，使两条腰对 $P$ 张的角都是直角。\n(b) 求 $P$ 到两底的距离。\n(c) 这样的点 $P$ 在什么条件下存在？讨论各种可能的情形。", "An isosceles trapezium $ABCD$ has bases $AB=a$ and $CD=c$ and altitude $h$.\n(a) On its axis of symmetry, find all points $P$ such that both legs subtend right angles at $P$.\n(b) Calculate the distance of $P$ from either base.\n(c) Determine under what conditions such points $P$ actually exist. Discuss the various cases that might arise."],
+ "hint": ["直角对着直径。再找两个相似的直角三角形。", "A right angle stands on a diameter. Then look for two similar right-angled triangles."],
+ "way": ["把直角换成圆或相似三角形，列出 $P$ 的高度满足的二次方程。", "Turn the right angle into a circle or similar triangles and get a quadratic for the height of $P$."],
+ "traps": [
+  [["取对角线的交点，用对角线互相垂直来得到直角。", "Take the intersection of the diagonals and use that the diagonals are perpendicular."], ["等腰梯形的对角线只在 $h=\\frac{a+c}2$ 时垂直，题目没有这个条件。", "The diagonals are perpendicular only when $h=\\frac{a+c}2$, which is not given."]],
+  [["取梯形外接圆的圆心，用它到四个顶点等距来算角。", "Take the circumcentre of the trapezium and compute the angles from equal radii."], ["圆心对腰张的角是圆周角的两倍，一般不是 $90^\\circ$。", "The angle at the centre is twice the angle on the circle, and in general it is not $90^\\circ$."]],
+  [["由对称，$P$ 到两底等距，所以只需检查中位线的中点。", "By symmetry $P$ is equidistant from the bases, so only the midpoint of the median needs checking."], ["梯形只有左右对称，上下不对称。$a=5,c=2.4,h=4$ 时 $P$ 到两底的距离是 1 和 3。", "The symmetry is left to right only. For $a=5,c=2.4,h=4$ the distances from $P$ are 1 and 3."]]
+ ],
+ "fig": {
+  "pts": {"A": [-2.5, 0.0], "B": [2.5, 0.0], "C": [1.2, 4.0], "D": [-1.2, 4.0], "P": [0.0, 1.0], "U": [0.0, -0.5], "V": [0.0, 4.5]},
+  "seg": ["AB", "BC", "CD", "DA", "PA", "PB", "PC", "PD"],
+  "dash": ["UV"],
+  "hide": ["U", "V"],
+  "facts": [["para", "AB", "CD"], ["eq", "AD", "BC"], ["perp", "UV", "AB"], ["col", "U", "P", "V"], ["eq", "PA", "PB"], ["eq", "PC", "PD"], ["ang", "BPC", 90], ["ang", "APD", 90]]
+ },
+ "steps": [
+  {"ask": ["$P$ 在对称轴上。什么时候两条腰对 $P$ 都张直角？", "Let $P$ be on the axis. When do both legs subtend right angles at $P$?"],
+   "ok": ["$P$ 在以 $BC$ 为直径的圆上", "When $P$ is on the circle with diameter $BC$"], "why": ["直径所对的角是直角。另一条腰 $AD$ 和 $BC$ 关于轴对称，它的条件自动成立。", "An angle on a diameter is right. The other leg $AD$ is the mirror image of $BC$, so its condition holds as well."],
+   "no": [[["$P$ 在以 $AB$ 为直径的圆上", "When $P$ is on the circle with diameter $AB$"], ["这给出 $\\angle APB=90^\\circ$，那是底张的角。", "This gives $\\angle APB=90^\\circ$, which is the angle subtended by a base."]], [["$P$ 在梯形的外接圆上", "When $P$ is on the circumcircle of the trapezium"], ["外接圆上 $BC$ 所对的角是定值，一般不是 $90^\\circ$。", "On the circumcircle $BC$ subtends a fixed angle, usually not $90^\\circ$."]]]},
+  {"ask": ["$P$ 有没有可能不在两底之间，也就是在底边上或底边外侧？", "Could $P$ fail to be strictly between the bases, lying on a base line or beyond it?"],
+   "ok": ["不可能，那里 $\\angle BPC$ 总是锐角", "No, there $\\angle BPC$ is always acute"], "why": ["这时 $\\overrightarrow{PB},\\overrightarrow{PC}$ 的水平分量同向，竖直分量不反向，点积是正数。", "There $\\overrightarrow{PB}$ and $\\overrightarrow{PC}$ have horizontal parts in the same direction and vertical parts that are not opposite, so their dot product is positive."],
+   "no": [[["可能，$h$ 很大时圆会伸到底边外侧", "Yes, for large $h$ the circle reaches beyond a base"], ["圆可以伸出去，但对称轴上的交点出不去，因为那里 $\\angle BPC<90^\\circ$。", "The circle may go beyond, but its points on the axis do not, since $\\angle BPC<90^\\circ$ there."]], [["可能，$a$ 和 $c$ 相差很大时会出现", "Yes, when $a$ and $c$ are very different"], ["只要 $a,c>0$，底边外侧的点积就是正数，与差多少无关。", "As long as $a,c>0$ the dot product there is positive, whatever the difference."]]]},
+  {"ask": ["设 $P$ 到 $AB$ 的距离为 $x$，到 $CD$ 的距离为 $h-x$。$\\angle BPC=90^\\circ$ 给出哪个方程？", "Let $P$ be at distance $x$ from $AB$ and $h-x$ from $CD$. Which equation does $\\angle BPC=90^\\circ$ give?"],
+   "ok": "$x(h-x)=\\frac{ac}4$", "why": ["两个直角三角形相似：$\\frac{a/2}{x}=\\frac{h-x}{c/2}$。", "Two right-angled triangles are similar: $\\frac{a/2}{x}=\\frac{h-x}{c/2}$."],
+   "no": [["$x(h-x)=ac$", ["三角形的直角边是半底长 $\\frac a2,\\frac c2$。", "The legs of these triangles are the half-bases $\\frac a2$ and $\\frac c2$."]], ["$\\frac{x}{h-x}=\\frac ac$", ["这是对角线交点的比例。这里两个三角形的对应边要交叉配对。", "That ratio belongs to the intersection of the diagonals. Here the matching sides are crossed over."]]]},
+  {"ask": ["解出 $P$ 到两底的距离。", "Solve for the distances from $P$ to the two bases."],
+   "ok": "$\\frac{h\\pm\\sqrt{h^2-ac}}2$", "why": ["$x^2-hx+\\frac{ac}4=0$，判别式是 $h^2-ac$。两根的和是 $h$，所以一个是到 $AB$ 的距离，另一个是到 $CD$ 的距离。", "$x^2-hx+\\frac{ac}4=0$ has discriminant $h^2-ac$. The roots add to $h$, so one is the distance to $AB$ and the other the distance to $CD$."],
+   "no": [["$\\frac{h\\pm\\sqrt{h^2-4ac}}2$", ["常数项是 $\\frac{ac}4$，乘 4 以后是 $ac$。", "The constant term is $\\frac{ac}4$, and 4 times it is $ac$."]], ["$\\frac{h\\pm\\sqrt{h^2+ac}}2$", ["方程是 $x^2-hx+\\frac{ac}4=0$，常数项为正，判别式里是减号。", "In $x^2-hx+\\frac{ac}4=0$ the constant is positive, so the discriminant has a minus sign."]]]},
+  {"ask": ["这样的点 $P$ 有几个？", "How many such points $P$ are there?"],
+   "ok": ["$h^2>ac$ 两个，$h^2=ac$ 一个，$h^2<ac$ 没有", "Two if $h^2>ac$, one if $h^2=ac$, none if $h^2<ac$"], "why": ["看判别式。又 $0\\le\\sqrt{h^2-ac}<h$，所以两根都在 0 和 $h$ 之间，都能取。", "Read the discriminant. Since $0\\le\\sqrt{h^2-ac}<h$, both roots lie between 0 and $h$, so both are valid."],
+   "no": [[["$h>\\frac{a+c}2$ 两个，$h=\\frac{a+c}2$ 一个，$h<\\frac{a+c}2$ 没有", "Two if $h>\\frac{a+c}2$, one if $h=\\frac{a+c}2$, none if $h<\\frac{a+c}2$"], ["临界值是 $\\sqrt{ac}$，不是平均数。$a=1,c=4,h=2.2$ 时 $h^2>ac$，有两个点。", "The critical height is $\\sqrt{ac}$, not the mean. For $a=1,c=4,h=2.2$ we have $h^2>ac$ and two points."]], [["$h^2\\ge ac$ 一个，因为只有较小的根有效，$h^2<ac$ 没有", "One if $h^2\\ge ac$, as only the smaller root is valid, none if $h^2<ac$"], ["较大的根也小于 $h$，同样在两底之间。", "The larger root is also less than $h$, so it lies between the bases too."]]]}
+ ]
+}

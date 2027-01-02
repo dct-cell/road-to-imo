@@ -1,0 +1,36 @@
+{
+ "key": "IMO-1979-3", "sub": "G", "kind": "p", "d": 2.59, "r": 0, "min": 10, "tags": ["TRANS", "EUCLID"],
+ "source": {"series": "IMO", "year": 1979, "no": "3"},
+ "text": ["平面上两个圆相交，$A$ 是其中一个交点。两个动点同时从 $A$ 出发，各以不变的速度沿自己的圆按同一方向运动，绕一周后同时回到 $A$。证明：平面上存在一个定点 $P$，使得在任何时刻，$P$ 到两个动点的距离都相等。", "Two circles in a plane intersect. Let $A$ be one of the points of intersection. Starting simultaneously from $A$, two points move with constant speeds, each travelling along its own circle in the same sense. The two points return to $A$ simultaneously after one revolution. Prove that there is a fixed point $P$ in the plane such that, at any time, the distances from $P$ to the moving points are equal."],
+ "hint": ["两个动点转过的角始终一样。想办法造一对全等三角形。", "The two points always turn through the same angle. Try to build a pair of congruent triangles."],
+ "way": ["用转半圈的时刻猜出 $P$，再用全等三角形证明。", "Guess $P$ from the half-turn position, then prove it with congruent triangles."],
+ "traps": [
+  [["取两圆的另一个交点，两动点的连线总过它，所以它到两点等距。", "Take the other intersection point. The line joining the moving points passes through it, so it is equidistant."], ["连线确实总过那一点，但它到两动点的距离一般不相等。", "The line does pass through it, but its distances to the two points are not equal in general."]],
+  [["取两圆心连线的中点，说两动点总关于它对称。", "Take the midpoint between the centres and say the moving points are always symmetric about it."], ["出发时两动点都在 $A$，这时就不关于那个中点对称。", "At the start both points are at $A$, so they are not symmetric about that midpoint."]],
+  [["选两个时刻，用两条中垂线的交点定出 $P$，就证完了。", "Choose two moments and let $P$ be where the two perpendicular bisectors meet. That proves it."], ["这只保证那两个时刻等距，其余时刻还没有证。", "This only guarantees equal distances at those two moments, not at the others."]]
+ ],
+ "fig": {
+  "pts": {"A": [2.1, 2.9], "O_1": [0.0, 0.0], "O_2": [5.2, 0.0], "X": [-2.25766, 2.77902], "Y": [1.59648, -2.24379], "P": [3.1, 2.9]},
+  "dash": [["O_1", "A"], ["O_1", "X"], ["O_2", "A"], ["O_2", "Y"]],
+  "circ": [["O_1", "A"], ["O_2", "A"]],
+  "hide": ["P"],
+  "facts": [["on", "A", ["O_1", "A"]], ["on", "X", ["O_1", "A"]], ["on", "Y", ["O_2", "A"]], ["ang", ["A", "O_1", "X"], 75], ["ang", ["A", "O_2", "Y"], 75], ["eq", "PX", "PY"]]
+ },
+ "steps": [
+  {"ask": ["设圆心是 $O_1,O_2$，动点是 $X,Y$，它们转过的角总相等。$P$ 取在哪里？", "Let the centres be $O_1,O_2$ and the moving points $X,Y$, which always turn through equal angles. Where should $P$ be?"],
+   "ok": ["$A$ 关于 $O_1O_2$ 的中垂线的对称点", "The reflection of $A$ in the perpendicular bisector of $O_1O_2$"], "why": ["转半圈时 $XY$ 平行于 $O_1O_2$，它的中垂线正好过这个点。其他时刻由下面几步来证。", "After half a turn $XY$ is parallel to $O_1O_2$, and its perpendicular bisector passes through this point. The next steps deal with all other moments."],
+   "no": [[["$A$ 关于直线 $O_1O_2$ 的对称点", "The reflection of $A$ in the line $O_1O_2$"], ["这是两圆的另一个交点。$XY$ 总过它，但它到 $X,Y$ 的距离一般不相等。", "This is the other intersection point. $XY$ always passes through it, but its distances to $X$ and $Y$ are not equal in general."]], [["$A$ 关于 $O_1O_2$ 中点的对称点", "The reflection of $A$ in the midpoint of $O_1O_2$"], ["转半圈时它确实等距，但转 $90^\\circ$ 时它到 $X,Y$ 的距离不相等。", "It is equidistant after half a turn, but not after a turn of $90^\\circ$."]]]},
+  {"ask": ["$P$ 到两个圆心的距离各是多少？", "How far is $P$ from the two centres?"],
+   "ok": "$PO_1=O_2A,\\ PO_2=O_1A$", "why": ["反射把 $O_1$ 和 $O_2$ 对调，把 $A$ 变成 $P$。", "The reflection swaps $O_1$ and $O_2$ and sends $A$ to $P$."],
+   "no": [["$PO_1=O_1A,\\ PO_2=O_2A$", ["这样 $P$ 就在两个圆上，成了两圆的交点。", "That would put $P$ on both circles, making it an intersection point."]], ["$PO_1=PO_2=O_1A$", ["$P$ 不一定在中垂线上，两个距离一般不同。", "$P$ need not be on the perpendicular bisector, so the two distances usually differ."]]]},
+  {"ask": ["设从 $O_1A$ 转到 $O_1P$ 的有向角是 $\\varphi$。从 $O_2A$ 转到 $O_2P$ 的有向角是多少？", "Let $\\varphi$ be the directed angle from $O_1A$ to $O_1P$. What is the directed angle from $O_2A$ to $O_2P$?"],
+   "ok": "$\\varphi$", "why": ["$O_1,O_2,A,P$ 是等腰梯形的顶点，四点共圆。两个角都是弧 $AP$ 所对的圆周角，方向也相同。", "$O_1,O_2,A,P$ are the vertices of an isosceles trapezium, so they are concyclic. Both are angles on the arc $AP$, in the same sense."],
+   "no": [["$-\\varphi$", ["反射把从 $A$ 到 $P$ 变成从 $P$ 到 $A$，这是 $-\\varphi$。再倒回从 $A$ 到 $P$，又是 $\\varphi$。", "The reflection turns $A$ to $P$ into $P$ to $A$, which is $-\\varphi$. Going from $A$ to $P$ again gives $\\varphi$."]], ["$180^\\circ-\\varphi$", ["$O_1,O_2$ 在 $AP$ 的同一侧，同弧的圆周角相等，不是互补。", "$O_1$ and $O_2$ are on the same side of $AP$, so the angles are equal, not supplementary."]]]},
+  {"ask": ["某时刻两动点都转过了 $\\theta$。从 $O_1X$ 到 $O_1P$、从 $O_2Y$ 到 $O_2P$ 的有向角是多少？", "At some moment both points have turned through $\\theta$. What are the directed angles from $O_1X$ to $O_1P$ and from $O_2Y$ to $O_2P$?"],
+   "ok": ["都是 $\\varphi-\\theta$", "Both are $\\varphi-\\theta$"], "why": ["$O_1X$ 比 $O_1A$ 多转了 $\\theta$，到 $O_1P$ 就少 $\\theta$。另一边一样。", "$O_1X$ is $\\theta$ ahead of $O_1A$, so $\\theta$ less remains to reach $O_1P$. The other side is the same."],
+   "no": [[["都是 $\\varphi+\\theta$", "Both are $\\varphi+\\theta$"], ["动点转向是正方向，起边前进 $\\theta$，剩下的角要减去 $\\theta$。", "The points move in the positive sense. The starting side advances by $\\theta$, so $\\theta$ is subtracted."]], [["$\\varphi-\\theta$ 和 $\\varphi+\\theta$", "$\\varphi-\\theta$ and $\\varphi+\\theta$"], ["两点沿同一方向转，两边都减去 $\\theta$。", "Both points turn in the same sense, so $\\theta$ is subtracted each time."]]]},
+  {"ask": ["最后用哪一对三角形得到 $PX=PY$？", "Which pair of triangles gives $PX=PY$?"],
+   "ok": "$\\triangle XO_1P\\cong\\triangle PO_2Y$", "why": ["$O_1X=O_1A=O_2P$，$O_1P=O_2A=O_2Y$，夹角大小都是 $|\\varphi-\\theta|$，由边角边全等。", "$O_1X=O_1A=O_2P$, $O_1P=O_2A=O_2Y$, and the included angles both have size $|\\varphi-\\theta|$. This is SAS."],
+   "no": [["$\\triangle XO_1P\\cong\\triangle YO_2P$", ["这要求 $O_1X=O_2Y$，但两圆半径一般不同。对应点要交叉。", "This needs $O_1X=O_2Y$, but the radii usually differ. The matching has to be crossed."]], ["$\\triangle XO_1Y\\cong\\triangle XO_2Y$", ["$O_1Y$ 和 $O_2X$ 没有已知的关系，也推不出和 $P$ 有关的等式。", "Nothing is known about $O_1Y$ and $O_2X$, and $P$ does not even appear."]]]}
+ ]
+}

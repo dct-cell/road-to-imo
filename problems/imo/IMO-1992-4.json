@@ -1,0 +1,33 @@
+{
+ "key": "IMO-1992-4", "sub": "G", "kind": "p", "d": 2.99, "r": 0, "min": 10, "tags": ["EUCLID", "TRANS"],
+ "source": {"series": "IMO", "year": 1992, "no": "4"},
+ "text": ["平面上有圆 $C$、与圆 $C$ 相切的直线 $L$，以及 $L$ 上的一点 $M$。求满足下面条件的点 $P$ 的轨迹：$L$ 上存在两点 $Q,R$，使 $M$ 是 $QR$ 的中点，并且 $C$ 是三角形 $PQR$ 的内切圆。", "In the plane let $C$ be a circle, $L$ a line tangent to the circle $C$, and $M$ a point on $L$. Find the locus of all points $P$ with the following property: there exist two points $Q,R$ on $L$ such that $M$ is the midpoint of $QR$ and $C$ is the inscribed circle of triangle $PQR$."],
+ "hint": ["看圆 $C$ 离 $L$ 最远的那一点 $U$。直线 $PU$ 交 $L$ 于哪里？", "Look at the point $U$ of $C$ farthest from $L$. Where does the line $PU$ meet $L$?"],
+ "way": ["以 $P$ 为中心把内切圆放大成旁切圆，找出 $PU$ 与 $L$ 的固定交点。", "Enlarge the incircle from $P$ to the excircle and find the fixed point where $PU$ meets $L$."],
+ "traps": [
+  [["$M$ 是 $QR$ 的中点，所以 $PQ=PR$，轨迹在过 $M$ 的垂线上。", "$M$ is the midpoint of $QR$, so $PQ=PR$ and $P$ lies on the perpendicular at $M$."], ["中点不代表 $PM\\perp QR$。切点不是 $M$ 时，$PQ\\ne PR$。", "A midpoint does not give $PM\\perp QR$. If the circle does not touch $L$ at $M$, then $PQ\\ne PR$."]],
+  [["中线 $PM$ 经过内切圆圆心，所以 $P$ 在过 $M$ 和圆心的直线上。", "The median $PM$ passes through the centre of $C$, so $P$ is on the line through $M$ and the centre."], ["只有 $PQ=PR$ 时中线才过内心。", "The median passes through the incentre only when $PQ=PR$."]],
+  [["任取关于 $M$ 对称的 $Q,R$，向圆 $C$ 作切线，交点都算，轨迹是整条直线。", "Take any $Q,R$ symmetric about $M$ and draw tangents to $C$. All meeting points count, so the locus is a full line."], ["$Q,R$ 太近时，圆 $C$ 会跑到三角形外面，不是内切圆。", "If $Q,R$ are too close, $C$ falls outside the triangle and is not the incircle."]]
+ ],
+ "steps": [
+  {"ask": ["设圆 $C$ 切 $L$ 于 $T$，$TU$ 是直径。直线 $PU$ 交 $L$ 于 $T'$。$T'$ 是什么点？", "Let $C$ touch $L$ at $T$ and let $TU$ be a diameter. The line $PU$ meets $L$ at $T'$. What is $T'$?"],
+   "ok": ["$P$ 所对的旁切圆与 $QR$ 的切点", "The point where the excircle opposite $P$ touches $QR$"], "why": ["过 $U$ 的切线平行于 $L$。以 $P$ 为中心把内切圆放大成旁切圆，$U$ 就变成 $T'$。", "The tangent at $U$ is parallel to $L$. The enlargement from $P$ taking the incircle to the excircle takes $U$ to $T'$."],
+   "no": [[["从 $P$ 向 $QR$ 作垂线的垂足", "The foot of the perpendicular from $P$ to $QR$"], ["$TU\\perp L$，但 $PU$ 一般不和 $TU$ 在一条线上，所以不垂直于 $L$。", "$TU\\perp L$, but $P$ is usually not on the line $TU$, so $PU$ is not perpendicular to $L$."]], [["线段 $QR$ 的中点 $M$", "The midpoint $M$ of the segment $QR$"], ["只有 $PQ=PR$ 时旁切圆才切在中点。", "The excircle touches at the midpoint only when $PQ=PR$."]]]},
+  {"ask": ["$M$ 是 $QR$ 的中点。$T'$ 在哪里？", "$M$ is the midpoint of $QR$. Where is $T'$?"],
+   "ok": ["$T$ 关于 $M$ 的对称点", "The reflection of $T$ in $M$"], "why": ["$QT$ 和 $RT'$ 都等于半周长减 $PR$，所以 $T,T'$ 关于中点对称。它只由 $C,L,M$ 决定。", "$QT$ and $RT'$ both equal the semiperimeter minus $PR$, so $T,T'$ are symmetric about $M$. It depends only on $C,L,M$."],
+   "no": [[["$M$ 关于 $T$ 的对称点", "The reflection of $M$ in $T$"], ["$QT=RT'$，对称中心是 $QR$ 的中点 $M$，不是 $T$。", "Since $QT=RT'$, the centre of symmetry is the midpoint $M$, not $T$."]], [["始终与 $T$ 重合", "Always at $T$ itself"], ["$QT=RT'$，只有 $T$ 就是中点时两点才重合。", "Since $QT=RT'$, they coincide only when $T$ is the midpoint."]]]},
+  {"ask": ["所以 $P$ 在固定直线 $T'U$ 上。是哪一部分？", "So $P$ lies on the fixed line $T'U$. Which part of it?"],
+   "ok": ["从 $T'$ 经过 $U$ 以后的部分，不含 $U$", "The part beyond $U$ as seen from $T'$, without $U$"], "why": ["三角形把整个圆包在里面，$P$ 到 $L$ 的距离大于直径 $TU$。", "The triangle contains the whole circle, so $P$ is farther from $L$ than the diameter $TU$."],
+   "no": [[["从 $T'$ 经过 $U$ 以后的部分，包含 $U$", "The part beyond $U$ as seen from $T'$, including $U$"], ["$P=U$ 时在圆上，过它只有一条切线，没有三角形。", "$P=U$ is on the circle with only one tangent, so there is no triangle."]], [["$L$ 上方的整条射线 $T'U$，不含 $T'$", "The whole ray $T'U$ above $L$, without $T'$"], ["$P$ 在 $T',U$ 之间时比 $U$ 离 $L$ 近，三角形装不下整个圆。", "Between $T'$ and $U$ the point is closer to $L$ than $U$, so the triangle cannot hold the circle."]]]},
+  {"ask": ["反过来，在这段射线上任取 $P$。怎样说明它符合条件？", "Conversely take any $P$ on this open ray. How do you show that it qualifies?"],
+   "ok": ["从 $P$ 作圆 $C$ 的两条切线，交 $L$ 于 $Q,R$，再证 $M$ 是 $QR$ 的中点", "Draw the two tangents from $P$ to $C$, meeting $L$ at $Q,R$, and show that $M$ bisects $QR$"], "why": ["$P$ 比 $U$ 更远，所以 $C$ 是内切圆。和前两步一样 $QT=RT'$，$TT'$ 的中点 $M$ 就是 $QR$ 的中点。", "$P$ is beyond $U$, so $C$ is the incircle. As in the first two steps $QT=RT'$, so the midpoint $M$ of $TT'$ is also the midpoint of $QR$."],
+   "no": [[["在 $L$ 上任取关于 $M$ 对称的 $Q,R$，连 $PQ,PR$，它们自动与 $C$ 相切", "Pick any $Q,R$ on $L$ symmetric about $M$ and join $PQ,PR$. They touch $C$ automatically"], ["$P$ 定了以后，只有一对 $Q,R$ 能让两边都与 $C$ 相切，不能任取。", "Once $P$ is fixed, only one pair $Q,R$ makes both sides touch $C$."]], [["不用再证，前三步说明 $P$ 在这段射线上，就是充分的", "Nothing more is needed. The first three steps put $P$ on the ray, and that is sufficient"], ["前三步只说明符合条件的 $P$ 在射线上，没说明射线上每点都符合。", "Those steps show that valid $P$ lie on the ray, not that every point of it is valid."]]]}
+ ],
+ "fig": {
+  "pts": {"P": [-1.21, 6.2], "Q": [-2.43309, 0], "R": [4.63309, 0], "M": [1.1, 0], "O": [0, 2], "T": [0, 0], "U": [0, 4], "V": [2.2, 0], "X": [-3.4330903289793304, 0], "Y": [5.633090328979331, 0]},
+  "hide": ["T", "U", "V", "X", "Y"],
+  "seg": ["XY", "PQ", "PR"],
+  "circ": [["O", 2]],
+  "facts": [["mid", "M", "QR"], ["tan", "QR", ["O", 2]], ["tan", "PQ", ["O", 2]], ["tan", "PR", ["O", 2]], ["inside", "O", "P", "Q", "R"], ["col", "P", "U", "V"], ["mid", "M", "TV"]]
+ }
+}

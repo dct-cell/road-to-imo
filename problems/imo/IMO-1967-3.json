@@ -1,0 +1,225 @@
+{
+ "key": "IMO-1967-3",
+ "sub": "N",
+ "kind": "p",
+ "d": 2.0,
+ "r": 0,
+ "min": 9,
+ "tags": [
+  "DIV",
+  "NT"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1967,
+  "no": "3"
+ },
+ "text": [
+  "设 $k,m,n$ 是正整数，$m+k+1$ 是大于 $n+1$ 的素数。记 $c_s=s(s+1)$。证明乘积\n$$(c_{m+1}-c_k)(c_{m+2}-c_k)\\cdots(c_{m+n}-c_k)$$\n能被 $c_1c_2\\cdots c_n$ 整除。",
+  "Let $k,m,n$ be positive integers such that $m+k+1$ is a prime greater than $n+1$. Let $c_s=s(s+1)$. Prove that the product\n$$(c_{m+1}-c_k)(c_{m+2}-c_k)\\cdots(c_{m+n}-c_k)$$\nis divisible by $c_1c_2\\cdots c_n$."
+ ],
+ "hint": [
+  "先把 $c_{m+i}-c_k$ 分解因式，看看两组因子各是什么样的数。",
+  "Factor $c_{m+i}-c_k$ first and look at the two groups of factors."
+ ],
+ "way": [
+  "把乘积拆成两组连续整数，分别和两个阶乘比。",
+  "Split the product into two runs of consecutive integers and compare each with a factorial."
+ ],
+ "traps": [
+  [
+   [
+    "证明每个 $c_{m+i}-c_k$ 都被 $c_i$ 整除，再乘起来。",
+    "Show that each $c_{m+i}-c_k$ is divisible by $c_i$, then multiply."
+   ],
+   [
+    "$k=1,m=3,i=2$ 时 $c_5-c_1=28$，不被 $c_2=6$ 整除。",
+    "For $k=1,m=3,i=2$, $c_5-c_1=28$ is not divisible by $c_2=6$."
+   ]
+  ],
+  [
+   [
+    "对素数 $m+k+1$ 取模，说明两边都含有这个因子。",
+    "Work modulo the prime $m+k+1$ and show that both sides contain it."
+   ],
+   [
+    "$m+k+1>n+1$，$c_1c_2\\cdots c_n$ 里根本没有这个素因子。",
+    "Since $m+k+1>n+1$, the product $c_1c_2\\cdots c_n$ does not contain this prime at all."
+   ]
+  ],
+  [
+   [
+    "不管素数条件，直接用「连续整数的积被阶乘整除」。",
+    "Ignore the prime and just use that runs of consecutive integers are divisible by factorials."
+   ],
+   [
+    "有一组少一个数。$k=m=4,n=2$ 时积是 220，不被 12 整除。",
+    "One run is a number short. For $k=m=4,n=2$ the product is 220, not divisible by 12."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "$c_{m+i}-c_k$ 怎样分解？",
+    "How does $c_{m+i}-c_k$ factor?"
+   ],
+   "ok": "$(m+i-k)(m+i+k+1)$",
+   "why": [
+    "设 $x=m+i$，$x^2+x-k^2-k=(x-k)(x+k)+(x-k)$。",
+    "With $x=m+i$, $x^2+x-k^2-k=(x-k)(x+k)+(x-k)$."
+   ],
+   "no": [
+    [
+     "$(m+i-k)(m+i+k)$",
+     [
+      "这只是平方差，漏了一次项的差 $m+i-k$。",
+      "That is only the difference of squares. The linear part $m+i-k$ is missing."
+     ]
+    ],
+    [
+     "$(m+i-k-1)(m+i+k+2)$",
+     [
+      "展开得到 $c_{m+i}-c_{k+1}$，下标错了一位。",
+      "This expands to $c_{m+i}-c_{k+1}$, one index off."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "要整除它的 $c_1c_2\\cdots c_n$ 等于什么？",
+    "What is the divisor $c_1c_2\\cdots c_n$ equal to?"
+   ],
+   "ok": "$n!\\,(n+1)!$",
+   "why": [
+    "$c_s=s(s+1)$，把 $s$ 和 $s+1$ 分开乘。所以希望一组被 $n!$ 整除，另一组被 $(n+1)!$ 整除。",
+    "In $c_s=s(s+1)$ multiply the $s$ and the $s+1$ separately. So we want one group divisible by $n!$ and the other by $(n+1)!$."
+   ],
+   "no": [
+    [
+     "$n!\\,n!$",
+     [
+      "第二个因子从 2 乘到 $n+1$，得到 $(n+1)!$。",
+      "The second factors run from 2 to $n+1$, giving $(n+1)!$."
+     ]
+    ],
+    [
+     "$(n+1)!\\,(n+1)!$",
+     [
+      "第一个因子只从 1 乘到 $n$，得到 $n!$。",
+      "The first factors run only from 1 to $n$, giving $n!$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "第一组是 $(m-k+1)(m-k+2)\\cdots(m-k+n)$。这些数里可能有 0 或负数。为什么积总被 $n!$ 整除？",
+    "The first group is $(m-k+1)(m-k+2)\\cdots(m-k+n)$. Some factors may be 0 or negative. Why is the product always divisible by $n!$?"
+   ],
+   "ok": [
+    "它是 $n$ 个连续整数的积。含 0 时积为 0，全是负数时只差正负号",
+    "It is a product of $n$ consecutive integers. If 0 occurs it is 0; if all are negative only the sign changes"
+   ],
+   "why": [
+    "$n$ 个连续正整数的积除以 $n!$ 是一个组合数。另外两种情况也就有了。",
+    "A product of $n$ consecutive positive integers over $n!$ is a binomial coefficient. The other two cases follow."
+   ],
+   "no": [
+    [
+     [
+      "它是 $n$ 个连续整数的积，里面有 $n$ 的倍数、$n-1$ 的倍数，直到 1 的倍数",
+      "It is a product of $n$ consecutive integers, containing a multiple of $n$, one of $n-1$, and so on down to 1"
+     ],
+     [
+      "这些倍数可能是同一个数。一个数既是 4 的倍数又是 2 的倍数，不能算两次。",
+      "These multiples may coincide. One number can be a multiple of 4 and of 2, and it must not be counted twice."
+     ]
+    ],
+    [
+     [
+      "$m+k+1$ 是素数，所以 $m\\ge k$，它是 $n$ 个连续正整数的积",
+      "As $m+k+1$ is prime, $m\\ge k$, so it is a product of $n$ consecutive positive integers"
+     ],
+     [
+      "$m=1,k=3$ 时 $m+k+1=5$ 是素数，可是 $m<k$。",
+      "For $m=1,k=3$, $m+k+1=5$ is prime, yet $m<k$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "记 $p=m+k+1$。第二组 $B=(p+1)(p+2)\\cdots(p+n)$ 只有 $n$ 个数，怎样和 $(n+1)!$ 比？",
+    "Let $p=m+k+1$. The second group $B=(p+1)(p+2)\\cdots(p+n)$ has only $n$ factors. How do we compare it with $(n+1)!$?"
+   ],
+   "ok": [
+    "补上 $p$：$pB$ 是 $n+1$ 个连续整数的积，被 $(n+1)!$ 整除",
+    "Add $p$: $pB$ is a product of $n+1$ consecutive integers, so $(n+1)!$ divides it"
+   ],
+   "why": [
+    "补一个数凑够 $n+1$ 个。补 $p$，是因为它是素数，后面好去掉。",
+    "One more factor makes $n+1$ of them. We choose $p$ because it is prime and easy to remove later."
+   ],
+   "no": [
+    [
+     [
+      "补上 $p+n+1$：$n+1$ 个连续整数的积被 $(n+1)!$ 整除，再约去 $p+n+1$",
+      "Add $p+n+1$: the product of $n+1$ consecutive integers is divisible by $(n+1)!$. Then cancel $p+n+1$"
+     ],
+     [
+      "$p+n+1$ 不一定和 $(n+1)!$ 互素。$p=5,n=2$ 时是 8 和 6。",
+      "$p+n+1$ need not be coprime to $(n+1)!$. For $p=5,n=2$ they are 8 and 6."
+     ]
+    ],
+    [
+     [
+      "不用补：$n$ 个连续整数的积，本来就被 $(n+1)!$ 整除",
+      "Nothing to add: a product of $n$ consecutive integers is already divisible by $(n+1)!$"
+     ],
+     [
+      "$n=1$ 时就不对，一个整数不一定是偶数。",
+      "This fails for $n=1$: a single integer need not be even."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "为什么能从 $pB$ 里把 $p$ 去掉？",
+    "Why may we remove $p$ from $pB$?"
+   ],
+   "ok": [
+    "$p$ 是素数，又大于 $n+1$，所以和 $(n+1)!$ 互素",
+    "$p$ is a prime greater than $n+1$, so it is coprime to $(n+1)!$"
+   ],
+   "why": [
+    "$(n+1)!$ 的素因子都不超过 $n+1$。于是 $(n+1)!\\mid B$，两组相乘就证完了。",
+    "All prime factors of $(n+1)!$ are at most $n+1$. So $(n+1)!\\mid B$, and multiplying the two groups finishes the proof."
+   ],
+   "no": [
+    [
+     [
+      "$p$ 是素数，素数和每一个阶乘都互素，不用比大小",
+      "$p$ is prime, and a prime is coprime to every factorial, whatever its size"
+     ],
+     [
+      "3 和 $3!$ 就不互素。要用到 $p>n+1$。",
+      "3 is not coprime to $3!$. We need $p>n+1$."
+     ]
+    ],
+    [
+     [
+      "$p$ 大于 $n+1$，比 $n+1$ 大的数都和 $(n+1)!$ 互素",
+      "$p$ exceeds $n+1$, and every number above $n+1$ is coprime to $(n+1)!$"
+     ],
+     [
+      "$4>3$，可是 4 和 $3!$ 有公因子 2。要用到 $p$ 是素数。",
+      "$4>3$, but 4 and $3!$ share the factor 2. We need $p$ to be prime."
+     ]
+    ]
+   ]
+  }
+ ]
+}

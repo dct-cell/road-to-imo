@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1998-5", "sub": "G", "kind": "p", "d": 2.06, "r": 0, "min": 9, "tags": ["EUCLID"],
+ "source": {"series": "IMO", "year": 1998, "no": "5"},
+ "text": ["设 $I$ 是 $\\triangle ABC$ 的内心，内切圆与边 $BC,CA,AB$ 分别切于 $K,L,M$。过 $B$ 且平行于 $MK$ 的直线与直线 $LM,LK$ 分别交于 $R,S$。证明：$\\angle RIS$ 是锐角。", "Let $I$ be the incentre of triangle $ABC$. Let the incircle of $ABC$ touch the sides $BC$, $CA$ and $AB$ at $K$, $L$ and $M$, respectively. The line through $B$ parallel to $MK$ meets the lines $LM$ and $LK$ at $R$ and $S$, respectively. Prove that angle $RIS$ is acute."],
+ "hint": ["证锐角，就是证 $RI^2+SI^2>RS^2$。先找 $BI$ 和 $RS$ 的关系。", "Acute means $RI^2+SI^2>RS^2$. First relate $BI$ to $RS$."],
+ "way": ["用 $BI\\perp RS$ 把 $RI^2+SI^2-RS^2$ 化简，再用相似算出 $BR\\cdot BS$。", "Use $BI\\perp RS$ to simplify $RI^2+SI^2-RS^2$, then find $BR\\cdot BS$ by similar triangles."],
+ "traps": [
+  [["证明 $I$ 是 $\\triangle LRS$ 的垂心，锐角三角形里的角自然是锐角。", "Show that $I$ is the orthocentre of triangle $LRS$, so the angle is acute."], ["$I$ 是 $\\triangle LMK$ 的外心，一般不是 $\\triangle LRS$ 的垂心。", "$I$ is the circumcentre of triangle $LMK$, and not in general the orthocentre of $LRS$."]],
+  [["证明 $B$ 是 $RS$ 的中点，再由 $BI$ 垂直平分 $RS$ 得 $\\triangle RIS$ 等腰。", "Show that $B$ is the midpoint of $RS$, so that triangle $RIS$ is isosceles."], ["$BA\\ne BC$ 时 $B$ 不是 $RS$ 的中点。等腰也推不出顶角是锐角。", "If $BA\\ne BC$ then $B$ is not the midpoint. Isosceles would not make the apex angle acute anyway."]],
+  [["证明 $I$ 在以 $RS$ 为直径的圆上，再看角的大小。", "Show that $I$ lies on the circle with diameter $RS$, then read off the angle."], ["在这个圆上就是直角了。要证的是 $I$ 在圆外。", "On that circle the angle would be right. $I$ has to lie outside it."]]
+ ],
+ "fig": {"pts": {"A": [1.35, 3.3], "B": [0, 0], "C": [4, 0], "I": [1.66657, 1.11885], "K": [1.66657, 0.0], "L": [2.53896, 1.81941], "M": [0.63102, 1.54249], "R": [-0.88758, 1.32208], "S": [0.97221, -1.44813]}, "seg": ["AB", "BC", "CA", "RS", "LR", "LS", "MK"], "circ": [["I", "K"]], "dash": ["IR", "IS"], "facts": [["tan", "BC", ["I", "K"]], ["tan", "CA", ["I", "K"]], ["tan", "AB", ["I", "K"]], ["on", "L", ["I", "K"]], ["on", "M", ["I", "K"]], ["col", "B", "K", "C"], ["col", "C", "L", "A"], ["col", "A", "M", "B"], ["para", "RS", "MK"], ["col", "R", "B", "S"], ["col", "L", "M", "R"], ["col", "L", "K", "S"], ["ang", "RIS", 79.4131]]},
+ "steps": [
+  {"ask": ["$BI$ 和 $RS$ 有什么关系？", "How are $BI$ and $RS$ related?"],
+   "ok": "$BI\\perp RS$", "why": ["$BM=BK$，$IM=IK$，所以 $BI$ 垂直平分 $MK$，而 $RS\\parallel MK$。", "$BM=BK$ and $IM=IK$, so $BI$ is the perpendicular bisector of $MK$, and $RS\\parallel MK$."],
+   "no": [[["$BI$ 平分 $RS$", "$BI$ bisects $RS$"], ["$BI$ 平分的是 $MK$。$B$ 一般不是 $RS$ 的中点。", "$BI$ bisects $MK$. $B$ is not usually the midpoint of $RS$."]], [["$BI=RS$", "$BI=RS$"], ["没有这个等式，两段长度没有固定的比。", "There is no such equality. The two lengths have no fixed ratio."]]]},
+  {"ask": ["$B$ 在 $R,S$ 之间。用勾股定理，$RI^2+SI^2-RS^2$ 等于什么？", "$B$ lies between $R$ and $S$. By Pythagoras, what is $RI^2+SI^2-RS^2$?"],
+   "ok": "$2(BI^2-BR\\cdot BS)$", "why": ["$RI^2=BI^2+BR^2$，$SI^2=BI^2+BS^2$，再减去 $(BR+BS)^2$。", "$RI^2=BI^2+BR^2$ and $SI^2=BI^2+BS^2$. Then subtract $(BR+BS)^2$."],
+   "no": [["$2(BI^2+BR\\cdot BS)$", ["$(BR+BS)^2$ 是被减去的，$2BR\\cdot BS$ 前是负号。", "$(BR+BS)^2$ is subtracted, so $2BR\\cdot BS$ gets a minus sign."]], ["$2BI^2$", ["$RS^2=(BR+BS)^2$，不是 $BR^2+BS^2$，漏了交叉项。", "$RS^2=(BR+BS)^2$, not $BR^2+BS^2$. The cross term is missing."]]]},
+  {"ask": ["要算 $BR\\cdot BS$，用哪两个三角形相似？", "To find $BR\\cdot BS$, which two triangles are similar?"],
+   "ok": "$\\triangle BRM\\sim\\triangle BKS$", "why": ["由平行和弦切角，$\\angle BRM=\\angle KML=\\angle BKS$，$\\angle RBM=\\angle BMK=\\angle BKM=\\angle KBS$。", "By parallels and the tangent–chord angle, $\\angle BRM=\\angle KML=\\angle BKS$ and $\\angle RBM=\\angle BMK=\\angle BKM=\\angle KBS$."],
+   "no": [["$\\triangle BRM\\sim\\triangle BSK$", ["对应顶点错了。$\\angle BRM=90^\\circ-\\frac C2$，$\\angle BSK=90^\\circ-\\frac A2$，一般不等。", "The vertices are mismatched: $\\angle BRM=90^\\circ-\\frac C2$ but $\\angle BSK=90^\\circ-\\frac A2$."]], ["$\\triangle BRM\\sim\\triangle BMK$", ["$\\triangle BMK$ 是等腰三角形，$\\triangle BRM$ 一般不是。", "Triangle $BMK$ is isosceles, and triangle $BRM$ usually is not."]]]},
+  {"ask": ["于是 $BR\\cdot BS$ 等于什么？", "So what is $BR\\cdot BS$?"],
+   "ok": "$BK^2$", "why": ["$\\frac{BR}{BK}=\\frac{BM}{BS}$，而 $BM=BK$。", "$\\frac{BR}{BK}=\\frac{BM}{BS}$, and $BM=BK$."],
+   "no": [["$BI^2$", ["相似给出的是 $BM\\cdot BK$，两条都是切线长，不是 $BI$。", "The similarity gives $BM\\cdot BK$. Both are tangent lengths, not $BI$."]], ["$MK^2$", ["比例式里没有 $MK$，出现的是 $BM$ 和 $BK$。", "$MK$ does not occur in the ratio. $BM$ and $BK$ do."]]]},
+  {"ask": ["代回去，$RI^2+SI^2-RS^2$ 是多少？", "Substitute back. What is $RI^2+SI^2-RS^2$?"],
+   "ok": "$2IK^2>0$", "why": ["$\\angle BKI=90^\\circ$，$BI^2-BK^2=IK^2$。由余弦定理 $\\cos\\angle RIS>0$，是锐角。", "$\\angle BKI=90^\\circ$, so $BI^2-BK^2=IK^2$. By the cosine rule $\\cos\\angle RIS>0$, so the angle is acute."],
+   "no": [["$2BK^2>0$", ["$BI$ 是直角三角形 $BKI$ 的斜边，减去 $BK^2$ 剩下 $IK^2$。", "$BI$ is the hypotenuse of triangle $BKI$. Removing $BK^2$ leaves $IK^2$."]], ["$0$", ["那需要 $BI=BK$，但 $I$ 不在 $BC$ 上，$BI>BK$。", "That needs $BI=BK$, but $I$ is not on $BC$, so $BI>BK$."]]]}
+ ]
+}

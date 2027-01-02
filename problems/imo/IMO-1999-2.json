@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1999-2", "sub": "A", "kind": "p", "d": 3.3, "r": 0, "min": 10, "tags": ["INEQ"],
+ "source": {"series": "IMO", "year": 1999, "no": "2"},
+ "text": ["设 $n\\ge2$ 是固定的整数。\n(a) 求最小的常数 $C$，使得不等式 $$\\sum_{1\\le i<j\\le n}x_ix_j(x_i^2+x_j^2)\\le C\\left(\\sum_{1\\le i\\le n}x_i\\right)^4$$ 对所有实数 $x_1,\\dots,x_n\\ge0$ 成立。\n(b) 对这个常数 $C$，求等号成立的充要条件。", "Let $n$ be a fixed integer, with $n\\ge2$.\n(a) Determine the least constant $C$ such that the inequality $$\\sum_{1\\le i<j\\le n}x_ix_j(x_i^2+x_j^2)\\le C\\left(\\sum_{1\\le i\\le n}x_i\\right)^4$$ holds for all real numbers $x_1,\\dots,x_n\\ge0$.\n(b) For this constant $C$, determine when equality holds."],
+ "hint": ["把 $x_i^2+x_j^2$ 放大成一个和 $i,j$ 无关的量。", "Enlarge $x_i^2+x_j^2$ to something that does not depend on $i,j$."],
+ "way": ["用 $x_i^2+x_j^2\\le\\sum x_k^2$ 提出公因子，再用一次均值不等式。", "Use $x_i^2+x_j^2\\le\\sum x_k^2$ to take out a common factor, then AM–GM once."],
+ "traps": [
+  [["令所有 $x_i$ 相等，算出的比值就是 $C$。", "Set all $x_i$ equal. The resulting ratio is $C$."], ["这时比值是 $\\frac{n-1}{n^3}$。$n=3$ 时是 $\\frac2{27}$，比 $\\frac18$ 小，不是最大。", "The ratio is $\\frac{n-1}{n^3}$. For $n=3$ it is $\\frac2{27}$, below $\\frac18$, so not the largest."]],
+  [["对每一对证明 $x_ix_j(x_i^2+x_j^2)\\le\\frac18(x_i+x_j)^4$，再相加。", "Prove $x_ix_j(x_i^2+x_j^2)\\le\\frac18(x_i+x_j)^4$ for each pair and add."], ["相加后右边可以比 $\\frac18(\\sum x_i)^4$ 大。$(1,0,0)$ 时是 $\\frac28$。", "The sum on the right can exceed $\\frac18(\\sum x_i)^4$. At $(1,0,0)$ it is $\\frac28$."]],
+  [["用 $x_i^2+x_j^2\\ge2x_ix_j$，化成关于 $x_ix_j$ 的式子。", "Use $x_i^2+x_j^2\\ge2x_ix_j$ to reduce to products $x_ix_j$."], ["要的是左边的上界，这一步给的是下界。", "We need an upper bound for the left side. This gives a lower bound."]]
+ ],
+ "steps": [
+  {"ask": ["设 $n\\ge3$。下面哪组数使左边与 $\\left(\\sum x_i\\right)^4$ 的比值最大？", "Let $n\\ge3$. Which of these gives the largest ratio of the left side to $\\left(\\sum x_i\\right)^4$?"],
+   "ok": ["两个取 $1$，其余取 $0$", "Two equal to $1$, the rest $0$"], "why": ["比值是 $\\frac{1\\cdot2}{2^4}=\\frac18$，所以 $C\\ge\\frac18$。$n=2$ 时取 $x_1=x_2=1$ 也一样。", "The ratio is $\\frac{1\\cdot2}{2^4}=\\frac18$, so $C\\ge\\frac18$. For $n=2$ take $x_1=x_2=1$."],
+   "no": [[["$n$ 个数全都取 $1$", "All $n$ numbers equal to $1$"], ["比值是 $\\frac{n-1}{n^3}$，$n\\ge3$ 时不超过 $\\frac2{27}$。", "The ratio is $\\frac{n-1}{n^3}$, at most $\\frac2{27}$ for $n\\ge3$."]], [["一个取 $2$，一个取 $1$，其余取 $0$", "One equal to $2$, one to $1$, the rest $0$"], ["比值是 $\\frac{2\\cdot5}{3^4}=\\frac{10}{81}$，略小于 $\\frac18$。", "The ratio is $\\frac{2\\cdot5}{3^4}=\\frac{10}{81}$, just below $\\frac18$."]]]},
+  {"ask": ["记 $P=\\sum_{i<j}x_ix_j$，$Q=\\sum_kx_k^2$。怎样放大左边？", "Put $P=\\sum_{i<j}x_ix_j$ and $Q=\\sum_kx_k^2$. How do we bound the left side from above?"],
+   "ok": ["$x_i^2+x_j^2\\le Q$，所以左边 $\\le PQ$", "$x_i^2+x_j^2\\le Q$, so the left side is $\\le PQ$"], "why": ["$Q$ 里还有其余的平方，都不小于 $0$。$Q$ 和 $i,j$ 无关，可以提出来。", "$Q$ also contains the other squares, which are at least $0$. It does not depend on $i,j$, so it factors out."],
+   "no": [[["$x_i^2+x_j^2\\le2x_ix_j$，所以左边 $\\le2P^2$", "$x_i^2+x_j^2\\le2x_ix_j$, so the left side is $\\le2P^2$"], ["不等号反了，$x_i^2+x_j^2\\ge2x_ix_j$。", "The inequality is reversed: $x_i^2+x_j^2\\ge2x_ix_j$."]], [["$x_i^2+x_j^2\\le\\frac12(x_i+x_j)^2$，再逐对相加", "$x_i^2+x_j^2\\le\\frac12(x_i+x_j)^2$, then add over pairs"], ["方向反了。取 $x_i=1,x_j=0$，左边是 $1$，右边是 $\\frac12$。", "Reversed. For $x_i=1,x_j=0$ the left is $1$ and the right $\\frac12$."]]]},
+  {"ask": ["设 $S=\\sum x_i$，则 $Q+2P=S^2$。$PQ$ 至多是多少？用均值不等式给出最好的上界。", "Let $S=\\sum x_i$, so $Q+2P=S^2$. What is the best upper bound for $PQ$ from AM–GM?"],
+   "ok": "$\\dfrac{S^4}8$", "why": ["$PQ=\\frac12(2P)Q\\le\\frac12\\left(\\frac{S^2}2\\right)^2$。所以 $C=\\frac18$。", "$PQ=\\frac12(2P)Q\\le\\frac12\\left(\\frac{S^2}2\\right)^2$. So $C=\\frac18$."],
+   "no": [["$\\dfrac{S^4}4$", ["这是把 $P+Q$ 当成了 $S^2$，少看了 $P$ 前的 $2$。", "This treats $P+Q$ as $S^2$ and misses the $2$ in front of $P$."]], ["$\\dfrac{S^4}{16}$", ["$\\frac12\\cdot\\frac{S^4}4$ 是 $\\frac{S^4}8$，多除了一个 $2$。", "$\\frac12\\cdot\\frac{S^4}4$ is $\\frac{S^4}8$. There is one $2$ too many."]]]},
+  {"ask": ["$C=\\frac18$ 时，等号什么时候成立？", "For $C=\\frac18$, when does equality hold?"],
+   "ok": ["有两个数相等（可以是 $0$），其余的数都是 $0$", "Two of the numbers are equal (possibly $0$) and all the others are $0$"], "why": ["第一步取等，要求至多两个数不为 $0$。再由 $Q=2P$ 得 $(x_i-x_j)^2=0$。反过来代入也成立。", "Equality in the first step needs at most two non-zero numbers. Then $Q=2P$ gives $(x_i-x_j)^2=0$. Conversely, these all work."],
+   "no": [[["有两个数是任意非负数，其余的数都是 $0$", "Two of the numbers are any non-negative reals and all the others are $0$"], ["还要 $Q=2P$。$(2,1,0,\\dots)$ 时左边是 $10$，右边是 $\\frac{81}8$。", "We also need $Q=2P$. At $(2,1,0,\\dots)$ the left is $10$ and the right $\\frac{81}8$."]], [["所有的数都相等，不论是不是 $0$", "All the numbers are equal, whether zero or not"], ["$n\\ge3$ 且都是 $1$ 时，左边比右边小。", "For $n\\ge3$ with all numbers $1$ the left side is smaller."]]]}
+ ]
+}

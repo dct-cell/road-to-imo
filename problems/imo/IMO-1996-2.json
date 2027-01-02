@@ -1,0 +1,36 @@
+{
+ "key": "IMO-1996-2", "sub": "G", "kind": "p", "d": 3.7, "r": 0, "min": 11, "tags": ["EUCLID", "TRIG"],
+ "source": {"series": "IMO", "year": 1996, "no": "2"},
+ "text": ["$P$ 是三角形 $ABC$ 内部一点，满足 $$\\angle APB-\\angle ACB=\\angle APC-\\angle ABC.$$ 设 $D,E$ 分别是三角形 $APB$、$APC$ 的内心。证明 $AP,BD,CE$ 交于一点。", "Let $P$ be a point inside triangle $ABC$ such that $$\\angle APB-\\angle ACB=\\angle APC-\\angle ABC.$$ Let $D,E$ be the incentres of triangles $APB$, $APC$, respectively. Show that $AP,BD,CE$ meet at a point."],
+ "hint": ["$BD,CE$ 是角平分线。它们把 $AP$ 分成什么比？倒过来想，要证哪两个比相等？", "$BD,CE$ are angle bisectors. In what ratios do they cut $AP$? Work back to the two ratios that must be equal."],
+ "way": ["从 $P$ 向三边作垂线，由角的条件得等腰三角形，再推出比例。", "Drop perpendiculars from $P$ to the sides, get an isosceles triangle from the angles, then the ratio."],
+ "traps": [
+  [["证明 $\\triangle APB\\sim\\triangle APC$，两个内心就对应，三线共点。", "Show $\\triangle APB\\sim\\triangle APC$. Then the incentres correspond and the lines meet."], ["条件只给出两个角差相等，推不出两个三角形相似。", "The condition only equates two differences of angles. It does not make the triangles similar."]],
+  [["对 $\\triangle ABC$ 用塞瓦定理，$BD,CE$ 平分 $\\angle B,\\angle C$。", "Apply Ceva to $\\triangle ABC$, as $BD,CE$ bisect $\\angle B,\\angle C$."], ["$BD$ 平分的是 $\\angle ABP$，不是 $\\angle ABC$。", "$BD$ bisects $\\angle ABP$, not $\\angle ABC$."]],
+  [["由条件得 $P$ 是内心，再用内心的性质。", "Deduce that $P$ is the incentre and use its properties."], ["内心一般不满足条件，除非 $\\angle B=\\angle C$。满足条件的 $P$ 有无穷多个。", "The incentre fails the condition unless $\\angle B=\\angle C$, and infinitely many other points $P$ satisfy it."]]
+ ],
+ "steps": [
+  {"ask": ["$P$ 在三角形内部。$\\angle APB-\\angle ACB$ 等于哪两个角的和？", "$P$ is inside the triangle. Which two angles add up to $\\angle APB-\\angle ACB$?"],
+   "ok": "$\\angle PAC+\\angle PBC$", "why": ["延长 $CP$，用两次外角：$\\angle APB=\\angle ACB+\\angle PAC+\\angle PBC$。", "Extend $CP$ and use exterior angles twice: $\\angle APB=\\angle ACB+\\angle PAC+\\angle PBC$."],
+   "no": [["$\\angle PAB+\\angle PBA$", ["这是 $180^\\circ-\\angle APB$。", "That is $180^\\circ-\\angle APB$."]], ["$\\angle PAB+\\angle PBC$", ["外角定理用的是 $\\triangle APC$ 和 $\\triangle BPC$ 里的角，$\\angle PAB$ 不在其中。", "The exterior angles come from $\\triangle APC$ and $\\triangle BPC$. $\\angle PAB$ is in neither."]]]},
+  {"ask": ["从 $P$ 向 $BC,CA,AB$ 作垂线，垂足是 $X,Y,Z$。哪个角等于 $\\angle PAC+\\angle PBC$？", "Drop perpendiculars from $P$ to $BC,CA,AB$ with feet $X,Y,Z$. Which angle equals $\\angle PAC+\\angle PBC$?"],
+   "ok": "$\\angle XZY$", "why": ["$A,Z,P,Y$ 共圆，$\\angle PZY=\\angle PAC$。$B,X,P,Z$ 共圆，$\\angle XZP=\\angle PBC$。", "$A,Z,P,Y$ are concyclic, so $\\angle PZY=\\angle PAC$. $B,X,P,Z$ are concyclic, so $\\angle XZP=\\angle PBC$."],
+   "no": [["$\\angle XYZ$", ["同理它等于 $\\angle PAB+\\angle PCB=\\angle APC-\\angle ABC$，是条件的另一边。", "In the same way it equals $\\angle PAB+\\angle PCB=\\angle APC-\\angle ABC$, the other side of the condition."]], ["$\\angle YXZ$", ["它等于 $\\angle PBA+\\angle PCA$，与 $A$ 处的角无关。", "It equals $\\angle PBA+\\angle PCA$, which involves no angle at $A$."]]]},
+  {"ask": ["条件就是 $\\angle XZY=\\angle XYZ$，所以 $XZ=XY$。$X,Z$ 在以 $PB$ 为直径的圆上，$X,Y$ 在以 $PC$ 为直径的圆上。得到什么？", "The condition says $\\angle XZY=\\angle XYZ$, so $XZ=XY$. $X,Z$ lie on the circle with diameter $PB$, and $X,Y$ on the circle with diameter $PC$. What follows?"],
+   "ok": "$PB\\sin B=PC\\sin C$", "why": ["弦长等于直径乘圆周角的正弦：$XZ=PB\\sin B$，$XY=PC\\sin C$。", "A chord is the diameter times the sine of its inscribed angle: $XZ=PB\\sin B$ and $XY=PC\\sin C$."],
+   "no": [["$PB\\sin C=PC\\sin B$", ["弦 $XZ$ 在圆上对的角是 $\\angle B$，要配 $PB$。", "The chord $XZ$ subtends $\\angle B$, so $\\sin B$ goes with $PB$."]], ["$PB\\cos B=PC\\cos C$", ["弦长公式用的是正弦，不是余弦。", "The chord formula uses the sine, not the cosine."]]]},
+  {"ask": ["再对 $\\triangle ABC$ 用正弦定理，推出哪个比例式？", "Now use the sine rule in $\\triangle ABC$. Which proportion follows?"],
+   "ok": "$\\dfrac{AB}{PB}=\\dfrac{AC}{PC}$", "why": ["$\\sin B:\\sin C=AC:AB$，所以 $PB\\cdot AC=PC\\cdot AB$。", "$\\sin B:\\sin C=AC:AB$, so $PB\\cdot AC=PC\\cdot AB$."],
+   "no": [["$\\dfrac{AB}{PC}=\\dfrac{AC}{PB}$", ["$\\sin B$ 对的边是 $AC$，不是 $AB$，交叉相乘时配反了。", "The side opposite $B$ is $AC$, not $AB$. The pairing is swapped."]], ["$\\dfrac{AB}{PB}=\\dfrac{BC}{PC}$", ["$\\sin C$ 对的边是 $AB$，$\\sin B$ 对的边是 $AC$，用不到 $BC$。", "$\\sin C$ goes with $AB$ and $\\sin B$ with $AC$. The side $BC$ plays no part."]]]},
+  {"ask": ["设 $BD$ 交 $AP$ 于 $T$。怎样说明 $CE$ 也过 $T$？", "Let $BD$ meet $AP$ at $T$. Why does $CE$ also pass through $T$?"],
+   "ok": ["$BD,CE$ 把 $AP$ 分成的比是 $AB:PB$ 和 $AC:PC$，两个比相等", "$BD,CE$ cut $AP$ in the ratios $AB:PB$ and $AC:PC$, which are equal"], "why": ["$BD$ 平分 $\\angle ABP$，$CE$ 平分 $\\angle ACP$，用角平分线定理。线段上按同一个比分的点只有一个。", "$BD$ bisects $\\angle ABP$ and $CE$ bisects $\\angle ACP$, so the angle bisector theorem applies. Only one point of $AP$ gives that ratio."],
+   "no": [[["$D,E$ 都是内心，$BD,CE$ 关于直线 $AP$ 对称，所以交点在 $AP$ 上", "$D,E$ are incentres, so $BD,CE$ are mirror images in $AP$ and meet on it"], ["$AB\\ne AC$ 时图形并不关于 $AP$ 对称。", "When $AB\\ne AC$ the figure is not symmetric in $AP$."]], [["$BD,CE$ 都经过 $AP$ 的中点，所以三线共点", "$BD,CE$ both pass through the midpoint of $AP$, so the lines meet there"], ["只有 $AB=PB$ 时 $BD$ 才过中点，一般不是。", "$BD$ passes through the midpoint only when $AB=PB$, which is not true in general."]]]}
+ ],
+ "fig": {
+  "pts": {"A": [1.6, 4.4], "B": [0, 0], "C": [6, 0], "P": [2.474452, 1.451093], "D": [1.522151, 1.827122], "E": [3.047269, 1.968176], "T": [2.142231, 2.571439]},
+  "hide": ["T"],
+  "seg": ["AB", "BC", "CA", "PA", "PB", "PC"],
+  "dash": ["BD", "CE"],
+  "facts": [["inside", "P", "A", "B", "C"], ["ang", "APB", 103.87175682585722], ["ang", "APC", 128.8886503039572], ["ang", "ACB", 45.0], ["ang", "ABC", 70.01689347810003], ["angeq", "ABD", "DBP"], ["angeq", "PAD", "DAB"], ["angeq", "ACE", "ECP"], ["angeq", "PAE", "EAC"], ["col", "A", "P", "T"], ["col", "B", "D", "T"], ["col", "C", "E", "T"]]
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "key": "IMO-1963-5",
+ "sub": "A",
+ "kind": "p",
+ "d": 1.6,
+ "r": 0,
+ "min": 9,
+ "tags": [
+  "TRIG"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1963,
+  "no": "5"
+ },
+ "text": [
+  "证明：$$\\cos\\frac{\\pi}{7}-\\cos\\frac{2\\pi}{7}+\\cos\\frac{3\\pi}{7}=\\frac12.$$",
+  "Prove that $$\\cos\\frac{\\pi}{7}-\\cos\\frac{2\\pi}{7}+\\cos\\frac{3\\pi}{7}=\\frac12.$$"
+ ],
+ "hint": [
+  "先把减号变成加号，让三个角成等差。再找一个能让各项相消的乘数。",
+  "Turn the minus into a plus so the angles are evenly spaced. Then find a multiplier that makes terms cancel."
+ ],
+ "way": [
+  "化成间隔相等的余弦和，乘一个正弦，积化和差后相消。",
+  "Write it as evenly spaced cosines, multiply by a sine and telescope."
+ ],
+ "traps": [
+  [
+   [
+    "用计算器算三个余弦，加起来是 $0.5$，就算证完。",
+    "Use a calculator: the three cosines add to $0.5$, so it is proved."
+   ],
+   [
+    "近似值只能说明很接近 $0.5$，说明不了正好相等。",
+    "Decimals only show the sum is close to $0.5$, not exactly equal."
+   ]
+  ],
+  [
+   [
+    "$\\frac{\\pi}{7}$ 和 $\\frac{3\\pi}{7}$ 的平均是 $\\frac{2\\pi}{7}$，所以前后两项之和是 $2\\cos\\frac{2\\pi}{7}$。",
+    "$\\frac{2\\pi}{7}$ is the mean of $\\frac{\\pi}{7}$ and $\\frac{3\\pi}{7}$, so the outer terms add to $2\\cos\\frac{2\\pi}{7}$."
+   ],
+   [
+    "余弦不是线性的。这样会得到 $\\cos\\frac{2\\pi}{7}\\approx0.62$。",
+    "Cosine is not linear. This would give $\\cos\\frac{2\\pi}{7}\\approx0.62$."
+   ]
+  ],
+  [
+   [
+    "三项都化成锐角的正弦，再两两抵消。",
+    "Turn all three into sines of acute angles and cancel in pairs."
+   ],
+   [
+    "得到 $\\sin\\frac{5\\pi}{14},\\sin\\frac{3\\pi}{14},\\sin\\frac{\\pi}{14}$，三个值不同，抵消不了。",
+    "You get $\\sin\\frac{5\\pi}{14},\\sin\\frac{3\\pi}{14},\\sin\\frac{\\pi}{14}$, three different values, so nothing cancels."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "令 $\\theta=\\dfrac{\\pi}{7}$。$-\\cos2\\theta$ 可以换成哪个余弦？",
+    "Let $\\theta=\\dfrac{\\pi}{7}$. Which cosine equals $-\\cos2\\theta$?"
+   ],
+   "ok": "$\\cos5\\theta$",
+   "why": [
+    "$5\\theta=\\pi-2\\theta$，余弦变号。左边变成 $S=\\cos\\theta+\\cos3\\theta+\\cos5\\theta$。",
+    "$5\\theta=\\pi-2\\theta$, so the cosine changes sign. The left side becomes $S=\\cos\\theta+\\cos3\\theta+\\cos5\\theta$."
+   ],
+   "no": [
+    [
+     "$\\cos(-2\\theta)$",
+     [
+      "余弦是偶函数，这还是 $\\cos2\\theta$。",
+      "Cosine is even, so this is still $\\cos2\\theta$."
+     ]
+    ],
+    [
+     "$\\cos12\\theta$",
+     [
+      "$12\\theta=2\\pi-2\\theta$，余弦还是 $\\cos2\\theta$，没有变号。",
+      "$12\\theta=2\\pi-2\\theta$, so this is $\\cos2\\theta$ with no sign change."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "现在 $S=\\cos\\theta+\\cos3\\theta+\\cos5\\theta$。它乘哪个数，积化和差后相邻两项会抵消？",
+    "Now $S=\\cos\\theta+\\cos3\\theta+\\cos5\\theta$. Multiply $S$ by what, so that neighbouring terms cancel after product-to-sum?"
+   ],
+   "ok": "$2\\sin\\theta$",
+   "why": [
+    "每项变成两个正弦之差，前一项的尾巴正好是后一项的头。",
+    "Each term becomes a difference of two sines, and neighbours share one of them."
+   ],
+   "no": [
+    [
+     "$2\\cos\\theta$",
+     [
+      "每项变成两个余弦之和，全是加号，消不掉。",
+      "Each term becomes a sum of two cosines. All signs are plus, so nothing cancels."
+     ]
+    ],
+    [
+     "$2\\sin\\frac{\\theta}{2}$",
+     [
+      "得到 $\\frac{\\theta}{2},\\frac{3\\theta}{2},\\frac{5\\theta}{2},\\frac{7\\theta}{2}$ 等角的正弦，相邻两项接不上。",
+      "You get sines of $\\frac{\\theta}{2},\\frac{3\\theta}{2},\\frac{5\\theta}{2},\\frac{7\\theta}{2}$ and so on. Neighbours do not match up."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$2\\sin\\theta\\cos3\\theta$ 等于什么？",
+    "What is $2\\sin\\theta\\cos3\\theta$?"
+   ],
+   "ok": "$\\sin4\\theta-\\sin2\\theta$",
+   "why": [
+    "$\\sin(3\\theta+\\theta)-\\sin(3\\theta-\\theta)$ 展开后正好是它。",
+    "Expand $\\sin(3\\theta+\\theta)-\\sin(3\\theta-\\theta)$."
+   ],
+   "no": [
+    [
+     "$\\sin4\\theta+\\sin2\\theta$",
+     [
+      "这是 $2\\sin3\\theta\\cos\\theta$。",
+      "That is $2\\sin3\\theta\\cos\\theta$."
+     ]
+    ],
+    [
+     "$\\cos2\\theta-\\cos4\\theta$",
+     [
+      "这是 $2\\sin\\theta\\sin3\\theta$。",
+      "That is $2\\sin\\theta\\sin3\\theta$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "三项都这样拆开再相加，$2\\sin\\theta\\cdot S$ 剩下什么？",
+    "Split all three terms this way and add. What is left of $2\\sin\\theta\\cdot S$?"
+   ],
+   "ok": "$\\sin6\\theta$",
+   "why": [
+    "$\\sin2\\theta+(\\sin4\\theta-\\sin2\\theta)+(\\sin6\\theta-\\sin4\\theta)=\\sin6\\theta$。",
+    "$\\sin2\\theta+(\\sin4\\theta-\\sin2\\theta)+(\\sin6\\theta-\\sin4\\theta)=\\sin6\\theta$."
+   ],
+   "no": [
+    [
+     "$\\sin6\\theta-\\sin2\\theta$",
+     [
+      "第一项 $2\\sin\\theta\\cos\\theta=\\sin2\\theta$，把 $-\\sin2\\theta$ 也消掉了。",
+      "The first term $2\\sin\\theta\\cos\\theta=\\sin2\\theta$ cancels the $-\\sin2\\theta$ as well."
+     ]
+    ],
+    [
+     "$\\sin6\\theta+\\sin4\\theta$",
+     [
+      "第三项里有 $-\\sin4\\theta$，和第二项的 $\\sin4\\theta$ 抵消。",
+      "The third term contains $-\\sin4\\theta$, which cancels the $\\sin4\\theta$ from the second."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$7\\theta=\\pi$。最后怎样得到 $S$？",
+    "Recall $7\\theta=\\pi$. How does $S$ come out?"
+   ],
+   "ok": [
+    "$\\sin6\\theta=\\sin\\theta\\ne0$，所以 $S=\\dfrac12$",
+    "$\\sin6\\theta=\\sin\\theta\\ne0$, so $S=\\dfrac12$"
+   ],
+   "why": [
+    "$6\\theta=\\pi-\\theta$。$2\\sin\\theta\\cdot S=\\sin\\theta$，约去 $\\sin\\theta$。",
+    "$6\\theta=\\pi-\\theta$. Cancel $\\sin\\theta$ in $2\\sin\\theta\\cdot S=\\sin\\theta$."
+   ],
+   "no": [
+    [
+     [
+      "$\\sin6\\theta=-\\sin\\theta\\ne0$，所以 $S=-\\dfrac12$",
+      "$\\sin6\\theta=-\\sin\\theta\\ne0$, so $S=-\\dfrac12$"
+     ],
+     [
+      "$\\sin(\\pi-\\theta)=\\sin\\theta$，不变号。变号的是余弦。",
+      "$\\sin(\\pi-\\theta)=\\sin\\theta$ keeps its sign. It is cosine that changes."
+     ]
+    ],
+    [
+     [
+      "$\\sin6\\theta=\\cos\\theta$，所以 $S=\\dfrac12\\cot\\theta$",
+      "$\\sin6\\theta=\\cos\\theta$, so $S=\\dfrac12\\cot\\theta$"
+     ],
+     [
+      "要两角之和是 $\\dfrac\\pi2$ 才能这样换。$6\\theta+\\theta=\\pi$。",
+      "That needs the angles to add to $\\dfrac\\pi2$, but $6\\theta+\\theta=\\pi$."
+     ]
+    ]
+   ]
+  }
+ ]
+}

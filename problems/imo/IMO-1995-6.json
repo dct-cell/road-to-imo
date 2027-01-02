@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1995-6", "sub": "C", "kind": "p", "d": 4.24, "r": 0, "min": 11, "tags": ["COUNT", "MOD"],
+ "source": {"series": "IMO", "year": 1995, "no": "6"},
+ "text": ["设 $p$ 是奇素数。集合 $\\{1,2,\\dots,2p\\}$ 有多少个 $p$ 元子集 $A$，使 $A$ 的所有元素之和能被 $p$ 整除？", "Let $p$ be an odd prime number. How many $p$-element subsets $A$ of $\\{1,2,\\dots,2p\\}$ are there, the sum of whose elements is divisible by $p$?"],
+ "hint": ["把子集分组，让每一组里的元素和取遍模 $p$ 的所有余数。", "Group the subsets so that the sums within a group take every remainder modulo $p$."],
+ "way": ["只让前一半 $\\{1,\\dots,p\\}$ 里的元素循环移动，把子集分成 $p$ 个一组。", "Shift cyclically only the elements from $\\{1,\\dots,p\\}$, which sorts the subsets into groups of $p$."],
+ "traps": [
+  [["元素和模 $p$ 有 $p$ 种余数，每种一样多，答案就是 $\\frac1p\\binom{2p}p$。", "The $p$ remainders of the sum are equally likely, so the answer is $\\frac1p\\binom{2p}p$."], ["$p=3$ 时 $\\frac{20}3$ 不是整数，所以各余数并不一样多。", "For $p=3$ this is $\\frac{20}3$, not an integer. The remainders are not equally likely."]],
+  [["把 $A$ 的所有元素都加 1（超过 $2p$ 就减去 $2p$），看和的变化。", "Add 1 to every element of $A$, wrapping past $2p$, and watch the sum."], ["$p$ 个元素各加 1，和模 $p$ 不变，区分不出余数。", "Adding 1 to all $p$ elements leaves the sum unchanged modulo $p$, so it separates nothing."]],
+  [["先任选 $p-1$ 个元素，最后一个由余数唯一确定，再数选法。", "Choose $p-1$ elements freely, let the remainder fix the last one, and count."], ["符合余数的最后一个数在 $2p$ 个数里有两个，还可能和已选的重复。", "Two numbers up to $2p$ have the required remainder, and either may already be chosen."]]
+ ],
+ "steps": [
+  {"ask": ["设 $B=\\{1,\\dots,p\\}$。操作：$A$ 中属于 $B$ 的元素各加 1（$p$ 变成 1），其余不动。设 $|A\\cap B|=k$，元素和模 $p$ 怎样变？", "Let $B=\\{1,\\dots,p\\}$. Move: add 1 to each element of $A$ in $B$ ($p$ becomes 1), and leave the rest. If $|A\\cap B|=k$, how does the sum change modulo $p$?"],
+   "ok": ["增加 $k$", "It grows by $k$"], "why": ["$k$ 个元素各加 1。$p$ 变成 1，模 $p$ 看也是加 1。", "Each of $k$ elements grows by 1. Modulo $p$, turning $p$ into 1 also adds 1."],
+   "no": [[["增加 1", "It grows by 1"], ["不是只动一个元素，$A\\cap B$ 里的 $k$ 个都动了。", "All $k$ elements of $A\\cap B$ move, not just one."]], [["增加 $p-k$", "It grows by $p-k$"], ["$p-k$ 是不动的元素个数。", "$p-k$ counts the elements that stay put."]]]},
+  {"ask": ["哪些 $k$ 能让 $p$ 次操作得到的和模 $p$ 两两不同？", "For which $k$ do $p$ successive moves give sums that are all different modulo $p$?"],
+   "ok": ["$1\\le k\\le p-1$", "$1\\le k\\le p-1$"], "why": ["$k$ 与 $p$ 互素，$s,s+k,\\dots,s+(p-1)k$ 模 $p$ 两两不同。", "$k$ is coprime to $p$, so $s,s+k,\\dots,s+(p-1)k$ are distinct modulo $p$."],
+   "no": [[["$1\\le k\\le p$", "$1\\le k\\le p$"], ["$k=p$ 时和每次加 $p$，模 $p$ 不变。这时 $A=B$。", "For $k=p$ each move adds $p$, so nothing changes modulo $p$. Here $A=B$."]], [["$0\\le k\\le p-1$", "$0\\le k\\le p-1$"], ["$k=0$ 时没有元素移动，和不变。", "For $k=0$ no element moves, so the sum is fixed."]]]},
+  {"ask": ["所以 $1\\le k\\le p-1$ 的子集 $p$ 个一组。每组里和被 $p$ 整除的有几个？", "So the subsets with $1\\le k\\le p-1$ fall into groups of $p$. How many in each group have sum divisible by $p$?"],
+   "ok": ["恰好 1 个", "Exactly 1"], "why": ["$p$ 个不同的余数正好是 $0,1,\\dots,p-1$，其中一个是 0。", "$p$ different remainders must be $0,1,\\dots,p-1$, and exactly one is 0."],
+   "no": [[["最多 1 个，也可能没有", "At most 1, possibly none"], ["$p$ 个余数两两不同，就把 $0$ 到 $p-1$ 取遍了，0 一定出现。", "$p$ distinct remainders use up all of $0$ to $p-1$, so 0 must appear."]], [["恰好 $k$ 个", "Exactly $k$"], ["余数不重复，0 不会出现 $k$ 次。", "No remainder repeats, so 0 cannot occur $k$ times."]]]},
+  {"ask": ["剩下 $\\{1,\\dots,p\\}$ 和 $\\{p+1,\\dots,2p\\}$ 两个子集。它们的和能被 $p$ 整除吗？", "Two subsets remain: $\\{1,\\dots,p\\}$ and $\\{p+1,\\dots,2p\\}$. Are their sums divisible by $p$?"],
+   "ok": ["两个都能", "Both are"], "why": ["第一个的和是 $p\\cdot\\frac{p+1}2$，$p$ 是奇数，$\\frac{p+1}2$ 是整数。第二个多 $p^2$。", "The first sum is $p\\cdot\\frac{p+1}2$, and $\\frac{p+1}2$ is an integer since $p$ is odd. The second is larger by $p^2$."],
+   "no": [[["两个都不能", "Neither is"], ["$p$ 是偶数时才会这样。$p=3$ 时和是 6 和 15。", "That would need $p$ even. For $p=3$ the sums are 6 and 15."]], [["只有第一个能", "Only the first is"], ["两个和相差 $p\\cdot p$，能不能整除是一样的。", "The sums differ by $p\\cdot p$, so both behave the same way."]]]},
+  {"ask": ["一共有多少个符合条件的子集？", "How many subsets satisfy the condition?"],
+   "ok": "$\\frac1p\\left(\\binom{2p}p-2\\right)+2$", "why": ["去掉两个特殊的，其余每 $p$ 个里有 1 个，再加回 2。$p=3$ 时是 8。", "Apart from the two special ones, 1 in every $p$ works. Then add the 2 back. For $p=3$ this is 8."],
+   "no": [["$\\frac1p\\left(\\binom{2p}p-2\\right)$", ["两个特殊子集的和也被 $p$ 整除，要加回来。", "The two special subsets also have sums divisible by $p$, so add them back."]], ["$\\frac1p\\left(\\binom{2p}p+2\\right)$", ["2 个特殊子集不参加分组，不能除以 $p$。", "The 2 special subsets are not in groups, so they are not divided by $p$."]]]}
+ ]
+}

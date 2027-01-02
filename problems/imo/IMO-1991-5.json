@@ -1,0 +1,34 @@
+{
+ "key": "IMO-1991-5", "sub": "G", "kind": "p", "d": 2.5, "r": 0, "min": 10, "tags": ["TRIG", "INEQ"],
+ "source": {"series": "IMO", "year": 1991, "no": "5"},
+ "text": ["$P$ 是三角形 $ABC$ 内部的一点。证明：$\\angle PAB,\\angle PBC,\\angle PCA$ 中至少有一个不大于 $30^\\circ$。", "Let $ABC$ be a triangle and $P$ an interior point of $ABC$. Show that at least one of the angles $\\angle PAB$, $\\angle PBC$, $\\angle PCA$ is less than or equal to $30^\\circ$."],
+ "hint": ["三个角的正弦之积有没有上界？$\\frac18=\\left(\\frac12\\right)^3$。", "Is there an upper bound for the product of the three sines? Note $\\frac18=\\left(\\frac12\\right)^3$."],
+ "way": ["用正弦定理联系六个角，证明三个正弦之积不超过 $\\frac18$。", "Link the six angles by the sine rule and show the product of the three sines is at most $\\frac18$."],
+ "traps": [
+  [["证明 $\\angle PAB+\\angle PBC+\\angle PCA\\le90^\\circ$，就有一个不超过 $30^\\circ$。", "Show $\\angle PAB+\\angle PBC+\\angle PCA\\le90^\\circ$, so one of them is at most $30^\\circ$."], ["和可以超过 $90^\\circ$。另外三个角之和小于 $90^\\circ$ 时就是这样。", "The sum can exceed $90^\\circ$. This happens whenever the other three angles add to less than $90^\\circ$."]],
+  [["在三个小三角形里各用一次内角和，相加后推出矛盾。", "Use the angle sum in the three small triangles and add to get a contradiction."], ["相加只得到 $540^\\circ=180^\\circ+360^\\circ$，是恒等式，没有新信息。", "Adding gives $540^\\circ=180^\\circ+360^\\circ$, an identity with no new information."]],
+  [["$P$ 取内心时三个角是半角，其中一个不超过 $30^\\circ$，所以成立。", "At the incentre the three angles are half-angles, and one is at most $30^\\circ$. So it holds."], ["$P$ 是任意内点，只看内心不够。", "$P$ is any interior point. Checking the incentre is not enough."]]
+ ],
+ "steps": [
+  {"ask": ["设 $\\angle PAB=x,\\angle PBC=y,\\angle PCA=z$，$\\angle PAC=u,\\angle PBA=v,\\angle PCB=w$。三个小三角形里用正弦定理，相乘得到什么？", "Let $\\angle PAB=x,\\angle PBC=y,\\angle PCA=z$ and $\\angle PAC=u,\\angle PBA=v,\\angle PCB=w$. Use the sine rule in the three small triangles and multiply. What do you get?"],
+   "ok": "$\\sin x\\sin y\\sin z=\\sin u\\sin v\\sin w$", "why": ["$\\frac{PB}{PA}=\\frac{\\sin x}{\\sin v}$，$\\frac{PC}{PB}=\\frac{\\sin y}{\\sin w}$，$\\frac{PA}{PC}=\\frac{\\sin z}{\\sin u}$，乘积是 $1$。", "$\\frac{PB}{PA}=\\frac{\\sin x}{\\sin v}$, $\\frac{PC}{PB}=\\frac{\\sin y}{\\sin w}$, $\\frac{PA}{PC}=\\frac{\\sin z}{\\sin u}$, and the product is $1$."],
+   "no": [["$\\sin x+\\sin y+\\sin z=\\sin u+\\sin v+\\sin w$", ["正弦定理给的是比，要相乘才能约掉 $PA,PB,PC$。", "The sine rule gives ratios. Only multiplying cancels $PA,PB,PC$."]], ["$\\sin x\\sin u=\\sin y\\sin v=\\sin z\\sin w$", ["这把同一顶点的两个角配在一起，正弦定理没有给出这个。", "This pairs the two angles at one vertex. The sine rule does not say that."]]]},
+  {"ask": ["$x+u=A$。$\\sin x\\sin u$ 有什么上界？", "$x+u=A$. Which upper bound holds for $\\sin x\\sin u$?"],
+   "ok": "$\\sin x\\sin u\\le\\sin^2\\frac A2$", "why": ["$\\sin x\\sin u=\\frac12[\\cos(x-u)-\\cos A]\\le\\frac12(1-\\cos A)$。", "$\\sin x\\sin u=\\frac12[\\cos(x-u)-\\cos A]\\le\\frac12(1-\\cos A)$."],
+   "no": [["$\\sin x\\sin u\\le\\frac14\\sin^2A$", ["$x=u=\\frac A2$ 时左边是 $\\sin^2\\frac A2$，右边是 $\\sin^2\\frac A2\\cos^2\\frac A2$，更小。", "At $x=u=\\frac A2$ the left is $\\sin^2\\frac A2$ and the right is $\\sin^2\\frac A2\\cos^2\\frac A2$, which is smaller."]], ["$\\sin x\\sin u\\le\\frac12\\sin^2\\frac A2$", ["$x=u=\\frac A2$ 时左边就是 $\\sin^2\\frac A2$，超过了右边。", "At $x=u=\\frac A2$ the left equals $\\sin^2\\frac A2$, which is larger than the right."]]]},
+  {"ask": ["三个这样的式子相乘，$(\\sin x\\sin y\\sin z)^2\\le\\left(\\sin\\frac A2\\sin\\frac B2\\sin\\frac C2\\right)^2$。令 $s=\\sin\\frac C2$，$\\sin\\frac A2\\sin\\frac B2$ 不超过什么？", "Multiplying three of these gives $(\\sin x\\sin y\\sin z)^2\\le\\left(\\sin\\frac A2\\sin\\frac B2\\sin\\frac C2\\right)^2$. With $s=\\sin\\frac C2$, what bounds $\\sin\\frac A2\\sin\\frac B2$?"],
+   "ok": "$\\frac12(1-s)$", "why": ["$\\frac12\\left[\\cos\\frac{A-B}2-\\cos\\frac{A+B}2\\right]\\le\\frac12(1-s)$。所以三个正弦之积不超过 $\\frac12s(1-s)\\le\\frac18$。", "$\\frac12\\left[\\cos\\frac{A-B}2-\\cos\\frac{A+B}2\\right]\\le\\frac12(1-s)$. So the product of three sines is at most $\\frac12s(1-s)\\le\\frac18$."],
+   "no": [["$\\frac14(1-s)$", ["积化和差的系数是 $\\frac12$。$A=B$ 时正好等于 $\\frac12(1-s)$，超过了它。", "Product-to-sum has the factor $\\frac12$. For $A=B$ the value is exactly $\\frac12(1-s)$, above this."]], ["$\\frac12(s-1)$", ["$s<1$，这是负数，正弦之积是正的。", "Since $s<1$ this is negative, but the product of sines is positive."]]]},
+  {"ask": ["于是 $\\sin x\\sin y\\sin z\\le\\frac18$。能推出什么？", "So $\\sin x\\sin y\\sin z\\le\\frac18$. What follows?"],
+   "ok": ["三个正弦里至少有一个不大于 $\\frac12$", "At least one of the three sines is at most $\\frac12$"], "why": ["如果都大于 $\\frac12$，乘积就大于 $\\frac18$。", "If all were above $\\frac12$, the product would exceed $\\frac18$."],
+   "no": [[["三个正弦都不大于 $\\frac12$", "All three sines are at most $\\frac12$"], ["只限制了乘积。一个很小时，另两个可以接近 $1$。", "Only the product is bounded. If one is tiny, the others can be near $1$."]], [["三个正弦之和不大于 $\\frac32$", "The sum of the three sines is at most $\\frac32$"], ["乘积小不代表和小，比如 $1,1,\\frac18$。", "A small product does not mean a small sum, as with $1,1,\\frac18$."]]]},
+  {"ask": ["设 $\\sin x\\le\\frac12$。怎样完成证明？", "Say $\\sin x\\le\\frac12$. How do you finish?"],
+   "ok": ["$x\\le30^\\circ$，或者 $x\\ge150^\\circ$，这时 $y,z$ 都小于 $30^\\circ$", "Either $x\\le30^\\circ$, or $x\\ge150^\\circ$ and then $y,z$ are below $30^\\circ$"], "why": ["六个角的和是 $180^\\circ$。$x\\ge150^\\circ$ 时，其余的角加起来不超过 $30^\\circ$。", "The six angles add to $180^\\circ$. If $x\\ge150^\\circ$, the others add to at most $30^\\circ$."],
+   "no": [[["正弦是增函数，所以一定有 $x\\le30^\\circ$", "Sine is increasing, so $x\\le30^\\circ$ in every case"], ["正弦过了 $90^\\circ$ 就减小。$\\sin150^\\circ$ 也是 $\\frac12$。", "Sine decreases beyond $90^\\circ$. We also have $\\sin150^\\circ=\\frac12$."]], [["$x\\le30^\\circ$，或者 $x\\ge150^\\circ$，后者在三角形里不可能", "Either $x\\le30^\\circ$, or $x\\ge150^\\circ$, which is impossible in a triangle"], ["$\\angle A=170^\\circ$ 时 $x$ 就可以超过 $150^\\circ$。", "If $\\angle A=170^\\circ$, then $x$ can exceed $150^\\circ$."]]]}
+ ],
+ "fig": {
+  "pts": {"A": [1.9, 4.3], "B": [0, 0], "C": [6, 0], "P": [2.3, 1.6]},
+  "seg": ["AB", "BC", "CA", "PA", "PB", "PC"],
+  "facts": [["inside", "P", "A", "B", "C"]]
+ }
+}

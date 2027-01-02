@@ -1,0 +1,206 @@
+{
+ "key": "IMO-1995-3",
+ "sub": "C",
+ "kind": "p",
+ "d": 4.2,
+ "r": 0,
+ "min": 11,
+ "tags": [
+  "COMB"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1995,
+  "no": "3"
+ },
+ "text": [
+  "求所有的整数 $n>3$，使得平面上存在 $n$ 个点 $A_1,A_2,\\dots,A_n$，其中任意三点不共线，并且存在实数 $r_1,r_2,\\dots,r_n$，满足：对 $1\\le i<j<k\\le n$，$\\triangle A_iA_jA_k$ 的面积等于 $r_i+r_j+r_k$。",
+  "Determine all integers $n>3$ for which there exist $n$ points $A_1,\\dots,A_n$ in the plane, no three collinear, and real numbers $r_1,\\dots,r_n$ such that for $1\\le i<j<k\\le n$, the area of $\\triangle A_iA_jA_k$ is $r_i+r_j+r_k$."
+ ],
+ "hint": [
+  "同一块图形用两种方法剖开，面积相等。",
+  "Cut the same region in two ways. The areas must agree."
+ ],
+ "way": [
+  "用面积剖分得到 $r$ 的关系，再按五点的凸包分情形。",
+  "Get relations between the $r$'s by cutting areas, then split by the convex hull of five points."
+ ],
+ "traps": [
+  [
+   [
+    "取正 $n$ 边形，让所有 $r_i$ 相等，每个 $n$ 都可以。",
+    "Take a regular $n$-gon with all $r_i$ equal. Every $n$ works."
+   ],
+   [
+    "正五边形里三个连续顶点的三角形，与不连续的面积不同，$r_i$ 全相等做不到。",
+    "In a regular pentagon, three consecutive vertices give a smaller area than three that are not, so equal $r_i$ fail."
+   ]
+  ],
+  [
+   [
+    "方程有 $\\binom n3$ 个，未知数只有 $n$ 个，所以 $n>4$ 无解。",
+    "There are $\\binom n3$ equations and only $n$ unknowns, so $n>4$ is impossible."
+   ],
+   [
+    "方程多不等于无解，点的位置也可以调。这不是证明。",
+    "Many equations may still have a solution, and the points can move too. This proves nothing."
+   ]
+  ],
+  [
+   [
+    "由面积是正数推出每个 $r_i>0$，再估计总和。",
+    "Deduce from positive areas that every $r_i>0$, then estimate the total."
+   ],
+   [
+    "$r_i$ 可以是负数。三角形加上它的重心时，重心的 $r$ 就是负的。",
+    "Some $r_i$ can be negative. For a triangle with its centroid, the centroid has negative $r$."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "$n=4$ 时取单位正方形的四个顶点，$r_i$ 都取同一个数。取多少？",
+    "For $n=4$ take the vertices of a unit square and make all $r_i$ equal. What is the common value?"
+   ],
+   "ok": "$\\frac16$",
+   "why": [
+    "任意三个顶点的三角形面积都是 $\\frac12$，平均分给三个 $r$。所以 $n=4$ 可以。",
+    "Any three vertices form a triangle of area $\\frac12$, shared by three $r$'s. So $n=4$ works."
+   ],
+   "no": [
+    [
+     "$\\frac14$",
+     [
+      "面积 $\\frac12$ 要分给三个点，不是两个。",
+      "The area $\\frac12$ is shared by three points, not two."
+     ]
+    ],
+    [
+     "$\\frac12$",
+     [
+      "$\\frac12$ 是三角形的面积，等于三个 $r$ 的和。",
+      "$\\frac12$ is the area of the triangle, which is the sum of three $r$'s."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "凸四边形 $ABCD$ 沿两条对角线各剖一次，$\\triangle ABC$ 用内部一点 $P$ 剖成三块。各得到什么？（方括号表示面积）",
+    "Cut a convex quadrilateral $ABCD$ along each diagonal, and cut $\\triangle ABC$ into three by an interior point $P$. What do we get? (Brackets denote area.)"
+   ],
+   "ok": "$r_A+r_C=r_B+r_D,\\ 3r_P=-[ABC]$",
+   "why": [
+    "$[ABC]+[CDA]=[ABD]+[BCD]$，消去相同的项。后一式由 $[ABC]=2(r_A+r_B+r_C)+3r_P$ 得到。",
+    "Cancel in $[ABC]+[CDA]=[ABD]+[BCD]$. The second comes from $[ABC]=2(r_A+r_B+r_C)+3r_P$."
+   ],
+   "no": [
+    [
+     "$r_A+r_C=r_B+r_D,\\ 3r_P=[ABC]$",
+     [
+      "$[ABC]=2[ABC]+3r_P$，所以 $3r_P$ 是负的。",
+      "$[ABC]=2[ABC]+3r_P$, so $3r_P$ is negative."
+     ]
+    ],
+    [
+     "$r_A+r_B=r_C+r_D,\\ 3r_P=-[ABC]$",
+     [
+      "沿 $AC$ 剖时 $A,C$ 各用两次，所以 $A,C$ 在同一边。",
+      "Cutting along $AC$ uses $A$ and $C$ twice, so $A$ and $C$ are on the same side."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "设五点组成凸五边形 $ABCDE$。由 $ABCD$ 和 $ABCE$ 得 $r_D=r_E$，轮换一圈，五个 $r$ 都相等。矛盾在哪里？",
+    "Suppose five points form a convex pentagon $ABCDE$. From $ABCD$ and $ABCE$ we get $r_D=r_E$, and going round, all five $r$'s are equal. Where is the contradiction?"
+   ],
+   "ok": [
+    "$C,D,E$ 到 $AB$ 等距，所以三点共线",
+    "$C,D,E$ are equidistant from $AB$, so they are collinear"
+   ],
+   "why": [
+    "$\\triangle ABC,\\triangle ABD,\\triangle ABE$ 面积相等，同底就等高，而三点又在 $AB$ 同侧。",
+    "$\\triangle ABC,\\triangle ABD,\\triangle ABE$ have equal areas and a common base, so equal heights, and the three points are on one side of $AB$."
+   ],
+   "no": [
+    [
+     [
+      "五个 $r$ 相等，所以每个 $r$ 都是 0",
+      "The five $r$'s are equal, so each of them is 0"
+     ],
+     [
+      "相等不等于 0。正方形的四个 $r$ 都是 $\\frac16$。",
+      "Equal does not mean 0. For the square all four are $\\frac16$."
+     ]
+    ],
+    [
+     [
+      "五边形只能是正五边形，所以边数不对",
+      "The pentagon must be regular, which is impossible"
+     ],
+     [
+      "三角形面积相等，推不出边和角都相等。",
+      "Equal triangle areas do not force equal sides and angles."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "设凸包是 $\\triangle ABC$，面积为 $T$，$P,Q$ 在里面，所以 $r_P=r_Q=-\\frac T3$。由 $[APQ]>0$ 最多能推出什么？",
+    "Suppose the hull is $\\triangle ABC$ with area $T$, and $P,Q$ are inside, so $r_P=r_Q=-\\frac T3$. What is the strongest bound that $[APQ]>0$ gives?"
+   ],
+   "ok": "$r_A>\\frac{2T}3$",
+   "why": [
+    "$r_A+r_P+r_Q>0$。$B,C$ 同理，相加得 $r_A+r_B+r_C>2T$，但这个和等于 $T$，矛盾。",
+    "$r_A+r_P+r_Q>0$. The same holds for $B$ and $C$, so $r_A+r_B+r_C>2T$. But that sum is $T$, a contradiction."
+   ],
+   "no": [
+    [
+     "$r_A>\\frac T3$",
+     [
+      "$r_P$ 和 $r_Q$ 各贡献 $-\\frac T3$，一共是两份。",
+      "$r_P$ and $r_Q$ each contribute $-\\frac T3$, so there are two of them."
+     ]
+    ],
+    [
+     "$r_A>-\\frac{2T}3$",
+     [
+      "移项要变号，$-r_P-r_Q=+\\frac{2T}3$。",
+      "Moving them across changes the sign: $-r_P-r_Q=+\\frac{2T}3$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "设凸包是四边形 $ABCD$，$P$ 在里面，靠近 $AB$，同时在 $\\triangle ABC$ 和 $\\triangle ABD$ 内，所以 $r_C=r_D$。对凸四边形 $APCD$ 用对角的关系，得到什么？",
+    "Suppose the hull is $ABCD$ and $P$ is inside, near $AB$, lying in both $\\triangle ABC$ and $\\triangle ABD$, so $r_C=r_D$. What does the opposite-corner relation in the convex quadrilateral $APCD$ give?"
+   ],
+   "ok": "$r_A=r_P$",
+   "why": [
+    "$r_A+r_C=r_P+r_D$，同理 $r_B=r_P$。于是 $[ABP]=3r_P>0$，可是 $3r_P=-[ABC]<0$，矛盾，所以只有 $n=4$。",
+    "$r_A+r_C=r_P+r_D$. Likewise $r_B=r_P$, so $[ABP]=3r_P>0$, yet $3r_P=-[ABC]<0$. Contradiction, so only $n=4$."
+   ],
+   "no": [
+    [
+     "$r_A=r_C$",
+     [
+      "$A,C$ 是对角，在等式的同一边，$r_C$ 是和 $r_D$ 消去的。",
+      "$A$ and $C$ are opposite corners on the same side of the equation. It is $r_D$ that cancels $r_C$."
+     ]
+    ],
+    [
+     "$r_A=-r_P$",
+     [
+      "等式是 $r_A+r_C=r_P+r_D$，消去后两边同号。",
+      "The relation is $r_A+r_C=r_P+r_D$, so after cancelling the signs agree."
+     ]
+    ]
+   ]
+  }
+ ]
+}

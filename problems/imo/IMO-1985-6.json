@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1985-6", "sub": "A", "kind": "p", "d": 4.8, "r": 0, "min": 11, "tags": ["SEQ", "FUNC"],
+ "source": {"series": "IMO", "year": 1985, "no": "6"},
+ "text": ["对每个实数 $x_1$，按 $$x_{n+1}=x_n\\left(x_n+\\frac1n\\right)\\quad(n\\ge1)$$ 构造数列 $x_1,x_2,\\dots$。证明：恰好存在一个 $x_1$，使得对每个 $n$ 都有 $0<x_n<x_{n+1}<1$。", "For every real number $x_1$, construct the sequence $x_1,x_2,\\dots$ by setting $$x_{n+1}=x_n\\left(x_n+\\frac1n\\right)\\quad\\text{for each }n\\ge1.$$ Prove that there exists exactly one value of $x_1$ for which $0<x_n<x_{n+1}<1$ for every $n$."],
+ "hint": ["把 $x_n$ 看成 $x_1$ 的函数，看它随 $x_1$ 怎样变。", "View $x_n$ as a function of $x_1$. How does it change as $x_1$ grows?"],
+ "way": ["每个 $n$ 把 $x_1$ 限制在一个区间里，区间一个套一个，再证公共点唯一。", "Each $n$ confines $x_1$ to an interval; the intervals are nested, and the common point is unique."],
+ "traps": [
+  [["求出 $x_n$ 关于 $x_1$ 的通项公式，再解不等式。", "Find an explicit formula for $x_n$ in terms of $x_1$ and solve the inequalities."], ["递推是二次的，$x_n$ 是 $x_1$ 的 $2^{n-1}$ 次多项式，没有能用的通项。", "The recurrence is quadratic, so $x_n$ is a polynomial of degree $2^{n-1}$ in $x_1$ with no usable formula."]],
+  [["设极限为 $L$，由 $L=L\\cdot L$ 得 $L=1$，所以 $x_1$ 唯一。", "Let the limit be $L$. Then $L=L\\cdot L$ gives $L=1$, so $x_1$ is unique."], ["极限相同不代表起点相同，也没有说明这样的 $x_1$ 存在。", "Equal limits do not force equal starting values, and existence is not shown either."]],
+  [["证明递推是压缩映射，由不动点唯一得出 $x_1$ 唯一。", "Show that the recurrence is a contraction and use the uniqueness of its fixed point."], ["$x_n$ 接近 1 时，两个数列的差每步约扩大一倍，不是压缩。", "When $x_n$ is near 1, the gap between two sequences roughly doubles at each step. It is not a contraction."]]
+ ],
+ "steps": [
+  {"ask": ["$x_n>0$ 时，$x_n<x_{n+1}$ 等价于什么？", "For $x_n>0$, what is $x_n<x_{n+1}$ equivalent to?"],
+   "ok": "$x_n>1-\\dfrac1n$", "why": ["两边除以 $x_n$，得 $1<x_n+\\dfrac1n$。所以条件就是 $1-\\dfrac1n<x_n<1$ 对所有 $n$ 成立。", "Divide by $x_n$ to get $1<x_n+\\dfrac1n$. So the condition is $1-\\dfrac1n<x_n<1$ for all $n$."],
+   "no": [["$x_n<1-\\dfrac1n$", ["要 $x_n+\\dfrac1n>1$，方向反了。", "We need $x_n+\\dfrac1n>1$, so the direction is wrong."]], ["$x_n>1-\\dfrac1{n+1}$", ["递推里加的是 $\\dfrac1n$，不是 $\\dfrac1{n+1}$。", "The recurrence adds $\\dfrac1n$, not $\\dfrac1{n+1}$."]]]},
+  {"ask": ["$x_1=t\\ge0$ 时，$x_n$ 是 $t$ 的连续增函数，从 0 增到无穷。设 $t=\\alpha_n$ 时 $x_n=1-\\dfrac1n$，$t=\\beta_n$ 时 $x_n=1$。$t=\\alpha_n$ 时 $x_{n+1}$ 是多少？", "For $x_1=t\\ge0$, $x_n$ is a continuous increasing function of $t$, from 0 to infinity. Let $x_n=1-\\dfrac1n$ at $t=\\alpha_n$ and $x_n=1$ at $t=\\beta_n$. What is $x_{n+1}$ at $t=\\alpha_n$?"],
+   "ok": "$1-\\dfrac1n$", "why": ["$\\left(1-\\dfrac1n\\right)\\cdot1$，小于 $1-\\dfrac1{n+1}$，所以 $\\alpha_n<\\alpha_{n+1}$。同样 $t=\\beta_n$ 时 $x_{n+1}=1+\\dfrac1n>1$，所以 $\\beta_{n+1}<\\beta_n$。", "$\\left(1-\\dfrac1n\\right)\\cdot1$ is below $1-\\dfrac1{n+1}$, so $\\alpha_n<\\alpha_{n+1}$. At $t=\\beta_n$, $x_{n+1}=1+\\dfrac1n>1$, so $\\beta_{n+1}<\\beta_n$."],
+   "no": [["$1-\\dfrac1{n+1}$", ["代进去算：$\\left(1-\\dfrac1n\\right)\\left(1-\\dfrac1n+\\dfrac1n\\right)=1-\\dfrac1n$。", "Substitute: $\\left(1-\\dfrac1n\\right)\\left(1-\\dfrac1n+\\dfrac1n\\right)=1-\\dfrac1n$."]], ["$\\left(1-\\dfrac1n\\right)^2$", ["括号里还要加 $\\dfrac1n$，第二个因子是 1。", "The bracket also contains $+\\dfrac1n$, so the second factor is 1."]]]},
+  {"ask": ["条件就是 $\\alpha_n<t<\\beta_n$ 对所有 $n$ 成立，而 $\\alpha_n$ 递增，$\\beta_n$ 递减。现在能得到什么？", "The condition says $\\alpha_n<t<\\beta_n$ for all $n$, where $\\alpha_n$ increases and $\\beta_n$ decreases. What do we know now?"],
+   "ok": ["这样的 $t$ 至少有一个", "There is at least one such $t$"], "why": ["取 $t=\\lim\\alpha_n$。两串端点都严格单调，所以 $\\alpha_n<t<\\beta_n$ 总成立。", "Take $t=\\lim\\alpha_n$. Both sequences of endpoints are strictly monotone, so $\\alpha_n<t<\\beta_n$ always holds."],
+   "no": [[["这样的 $t$ 恰好有一个", "There is exactly one such $t$"], ["区间长度是否趋于 0 还不知道，唯一性没有证。", "We do not know yet that the lengths tend to 0, so uniqueness is not proved."]], [["这样的 $t$ 可能没有，因为区间是开的", "There may be none, since the intervals are open"], ["端点严格单调，$\\lim\\alpha_n$ 不会等于任何一个端点。", "The endpoints are strictly monotone, so $\\lim\\alpha_n$ never equals an endpoint."]]]},
+  {"ask": ["设有两个这样的 $x_1$，得到的数列相差 $d_n>0$。从 $d_n$ 到 $d_{n+1}$，至少乘多少？", "Suppose two values of $x_1$ work, and let $d_n>0$ be the difference of the two sequences. By at least what factor does $d_n$ grow to $d_{n+1}$?"],
+   "ok": "$2-\\dfrac1n$", "why": ["$d_{n+1}=d_n\\left(x_n+x_n'+\\dfrac1n\\right)$，而 $x_n,x_n'>1-\\dfrac1n$。", "$d_{n+1}=d_n\\left(x_n+x_n'+\\dfrac1n\\right)$, and $x_n,x_n'>1-\\dfrac1n$."],
+   "no": [["$2+\\dfrac1n$", ["$x_n,x_n'$ 都小于 1，倍数达不到 $2+\\dfrac1n$。", "$x_n,x_n'$ are below 1, so the factor never reaches $2+\\dfrac1n$."]], ["$2$", ["$x_n,x_n'$ 可能只比 $1-\\dfrac1n$ 大一点，这时倍数不到 2。", "$x_n,x_n'$ may be only slightly above $1-\\dfrac1n$, and then the factor is below 2."]]]},
+  {"ask": ["$2-\\dfrac1n\\ge1$，所以 $d_n\\ge d_1>0$。矛盾在哪里？", "Since $2-\\dfrac1n\\ge1$, we have $d_n\\ge d_1>0$. Where is the contradiction?"],
+   "ok": ["两个 $x_n$ 都在 $\\left(1-\\dfrac1n,1\\right)$ 里，$d_n<\\dfrac1n$", "Both $x_n$ lie in $\\left(1-\\dfrac1n,1\\right)$, so $d_n<\\dfrac1n$"], "why": ["$d_n$ 要趋于 0，又不能小于 $d_1$。所以满足条件的 $x_1$ 只有一个。", "$d_n$ would tend to 0 yet never drop below $d_1$. So only one $x_1$ works."],
+   "no": [[["两个数列都递增，所以它们的差 $d_n$ 一定递减", "Both sequences increase, so their difference $d_n$ must decrease"], ["都递增说明不了差的增减。", "Two increasing sequences can have a growing difference."]], [["$d_n$ 不减又小于 1，这样的数列不存在", "$d_n$ never decreases yet stays below 1, which is impossible"], ["不减又有上界的数列很多，比如常数列。", "Many non-decreasing sequences are bounded, constant ones for example."]]]}
+ ]
+}

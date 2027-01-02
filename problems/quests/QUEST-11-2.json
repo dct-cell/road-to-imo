@@ -1,0 +1,165 @@
+{
+ "key": "QUEST-11-2",
+ "sub": "C",
+ "kind": "p",
+ "d": 2.5,
+ "r": 0,
+ "min": 10,
+ "tags": [
+  "COMB",
+  "DIV"
+ ],
+ "source": {
+  "series": [
+   "新西兰数学奥林匹克",
+   "New Zealand Mathematical Olympiad"
+  ],
+  "year": 2021,
+  "no": 3
+ },
+ "text": [
+  "一列数中，如果某一项能被紧挨着它的前一项整除，就称这一项为「黄金项」。把 $1,2,\\dots,2021$ 任意排成一列，黄金项最多有多少个？",
+  "A term of a sequence is called golden if it is divisible by the term immediately before it. What is the maximum possible number of golden terms in a permutation of $1,2,\\dots,2021$?"
+ ],
+ "hint": [
+  "在不是黄金项的地方切一刀，看每一段长什么样。",
+  "Cut just before every term that is not golden. What does each piece look like?"
+ ],
+ "way": [
+  "按整除关系切成若干段，找出最少要几段。",
+  "Cut the list into chains of divisibility and find the least number of chains."
+ ],
+ "traps": [
+  [
+   [
+    "让每个 $2k$ 紧跟在 $k$ 后面。偶数有 1010 个，所以最多 1010 个。",
+    "Put each $2k$ right after $k$. There are 1010 even numbers, so the maximum is 1010."
+   ],
+   [
+    "数碰巧对，可是只给了一种排法。奇数也能是黄金项，比如 9 跟在 3 后面，还没证明不能更多。",
+    "The number happens to be right, but this is one arrangement. Odd terms can be golden too, such as 9 after 3, so more has not been ruled out."
+   ]
+  ],
+  [
+   [
+    "黄金项至少是前一项的两倍，翻倍 11 次就超过 2021，所以最多 10 个。",
+    "A golden term is at least twice the one before. Eleven doublings exceed 2021, so there are at most 10."
+   ],
+   [
+    "中间可以断开，再从小的数重新开始。",
+    "The chain can break and restart from a small number."
+   ]
+  ],
+  [
+   [
+    "大于 1010 的素数只能跟在 1 后面，数一数它们就得到答案。",
+    "Primes above 1010 can only follow 1, so counting them gives the answer."
+   ],
+   [
+    "这样的素数只有 137 个，得到的上界离答案很远。",
+    "There are only 137 such primes, so the bound is far from the truth."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "在每个不是黄金项的数前面切开，整列分成 $r$ 段。黄金项有几个？",
+    "Cut before every term that is not golden, making $r$ pieces. How many golden terms are there?"
+   ],
+   "ok": "$2021-r$",
+   "why": [
+    "每段除了第一个数，其余都是黄金项。要让黄金项多，就要让段数少。",
+    "In each piece every number but the first is golden. Many golden terms means few pieces."
+   ],
+   "no": [
+    [
+     "$2021-2r$",
+     [
+      "每段只有开头一个不是黄金项，不是两个。",
+      "Each piece has one non-golden number, its first, not two."
+     ]
+    ],
+    [
+     "$2020-r$",
+     [
+      "整列的第一个数已经算作第一段的开头，不用再减。",
+      "The very first number is already counted as the head of piece one."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "同一段里，后面的数都是前面的倍数。哪一批数两两不能同段，个数又最多？",
+    "Within a piece, later numbers are multiples of earlier ones. Which set has no two members in one piece and is as large as possible?"
+   ],
+   "ok": [
+    "$1011$ 到 $2021$",
+    "$1011$ to $2021$"
+   ],
+   "why": [
+    "其中最大的也不到最小的两倍，两两不整除。一共 1011 个，所以 $r\\ge1011$。",
+    "The largest is less than twice the smallest, so none divides another. There are 1011 of them, so $r\\ge1011$."
+   ],
+   "no": [
+    [
+     [
+      "$1$ 到 $2021$ 里的奇数",
+      "The odd numbers from $1$ to $2021$"
+     ],
+     [
+      "$1,3,9,27$ 可以在同一段。",
+      "$1,3,9,27$ can share a piece."
+     ]
+    ],
+    [
+     [
+      "$1$ 到 $2021$ 里的素数",
+      "The primes from $1$ to $2021$"
+     ],
+     [
+      "素数确实两两不能同段，但只有 306 个，太少。",
+      "Primes do exclude each other, but there are only 306 of them."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "怎样正好用 1011 段排完，让黄金项达到 $2021-1011=1010$ 个？",
+    "How can exactly 1011 pieces cover everything, giving $2021-1011=1010$ golden terms?"
+   ],
+   "ok": [
+    "每个奇数 $q$ 开一段：$q,2q,4q,8q,\\dots$",
+    "One piece per odd $q$: $q,2q,4q,8q,\\dots$"
+   ],
+   "why": [
+    "每个数都能唯一写成奇数乘 2 的幂。1 到 2021 有 1011 个奇数。",
+    "Every number is an odd number times a power of 2 in exactly one way, and there are 1011 odd numbers."
+   ],
+   "no": [
+    [
+     [
+      "每个奇数 $q$ 开一段：$q,3q,9q,27q,\\dots$",
+      "One piece per odd $q$: $q,3q,9q,27q,\\dots$"
+     ],
+     [
+      "偶数都漏了，而 9 会出现在好几段里。",
+      "All even numbers are missing, and 9 would appear in several pieces."
+     ]
+    ],
+    [
+     [
+      "每个素数 $p$ 开一段：$p,p^2,p^3,\\dots$",
+      "One piece per prime $p$: $p,p^2,p^3,\\dots$"
+     ],
+     [
+      "$1$ 和 $6$ 这样的数不在任何一段里。",
+      "Numbers such as $1$ and $6$ are in no piece."
+     ]
+    ]
+   ]
+  }
+ ]
+}

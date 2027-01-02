@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1971-5", "sub": "C", "kind": "p", "d": 4.27, "r": 0, "min": 11, "tags": ["COMB", "VECTOR"],
+ "source": {"series": "IMO", "year": 1971, "no": "5"},
+ "text": ["证明：对每个正整数 $m$，平面上都存在有限点集 $S$，满足：对 $S$ 中每个点 $A$，$S$ 中恰好有 $m$ 个点与 $A$ 的距离为 1。", "Prove that for every natural number $m$ there exists a finite set $S$ of points in the plane with the following property: for every point $A$ in $S$, there are exactly $m$ points in $S$ at unit distance from $A$."],
+ "hint": ["对 $m$ 归纳。怎样让每个点都恰好多出一个邻点？", "Use induction on $m$. How can every point gain exactly one new neighbour?"],
+ "way": ["对 $m$ 归纳：把点集平移一个单位向量，和原来的点集合并。", "Induct on $m$: shift the set by a unit vector and join it to the original."],
+ "traps": [
+  [["取正 $n$ 边形的顶点，边长为 1，让 $n$ 随 $m$ 变大。", "Take the vertices of a regular $n$-gon with side 1 and let $n$ grow with $m$."], ["不管 $n$ 多大，到一个顶点距离为 1 的顶点一般只有相邻两个。", "However large $n$ is, a vertex usually has only its two neighbours at distance 1."]],
+  [["取边长为 1 的正三角形网格中很大的一块，每点都有 6 个邻点。", "Take a large piece of the unit triangular lattice, where every point has 6 neighbours."], ["有限的一块总有边界，边界上的点邻点更少。而且最多到 6。", "A finite piece has a boundary whose points have fewer neighbours. It also stops at 6."]],
+  [["以 $A$ 为圆心作单位圆，在圆上取 $m$ 个点，点集就完成了。", "Draw the unit circle about $A$ and choose $m$ points on it. The set is done."], ["这只保证了 $A$ 有 $m$ 个邻点，圆上那些点没有保证。", "This only takes care of $A$. The points on the circle need $m$ neighbours too."]]
+ ],
+ "steps": [
+  {"ask": ["$m=1$ 时取距离为 1 的两点。设有限点集 $T$ 中每点恰有 $m$ 个单位距离的邻点。怎样造 $m+1$ 的点集？", "For $m=1$ take two points at distance 1. Suppose every point of a finite set $T$ has exactly $m$ neighbours at unit distance. How do you build a set for $m+1$?"],
+   "ok": ["把 $T$ 沿单位向量 $\\vec v$ 平移，取 $T$ 与 $T+\\vec v$ 的并", "Shift $T$ by a unit vector $\\vec v$ and take the union of $T$ and $T+\\vec v$"], "why": ["每个点 $X$ 多了一个邻点 $X+\\vec v$，反过来也一样。", "Each $X$ gains the neighbour $X+\\vec v$, and the other way round."],
+   "no": [[["把 $T$ 绕它的一个点旋转 $60^\\circ$，取两个点集的并", "Rotate $T$ by $60^\\circ$ about one of its points and take the union"], ["$X$ 转过去的距离等于它到旋转中心的距离，一般不是 1。", "$X$ moves a distance equal to its distance from the centre, which is usually not 1."]],
+    [["加入一个新点 $Q$，让它到 $T$ 中每个点的距离都是 1", "Add one new point $Q$ at distance 1 from every point of $T$"], ["$T$ 的点一般不在同一个单位圆上，这样的 $Q$ 不存在。", "The points of $T$ need not lie on one unit circle, so such a $Q$ may not exist."]]]},
+  {"ask": ["还要保证不多出别的邻点，也没有点重合。对 $T$ 中不同的两点 $X,Y$，$\\vec v$ 要避开什么？", "We also need no extra neighbours and no overlaps. For distinct $X,Y$ in $T$, what must $\\vec v$ avoid?"],
+   "ok": ["$X+\\vec v=Y$，以及 $X+\\vec v$ 与 $Y$ 的距离为 1", "$X+\\vec v=Y$, and $X+\\vec v$ at distance 1 from $Y$"], "why": ["第一个会让两份点集重合一点，第二个会让 $Y$ 多出一个邻点。", "The first makes the copies overlap. The second gives $Y$ an extra neighbour."],
+   "no": [[["只有 $X+\\vec v=Y$，两份点集不重合就够了", "Only $X+\\vec v=Y$, since it is enough that the copies are disjoint"], ["不重合时，$X+\\vec v$ 仍可能到 $Y$ 距离为 1。", "Even for disjoint copies, $X+\\vec v$ can be at distance 1 from $Y$."]],
+    [["$\\vec v$ 与 $\\overrightarrow{XY}$ 平行，只要方向不同就够了", "$\\vec v$ parallel to $\\overrightarrow{XY}$, since a different direction is enough"], ["方向不同也会出事：$X,Y,X+\\vec v$ 可以构成边长为 1 的正三角形。", "Other directions can fail too: $X,Y,X+\\vec v$ may form an equilateral triangle of side 1."]]]},
+  {"ask": ["固定一对不同的点 $X,Y$，单位向量 $\\vec v$ 有多少个要避开？", "Fix distinct points $X,Y$. How many unit vectors $\\vec v$ must be avoided?"],
+   "ok": ["至多 3 个：两个不同的单位圆至多交于 2 点，再加 $\\vec v=\\overrightarrow{XY}$", "At most 3: two different unit circles meet in at most 2 points, plus $\\vec v=\\overrightarrow{XY}$"], "why": ["$X+\\vec v$ 既在以 $X$ 为心、又在以 $Y$ 为心的单位圆上。$X\\ne Y$，两圆不重合。", "$X+\\vec v$ lies on the unit circles about $X$ and about $Y$. As $X\\ne Y$, the circles differ."],
+   "no": [[["可能有无穷多个：$X,Y$ 很近时，两个单位圆会有一段公共的弧", "Possibly infinitely many: if $X,Y$ are close, the two unit circles share an arc"], ["圆心不同的两个等圆，再近也至多交于 2 点。", "Two equal circles with different centres meet in at most 2 points, however close they are."]],
+    [["恰好 1 个：只有 $\\vec v=\\overrightarrow{XY}$，它使 $X$ 平移后落在 $Y$ 上", "Exactly 1: only $\\vec v=\\overrightarrow{XY}$, which carries $X$ onto $Y$"], ["漏了到 $Y$ 距离为 1 的情形，那里还有至多 2 个。", "This forgets the case of distance 1 from $Y$, which adds up to 2 more."]]]},
+  {"ask": ["为什么合适的 $\\vec v$ 一定存在？", "Why does a suitable $\\vec v$ always exist?"],
+   "ok": ["要避开的只有有限个，而单位向量有无穷多个", "Only finitely many are excluded, but there are infinitely many unit vectors"], "why": ["$T$ 有限，点对有限，每对至多 3 个。选好后每点恰有 $m+1$ 个邻点，归纳完成。", "$T$ is finite, so there are finitely many pairs with at most 3 each. Then every point has exactly $m+1$ neighbours."],
+   "no": [[["把 $\\vec v$ 取得比 $T$ 的直径还长，两份点集就离得很远", "Take $\\vec v$ longer than the diameter of $T$, so the copies are far apart"], ["$\\vec v$ 的长度必须是 1，否则 $X$ 与 $X+\\vec v$ 不是邻点。", "$\\vec v$ must have length 1, or $X$ and $X+\\vec v$ are not neighbours."]],
+    [["任意单位向量都合适，因为平移不改变点之间的距离", "Any unit vector works, because a shift keeps distances between points"], ["平移只保持每份内部的距离，两份之间的距离随 $\\vec v$ 改变。", "A shift keeps distances inside each copy. Distances between the copies depend on $\\vec v$."]]]}
+ ]
+}

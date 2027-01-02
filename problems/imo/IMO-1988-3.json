@@ -1,0 +1,50 @@
+{
+ "key": "IMO-1988-3", "sub": "A", "kind": "p", "d": 5.3, "r": 0, "min": 11, "tags": ["FE", "COUNT"],
+ "source": {"series": "IMO", "year": 1988, "no": "3"},
+ "text": ["函数 $f$ 定义在正整数上，$f(1)=1,\\ f(3)=3$，并且对所有正整数 $n$ $$\\begin{aligned}f(2n)&=f(n),\\\\f(4n+1)&=2f(2n+1)-f(n),\\\\f(4n+3)&=3f(2n+1)-2f(n).\\end{aligned}$$ 求满足 $f(n)=n$ 且 $n\\le1988$ 的正整数 $n$ 的个数。", "A function $f$ is defined on the positive integers by $f(1)=1,\\ f(3)=3$ and, for all positive integers $n$, $$\\begin{aligned}f(2n)&=f(n),\\\\f(4n+1)&=2f(2n+1)-f(n),\\\\f(4n+3)&=3f(2n+1)-2f(n).\\end{aligned}$$ Determine the number of positive integers $n$, less than or equal to $1988$, for which $f(n)=n$."],
+ "hint": ["算出前十几项，写成二进制看。", "Work out the first dozen values and write them in base 2."],
+ "way": ["算前几项，发现 $f$ 和二进制倒序有关，证明后再数回文。", "Spot from small values that $f$ reverses binary digits, prove it, then count palindromes."],
+ "traps": [
+  [["算出 $f(5)=5,f(7)=7,f(9)=9$，证明对奇数都有 $f(n)=n$。", "See $f(5)=5,f(7)=7,f(9)=9$ and prove $f(n)=n$ for every odd $n$."], ["$f(11)=3f(5)-2f(2)=13$，奇数不一定满足。", "$f(11)=3f(5)-2f(2)=13$, so odd numbers can fail."]],
+  [["把它当成线性递推，用特征方程求 $f(n)$ 的通项。", "Treat it as a linear recurrence and solve the characteristic equation."], ["下标是 $n,2n+1,4n+1$ 这样成倍跳的，特征方程用不上。", "The indices jump like $n,2n+1,4n+1$, so the characteristic equation does not apply."]],
+  [["证明 $f$ 递增，再由 $f(n)=n$ 的首尾两个解夹出个数。", "Show that $f$ is increasing and squeeze the count between the first and last solutions."], ["$f$ 不递增，$f(3)=3$ 而 $f(4)=1$。", "$f$ is not increasing: $f(3)=3$ but $f(4)=1$."]]
+ ],
+ "steps": [
+  {"ask": ["$f(5)=5,\\ f(6)=3,\\ f(11)=13,\\ f(13)=11$。$f(n)$ 是怎样从 $n$ 得到的？", "$f(5)=5,\\ f(6)=3,\\ f(11)=13,\\ f(13)=11$. How does $f(n)$ come from $n$?"],
+   "ok": ["把 $n$ 的二进制数字倒过来读", "Read the binary digits of $n$ backwards"],
+   "why": ["$11=(1011)_2$，倒过来是 $(1101)_2=13$。$6=(110)_2$，倒过来是 $(011)_2=3$。", "$11=(1011)_2$ reversed is $(1101)_2=13$. $6=(110)_2$ reversed is $(011)_2=3$."],
+   "no": [
+    [["把 $n$ 的因数 2 全部除掉", "Divide out every factor 2 from $n$"], ["$f(11)=13$，而 $11$ 没有因数 2。", "$f(11)=13$, although $11$ has no factor 2."]],
+    [["把 $n$ 的二进制 0 和 1 互换", "Swap the 0s and 1s in the binary form of $n$"], ["$5=(101)_2$ 互换后是 $(010)_2=2$，不是 $5$。", "$5=(101)_2$ would become $(010)_2=2$, not $5$."]]
+   ]},
+  {"ask": ["用归纳法证明。设 $m$ 有 $l$ 位，倒序数是 $r(m)$，则 $r(2m+1)=2^l+r(m)$。$r(4m+3)$ 等于什么？", "Use induction. Let $m$ have $l$ binary digits and reversal $r(m)$, so $r(2m+1)=2^l+r(m)$. What is $r(4m+3)$?"],
+   "ok": "$3\\cdot2^l+r(m)=3r(2m+1)-2r(m)$",
+   "why": ["末尾接上 $11$，倒过来就多出 $2^{l+1}+2^l$。$4m+1$ 接 $01$，同样得 $2^{l+1}+r(m)=2r(2m+1)-r(m)$。", "Appending $11$ adds $2^{l+1}+2^l$ after reversal. For $4m+1$ we append $01$ and get $2^{l+1}+r(m)=2r(2m+1)-r(m)$."],
+   "no": [
+    ["$2^{l+1}+r(m)=2r(2m+1)-r(m)$", ["这是末尾接 $01$，也就是 $4m+1$ 的结果。", "That is for appending $01$, which gives $4m+1$."]],
+    ["$4r(m)+3=3r(2m+1)-2r(m)$", ["末尾接上的 $11$，倒过来在最前面，不在最后。", "The appended $11$ moves to the front after reversal, not to the end."]]
+   ]},
+  {"ask": ["所以 $f(n)=n$ 对 $n$ 的二进制意味着什么？", "So what does $f(n)=n$ say about the binary form of $n$?"],
+   "ok": ["它是回文，正着倒着一样", "It is a palindrome, the same both ways"],
+   "why": ["偶数末位是 0，倒过来位数变少，不可能相等。", "An even number ends in 0, so its reversal is shorter and cannot be equal."],
+   "no": [
+    [["它的末位是 1，也就是奇数", "It ends in 1, so $n$ is odd"], ["只是必要的。$11$ 是奇数，$f(11)=13$。", "That is only necessary. $11$ is odd but $f(11)=13$."]],
+    [["它里面 0 和 1 的个数一样多", "It has as many 0s as 1s"], ["$9=(1001)_2$ 满足，但 $7=(111)_2$ 也有 $f(7)=7$。", "$9=(1001)_2$ fits, but $7=(111)_2$ also has $f(7)=7$."]]
+   ]},
+  {"ask": ["恰好 $l$ 位的二进制回文有多少个？", "How many binary palindromes have exactly $l$ digits?"],
+   "ok": "$2^{\\lceil l/2\\rceil-1}$",
+   "why": ["前 $\\lceil l/2\\rceil$ 位决定全部，首位必须是 1。", "The first $\\lceil l/2\\rceil$ digits fix the rest, and the leading digit must be 1."],
+   "no": [
+    ["$2^{\\lceil l/2\\rceil}$", ["首位不能是 0，要少一个自由位。", "The leading digit cannot be 0, so one choice is lost."]],
+    ["$2^{\\lfloor l/2\\rfloor}$", ["$l=2$ 时给出 2 个，其实只有 $11$ 一个。", "For $l=2$ this gives 2, but only $11$ works."]]
+   ]},
+  {"ask": ["$1$ 到 $10$ 位共 $62$ 个，$11$ 位有 $32$ 个。$1988=(11111000100)_2$。答案是多少？", "There are $62$ with up to $10$ digits and $32$ with $11$ digits. $1988=(11111000100)_2$. What is the answer?"],
+   "ok": "$92$",
+   "why": ["$11$ 位里只有 $(11111011111)_2=2015$ 和 $(11111111111)_2=2047$ 超过 $1988$，$62+30=92$。", "With $11$ digits only $(11111011111)_2=2015$ and $(11111111111)_2=2047$ exceed $1988$, so $62+30=92$."],
+   "no": [
+    ["$94$", ["没有去掉超过 $1988$ 的回文。", "The palindromes above $1988$ were not removed."]],
+    ["$93$", ["除了 $2047$，$2015$ 也超过 $1988$。", "Besides $2047$, the number $2015$ is also above $1988$."]],
+    ["$91$", ["$(11110101111)_2=1967$ 没有超过 $1988$，不该去掉。", "$(11110101111)_2=1967$ is not above $1988$ and should stay."]]
+   ]}
+ ]
+}

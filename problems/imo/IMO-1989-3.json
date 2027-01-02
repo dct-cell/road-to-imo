@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1989-3", "sub": "C", "kind": "p", "d": 2.4, "r": 0, "min": 9, "tags": ["COMB", "COUNT"],
+ "source": {"series": "IMO", "year": 1989, "no": "3"},
+ "text": ["设 $n,k$ 是正整数，$S$ 是平面上 $n$ 个点的集合，满足：\n(i) $S$ 中任意三点不共线；\n(ii) 对 $S$ 中的每一点 $P$，$S$ 中至少有 $k$ 个点到 $P$ 的距离相等。\n证明：$k<\\dfrac12+\\sqrt{2n}$。", "Let $n$ and $k$ be positive integers and let $S$ be a set of $n$ points in the plane such that\n(i) no three points of $S$ are collinear, and\n(ii) for any point $P$ of $S$ there are at least $k$ points of $S$ equidistant from $P$.\nProve that $k<\\dfrac12+\\sqrt{2n}$."],
+ "hint": ["到两点距离相等的点在中垂线上。把等距的点对数两遍。", "Points equidistant from two points lie on a perpendicular bisector. Count equidistant pairs in two ways."],
+ "way": ["数三元组：点 $P$ 和两个到它等距的点 $Q,R$，从 $P$ 数一遍，从 $QR$ 数一遍。", "Count triples: a point $P$ with two points $Q,R$ equidistant from it, first by $P$, then by $QR$."],
+ "traps": [
+  [["以 $P$ 为圆心的圆上有 $k$ 个点，所以 $n\\ge k+1$，由此推出结论。", "A circle about $P$ holds $k$ points, so $n\\ge k+1$, and the result follows."], ["这只给出 $k\\le n-1$，比要证的弱很多。", "This only gives $k\\le n-1$, far weaker than the claim."]],
+  [["对 $n$ 归纳：去掉一个点，对剩下的 $n-1$ 个点用归纳假设。", "Use induction on $n$: remove one point and apply the claim to the other $n-1$."], ["去掉一点后，别的点的等距点可能只剩 $k-1$ 个，条件保不住。", "After removing a point, others may keep only $k-1$ equidistant points, so the condition can fail."]],
+  [["等距点最多的是正多边形，算出正 $n$ 边形的 $k$ 就是上界。", "A regular polygon has the most equidistant points, so compute $k$ for a regular $n$-gon."], ["没有理由说正多边形最优。它的每个顶点通常只有 2 个等距点。", "Nothing says a regular polygon is best. Each of its vertices usually has only 2 equidistant points."]]
+ ],
+ "steps": [
+  {"ask": ["数三元组 $(P,\\{Q,R\\})$，其中 $Q\\ne R$，$PQ=PR$。按 $P$ 来数，至少有多少个？", "Count triples $(P,\\{Q,R\\})$ with $Q\\ne R$ and $PQ=PR$. Counting by $P$, how many are there at least?"],
+   "ok": "$n\\binom k2$", "why": ["每个 $P$ 有 $k$ 个等距的点，从中任取两个。", "Each $P$ has $k$ equidistant points. Choose any two of them."],
+   "no": [["$nk$", ["这是数点。要数的是两个点组成的对。", "This counts points. We need pairs of points."]], ["$nk(k-1)$", ["$\\{Q,R\\}$ 不分次序，要除以 2。", "$\\{Q,R\\}$ is unordered, so divide by 2."]]]},
+  {"ask": ["固定 $\\{Q,R\\}$。$S$ 中最多有几个 $P$ 满足 $PQ=PR$？", "Fix $\\{Q,R\\}$. At most how many $P$ in $S$ satisfy $PQ=PR$?"],
+   "ok": ["2 个", "2"], "why": ["$P$ 在 $QR$ 的中垂线上，而一条直线上最多有 $S$ 的两个点。", "$P$ lies on the perpendicular bisector of $QR$, and a line holds at most two points of $S$."],
+   "no": [[["1 个", "1"], ["中垂线是一条直线，上面可以有两个点，比如菱形的两个顶点。", "The bisector is a line and can hold two points, such as two vertices of a rhombus."]], [["$n-2$ 个", "$n-2$"], ["中垂线上有三个点就共线了，和条件 (i) 矛盾。", "Three points on the bisector would be collinear, against (i)."]]]},
+  {"ask": ["两种数法合起来，得到什么不等式？", "What inequality do the two counts give?"],
+   "ok": "$n\\binom k2\\le2\\binom n2$", "why": ["$\\{Q,R\\}$ 有 $\\binom n2$ 种，每种最多 2 个 $P$。化简得 $k(k-1)\\le2(n-1)$。", "There are $\\binom n2$ pairs $\\{Q,R\\}$, each with at most 2 points $P$. This simplifies to $k(k-1)\\le2(n-1)$."],
+   "no": [["$n\\binom k2\\le\\binom n2$", ["每一对 $\\{Q,R\\}$ 可以有 2 个 $P$，漏了系数 2。", "Each pair $\\{Q,R\\}$ may have 2 points $P$. The factor 2 is missing."]], ["$n\\binom k2\\ge2\\binom n2$", ["方向反了。左边是下界，右边是上界。", "The direction is reversed. The left is a lower bound and the right an upper bound."]]]},
+  {"ask": ["由 $k(k-1)\\le2(n-1)$ 配方，怎样得到结论？", "Complete the square in $k(k-1)\\le2(n-1)$. How does the result follow?"],
+   "ok": "$\\left(k-\\frac12\\right)^2\\le2n-\\frac74<2n$", "why": ["两边加 $\\frac14$：$2n-2+\\frac14=2n-\\frac74$。$k-\\frac12>0$，开方就行。", "Add $\\frac14$ to both sides: $2n-2+\\frac14=2n-\\frac74$. Since $k-\\frac12>0$, take square roots."],
+   "no": [["$\\left(k-\\frac12\\right)^2\\le2n-2<2n$", ["左边配方加了 $\\frac14$，右边也要加。", "Completing the square adds $\\frac14$ on the left, so add it on the right too."]], ["$(k-1)^2\\le2n-2<2n$", ["这只给出 $k<1+\\sqrt{2n}$，比要证的弱。", "This only gives $k<1+\\sqrt{2n}$, weaker than required."]]]}
+ ]
+}

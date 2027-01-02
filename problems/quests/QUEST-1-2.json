@@ -1,0 +1,164 @@
+{
+ "key": "QUEST-1-2",
+ "sub": "A",
+ "kind": "p",
+ "d": 1.2,
+ "r": 0,
+ "min": 7,
+ "tags": [
+  "EQ"
+ ],
+ "source": {
+  "series": [
+   "爱沙尼亚数学奥林匹克",
+   "Estonian Mathematical Olympiad"
+  ],
+  "year": 1999,
+  "no": 1
+ },
+ "text": [
+  "渔民说，他钓的鱼里：狗鱼和鲈鱼共 28 条，其中成年的 25 条；鲈鱼和鲷鱼共 24 条，其中成年的 22 条；鲷鱼和狗鱼共 28 条，其中成年的 21 条。证明他的话不可能是真的。",
+  "A fisherman says that he caught 28 pike and perch in total, including 25 adults; 24 perch and bream, including 22 adults; and 28 bream and pike, including 21 adults. Prove that his claim cannot be true."
+ ],
+ "hint": [
+  "他没说出来的那部分鱼更有用。",
+  "The fish he does not mention are more useful."
+ ],
+ "way": [
+  "只看没成年的鱼，算出鲈鱼有几条。",
+  "Look only at the young fish and work out how many are perch."
+ ],
+ "traps": [
+  [
+   [
+    "只看三个总数 28、24、28，里面就有矛盾。",
+    "Look only at the totals 28, 24, 28. They already clash."
+   ],
+   [
+    "没有矛盾。狗鱼 16、鲈鱼 12、鲷鱼 12 条就符合。",
+    "They do not: 16 pike, 12 perch and 12 bream fit."
+   ]
+  ],
+  [
+   [
+    "只看三个成年数 25、22、21，里面就有矛盾。",
+    "Look only at the adult counts 25, 22, 21. They already clash."
+   ],
+   [
+    "没有矛盾。成年狗鱼 12、鲈鱼 13、鲷鱼 9 条就符合。",
+    "They do not: 12 adult pike, 13 perch and 9 bream fit."
+   ]
+  ],
+  [
+   [
+    "三个总数加起来再除以 2，结果不是整数。",
+    "Add the three totals and halve. The result is not whole."
+   ],
+   [
+    "$28+24+28=80$，一半是 40，是整数。",
+    "$28+24+28=80$ and half of it is 40, a whole number."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "只数没成年的鱼。三句话分别说有几条？",
+    "Count only the young fish. What do the three statements give?"
+   ],
+   "ok": "$3,\\ 2,\\ 7$",
+   "why": [
+    "$28-25=3$，$24-22=2$，$28-21=7$。",
+    "$28-25=3$, $24-22=2$, $28-21=7$."
+   ],
+   "no": [
+    [
+     "$25,\\ 22,\\ 21$",
+     [
+      "这是成年的条数。",
+      "These are the adults."
+     ]
+    ],
+    [
+     "$3,\\ 2,\\ 6$",
+     [
+      "$28-21=7$，不是 6。",
+      "$28-21=7$, not 6."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "设没成年的狗鱼、鲈鱼、鲷鱼有 $x,y,z$ 条：$x+y=3,y+z=2,z+x=7$。怎样单独求出 $y$？",
+    "Let there be $x,y,z$ young pike, perch and bream: $x+y=3,y+z=2,z+x=7$. How do we get $y$ alone?"
+   ],
+   "ok": [
+    "前两式相加，减去第三式，再除以 2",
+    "Add the first two, subtract the third and halve"
+   ],
+   "why": [
+    "$x$ 和 $z$ 抵消，剩下 $2y$。",
+    "$x$ and $z$ cancel, leaving $2y$."
+   ],
+   "no": [
+    [
+     [
+      "后两式相加，减去第一式，再除以 2",
+      "Add the last two, subtract the first and halve"
+     ],
+     [
+      "这样得到的是 $z$。",
+      "That gives $z$."
+     ]
+    ],
+    [
+     [
+      "三式相加，再除以 2",
+      "Add all three and halve"
+     ],
+     [
+      "得到的是 $x+y+z$，不是 $y$。",
+      "That gives $x+y+z$, not $y$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "算出来是什么？说明了什么？",
+    "What comes out, and what does it show?"
+   ],
+   "ok": [
+    "$y=-1$，条数不能是负数",
+    "$y=-1$, but a number of fish cannot be negative"
+   ],
+   "why": [
+    "$2y=3+2-7=-2$。所以渔民的话不可能是真的。",
+    "$2y=3+2-7=-2$. So the claim cannot be true."
+   ],
+   "no": [
+    [
+     [
+      "$y=6$，比 3 还多",
+      "$y=6$, which is more than 3"
+     ],
+     [
+      "第三式要减去，不是加上。",
+      "The third equation is subtracted, not added."
+     ]
+    ],
+    [
+     [
+      "$y=2.5$，条数不能是小数",
+      "$y=2.5$, but a number of fish must be whole"
+     ],
+     [
+      "忘了减去第三式的 7。",
+      "The 7 from the third equation was not subtracted."
+     ]
+    ]
+   ]
+  }
+ ]
+}

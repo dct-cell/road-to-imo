@@ -28,10 +28,6 @@ button.cgThumb:hover:not(:disabled){border-color:#cfa332;transform:translateY(-2
  .cgThumb .cgPrint{aspect-ratio:1.48}
 }
 
-.coachInbox{display:flex;gap:7px;align-items:center;flex-wrap:wrap;background:#fff4d2;padding:6px 10px;border-left:4px solid #df9224;margin-bottom:8px;font-size:13px;line-height:1.4}
-.coachInbox span{margin-inline-end:auto}.coachInbox .mini{min-height:29px;font-size:13px;padding:3px 10px}
-.coachInbox.pending{background:#e8f3fa;border-color:#335388}
-
 .palTaste,.palNote{line-height:1.45;font-size:14px}
 .palTaste{margin-block:8px;color:#475671}
 .palNote{padding:6px 9px;background:#fff1d5;border-left:2px solid #d08327;color:#673918}

@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1997-3", "sub": "C", "kind": "p", "d": 3.3, "r": 0, "min": 10, "tags": ["COMB", "INEQ"],
+ "source": {"series": "IMO", "year": 1997, "no": "3"},
+ "text": ["实数 $x_1,x_2,\\dots,x_n$ 满足 $|x_1+x_2+\\cdots+x_n|=1$，并且 $|x_i|\\le\\dfrac{n+1}2$（$i=1,2,\\dots,n$）。证明：可以把 $x_1,x_2,\\dots,x_n$ 重新排列成 $y_1,y_2,\\dots,y_n$，使得 $$|y_1+2y_2+\\cdots+ny_n|\\le\\frac{n+1}2.$$", "Let $x_1,x_2,\\dots,x_n$ be real numbers satisfying $|x_1+x_2+\\cdots+x_n|=1$ and $|x_i|\\le\\dfrac{n+1}2$ for $i=1,2,\\dots,n$. Show that there exists a permutation $y_1,y_2,\\dots,y_n$ of $x_1,x_2,\\dots,x_n$ such that $$|y_1+2y_2+\\cdots+ny_n|\\le\\frac{n+1}2.$$"],
+ "hint": ["比较一个排列和它的倒序，再想怎样从一个慢慢变到另一个。", "Compare an order with its reverse. Then move gradually from one to the other."],
+ "way": ["从一个排列出发，相邻两数一次次对调，变到倒序，看和式怎样经过目标区间。", "Start from one order, swap neighbours until it is reversed, and watch the sum pass through the target interval."],
+ "traps": [
+  [["从大到小排列，由排序不等式，和式最小，就不超过 $\\dfrac{n+1}2$。", "Sort in decreasing order. By rearrangement the sum is smallest, so it is at most $\\dfrac{n+1}2$."], ["要的是绝对值小。$2.5,2.5,-1.5,-2.5$ 这样排，和式是 $-7$。", "We need a small absolute value. For $2.5,2.5,-1.5,-2.5$ this order gives $-7$."]],
+  [["对所有排列取平均，平均值是 $\\pm\\dfrac{n+1}2$，所以有一个排列满足要求。", "Average over all orders. The mean is $\\pm\\dfrac{n+1}2$, so some order works."], ["平均只说明有一个不超过 $\\dfrac{n+1}2$，它可能远小于 $-\\dfrac{n+1}2$。", "The mean only gives one value at most $\\dfrac{n+1}2$. It could be far below $-\\dfrac{n+1}2$."]],
+  [["对 $n$ 归纳：去掉一个数，对剩下的 $n-1$ 个数用归纳假设。", "Induct on $n$: remove one number and apply the hypothesis to the other $n-1$."], ["去掉一个数后，剩下的和一般不是 $\\pm1$，归纳假设用不上。", "After removing a number, the rest usually do not add to $\\pm1$, so the hypothesis does not apply."]]
+ ],
+ "steps": [
+  {"ask": ["不妨设 $x_i$ 的和是 $1$（否则全部变号）。设 $S=y_1+2y_2+\\cdots+ny_n$，倒序的和式为 $S'$。$S+S'$ 是多少？", "Assume the $x_i$ add to $1$ (otherwise change all signs). Let $S=y_1+2y_2+\\cdots+ny_n$ and let $S'$ be the sum for the reversed order. What is $S+S'$?"],
+   "ok": "$n+1$", "why": ["$y_i$ 在 $S$ 里的系数是 $i$，在 $S'$ 里是 $n+1-i$，合起来是 $n+1$。", "$y_i$ has coefficient $i$ in $S$ and $n+1-i$ in $S'$, which add to $n+1$."],
+   "no": [["$0$", ["倒序不是变号，系数变成 $n+1-i$。", "Reversing is not a change of sign. The coefficient becomes $n+1-i$."]], ["$n$", ["两个系数是 $i$ 和 $n+1-i$，和为 $n+1$。", "The coefficients are $i$ and $n+1-i$, adding to $n+1$."]]]},
+  {"ask": ["设 $c=\\dfrac{n+1}2$，$S+S'=2c$。如果 $|S|,|S'|$ 都大于 $c$，会怎样？", "Let $c=\\dfrac{n+1}2$, so $S+S'=2c$. What happens if $|S|$ and $|S'|$ both exceed $c$?"],
+   "ok": ["一个大于 $c$，另一个小于 $-c$", "One is above $c$, the other below $-c$"], "why": ["都大于 $c$，和就超过 $2c$；都小于 $-c$，和是负数。", "Both above $c$ would add to more than $2c$. Both below $-c$ would add to a negative number."],
+   "no": [[["$S>c$，并且 $S'>c$", "$S>c$ and $S'>c$"], ["那样 $S+S'>2c$。", "Then $S+S'>2c$."]], [["$S<-c$，并且 $S'<-c$", "$S<-c$ and $S'<-c$"], ["那样 $S+S'<0$，而它应该是 $2c>0$。", "Then $S+S'<0$, but it equals $2c>0$."]]]},
+  {"ask": ["从一个排列，不断对调相邻两数，可以变成倒序。对调一次，$S$ 最多变化多少？", "Swapping neighbours repeatedly turns an order into its reverse. By how much can one swap change $S$?"],
+   "ok": "$2c$", "why": ["对调 $y_j,y_{j+1}$，变化是 $|y_j-y_{j+1}|\\le c+c$，和位置 $j$ 无关。", "Swapping $y_j,y_{j+1}$ changes $S$ by $|y_j-y_{j+1}|\\le c+c$, whatever $j$ is."],
+   "no": [["$c$", ["两个数可以一正一负，差最大是 $2c$。", "The two numbers may have opposite signs, so the difference can reach $2c$."]], ["$2nc$", ["系数只差 1：$jy_j+(j+1)y_{j+1}$ 变成 $jy_{j+1}+(j+1)y_j$。", "The coefficients differ by only 1: $jy_j+(j+1)y_{j+1}$ becomes $jy_{j+1}+(j+1)y_j$."]]]},
+  {"ask": ["一路从小于 $-c$ 走到大于 $c$（或反过来）。为什么中间会落进 $[-c,c]$？", "The value goes from below $-c$ to above $c$ (or back). Why must it land in $[-c,c]$ on the way?"],
+   "ok": ["区间长 $2c$，一步最多走 $2c$，跨不过去", "The interval has length $2c$ and a step is at most $2c$, so it cannot be jumped"], "why": ["要从 $-c$ 左边直接跳到 $c$ 右边，一步就得超过 $2c$。落进去的那个排列就是所求。", "Jumping from left of $-c$ to right of $c$ needs a step longer than $2c$. The order that lands inside is the one we want."],
+   "no": [[["$S$ 连续变化，由介值定理一定取到 $0$", "$S$ changes continuously, so it takes the value $0$"], ["$S$ 是一步步跳的，不连续，可能跳过 $0$。", "$S$ moves in jumps, not continuously, and may skip $0$."]], [["每次对调 $S$ 都变大，所以会经过区间里的每个数", "Every swap increases $S$, so it passes through every number in the interval"], ["对调后 $S$ 可能变小，而且只取有限个值。", "A swap may decrease $S$, and $S$ takes only finitely many values."]]]}
+ ]
+}

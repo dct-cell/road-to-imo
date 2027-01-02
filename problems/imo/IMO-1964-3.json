@@ -1,0 +1,31 @@
+{
+ "key": "IMO-1964-3", "sub": "G", "kind": "p", "d": 2.8, "r": 0, "min": 8, "tags": ["EUCLID"],
+ "source": {"series": "IMO", "year": 1964, "no": "3"},
+ "text": ["三角形 $ABC$ 的三边长为 $a,b,c$，作它的内切圆。再作内切圆的三条切线，分别平行于三角形的三边。每条切线从三角形 $ABC$ 上截下一个小三角形，在每个小三角形里作内切圆。用 $a,b,c$ 表示这四个内切圆的面积之和。", "A circle is inscribed in triangle $ABC$ with sides $a,b,c$. Tangents to the circle parallel to the sides of the triangle are constructed. Each of these tangents cuts off a smaller triangle from triangle $ABC$. In each of these triangles a circle is inscribed. Find the sum of the areas of all four inscribed circles in terms of $a,b,c$."],
+ "hint": ["小三角形和原三角形相似。相似比可以用高来算。", "Each small triangle is similar to the big one. Find the ratio from the altitudes."],
+ "way": ["用两条平行切线的距离求出相似比，再把四个圆的面积都用 $r$ 表示。", "Get each similarity ratio from the distance between parallel tangents, then write all areas in terms of $r$."],
+ "traps": [
+  [["三个小三角形合起来就是原三角形，所以三个小圆的面积和等于大圆的面积。", "The three small triangles make up the big one, so the small circles together equal the big circle."], ["三个小三角形没有盖住中间的六边形。等边三角形时三个小圆合起来只有大圆的 $\\frac13$。", "They leave out a hexagon in the middle. For an equilateral triangle the three small circles total $\\frac13$ of the big one."]],
+  [["四个圆半径相加等于一条高，用高求出半径和，再平方得到面积和。", "The four radii add up to an altitude. Find the sum of radii and square it to get the area."], ["平方和不等于和的平方，而且半径和也不是一条高。", "A sum of squares is not the square of a sum, and the radii do not add up to an altitude."]],
+  [["每条切线把高分成一半，所以三个小三角形的相似比都是 $\\frac12$。", "Each tangent halves the altitude, so all three similarity ratios are $\\frac12$."], ["切线到底边的距离是 $2r$，一般不是高的一半。", "The tangent is at distance $2r$ from the base, which is not half the altitude in general."]]
+ ],
+ "steps": [
+  {"ask": ["看平行于 $BC$ 的那条切线。设 $BC$ 上的高为 $h_a$，内切圆半径为 $r$。截下的小三角形与原三角形的相似比是？", "Take the tangent parallel to $BC$. Let $h_a$ be the altitude to $BC$ and $r$ the inradius. What is the similarity ratio of the small triangle to the whole?"],
+   "ok": "$1-\\dfrac{2r}{h_a}$", "why": ["切线与 $BC$ 相距 $2r$，小三角形的高是 $h_a-2r$。", "The tangent is $2r$ away from $BC$, so the small altitude is $h_a-2r$."],
+   "no": [["$1-\\dfrac{r}{h_a}$", ["两条平行切线之间隔着一条直径，是 $2r$。", "Two parallel tangents are a diameter apart, which is $2r$."]],
+    ["$\\dfrac{2r}{h_a}$", ["这是切线下方那一段占高的比例。小三角形在切线上方。", "That is the part of the altitude below the tangent. The small triangle lies above it."]]]},
+  {"ask": ["设 $s=\\dfrac{a+b+c}{2}$。用边长表示这个相似比，得到？", "Let $s=\\dfrac{a+b+c}{2}$. What is this ratio in terms of the sides?"],
+   "ok": "$\\dfrac{s-a}{s}$", "why": ["面积两种算法：$\\frac12ah_a=rs$，所以 $\\frac{2r}{h_a}=\\frac as$。另外两个比同理。", "Write the area in two ways: $\\frac12ah_a=rs$, so $\\frac{2r}{h_a}=\\frac as$. The other two are similar."],
+   "no": [["$\\dfrac{s-a}{2s}$", ["三个比之和应是 $3-\\frac{a+b+c}{s}=1$。这样写只有 $\\frac12$。", "The three ratios should add to $3-\\frac{a+b+c}{s}=1$. This version gives only $\\frac12$."]],
+    ["$\\dfrac{s-a}{a}$", ["分母来自 $\\frac{2r}{h_a}=\\frac as$，是 $s$。", "The denominator comes from $\\frac{2r}{h_a}=\\frac as$, so it is $s$."]]]},
+  {"ask": ["四个圆的半径是 $r$ 和 $r$ 乘三个相似比。面积之和化简成？", "The four radii are $r$ and $r$ times the three ratios. What does the total area simplify to?"],
+   "ok": "$\\dfrac{\\pi r^2(a^2+b^2+c^2)}{s^2}$", "why": ["$s^2+(s-a)^2+(s-b)^2+(s-c)^2=4s^2-2s(a+b+c)+a^2+b^2+c^2$，前两项抵消。", "$s^2+(s-a)^2+(s-b)^2+(s-c)^2=4s^2-2s(a+b+c)+a^2+b^2+c^2$, and the first two terms cancel."],
+   "no": [["$\\dfrac{\\pi r^2(a^2+b^2+c^2-s^2)}{s^2}$", ["漏了原来的大圆，它贡献 $\\pi r^2$。", "This leaves out the original circle, which contributes $\\pi r^2$."]],
+    ["$\\dfrac{\\pi r^2(a^2+b^2+c^2+4s^2)}{s^2}$", ["$2s(a+b+c)=4s^2$，正好把 $4s^2$ 消掉。", "$2s(a+b+c)=4s^2$ cancels the $4s^2$ exactly."]]]},
+  {"ask": ["最后把 $r^2$ 用边长表示。面积之和等于？", "Finally write $r^2$ in terms of the sides. What is the total area?"],
+   "ok": "$\\dfrac{\\pi(a^2+b^2+c^2)(s-a)(s-b)(s-c)}{s^3}$", "why": ["由海伦公式，$r^2s^2=s(s-a)(s-b)(s-c)$，所以 $r^2=\\frac{(s-a)(s-b)(s-c)}{s}$。", "By Heron, $r^2s^2=s(s-a)(s-b)(s-c)$, so $r^2=\\frac{(s-a)(s-b)(s-c)}{s}$."],
+   "no": [["$\\dfrac{\\pi(a^2+b^2+c^2)(s-a)(s-b)(s-c)}{s^2}$", ["$r^2$ 的分母里还有一个 $s$，量纲也对不上。", "$r^2$ brings one more $s$ into the denominator. The dimensions do not match either."]],
+    ["$\\dfrac{\\pi(a^2+b^2+c^2)(s-a)(s-b)(s-c)}{s}$", ["$s(s-a)(s-b)(s-c)$ 是 $r^2s^2$，不是 $r^2$。", "$s(s-a)(s-b)(s-c)$ equals $r^2s^2$, not $r^2$."]]]}
+ ],
+ "fig": {"pts": {"A": [2.1, 5.2], "B": [0.0, 0.0], "C": [7.0, 0.0], "I": [2.73155, 1.84276], "D_1": [1.48838, 3.68552], "D_2": [3.5271, 3.68552], "E_1": [0.5808, 1.43817], "E_2": [1.936, 0.0], "F_1": [4.8823, 2.24735], "F_2": [3.97472, 0.0], "I_1": [2.28394, 4.22222], "I_2": [0.75547, 0.50966], "I_3": [5.15525, 0.79641]}, "seg": ["AB", "BC", "CA", ["D_1", "D_2"], ["E_1", "E_2"], ["F_1", "F_2"]], "circ": [["I", 1.84276], ["I_1", 0.5367], ["I_2", 0.50966], ["I_3", 0.79641]], "hide": ["I", "D_1", "D_2", "E_1", "E_2", "F_1", "F_2", "I_1", "I_2", "I_3"], "facts": [["para", ["D_1", "D_2"], "BC"], ["para", ["E_1", "E_2"], "CA"], ["para", ["F_1", "F_2"], "AB"], ["tan", "AB", ["I", 1.84276]], ["tan", "BC", ["I", 1.84276]], ["tan", "CA", ["I", 1.84276]], ["tan", ["D_1", "D_2"], ["I", 1.84276]], ["tan", ["E_1", "E_2"], ["I", 1.84276]], ["tan", ["F_1", "F_2"], ["I", 1.84276]], ["tan", "AB", ["I_1", 0.5367]], ["tan", "CA", ["I_1", 0.5367]], ["tan", ["D_1", "D_2"], ["I_1", 0.5367]], ["tan", "AB", ["I_2", 0.50966]], ["tan", "BC", ["I_2", 0.50966]], ["tan", ["E_1", "E_2"], ["I_2", 0.50966]], ["tan", "CA", ["I_3", 0.79641]], ["tan", "BC", ["I_3", 0.79641]], ["tan", ["F_1", "F_2"], ["I_3", 0.79641]]]}
+}

@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1988-2", "sub": "C", "kind": "p", "d": 4.21, "r": 0, "min": 11, "tags": ["COUNT", "GRAPH"],
+ "source": {"series": "IMO", "year": 1988, "no": "2"},
+ "text": ["设 $n$ 是正整数，$A_1,A_2,\\dots,A_{2n+1}$ 是集合 $B$ 的子集，满足：\n(a) 每个 $A_i$ 恰有 $2n$ 个元素；\n(b) 每个 $A_i\\cap A_j$（$1\\le i<j\\le2n+1$）恰有一个元素；\n(c) $B$ 的每个元素至少属于两个 $A_i$。\n对哪些 $n$，可以给 $B$ 的每个元素标上 0 或 1，使得每个 $A_i$ 中恰有 $n$ 个元素标的是 0？", "Let $n$ be a positive integer and let $A_1,A_2,\\dots,A_{2n+1}$ be subsets of a set $B$. Suppose that\n(a) each $A_i$ has exactly $2n$ elements;\n(b) each $A_i\\cap A_j$ $(1\\le i<j\\le2n+1)$ contains exactly one element;\n(c) every element of $B$ belongs to at least two of the $A_i$.\nFor which values of $n$ can one assign to every element of $B$ one of the numbers 0 and 1 in such a way that each $A_i$ has 0 assigned to exactly $n$ of its elements?"],
+ "hint": ["先数一数，$B$ 的一个元素到底属于几个集合。", "First count: to how many of the sets does one element of $B$ belong?"],
+ "way": ["证明每个元素恰属于两个集合，把元素看成完全图的边。", "Show that each element lies in exactly two sets, and read elements as edges of a complete graph."],
+ "traps": [
+  [["在每个 $A_i$ 里任选 $n$ 个元素标 0，逐个集合处理。", "In each $A_i$ choose any $n$ elements to get 0, one set after another."], ["同一个元素属于两个集合，在一个里标了 0，另一个也跟着变。", "An element lies in two sets. Labelling it in one also changes the other."]],
+  [["把元素排成一圈，交替标 0 和 1，对每个 $n$ 都行。", "Arrange the elements in a circle and alternate 0 and 1. That works for every $n$."], ["$n=1$ 就不行。三个集合两两共一个元素，三个元素围成奇数圈，没法交替。", "It fails for $n=1$. Three sets share one element pairwise, giving an odd cycle of three, which cannot alternate."]],
+  [["把每个 $A_i$ 看成射影平面的直线，套用射影平面的结论。", "Treat each $A_i$ as a line of a projective plane and use known facts."], ["射影平面里每点在至少三条直线上。这里每个元素恰在两个集合里。", "In a projective plane every point is on at least three lines. Here each element lies in exactly two sets."]]
+ ],
+ "steps": [
+  {"ask": ["固定 $A_i$，另外 $2n$ 个集合各和它交于一个元素。$A_i$ 有 $2n$ 个元素。能得到什么？", "Fix $A_i$. Each of the other $2n$ sets meets it in one element, and $A_i$ has $2n$ elements. What follows?"],
+   "ok": ["$A_i$ 的每个元素恰好还属于另外一个集合", "Each element of $A_i$ lies in exactly one other set"], "why": ["另外的集合一共占 $2n$ 次。由 (c)，每个元素至少占一次，正好各一次。", "The other sets account for $2n$ incidences. By (c) each element takes at least one, so exactly one."],
+   "no": [[["$A_i$ 的每个元素至少还属于另外两个集合", "Each element of $A_i$ lies in at least two other sets"], ["那样至少要占 $4n$ 次，可一共只有 $2n$ 次。", "That would need at least $4n$ incidences, but there are only $2n$."]], [["$A_i$ 中有一个元素属于所有的集合", "Some element of $A_i$ lies in all the sets"], ["它一个就占了 $2n$ 次，其余元素不再属于别的集合，违反 (c)。", "It alone would use all $2n$ incidences, leaving the other elements in no other set, against (c)."]]]},
+  {"ask": ["把 $2n+1$ 个集合看成点，$B$ 的元素看成连接它所在两个集合的边。标 0 的元素变成什么？", "Let the $2n+1$ sets be points, and each element of $B$ an edge joining its two sets. What do the elements labelled 0 become?"],
+   "ok": ["完全图 $K_{2n+1}$ 的一些边，每个点恰连 $n$ 条", "Some edges of $K_{2n+1}$ with exactly $n$ at each point"], "why": ["任两个集合恰有一个公共元素，所以每两点间恰有一条边。$A_i$ 中有 $n$ 个 0，就是点 $i$ 连 $n$ 条。", "Any two sets share exactly one element, so every two points are joined once. Having $n$ zeros in $A_i$ means $n$ such edges at point $i$."],
+   "no": [[["完全图 $K_{2n+1}$ 的一些边，总共恰有 $n$ 条", "Some edges of $K_{2n+1}$, exactly $n$ in total"], ["$n$ 是每个集合里 0 的个数，不是总数。", "$n$ is the number of zeros in each set, not the total."]], [["完全图 $K_{2n}$ 的一些边，每个点恰连 $n$ 条", "Some edges of $K_{2n}$ with exactly $n$ at each point"], ["点代表集合，一共有 $2n+1$ 个。", "The points stand for the sets, and there are $2n+1$ of them."]]]},
+  {"ask": ["设标 0 的边共 $z$ 条。$n$ 必须满足什么？", "Let $z$ be the number of edges labelled 0. What must $n$ satisfy?"],
+   "ok": ["$2z=n(2n+1)$，所以 $n$ 是偶数", "$2z=n(2n+1)$, so $n$ is even"], "why": ["按点数，每条边数两次。$2n+1$ 是奇数，所以 $n$ 是偶数。", "Counting at the points counts each edge twice. As $2n+1$ is odd, $n$ must be even."],
+   "no": [[["$z=n(2n+1)$，所以 $n$ 没有限制", "$z=n(2n+1)$, so there is no restriction on $n$"], ["每条边有两个端点，这样每条边数了两次。", "Each edge has two ends, so this counts every edge twice."]], [["$2z=n(2n+1)$，所以 $n$ 是 4 的倍数", "$2z=n(2n+1)$, so $n$ is a multiple of 4"], ["左边只有一个因子 2。$n=2,z=5$ 就满足。", "The left side has only one factor 2. For example $n=2,z=5$ fits."]]]},
+  {"ask": ["反过来设 $n$ 是偶数，把 $2n+1$ 个点排成一圈。哪些边标 0 就够了？", "Conversely let $n$ be even and place the $2n+1$ points in a circle. Which edges should be labelled 0?"],
+   "ok": ["圈上相隔 $1,2,\\dots,\\dfrac n2$ 步的边", "Edges joining points $1,2,\\dots,\\dfrac n2$ steps apart"], "why": ["每个点向两边各连 $\\dfrac n2$ 条，共 $n$ 条。所以答案是所有偶数 $n$。", "Each point has $\\dfrac n2$ such edges on each side, $n$ in all. So the answer is all even $n$."],
+   "no": [[["圈上相隔 $1,2,\\dots,n$ 步的边", "Edges joining points $1,2,\\dots,n$ steps apart"], ["每个点向两边各连 $n$ 条，共 $2n$ 条，所有的边都标 0 了。", "Each point then has $n$ on each side, $2n$ in all. Every edge would be 0."]], [["任意 $\\dfrac{n(2n+1)}2$ 条边", "Any $\\dfrac{n(2n+1)}2$ edges"], ["总数对了，可每个点不一定恰连 $n$ 条。", "The total is right, but a point need not have exactly $n$ of them."]]]}
+ ]
+}

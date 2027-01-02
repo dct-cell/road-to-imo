@@ -1,0 +1,234 @@
+{
+ "key": "IMO-1992-6",
+ "sub": "N",
+ "kind": "p",
+ "d": 4.6,
+ "r": 0,
+ "min": 11,
+ "tags": [
+  "NT",
+  "DIO"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1992,
+  "no": "6"
+ },
+ "text": [
+  "对每个正整数 $n$，$S(n)$ 定义为满足下面条件的最大整数：对每个正整数 $k\\le S(n)$，$n^2$ 都能写成 $k$ 个正平方数之和。\n(a) 证明：对每个 $n\\ge4$，$S(n)\\le n^2-14$。\n(b) 求一个整数 $n$，使 $S(n)=n^2-14$。\n(c) 证明：有无穷多个整数 $n$ 使 $S(n)=n^2-14$。",
+  "For each positive integer $n$, $S(n)$ is defined to be the greatest integer such that, for every positive integer $k\\le S(n)$, $n^2$ can be written as the sum of $k$ positive squares.\n(a) Prove that $S(n)\\le n^2-14$ for each $n\\ge4$.\n(b) Find an integer $n$ such that $S(n)=n^2-14$.\n(c) Prove that there are infinitely many integers $n$ such that $S(n)=n^2-14$."
+ ],
+ "hint": [
+  "从 $n^2$ 个 $1$ 出发。换进一个 $4$，个数少 $3$；换进一个 $9$，个数少 $8$。",
+  "Start from $n^2$ ones. Swapping in a $4$ loses $3$ terms, and swapping in a $9$ loses $8$."
+ ],
+ "way": [
+  "个数多时只用 $1,4,9$ 拼；个数少时把 $(2u)^2$ 拆成四个 $u^2$。",
+  "For many terms use only $1,4,9$. For few terms split $(2u)^2$ into four copies of $u^2$."
+ ],
+ "traps": [
+  [
+   [
+    "四平方和定理说每个数是四个平方之和，所以 $k\\ge4$ 都行。",
+    "Every number is a sum of four squares, so every $k\\ge4$ works."
+   ],
+   [
+    "定理允许用 $0$，这里必须是正平方数，个数还要正好是 $k$。",
+    "That theorem allows $0$. Here the squares are positive and there must be exactly $k$."
+   ]
+  ],
+  [
+   [
+    "从 $n^2$ 个 $1$ 开始，反复把四个 $1$ 合成一个 $4$，逐个减少个数。",
+    "Start with $n^2$ ones and keep merging four ones into a $4$, going down one at a time."
+   ],
+   [
+    "每次少 $3$ 个，不是少 $1$ 个，中间的个数会跳过。",
+    "Each merge removes $3$ terms, not $1$, so some counts are skipped."
+   ]
+  ],
+  [
+   [
+    "证明每个 $n\\ge4$ 都有 $S(n)=n^2-14$，(b)(c) 就都解决了。",
+    "Show that $S(n)=n^2-14$ for every $n\\ge4$, which settles (b) and (c)."
+   ],
+   [
+    "不对。$49$ 不能写成两个正平方数之和，所以 $S(7)=1$。",
+    "False. $49$ is not a sum of two positive squares, so $S(7)=1$."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "(a) 若 $n^2$ 是 $n^2-13$ 个正平方数之和，每项减 $1$，得到 $13$ 是若干个 $0,3,8,15,\\dots$ 之和。为什么不可能？",
+    "(a) If $n^2$ is a sum of $n^2-13$ positive squares, subtract $1$ from each: $13$ is a sum of numbers from $0,3,8,15,\\dots$ Why is this impossible?"
+   ],
+   "ok": [
+    "$13$ 和 $13-8=5$ 都不是 $3$ 的倍数",
+    "Neither $13$ nor $13-8=5$ is a multiple of $3$"
+   ],
+   "why": [
+    "$8$ 最多用一个，剩下的只能全是 $3$。$n\\ge4$ 保证 $n^2-13>0$，所以 $S(n)\\le n^2-14$。",
+    "At most one $8$ fits and the rest must be $3$s. As $n\\ge4$ gives $n^2-13>0$, we get $S(n)\\le n^2-14$."
+   ],
+   "no": [
+    [
+     [
+      "$13$ 是质数，不能拆成几个数之和",
+      "$13$ is prime, so it cannot be split into a sum"
+     ],
+     [
+      "质数不能拆成乘积，拆成和没有问题。$11$ 是质数，$11=3+8$。",
+      "Primes resist factoring, not adding. $11$ is prime and $11=3+8$."
+     ]
+    ],
+    [
+     [
+      "$13$ 本身不在 $0,3,8,15,\\dots$ 里",
+      "$13$ itself is not among $0,3,8,15,\\dots$"
+     ],
+     [
+      "可以用好几个数加起来，只看一个数不够。",
+      "Several numbers may be added, so looking at one number is not enough."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "设 $d=n^2-k$。$d\\ge14$ 时总有 $d=3a+8b$，其中 $b\\le2$。用 $a$ 个 $4$、$b$ 个 $9$、其余全用 $1$，一定能得到哪些 $k$？",
+    "Let $d=n^2-k$. Every $d\\ge14$ is $3a+8b$ with $b\\le2$. Using $a$ fours, $b$ nines and ones for the rest, which $k$ are sure to be reached?"
+   ],
+   "ok": "$\\frac14n^2\\le k\\le n^2-14$",
+   "why": [
+    "要 $4a+9b\\le n^2$。左边是 $d+a+b\\le\\frac43d$，所以 $d\\le\\frac34n^2$ 就够了。",
+    "We need $4a+9b\\le n^2$. The left side is $d+a+b\\le\\frac43d$, so $d\\le\\frac34n^2$ suffices."
+   ],
+   "no": [
+    [
+     "$1\\le k\\le n^2-14$",
+     [
+      "$k$ 太小时 $4a+9b$ 会超过 $n^2$，要用更大的平方数。",
+      "For small $k$, $4a+9b$ exceeds $n^2$ and larger squares are needed."
+     ]
+    ],
+    [
+     "$\\frac14n^2\\le k\\le n^2-13$",
+     [
+      "$k=n^2-13$ 就是 $d=13$，上一步证明了不行。",
+      "$k=n^2-13$ means $d=13$, which was just ruled out."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "(b) 取 $n=13$，还差 $k\\le42$。$k=1,2,3$ 用 $13^2$，$12^2+5^2$，$12^2+4^2+3^2$。$4\\le k\\le42$ 怎样一起解决？",
+    "(b) Take $n=13$. Only $k\\le42$ is left. For $k=1,2,3$ use $13^2$, $12^2+5^2$, $12^2+4^2+3^2$. How do you cover $4\\le k\\le42$ together?"
+   ],
+   "ok": [
+    "从 $4,5,6$ 项的表示各出发，反复把 $(2u)^2$ 换成四个 $u^2$",
+    "Start from sums of $4$, $5$ and $6$ squares and keep replacing $(2u)^2$ by four $u^2$"
+   ],
+   "why": [
+    "每次多 $3$ 项。$10^2+8^2+2^2+1^2$，$8^2+8^2+4^2+4^2+3^2$，$8^2+6^2+6^2+5^2+2^2+2^2$ 分别能拆到 $73,161,81$ 项。",
+    "Each step adds $3$ terms. $10^2+8^2+2^2+1^2$, $8^2+8^2+4^2+4^2+3^2$ and $8^2+6^2+6^2+5^2+2^2+2^2$ split up to $73,161,81$ terms."
+   ],
+   "no": [
+    [
+     [
+      "从 $4,5,6$ 项的表示各出发，反复把 $(3u)^2$ 换成九个 $u^2$",
+      "Start from sums of $4$, $5$ and $6$ squares and keep replacing $(3u)^2$ by nine $u^2$"
+     ],
+     [
+      "每次多 $8$ 项，$k=7$ 就得不到。",
+      "Each step adds $8$ terms, so $k=7$ is missed."
+     ]
+    ],
+    [
+     [
+      "只从 $4$ 项的表示出发，反复把 $(2u)^2$ 换成四个 $u^2$",
+      "Start only from a sum of $4$ squares and keep replacing $(2u)^2$ by four $u^2$"
+     ],
+     [
+      "每次多 $3$ 项，只能得到 $4,7,10,\\dots$，漏了 $5$ 和 $6$。",
+      "Each step adds $3$ terms, giving only $4,7,10,\\dots$ and missing $5$ and $6$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "(c) 设 $n\\ge13$ 且 $S(n)=n^2-14$，来看 $2n$。$k\\ge n^2$ 由第二步解决。$k\\le n^2-14$ 时怎样表示 $(2n)^2$？",
+    "(c) Let $n\\ge13$ with $S(n)=n^2-14$ and look at $2n$. Step two covers $k\\ge n^2$. For $k\\le n^2-14$, how do you write $(2n)^2$?"
+   ],
+   "ok": [
+    "取 $n^2$ 的 $k$ 项表示，每项乘 $4$",
+    "Take a sum of $k$ squares for $n^2$ and multiply each term by $4$"
+   ],
+   "why": [
+    "$4u^2=(2u)^2$ 还是正平方数，项数不变。",
+    "$4u^2=(2u)^2$ is still a positive square, and the number of terms is unchanged."
+   ],
+   "no": [
+    [
+     [
+      "取 $n^2$ 的 $k$ 项表示，每项乘 $2$",
+      "Take a sum of $k$ squares for $n^2$ and multiply each term by $2$"
+     ],
+     [
+      "$2u^2$ 不是平方数，而且总和只有 $2n^2$。",
+      "$2u^2$ is not a square, and the total is only $2n^2$."
+     ]
+    ],
+    [
+     [
+      "取 $n^2$ 的 $k$ 项表示，重复写四遍",
+      "Take a sum of $k$ squares for $n^2$ and write it out four times"
+     ],
+     [
+      "总和对了，项数却变成 $4k$。",
+      "The total is right, but there are now $4k$ terms."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "还剩 $n^2-13\\le k\\le n^2-1$。怎样得到 $(2n)^2$ 的 $k$ 项表示？",
+    "The gap $n^2-13\\le k\\le n^2-1$ remains. How do you write $(2n)^2$ with $k$ squares?"
+   ],
+   "ok": [
+    "取 $n^2$ 的 $k-15$ 项表示，每项乘 $4$，再把其中五项各拆成四个",
+    "Take $k-15$ squares for $n^2$, multiply each by $4$, then split five of them into four"
+   ],
+   "why": [
+    "五次拆分多出 $15$ 项，正好 $k$ 项。所以 $S(2n)=(2n)^2-14$，$n=13\\cdot2^j$ 全都符合。",
+    "Five splits add $15$ terms, giving $k$. So $S(2n)=(2n)^2-14$, and every $n=13\\cdot2^j$ works."
+   ],
+   "no": [
+    [
+     [
+      "取 $n^2$ 的 $k$ 项表示，每项乘 $4$，和上一步一样",
+      "Take $k$ squares for $n^2$ and multiply each by $4$, as before"
+     ],
+     [
+      "$k>n^2-14$，$n^2$ 不一定有 $k$ 项表示。$k=n^2-13$ 就没有。",
+      "Here $k>n^2-14$, so such a sum may not exist. For $k=n^2-13$ it does not."
+     ]
+    ],
+    [
+     [
+      "取 $n^2$ 的 $k-5$ 项表示，每项乘 $4$，再把其中五项各拆成四个",
+      "Take $k-5$ squares for $n^2$, multiply each by $4$, then split five of them into four"
+     ],
+     [
+      "每拆一项多出 $3$ 项，总数变成 $k-5+15=k+10$。",
+      "Each split adds $3$ terms, so the total becomes $k-5+15=k+10$."
+     ]
+    ]
+   ]
+  }
+ ]
+}

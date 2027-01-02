@@ -1,6 +1,20 @@
 /* road-card-pending-v1 */
 
 
+function arrangeOpenings(card,pool,count){
+ GeoStudy.prioritize(pool,card,count);
+ if(count<=1||pool.length<2)return;
+ // Prefer different lines of reasoning before showing another valid
+ // starting observation for an already represented solution.
+ const represented=new Set();
+ for(let j=0;j<count;j++){
+   if(represented.has(pool[j].i)){
+     const k=pool.findIndex((v,n)=>n>j&&!represented.has(v.i));
+     if(k>=0)[pool[j],pool[k]]=[pool[k],pool[j]]
+   }
+   represented.add(pool[j].i)
+ }
+}
 function dealOpenings(card,a){
  const info=card.open;
  if(!info?.valid?.length||!info.dead?.length)return card;
@@ -11,20 +25,12 @@ function dealOpenings(card,a){
  let nb=f.score<28?4:f.score<50?3:f.score<70?2:1;
  if(a.easy){
     const n=Easy.count(a,info);ng=n.good;nb=n.bad
- }else if(DecisionCards.modern(a)&&(!card.direct||a.flow===35)){
+ }else{
     const n=DecisionCards.count(a,info.valid.length,info.dead.length,a.key,true);ng=n.good;nb=n.bad
  }
  const pool=info.origin==='curated'?shuffle(info.valid,random):[info.valid[0],...shuffle(info.valid.slice(1),random)];
- // Keep one complete synthetic approach available whenever the question
- // offers one. Shuffle its position with the other options as usual.
- if(a.flow===33){
-   const pure=pool.filter(v=>GeometryChoices.guided(a,card,v.i));
-   if(pure.length&&!pool.slice(0,ng).some(v=>GeometryChoices.guided(a,card,v.i))){
-      const j=pool.indexOf(pure[0]);[pool[0],pool[j]]=[pool[j],pool[0]]
-   }
- }
- if(a.flow===34)GeoStudy.prioritize(pool,card,ng);
- if(a.flow===35)Study35.arrange(a,card,pool,ng);
+ // 有纯几何解法时，先保证发得到。
+ arrangeOpenings(card,pool,ng);
  const good=pool.slice(0,ng),bad=shuffle(info.dead,random);
  // Distribute foils across different actual approaches when possible.
  const chosen=[],indices=new Set();
@@ -34,7 +40,7 @@ function dealOpenings(card,a){
   indices.add(v.i);chosen.push(v)
  }
  // Do not reveal the viable opening by making it the only card with a synthetic label.
- if((a.flow===34||a.flow===35)&&nb>0&&good.some(v=>v.tech==='euclid')&&!chosen.some(v=>v.tech==='euclid')){
+ if(nb>0&&good.some(v=>v.tech==='euclid')&&!chosen.some(v=>v.tech==='euclid')){
     const foil=bad.find(v=>v.tech==='euclid');
     if(foil)chosen[chosen.length-1]=foil
  }
@@ -107,11 +113,16 @@ function entryReport(a,q){
 }
 function reviewRoutes(a,q){
  if(a.easy)return Easy.solutions(a,q);
- if(a.flow===35)return Study35.review(a,q);
- let list=q.routes.map((r,i)=>({r,i})).filter(({r,i})=>!r.dead||a.answers[i]?.length);
- if(q.solutions)for(let j=0;j<q.solutions.length;j++){
-  if(!list.some(({r})=>r.original===j&&!r.dead))list.push({r:q.solutions[j],i:-2-j})
+ const list=[],seen=new Set();
+ const order=numbers(q.routes.length).sort((i,j)=>Number(j===a.path)-Number(i===a.path)||Number(!!a.answers[j]?.length)-Number(!!a.answers[i]?.length));
+ for(const i of order){
+   const r=q.routes[i];
+   if(r.dead&&!a.answers[i]?.length)continue;
+   const key=r.original??i;
+   if(!seen.has(key)||a.answers[i]?.length||i===a.path)list.push({r,i});
+   if(!r.dead)seen.add(key)
  }
- return list.sort((x,y)=>(+(a.path===y.i))-(+(a.path===x.i))||(+!!x.r.dead)-(+!!y.r.dead))
+ if(q.solutions)for(let j=0;j<q.solutions.length;j++)if(!seen.has(j))list.push({r:q.solutions[j],i:-2-j});
+ return list
 }
 function returnToEntry(){Sheet.picker(currentQ())}

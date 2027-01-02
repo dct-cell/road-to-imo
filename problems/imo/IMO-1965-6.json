@@ -1,0 +1,49 @@
+{
+ "key": "IMO-1965-6", "sub": "C", "kind": "p", "d": 4.4, "r": 0, "min": 11, "tags": ["COMB", "GRAPH"],
+ "source": {"series": "IMO", "year": 1965, "no": "6"},
+ "text": ["平面上有 $n$ 个点，$n\\ge3$，每两点连一条线段。$d$ 是这些线段中最长的长度。长度等于 $d$ 的线段叫做这组点的直径。证明：直径至多有 $n$ 条。", "In a plane a set of $n$ points ($n\\ge3$) is given. Each pair of points is connected by a segment. Let $d$ be the length of the longest of these segments. A diameter of the set is any connecting segment of length $d$. Prove that the number of diameters of the given set is at most $n$."],
+ "hint": ["两条直径能不能完全分开？", "Can two diameters be completely disjoint?"],
+ "way": ["先证任意两条直径都有公共点，再找一个只连一条直径的点，用归纳法。", "Show that any two diameters meet, find a point with only one diameter, then use induction."],
+ "traps": [
+  [["证明每个点至多连两条直径，再把所有点加起来除以 2。", "Show that each point has at most two diameters, then add up and halve."], ["一个点可以连很多条。取圆心和它 $60^\\circ$ 弧上的许多点，圆心就连很多条直径。", "A point can have many. Take a centre and many points on a $60^\\circ$ arc: the centre has many diameters."]],
+  [["证明直径连不成圈，所以条数至多 $n-1$。", "Show that diameters never form a closed loop, so there are at most $n-1$."], ["正三角形的三个顶点有 3 条直径，正好连成一圈。", "The vertices of an equilateral triangle have 3 diameters, and these form a loop."]],
+  [["对 $n$ 归纳：随便去掉一个点，剩下至多 $n-1$ 条，再加回来。", "Use induction: remove any point, leaving at most $n-1$ diameters, then put it back."], ["随便去掉的点可能带走好几条直径，加回来就超了。要挑只带一条的点。", "An arbitrary point may carry several diameters, so the count overshoots. The point must be chosen."]]
+ ],
+ "steps": [
+  {"ask": ["$AB=d$ 是一条直径。为什么 $A$ 一定是这组点的凸包的顶点？", "Let $AB=d$ be a diameter. Why must $A$ be a vertex of the convex hull of the points?"],
+   "ok": ["所有点都在以 $B$ 为圆心、$d$ 为半径的圆盘里，$A$ 在圆周上", "All points lie in the disc with centre $B$ and radius $d$, and $A$ is on its circle"],
+   "why": ["过 $A$ 作这个圆的切线，别的点都严格在切线的一侧。$B$ 也一样。", "At $A$ draw the tangent to this circle. Every other point is strictly on one side. The same holds for $B$."],
+   "no": [
+    [["凸包的每个顶点都引出直径，所以引出直径的点都是顶点", "Every hull vertex has a diameter, so every point with a diameter is a hull vertex"], ["前一句不对：三边不等的三角形，有个顶点不连直径。反推也不成立。", "The premise fails: in a scalene triangle one vertex has no diameter. The converse would not follow either."]],
+    [["$A$ 是离所有点的重心最远的点，最远的点必是顶点", "$A$ is the point furthest from the centroid, and the furthest point is a vertex"], ["很多点挤在 $A$ 附近时，重心靠近 $A$，$A$ 并不是最远的。", "If many points cluster near $A$, the centroid is close to $A$, so $A$ is not the furthest."]]
+   ]},
+  {"ask": ["假设直径 $AB,CD$ 没有公共点，按凸包顺序是四边形 $ABCD$。矛盾在哪？", "Suppose diameters $AB,CD$ do not meet, and the hull order gives a quadrilateral $ABCD$. Where is the contradiction?"],
+   "ok": ["$AC+BD>AB+CD=2d$，有一条对角线比 $d$ 长", "$AC+BD>AB+CD=2d$, so one diagonal is longer than $d$"],
+   "why": ["对角线交于 $O$，$AO+BO>AB$，$CO+DO>CD$，相加。所以任意两条直径都有公共点。", "Let the diagonals meet at $O$. Add $AO+BO>AB$ and $CO+DO>CD$. So any two diameters share a point."],
+   "no": [
+    [["$BC+DA>AB+CD=2d$，有一条边比 $d$ 长", "$BC+DA>AB+CD=2d$, so one side is longer than $d$"], ["另一组对边可以很短，比如又细又长的矩形。", "The other two sides can be very short, as in a long thin rectangle."]],
+    [["$AB=CD$，所以 $ABCD$ 是平行四边形，对角线也等于 $d$", "$AB=CD$, so $ABCD$ is a parallelogram whose diagonals equal $d$"], ["一组对边相等推不出平行四边形。", "One pair of equal opposite sides does not give a parallelogram."]]
+   ]},
+  {"ask": ["如果每个点至多连两条直径，为什么总数不超过 $n$？", "If each point has at most two diameters, why is the total at most $n$?"],
+   "ok": ["每条直径在两个端点各数一次，所以 $2e\\le2n$", "Each diameter is counted at both ends, so $2e\\le2n$"],
+   "why": ["$e$ 是直径条数。只剩有点连了至少三条的情况。", "Here $e$ is the number of diameters. Only the case of a point with at least three remains."],
+   "no": [
+    [["每个点恰好连两条，直径连成一圈，所以 $e=n$", "Each point has exactly two, so the diameters form a loop and $e=n$"], ["至多两条不等于恰好两条，有的点可以一条都不连。", "At most two is not exactly two. Some points may have none."]],
+    [["$e\\le2n$，任意两条都有公共点，再减去一半", "$e\\le2n$, and since any two meet, half of them cancel"], ["有公共点和数重了没有关系。除以 2 是因为每条有两个端点。", "Meeting has nothing to do with double counting. We halve because each diameter has two ends."]]
+   ]},
+  {"ask": ["设 $A$ 连了直径 $AB,AC,AD$，$AC$ 夹在中间。$C$ 还能连别的直径 $CX$ 吗？", "Let $A$ have diameters $AB,AC,AD$ with $AC$ in the middle. Can $C$ have another diameter $CX$?"],
+   "ok": ["不能，$CX$ 没法和 $AB$、$AD$ 都有公共点", "No, $CX$ cannot meet both $AB$ and $AD$"],
+   "why": ["$B,D$ 在直线 $AC$ 两侧。$CX$ 只往一侧去，碰不到另一侧的那条直径。", "$B$ and $D$ are on opposite sides of line $AC$. $CX$ goes to one side only and misses the diameter on the other."],
+   "no": [
+    [["能，取 $X=B$，只要 $\\angle BAC=60^\\circ$", "Yes, take $X=B$ when $\\angle BAC=60^\\circ$"], ["那样 $\\angle BAD>60^\\circ$，$BD>d$，不可能。", "Then $\\angle BAD>60^\\circ$, so $BD>d$, which is impossible."]],
+    [["不能，$C$ 在 $\\triangle ABD$ 内部，到别的点都不够远", "No, $C$ is inside $\\triangle ABD$, so it is too close to the others"], ["$AB=AC=AD$，$C$ 在弧 $BD$ 上，在三角形外面。", "As $AB=AC=AD$, the point $C$ is on the arc $BD$, outside the triangle."]]
+   ]},
+  {"ask": ["所以 $C$ 只连一条直径。归纳怎么做？", "So $C$ has just one diameter. How does the induction go?"],
+   "ok": ["去掉 $C$，剩下至多 $n-1$ 条，加回 $AC$ 后至多 $n$ 条", "Remove $C$: at most $n-1$ remain, and adding $AC$ back gives at most $n$"],
+   "why": ["去掉 $C$ 后 $AB=AD=d$ 还在，最长距离没变。点数少到 3 以下时显然成立。", "Without $C$ we still have $AB=AD=d$, so the largest distance is unchanged. Very small sets are clear."],
+   "no": [
+    [["去掉 $A$，剩下至多 $n-1$ 条，加回后至多 $n$ 条", "Remove $A$: at most $n-1$ remain, and putting it back gives at most $n$"], ["$A$ 至少连三条直径，加回来会多出至少三条。", "$A$ has at least three diameters, so putting it back adds at least three."]],
+    [["去掉 $C$ 后最长距离变小，剩下的点没有直径", "Without $C$ the largest distance drops, so no diameters remain"], ["$AB$ 和 $AD$ 都还在，长度仍是 $d$。", "$AB$ and $AD$ are still there with length $d$."]]
+   ]}
+ ]
+}

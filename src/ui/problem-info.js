@@ -100,6 +100,7 @@ function afterText(){
  const ex=game.ex;
  if(ex.pi+1<ex.papers.length)return t('下一卷','Next paper');
  if(game.lab)return t('返回练习室','Practice lab');
+ if(Quests.is(ex.event)&&!closedCareerReview(ex))return Quests.button(game);
  if(!ex.event.drill)return t('继续生涯','Continue career');
  if(ex.returnPhase==='end')return t('返回生涯结局','Back to career results');
  if(ex.returnPhase==='year')return t('返回学年总结','Back to year in review');
@@ -129,7 +130,7 @@ function paperQuestionKinds(e,p,b=eventPlan(e)[p]){
  const league=/^(?:全国高中数学联赛|中国北方数学夏令营|广东赛区初赛|芜湖校内推荐选拔|天津区级选拔演练)/.test(e.n)||e.code==='CML_REG';
  let forms=[];
  const add=(n,zh,en)=>{if(n)forms.push(t(`${n} 道${zh}`,`${n} ${en}`))};
- const numericSA=/^SAMO 第二轮/.test(e.n)&&!b.qs?.some(x=>x.flow!==33&&x.flow!==34&&x.flow!==35);
+ const numericSA=/^SAMO 第二轮/.test(e.n);
  let mc=numericSA?0:/^(?:AMC 10\/12|Jacob Palis|SAMO )/.test(e.n)?n:/SMC/.test(e.n)?b.items.filter(a=>quickKind(a.kind)&&a.seat<22).length:0;
  const digits=numericSA||/^AIME\b|SMC/.test(e.n)?3:/^IOQM\b/.test(e.n)?2:0;
  add(mc,'选择题','multiple choice');

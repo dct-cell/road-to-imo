@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1966-2", "sub": "G", "kind": "p", "d": 2.4, "r": 0, "min": 9, "tags": ["TRIG"],
+ "source": {"series": "IMO", "year": 1966, "no": "2"},
+ "text": ["三角形的三边长是 $a,b,c$，它们所对的角依次是 $\\alpha,\\beta,\\gamma$。已知 $$a+b=\\tan\\frac\\gamma2\\,(a\\tan\\alpha+b\\tan\\beta),$$ 证明这个三角形是等腰三角形。", "Let $a,b,c$ be the lengths of the sides of a triangle, and $\\alpha,\\beta,\\gamma$ respectively the angles opposite these sides. Prove that if $$a+b=\\tan\\frac\\gamma2\\,(a\\tan\\alpha+b\\tan\\beta),$$ then the triangle is isosceles."],
+ "hint": ["$\\frac\\gamma2$ 和 $\\frac{\\alpha+\\beta}2$ 互余。", "$\\frac\\gamma2$ and $\\frac{\\alpha+\\beta}2$ are complementary."],
+ "way": ["换成 $\\alpha,\\beta$ 的平均角，把等式整理成正切的差。", "Switch to the mean of $\\alpha$ and $\\beta$ and rewrite the equation with differences of tangents."],
+ "traps": [
+  [["比较 $a,b$ 的系数，得 $\\tan\\frac\\gamma2\\tan\\alpha=1$ 和 $\\tan\\frac\\gamma2\\tan\\beta=1$。", "Compare coefficients of $a$ and $b$ to get $\\tan\\frac\\gamma2\\tan\\alpha=\\tan\\frac\\gamma2\\tan\\beta=1$."], ["$a,b$ 是具体的边长，不是可以任意取的变量，不能比较系数。", "$a$ and $b$ are particular lengths, not free variables, so coefficients cannot be compared."]],
+  [["先看 $\\gamma=90^\\circ$，这时 $\\tan\\frac\\gamma2=1$，再推广到一般情形。", "Start with $\\gamma=90^\\circ$, where $\\tan\\frac\\gamma2=1$, then extend to all triangles."], ["$\\gamma$ 变了，等式里三个正切都变，特殊情形推不出一般情形。", "Changing $\\gamma$ changes every tangent in the equation. The special case does not carry over."]],
+  [["用 $\\tan\\frac\\gamma2<1$ 估计，得到 $a+b<a\\tan\\alpha+b\\tan\\beta$。", "Use $\\tan\\frac\\gamma2<1$ to get $a+b<a\\tan\\alpha+b\\tan\\beta$."], ["$\\gamma>90^\\circ$ 时 $\\tan\\frac\\gamma2>1$。就算成立，一个不等式也推不出 $a=b$。", "If $\\gamma>90^\\circ$, then $\\tan\\frac\\gamma2>1$. Even when true, this inequality does not give $a=b$."]]
+ ],
+ "steps": [
+  {"ask": ["记 $s=\\frac{\\alpha+\\beta}2$。$\\tan\\frac\\gamma2$ 等于什么？", "Let $s=\\frac{\\alpha+\\beta}2$. What is $\\tan\\frac\\gamma2$?"],
+   "ok": "$\\cot s$", "why": ["$\\alpha+\\beta+\\gamma=\\pi$，所以 $\\frac\\gamma2=\\frac\\pi2-s$。", "$\\alpha+\\beta+\\gamma=\\pi$, so $\\frac\\gamma2=\\frac\\pi2-s$."],
+   "no": [["$\\tan s$", ["$\\frac\\gamma2$ 和 $s$ 互余，不相等。", "$\\frac\\gamma2$ and $s$ are complementary, not equal."]], ["$-\\tan s$", ["$-\\tan s=\\tan(\\pi-s)$，但 $\\frac\\gamma2=\\frac\\pi2-s$。", "$-\\tan s=\\tan(\\pi-s)$, but $\\frac\\gamma2=\\frac\\pi2-s$."]]]},
+  {"ask": ["两边乘 $\\tan s$ 再移项，条件变成什么？", "Multiply by $\\tan s$ and rearrange. What does the condition become?"],
+   "ok": "$a(\\tan\\alpha-\\tan s)+b(\\tan\\beta-\\tan s)=0$", "why": ["乘完是 $(a+b)\\tan s=a\\tan\\alpha+b\\tan\\beta$，把 $a\\tan s$、$b\\tan s$ 分别配给两项。", "We get $(a+b)\\tan s=a\\tan\\alpha+b\\tan\\beta$. Give $a\\tan s$ and $b\\tan s$ to the matching terms."],
+   "no": [["$a(\\tan\\alpha-\\tan s)-b(\\tan\\beta-\\tan s)=0$", ["两项原来是相加的，$b$ 这一项不变号。", "The two terms are added, so the $b$ term keeps its sign."]], ["$a(\\tan\\alpha-\\cot s)+b(\\tan\\beta-\\cot s)=0$", ["$\\cot s$ 乘 $\\tan s$ 是 1，左边留下的是 $(a+b)\\tan s$。", "$\\cot s\\cdot\\tan s=1$, so the left side becomes $(a+b)\\tan s$."]]]},
+  {"ask": ["设 $d=\\frac{\\alpha-\\beta}2$。$\\tan\\alpha-\\tan s$ 和 $\\tan\\beta-\\tan s$ 各等于什么？", "Let $d=\\frac{\\alpha-\\beta}2$. What are $\\tan\\alpha-\\tan s$ and $\\tan\\beta-\\tan s$?"],
+   "ok": "$\\frac{\\sin d}{\\cos\\alpha\\cos s},\\ -\\frac{\\sin d}{\\cos\\beta\\cos s}$", "why": ["$\\tan x-\\tan y=\\frac{\\sin(x-y)}{\\cos x\\cos y}$，而 $\\alpha-s=d$，$\\beta-s=-d$。", "$\\tan x-\\tan y=\\frac{\\sin(x-y)}{\\cos x\\cos y}$, with $\\alpha-s=d$ and $\\beta-s=-d$."],
+   "no": [["$\\frac{\\sin d}{\\cos\\alpha\\cos s},\\ \\frac{\\sin d}{\\cos\\beta\\cos s}$", ["$s$ 在 $\\alpha,\\beta$ 正中间，$\\alpha-s$ 和 $\\beta-s$ 互为相反数。", "$s$ is midway between $\\alpha$ and $\\beta$, so $\\alpha-s$ and $\\beta-s$ are opposite."]], ["$\\frac{\\cos d}{\\cos\\alpha\\cos s},\\ -\\frac{\\cos d}{\\cos\\beta\\cos s}$", ["正切差的分子是正弦。$d=0$ 时两个差都应该是 0。", "The numerator is a sine. When $d=0$ both differences must vanish."]]]},
+  {"ask": ["代入后约去 $\\cos s$，得 $\\sin d\\left(\\frac a{\\cos\\alpha}-\\frac b{\\cos\\beta}\\right)=0$。用正弦定理，括号为 0 就是什么？", "Substitute and cancel $\\cos s$ to get $\\sin d\\left(\\frac a{\\cos\\alpha}-\\frac b{\\cos\\beta}\\right)=0$. By the sine rule, what does a zero bracket mean?"],
+   "ok": "$\\tan\\alpha=\\tan\\beta$", "why": ["$a=2R\\sin\\alpha$，$b=2R\\sin\\beta$，代进去约掉 $2R$。", "Put $a=2R\\sin\\alpha$ and $b=2R\\sin\\beta$, then cancel $2R$."],
+   "no": [["$\\sin2\\alpha=\\sin2\\beta$", ["那是 $a\\cos\\alpha=b\\cos\\beta$ 的结果，这里是除以余弦。", "That comes from $a\\cos\\alpha=b\\cos\\beta$. Here we divide by the cosines."]], ["$\\tan\\alpha=-\\tan\\beta$", ["括号里是减号，移项后两边同号。", "The bracket has a minus sign, so the two sides are equal, not opposite."]]]},
+  {"ask": ["于是 $\\sin d=0$ 或 $\\tan\\alpha=\\tan\\beta$。怎样收尾？", "So $\\sin d=0$ or $\\tan\\alpha=\\tan\\beta$. How do we finish?"],
+   "ok": ["两种情形都只能是 $\\alpha=\\beta$", "Both cases force $\\alpha=\\beta$"], "why": ["$|d|<\\frac\\pi2$，所以 $\\sin d=0$ 给出 $d=0$。$\\alpha,\\beta$ 都在 $0$ 和 $\\pi$ 之间，正切相等，角就相等，于是 $a=b$。", "$|d|<\\frac\\pi2$, so $\\sin d=0$ gives $d=0$. Both angles lie between $0$ and $\\pi$, so equal tangents mean equal angles. Hence $a=b$."],
+   "no": [[["第二种给出 $\\alpha+\\beta=\\pi$，矛盾，只剩第一种", "The second gives $\\alpha+\\beta=\\pi$, a contradiction, so only the first remains"], ["$\\alpha+\\beta=\\pi$ 时两个正切互为相反数，不是相等。", "If $\\alpha+\\beta=\\pi$, the tangents are opposite, not equal."]], [["第二种也可能是 $\\alpha+\\beta=\\frac\\pi2$，要排除直角三角形", "The second also allows $\\alpha+\\beta=\\frac\\pi2$, so right-angled triangles must be excluded"], ["$\\alpha+\\beta=\\frac\\pi2$ 时 $\\tan\\alpha\\tan\\beta=1$，两个正切不一定相等。", "If $\\alpha+\\beta=\\frac\\pi2$, then $\\tan\\alpha\\tan\\beta=1$, which does not make them equal."]]]}
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1994-4", "sub": "N", "kind": "p", "d": 3.8, "r": 0, "min": 11, "tags": ["DIO", "DIV"],
+ "source": {"series": "IMO", "year": 1994, "no": "4"},
+ "text": ["求所有正整数有序对 $(m,n)$，使得 $$\\frac{n^3+1}{mn-1}$$ 是整数。", "Determine all ordered pairs $(m,n)$ of positive integers such that $$\\frac{n^3+1}{mn-1}$$ is an integer."],
+ "hint": ["先看商除以 $n$ 的余数，把商写成和分母一样的形式。", "First find the quotient modulo $n$ and write it in the same form as the denominator."],
+ "way": ["由余数把商写成 $ln-1$，化成对称的方程，再配成小的正整数问题。", "Write the quotient as $ln-1$, get a symmetric equation and reduce it to a tiny case check."],
+ "traps": [
+  [["$n^3+1=(n+1)(n^2-n+1)$，所以 $mn-1$ 整除其中一个因子。", "$n^3+1=(n+1)(n^2-n+1)$, so $mn-1$ divides one of the factors."], ["不一定。$m=5,n=3$ 时 $14\\mid4\\cdot7$，但 $14$ 不整除 $4$，也不整除 $7$。", "Not always. For $m=5,n=3$ we have $14\\mid4\\cdot7$, but $14$ divides neither $4$ nor $7$."]],
+  [["由 $mn-1\\le n^3+1$ 限制范围，再逐个试。", "Use $mn-1\\le n^3+1$ to limit the range, then test each case."], ["这只限制了 $m$，$n$ 仍有无穷多个，试不完。", "This only bounds $m$. There are still infinitely many $n$ to test."]],
+  [["试到 $n=5$，后面几个 $n$ 都没有新解，就可以停。", "Test up to $n=5$. The next few $n$ give nothing new, so stop."], ["没有证明 $n$ 有上界，不能停。", "Without a proven bound on $n$ you cannot stop."]]
+ ],
+ "steps": [
+  {"ask": ["设商为 $k$，$n^3+1=k(mn-1)$。$k$ 除以 $n$ 的余数怎样？", "Let the quotient be $k$, so $n^3+1=k(mn-1)$. What is $k$ modulo $n$?"],
+   "ok": "$k\\equiv-1$", "why": ["模 $n$ 得 $1\\equiv-k$。所以 $k=ln-1$，$l$ 是正整数。", "Modulo $n$ we get $1\\equiv-k$. So $k=ln-1$ with $l$ a positive integer."],
+   "no": [["$k\\equiv1$", ["$mn-1\\equiv-1$，所以 $1\\equiv-k$，有负号。", "$mn-1\\equiv-1$, so $1\\equiv-k$, with a minus sign."]], ["$k\\equiv0$", ["那样右边是 $n$ 的倍数，左边 $n^3+1$ 却余 $1$。", "Then the right side is a multiple of $n$, but $n^3+1$ leaves $1$."]]]},
+  {"ask": ["代入 $n^3+1=(ln-1)(mn-1)$，展开后约去 $n$，得到什么？", "Put this in: $n^3+1=(ln-1)(mn-1)$. Expand and divide by $n$. What do you get?"],
+   "ok": "$n^2+m+l=mnl$", "why": ["右边是 $mln^2-(m+l)n+1$。两边的 $1$ 消去，再除以 $n$。", "The right side is $mln^2-(m+l)n+1$. Cancel the $1$ and divide by $n$."],
+   "no": [["$n^2-m-l=mnl$", ["$-(m+l)n$ 从右边移到左边，要变成加号。", "Moving $-(m+l)n$ to the left changes its sign to plus."]], ["$n^2+m+l=ml$", ["$mln^2$ 除以 $n$ 是 $mln$，还剩一个 $n$。", "$mln^2$ divided by $n$ is $mln$. One factor $n$ remains."]]]},
+  {"ask": ["令 $n'=\\dfrac{m+l}{n}$。$n+n'$ 等于什么？", "Let $n'=\\dfrac{m+l}{n}$. What is $n+n'$?"],
+   "ok": "$ml$", "why": ["上式两边除以 $n$ 就是。所以 $n'=ml-n$ 是整数，又是正数，而且 $nn'=m+l$。", "Divide the equation by $n$. So $n'=ml-n$ is an integer, it is positive, and $nn'=m+l$."],
+   "no": [["$mnl$", ["$n^2+m+l=mnl$ 还要除以 $n$。", "$n^2+m+l=mnl$ still has to be divided by $n$."]], ["$m+l$", ["$m+l$ 是 $n$ 与 $n'$ 的乘积，不是和。", "$m+l$ is the product of $n$ and $n'$, not the sum."]]]},
+  {"ask": ["现在 $n+n'=ml$，$nn'=m+l$。$(m-1)(l-1)+(n-1)(n'-1)$ 等于多少？", "Now $n+n'=ml$ and $nn'=m+l$. What is $(m-1)(l-1)+(n-1)(n'-1)$?"],
+   "ok": "$2$", "why": ["展开是 $ml-(m+l)+1+nn'-(n+n')+1$，只剩 $1+1$。", "It expands to $ml-(m+l)+1+nn'-(n+n')+1$, which leaves $1+1$."],
+   "no": [["$0$", ["两个括号展开各有一个 $+1$，没有抵消。", "Each product contributes a $+1$, and these do not cancel."]], ["$1$", ["漏了一个 $+1$。两个乘积各贡献一个。", "One $+1$ is missing. Each product contributes one."]]]},
+  {"ask": ["两个乘积都是非负整数，和是 $2$，只能是 $1+1$、$0+2$、$2+0$。$(m,n)$ 有哪些？", "Both products are non-negative integers adding to $2$, so the split is $1+1$, $0+2$ or $2+0$. Which pairs $(m,n)$ result?"],
+   "ok": ["$(2,2)$，$(1,2),(5,2),(1,3),(5,3)$，$(2,1),(3,1),(2,5),(3,5)$", "$(2,2)$, $(1,2),(5,2),(1,3),(5,3)$, $(2,1),(3,1),(2,5),(3,5)$"], "why": ["$1+1$ 全是 $2$。$0+2$ 时 $n,n'$ 是 $2,3$，$m,l$ 是 $1,5$。$2+0$ 时反过来。九对代回都成立。", "$1+1$ gives all $2$s. In $0+2$, $n,n'$ are $2,3$ and $m,l$ are $1,5$. In $2+0$ the roles swap. All nine pairs check."],
+   "no": [[["$(1,2),(5,2),(1,3),(5,3)$，$(2,1),(3,1),(2,5),(3,5)$", "$(1,2),(5,2),(1,3),(5,3)$, $(2,1),(3,1),(2,5),(3,5)$"], ["漏了 $1+1$：$m=l=n=n'=2$，$\\frac{9}{3}=3$ 是整数。", "The split $1+1$ is missing: $m=l=n=n'=2$, where $\\frac{9}{3}=3$."]], [["$(2,2)$，$(1,2),(5,2),(1,3),(5,3)$，$(2,1),(3,1),(2,4),(3,4)$", "$(2,2)$, $(1,2),(5,2),(1,3),(5,3)$, $(2,1),(3,1),(2,4),(3,4)$"], ["$2+0$ 时 $m,l$ 是 $2,3$，$n+n'=6$，$n=1$ 或 $5$。$(2,4)$ 给出 $\\frac{65}{7}$。", "In $2+0$, $m,l$ are $2,3$ and $n+n'=6$, so $n=1$ or $5$. The pair $(2,4)$ gives $\\frac{65}{7}$."]]]}
+ ]
+}

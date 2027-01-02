@@ -1,0 +1,35 @@
+{
+ "key": "QUEST-3-1", "sub": "C", "kind": "p", "d": 1.0, "r": 0, "min": 7, "tags": ["COMB", "GRAPH"],
+ "source": {"series": ["希腊数学奥林匹克", "Hellenic Mathematical Olympiad"], "year": 2007, "no": 4},
+ "text": ["一个班有 50 名同学。圣诞节时，每人给恰好 25 位同学各寄了一张贺卡。证明：至少有两名同学互相寄了贺卡。", "A class has 50 students. At Christmas each of them sent a card to exactly 25 classmates. Prove that at least two of the students sent cards to each other."],
+ "hint": ["一共有多少张卡？一共有多少对同学？", "How many cards are there? How many pairs of students?"],
+ "way": ["比较贺卡的张数和同学的对数。", "Compare the number of cards with the number of pairs."],
+ "traps": [
+  [["随便挑一名同学，证明他一定和别人互相寄过。", "Pick any student and show that he must have exchanged cards."], ["不一定。这名同学可能一张卡都没收到。", "Not necessarily. That student may have received no card at all."]],
+  [["让 50 人围成一圈，每人寄给后面 25 人，检查一下。", "Seat all 50 in a circle, let each send to the next 25, and check."], ["这只是一种寄法。别的寄法还没有证明。", "This is just one way to send the cards. The others are not covered."]],
+  [["一共寄了偶数张卡，所以能两张两张配成互寄。", "The number of cards is even, so they pair up as exchanges."], ["张数是偶数，不说明哪两张是互寄的。", "An even number does not tell us that any two cards were exchanged."]]
+ ],
+ "steps": [
+  {"ask": ["全班一共寄了多少张贺卡？", "How many cards were sent in total?"],
+   "ok": "$1250$",
+   "why": ["$50\\times25=1250$。", "$50\\times25=1250$."],
+   "no": [
+    ["$625$", ["每张卡只有一个寄卡人，没有数重，不用除以 2。", "Each card has one sender, so nothing is counted twice. Do not halve."]],
+    ["$2450$", ["这是每人都寄给其他 49 人的张数。", "That would be everyone sending to all 49 others."]]
+   ]},
+  {"ask": ["50 名同学，两人一对，一共有多少对？", "How many pairs can be formed from the 50 students?"],
+   "ok": "$1225$",
+   "why": ["$50\\times49\\div2=1225$。", "$50\\times49\\div2=1225$."],
+   "no": [
+    ["$2450$", ["甲乙和乙甲是同一对，要除以 2。", "A with B is the same pair as B with A, so halve it."]],
+    ["$25$", ["这是把全班分成两人一组的组数。一个人可以在很多对里。", "That is splitting the class into groups of two. One student belongs to many pairs."]]
+   ]},
+  {"ask": ["每张卡都归到寄卡人和收卡人这一对。1250 张卡，1225 对，说明什么？", "Assign each card to the pair formed by its sender and receiver. There are 1250 cards and 1225 pairs. What follows?"],
+   "ok": ["有一对分到至少两张，两人互相寄了", "Some pair has at least two cards, so they sent to each other"],
+   "why": ["同一个人不会给另一个人寄两张，所以这两张方向相反。", "Nobody sends two cards to the same person, so these two go in opposite directions."],
+   "no": [
+    [["每一对都分到至少一张，人人都互相寄了", "Every pair has at least one card, so everyone exchanged"], ["有的对可以一张都没有。抽屉原理只保证有一对不少于两张。", "Some pairs may have none. The pigeonhole principle only gives one pair with two or more."]],
+    [["有一对分到至少两张，可能是同一人寄了两次", "Some pair has at least two cards, perhaps both from one person"], ["每人给 25 位不同的同学各寄一张，不会寄两次。", "Each student sent one card to each of 25 different classmates, never two."]]
+   ]}
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1990-2", "sub": "C", "kind": "p", "d": 2.75, "r": 0, "min": 10, "tags": ["COMB", "GRAPH"],
+ "source": {"series": "IMO", "year": 1990, "no": "2"},
+ "text": ["设 $n\\ge3$，$E$ 是一个圆上 $2n-1$ 个不同点的集合。把其中恰好 $k$ 个点染成黑色。如果至少有一对黑点，使得以它们为端点的两段弧中，有一段的内部恰好含有 $E$ 中的 $n$ 个点，就说这种染法是「好的」。求最小的 $k$，使得 $E$ 中 $k$ 个点的每一种染法都是好的。", "Let $n\\ge3$ and consider a set $E$ of $2n-1$ distinct points on a circle. Suppose that exactly $k$ of these points are to be coloured black. Such a colouring is “good” if there is at least one pair of black points such that the interior of one of the arcs between them contains exactly $n$ points from $E$. Find the smallest value of $k$ so that every such colouring of $k$ points of $E$ is good."],
+ "hint": ["把会出问题的两点连起来，得到一张图。它是由什么形状组成的？", "Join each pair of points that would make a colouring good. What shapes make up this graph?"],
+ "way": ["把隔 $n$ 个点的两点连线，得到几个圈，再数不相邻的点。", "Join points separated by $n$ points to get cycles, then count non-adjacent points."],
+ "traps": [
+  [["把点两两配对，用抽屉原理说明答案总是 $n$。", "Pair up the points and use pigeonhole to show that the answer is always $n$."], ["$n=5$ 时答案是 $4$。$n$ 除以 $3$ 的余数会影响结果。", "For $n=5$ the answer is $4$. The remainder of $n$ modulo $3$ matters."]],
+  [["把黑点连着染成一段，看最长能有多长而不好。", "Colour a block of neighbouring points and see how long it can be without being good."], ["连成一段不是最省的。$n=3$ 时这样最多染 $1$ 个，隔一个染却能染 $2$ 个。", "A block is not the best pattern. For $n=3$ it allows $1$ point, but two points with one between them also work."]],
+  [["算随机染色时「好点对」的平均个数，平均大于 $0$ 就行。", "Compute the average number of good pairs in a random colouring and ask for it to be above $0$."], ["平均大于 $0$，不能说明每一种染法都有好点对。", "A positive average does not show that every colouring has a good pair."]]
+ ],
+ "steps": [
+  {"ask": ["把点依次编号 $0,1,\\dots,2n-2$，按模 $2n-1$ 看。一段弧内恰有 $n$ 个点，两端的编号差是多少？", "Number the points $0,1,\\dots,2n-2$ in order, modulo $2n-1$. If an arc contains exactly $n$ points inside, what is the difference of its end numbers?"],
+   "ok": "$\\pm(n+1)$", "why": ["中间 $n$ 个点，要走 $n+1$ 步。模 $2n-1$，$n+1\\equiv-(n-2)$，所以也就是差 $\\pm(n-2)$。", "With $n$ points between, there are $n+1$ steps. Modulo $2n-1$, $n+1\\equiv-(n-2)$, so this is the same as $\\pm(n-2)$."],
+   "no": [["$\\pm n$", ["中间有 $n$ 个点，间隔有 $n+1$ 个。", "$n$ points between the ends make $n+1$ gaps."]], ["$\\pm(n+2)$", ["多算了一步。差 $n+2$ 时中间有 $n+1$ 个点。", "One step too many. A difference $n+2$ leaves $n+1$ points between."]]]},
+  {"ask": ["把编号差 $\\pm(n-2)$ 的点连起来。这张图由几个圈组成？", "Join points whose numbers differ by $\\pm(n-2)$. How many cycles does the graph have?"],
+   "ok": ["$\\gcd(2n-1,n-2)$ 个，也就是 $1$ 或 $3$ 个", "$\\gcd(2n-1,n-2)$, which is $1$ or $3$"], "why": ["$\\gcd(2n-1,n-2)=\\gcd(3,n-2)$。$n\\equiv2\\pmod3$ 时是 $3$ 个等长的圈，否则是一个大圈。", "$\\gcd(2n-1,n-2)=\\gcd(3,n-2)$. For $n\\equiv2\\pmod3$ there are $3$ equal cycles, otherwise one big cycle."],
+   "no": [[["总是 $1$ 个，因为 $2n-1$ 是奇数", "Always $1$, because $2n-1$ is odd"], ["$n=5$ 时有 $9$ 个点，步长是 $3$，走三步就回来了。", "For $n=5$ there are $9$ points and the step is $3$, which closes after three steps."]], [["$n-2$ 个，每个圈对应一个起点", "$n-2$, one for each starting point"], ["不同起点可能在同一个圈上。$n=4$ 时步长 $2$、共 $7$ 个点，只有一个圈。", "Different starts can lie on one cycle. For $n=4$, step $2$ on $7$ points gives one cycle."]]]},
+  {"ask": ["不好的染法，就是黑点在图中两两不相邻。长为 $L$（奇数）的圈上，最多能选几个这样的点？", "A colouring is not good exactly when no two black points are adjacent. On a cycle of odd length $L$, how many such points can we choose at most?"],
+   "ok": "$\\dfrac{L-1}2$", "why": ["每个黑点的下一个点是白点，所以黑点不超过一半。隔一个选一个就能取到。", "The point after each black one is white, so at most half are black. Taking every other point reaches the bound."],
+   "no": [["$\\dfrac{L+1}2$", ["圈是首尾相接的。这么多点，必有两个相邻。", "The cycle closes up. With that many points two are adjacent."]], ["$\\dfrac{L-3}2$", ["还能多选。$L=5$ 时可以选 $2$ 个不相邻的点。", "One more fits. For $L=5$ we can choose $2$ non-adjacent points."]]]},
+  {"ask": ["$n\\not\\equiv2\\pmod3$ 时，图是一个长 $2n-1$ 的圈。最小的 $k$ 是多少？", "For $n\\not\\equiv2\\pmod3$ the graph is one cycle of length $2n-1$. What is the least $k$?"],
+   "ok": "$n$", "why": ["最多 $n-1$ 个点可以两两不相邻。再多一个就一定好。", "At most $n-1$ points can be pairwise non-adjacent. One more forces a good pair."],
+   "no": [["$n-1$", ["$n-1$ 个点还能染成不好的，要再加 $1$。", "$n-1$ points can still avoid a good pair. Add $1$."]], ["$n+1$", ["$n$ 个已经超过上限 $n-1$，不用再加。", "$n$ is already above the limit $n-1$."]]]},
+  {"ask": ["$n\\equiv2\\pmod3$ 时，图是三个长 $\\frac{2n-1}3$ 的圈。最小的 $k$ 是多少？", "For $n\\equiv2\\pmod3$ the graph is three cycles of length $\\frac{2n-1}3$. What is the least $k$?"],
+   "ok": "$n-1$", "why": ["三个圈上最多选 $3\\cdot\\frac12\\left(\\frac{2n-1}3-1\\right)=n-2$ 个点，再加 $1$。", "The three cycles allow at most $3\\cdot\\frac12\\left(\\frac{2n-1}3-1\\right)=n-2$ points. Add $1$."],
+   "no": [["$n$", ["那是一个大圈的答案。这里每个奇圈都要损失一个点。", "That is for a single cycle. Here each of the odd cycles loses a point."]], ["$n-2$", ["$n-2$ 个点还能染成不好的。", "$n-2$ points can still avoid a good pair."]]]}
+ ]
+}

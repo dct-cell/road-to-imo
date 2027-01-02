@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1972-3", "sub": "N", "kind": "p", "d": 2.6, "r": 0, "min": 10, "tags": ["DIV", "NT"],
+ "source": {"series": "IMO", "year": 1972, "no": "3"},
+ "text": ["设 $m,n$ 是任意非负整数。证明\n$$\\frac{(2m)!\\,(2n)!}{m!\\,n!\\,(m+n)!}$$\n是整数（$0!=1$）。", "Let $m$ and $n$ be arbitrary non-negative integers. Prove that\n$$\\frac{(2m)!\\,(2n)!}{m!\\,n!\\,(m+n)!}$$\nis an integer. ($0!=1$.)"],
+ "hint": ["盯住一个素数，数一数它在分子和分母里各有几次。", "Fix one prime and count how often it occurs above and below."],
+ "way": ["对每个素数比较次数，化成一个关于取整的不等式。", "Compare exponents prime by prime, which becomes an inequality about floors."],
+ "traps": [
+  [["写成组合数：$\\binom{2m}{m}\\binom{2n}{n}$ 除以 $\\binom{m+n}{n}$，都是整数。", "Write it as $\\binom{2m}{m}\\binom{2n}{n}$ divided by $\\binom{m+n}{n}$, all integers."], ["整数除以整数不一定是整数，问题原样还在。", "An integer over an integer need not be an integer. The question is unchanged."]],
+  [["当成多项式系数，因为 $m+n+(m+n)=2m+2n$。", "Read it as a multinomial coefficient, since $m+n+(m+n)=2m+2n$."], ["多项式系数的分子是 $(2m+2n)!$，比 $(2m)!\\,(2n)!$ 大得多。", "A multinomial coefficient has $(2m+2n)!$ on top, much larger than $(2m)!\\,(2n)!$."]],
+  [["用 $m!\\mid\\dfrac{(2m)!}{m!}$ 和 $n!\\mid\\dfrac{(2n)!}{n!}$，两式相乘。", "Use $m!\\mid\\dfrac{(2m)!}{m!}$ and $n!\\mid\\dfrac{(2n)!}{n!}$ and multiply."], ["这只说明被 $m!\\,n!$ 整除。要的是 $(m+n)!$，它是 $m!\\,n!$ 的倍数，更强。", "This gives divisibility by $m!\\,n!$. We need $(m+n)!$, a multiple of $m!\\,n!$, which is stronger."]]
+ ],
+ "steps": [
+  {"ask": ["设 $p$ 是素数。$s!$ 里含有几个因子 $p$？", "Let $p$ be a prime. How many factors $p$ does $s!$ contain?"],
+   "ok": "$\\left[\\dfrac sp\\right]+\\left[\\dfrac s{p^2}\\right]+\\left[\\dfrac s{p^3}\\right]+\\cdots$", "why": ["$p$ 的倍数各给一个，$p^2$ 的倍数再多给一个，依此类推。", "Each multiple of $p$ gives one, each multiple of $p^2$ gives one more, and so on."],
+   "no": [["$\\left[\\dfrac sp\\right]+\\left[\\dfrac s{2p}\\right]+\\left[\\dfrac s{3p}\\right]+\\cdots$", ["$s=6,p=2$ 时它等于 5，可 $6!=2^4\\cdot45$。分母应是 $p$ 的幂。", "For $s=6,p=2$ it gives 5, but $6!=2^4\\cdot45$. The denominators should be powers of $p$."]], ["$\\left[\\dfrac sp\\right]$", ["$p^2$ 的倍数含两个 $p$。$4!=24$ 里有三个 2，不是两个。", "Multiples of $p^2$ contain two. $4!=24$ has three factors 2, not two."]]]},
+  {"ask": ["要证分子里的 $p$ 不比分母少。设 $x=\\dfrac m{p^j}$，$y=\\dfrac n{p^j}$。只要对每个 $j$ 证明什么？", "We need at least as many $p$ above as below. Put $x=\\dfrac m{p^j}$ and $y=\\dfrac n{p^j}$. What is enough to prove for each $j$?"],
+   "ok": "$[2x]+[2y]\\ge[x]+[y]+[x+y]$", "why": ["对 $(2m)!,(2n)!,m!,n!,(m+n)!$ 分别用上一步，再逐个 $j$ 比较。", "Apply the previous step to $(2m)!,(2n)!,m!,n!,(m+n)!$ and compare for each $j$."],
+   "no": [["$[2x]+[2y]\\le[x]+[y]+[x+y]$", ["左边来自分子。整除要求分子里的次数更多。", "The left side comes from the numerator. Divisibility needs more above, not fewer."]], ["$[2x]+[2y]\\ge2[x]+2[y]+[x+y]$", ["$m!$ 和 $n!$ 在分母里各出现一次。$x=y=1$ 时它也不成立。", "$m!$ and $n!$ occur once each below. This also fails at $x=y=1$."]]]},
+  {"ask": ["设 $u,v$ 是 $x,y$ 的小数部分。两边去掉整数部分后，要证什么？", "Let $u,v$ be the fractional parts of $x,y$. After cancelling the integer parts, what remains to prove?"],
+   "ok": "$[2u]+[2v]\\ge[u+v]$", "why": ["$[2x]=2[x]+[2u]$，$[x+y]=[x]+[y]+[u+v]$。两边的整数部分都是 $2[x]+2[y]$。", "$[2x]=2[x]+[2u]$ and $[x+y]=[x]+[y]+[u+v]$. Both sides contain $2[x]+2[y]$."],
+   "no": [["$[2u]+[2v]\\ge[2u+2v]$", ["右边多乘了 2。$u=v=\\dfrac14$ 时左边 0，右边 1。", "The right side has an extra 2. At $u=v=\\dfrac14$ it reads $0\\ge1$."]], ["$[2u]+[2v]\\ge u+v$", ["右边的取整号不能去掉。$u=v=0.4$ 时左边是 0。", "The floor on the right must stay. At $u=v=0.4$ the left side is 0."]]]},
+  {"ask": ["$0\\le u,v<1$。怎样证明 $[2u]+[2v]\\ge[u+v]$？", "Here $0\\le u,v<1$. How do we prove $[2u]+[2v]\\ge[u+v]$?"],
+   "ok": ["$[u+v]$ 是 0 或 1。是 1 时，$u,v$ 中至少一个不小于 $\\dfrac12$", "$[u+v]$ is 0 or 1. If it is 1, at least one of $u,v$ is at least $\\dfrac12$"], "why": ["那个数给出 $[2u]$ 或 $[2v]$ 等于 1。对每个素数和每个 $j$ 都成立，所以原式是整数。", "That one makes $[2u]$ or $[2v]$ equal to 1. This holds for every prime and every $j$, so the number is an integer."],
+   "no": [[["$[u+v]$ 是 0 或 1。是 1 时，$u,v$ 两个都不小于 $\\dfrac12$", "$[u+v]$ is 0 or 1. If it is 1, both $u$ and $v$ are at least $\\dfrac12$"], ["$0.9+0.2\\ge1$，可是 $0.2<\\dfrac12$。", "$0.9+0.2\\ge1$, but $0.2<\\dfrac12$."]], [["$2u\\ge u$，$2v\\ge v$。两式取整以后相加，就得到要证的", "$2u\\ge u$ and $2v\\ge v$. Take floors and add to get the claim"], ["这样右边是 $[u]+[v]=0$，可能比 $[u+v]$ 小。", "That gives $[u]+[v]=0$ on the right, which may be less than $[u+v]$."]]]}
+ ]
+}

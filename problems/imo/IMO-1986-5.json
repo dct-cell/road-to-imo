@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1986-5", "sub": "A", "kind": "p", "d": 2.7, "r": 0, "min": 10, "tags": ["FE"],
+ "source": {"series": "IMO", "year": 1986, "no": "5"},
+ "text": ["求所有定义在非负实数上、取非负实数值的函数 $f$，满足：\n(i) 对所有 $x,y\\ge0$，$f(xf(y))f(y)=f(x+y)$；\n(ii) $f(2)=0$；\n(iii) 当 $0\\le x<2$ 时，$f(x)\\ne0$。", "Find all functions $f$, defined on the non-negative real numbers and taking non-negative real values, such that:\n(i) $f(xf(y))f(y)=f(x+y)$ for all $x,y\\ge0$;\n(ii) $f(2)=0$;\n(iii) $f(x)\\ne0$ for $0\\le x<2$."],
+ "hint": ["先弄清 $f$ 在哪里等于 $0$，再看方程两边各在什么时候变成 $0$。", "Find where $f$ is $0$, then ask when each side of the equation becomes $0$."],
+ "way": ["固定 $y$，比较两边从哪个 $x$ 开始等于 $0$。", "Fix $y$ and compare the value of $x$ at which each side first becomes $0$."],
+ "traps": [
+  [["由 $f(0)=1$、$f(2)=0$ 猜 $f$ 是一次函数 $1-\\frac x2$，再验证。", "From $f(0)=1$ and $f(2)=0$ guess the linear $f(x)=1-\\frac x2$ and check it."], ["验证不过。$x=y=1$ 时左边是 $\\frac38$，右边 $f(2)=0$。", "The check fails. At $x=y=1$ the left is $\\frac38$ and the right is $f(2)=0$."]],
+  [["对 $x$ 求导，把方程变成微分方程来解。", "Differentiate in $x$ and solve a differential equation."], ["题目没说 $f$ 可导，连连续都没给。", "Nothing says that $f$ is differentiable, or even continuous."]],
+  [["令 $x=y$，用 $f(xf(x))f(x)=f(2x)$ 一步步推出所有值。", "Put $x=y$ and use $f(xf(x))f(x)=f(2x)$ to reach all values."], ["这只是方程的一部分，里面还有未知的 $f(xf(x))$，推不出单个值。", "This is only part of the equation and still contains the unknown $f(xf(x))$."]]
+ ],
+ "steps": [
+  {"ask": ["在 (i) 中令 $y=2$，得到什么？", "Put $y=2$ in (i). What do we get?"],
+   "ok": ["$x\\ge2$ 时 $f(x)=0$", "$f(x)=0$ for $x\\ge2$"], "why": ["左边有因子 $f(2)=0$，所以 $f(x+2)=0$。结合 (iii)，$f(t)=0$ 当且仅当 $t\\ge2$。", "The left has the factor $f(2)=0$, so $f(x+2)=0$. With (iii), $f(t)=0$ exactly when $t\\ge2$."],
+   "no": [[["$x\\ge0$ 时 $f(x)=0$", "$f(x)=0$ for $x\\ge0$"], ["得到的是 $f(x+2)=0$，只管 $2$ 以后。(iii) 也不允许。", "We get $f(x+2)=0$, which starts at $2$. (iii) also forbids this."]], [["只有 $x=2,4,6,\\dots$ 时 $f(x)=0$", "$f(x)=0$ only for $x=2,4,6,\\dots$"], ["$x$ 可以取任何非负实数，不只是偶数。", "$x$ can be any non-negative real, not just an even number."]]]},
+  {"ask": ["固定 $0\\le y<2$，这时 $f(y)>0$。(i) 的左右两边各在什么时候等于 $0$？", "Fix $0\\le y<2$, so $f(y)>0$. When is each side of (i) equal to $0$?"],
+   "ok": ["左边：$x\\ge\\frac2{f(y)}$；右边：$x\\ge2-y$", "Left: $x\\ge\\frac2{f(y)}$; right: $x\\ge2-y$"], "why": ["$f(t)=0$ 就是 $t\\ge2$。左边看 $xf(y)\\ge2$，右边看 $x+y\\ge2$。", "$f(t)=0$ means $t\\ge2$. On the left that is $xf(y)\\ge2$, on the right $x+y\\ge2$."],
+   "no": [[["左边：$x\\ge2f(y)$；右边：$x\\ge2-y$", "Left: $x\\ge2f(y)$; right: $x\\ge2-y$"], ["由 $xf(y)\\ge2$ 解 $x$，要除以 $f(y)$。", "To solve $xf(y)\\ge2$ for $x$, divide by $f(y)$."]], [["左边：$x\\ge\\frac2{f(y)}$；右边：$x\\ge2+y$", "Left: $x\\ge\\frac2{f(y)}$; right: $x\\ge2+y$"], ["由 $x+y\\ge2$ 得 $x\\ge2-y$，移项要变号。", "$x+y\\ge2$ gives $x\\ge2-y$. The sign changes."]]]},
+  {"ask": ["两边对每个 $x$ 都相等。所以 $0\\le y<2$ 时 $f(y)$ 是多少？", "The two sides agree for every $x$. So what is $f(y)$ for $0\\le y<2$?"],
+   "ok": "$\\dfrac2{2-y}$", "why": ["两个起点必须相同，否则取中间的 $x$，一边是 $0$，一边不是。所以 $\\frac2{f(y)}=2-y$。", "The two starting points must agree. Otherwise some $x$ between them makes one side $0$ and not the other. So $\\frac2{f(y)}=2-y$."],
+   "no": [["$\\dfrac{2-y}2$", ["倒过来了。由 $\\frac2{f(y)}=2-y$ 解出来是 $\\frac2{2-y}$。", "Upside down. Solving $\\frac2{f(y)}=2-y$ gives $\\frac2{2-y}$."]], ["$\\dfrac1{2-y}$", ["少了 $2$。$y=0$ 时应有 $f(0)=1$。", "The $2$ is missing. At $y=0$ we need $f(0)=1$."]]]},
+  {"ask": ["还要验证。$x+y<2$ 时，把 $f(t)=\\frac2{2-t}$ 代进左边 $f(xf(y))f(y)$，得到什么？", "Now verify. For $x+y<2$, put $f(t)=\\frac2{2-t}$ into the left side $f(xf(y))f(y)$. What comes out?"],
+   "ok": "$\\dfrac2{2-x-y}$", "why": ["$\\frac2{2-\\frac{2x}{2-y}}\\cdot\\frac2{2-y}=\\frac2{2-x-y}=f(x+y)$。$x+y\\ge2$ 时两边都是 $0$，所以这就是唯一解。", "$\\frac2{2-\\frac{2x}{2-y}}\\cdot\\frac2{2-y}=\\frac2{2-x-y}=f(x+y)$. If $x+y\\ge2$ both sides are $0$. So this is the only solution."],
+   "no": [["$\\dfrac4{(2-x)(2-y)}$", ["这是 $f(x)f(y)$。里面的 $x$ 还要先乘 $f(y)$。", "That is $f(x)f(y)$. The inner $x$ must first be multiplied by $f(y)$."]], ["$\\dfrac4{2-x-y}$", ["分子分母还能约去一个 $2$。", "A factor $2$ still cancels."]]]}
+ ]
+}

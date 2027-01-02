@@ -1,0 +1,31 @@
+{
+ "key": "IMO-1982-5", "sub": "G", "kind": "p", "d": 1.7, "r": 0, "min": 9, "tags": ["VECTOR", "EUCLID"],
+ "source": {"series": "IMO", "year": 1982, "no": "5"},
+ "text": ["正六边形 $ABCDEF$ 的对角线 $AC$ 和 $CE$ 分别被内点 $M$ 和 $N$ 分割，使得 $\\dfrac{AM}{AC}=\\dfrac{CN}{CE}=r$。已知 $B,M,N$ 三点共线，求 $r$。", "The diagonals $AC$ and $CE$ of the regular hexagon $ABCDEF$ are divided by the inner points $M$ and $N$ respectively, so that $\\dfrac{AM}{AC}=\\dfrac{CN}{CE}=r$. Determine $r$ if $B,M$ and $N$ are collinear."],
+ "hint": ["$M,N$ 都在过 $C$ 的两条线上。用 $\\overrightarrow{CA},\\overrightarrow{CE}$ 表示所有的点。", "$M$ and $N$ lie on two lines through $C$. Express every point by $\\overrightarrow{CA}$ and $\\overrightarrow{CE}$."],
+ "way": ["以 $C$ 为起点取两个向量，用它们表示 $B,M,N$，再写共线条件。", "Take two vectors from $C$, write $B,M,N$ in terms of them, then impose collinearity."],
+ "traps": [
+  [["由对称性 $M,N$ 应是两条对角线的中点，所以 $r=\\frac12$。", "By symmetry $M$ and $N$ must be the midpoints of the diagonals, so $r=\\frac12$."], ["图形没有保证中点的对称。$r=\\frac12$ 时 $MN\\parallel AE$，这条线不过 $B$。", "No symmetry forces midpoints. If $r=\\frac12$ then $MN\\parallel AE$, and that line misses $B$."]],
+  [["$BN\\perp CE$，由直角三角形 $BCN$ 算出 $CN$。", "$BN\\perp CE$, so compute $CN$ from the right triangle $BCN$."], ["垂直于 $CE$ 的是 $BC$。$N$ 与 $C$ 不同，$BN$ 就不垂直于 $CE$。", "It is $BC$ that is perpendicular to $CE$. As $N\\ne C$, $BN$ is not."]],
+  [["$M$ 是 $AC$ 与 $BE$ 的交点，所以 $N$ 就是 $E$，再算比值。", "$M$ is where $AC$ meets $BE$, so $N$ is $E$. Then compute the ratio."], ["$N$ 是 $CE$ 的内点，不能是 $E$。那时两个比也不相等。", "$N$ is an inner point of $CE$, so it cannot be $E$. The two ratios would differ as well."]]
+ ],
+ "steps": [
+  {"ask": ["记 $\\vec u=\\overrightarrow{CA}$，$\\vec v=\\overrightarrow{CE}$。$\\overrightarrow{CM}$ 和 $\\overrightarrow{CN}$ 是？", "Let $\\vec u=\\overrightarrow{CA}$ and $\\vec v=\\overrightarrow{CE}$. What are $\\overrightarrow{CM}$ and $\\overrightarrow{CN}$?"],
+   "ok": "$(1-r)\\vec u,\\ \\ r\\vec v$", "why": ["$AM=r\\,AC$，所以 $CM=(1-r)\\,AC$。$N$ 是从 $C$ 量起的。", "$AM=r\\,AC$, so $CM=(1-r)\\,AC$. The point $N$ is measured from $C$."],
+   "no": [["$r\\vec u,\\ \\ r\\vec v$", ["$r$ 量的是 $AM$，从 $C$ 出发剩下 $1-r$。", "$r$ measures $AM$. From $C$ what remains is $1-r$."]],
+    ["$(1-r)\\vec u,\\ \\ (1-r)\\vec v$", ["$\\frac{CN}{CE}=r$ 已经从 $C$ 量起，不用再减。", "$\\frac{CN}{CE}=r$ is already measured from $C$."]]]},
+  {"ask": ["$\\overrightarrow{CB}$ 用 $\\vec u,\\vec v$ 表示是？", "How is $\\overrightarrow{CB}$ expressed by $\\vec u$ and $\\vec v$?"],
+   "ok": "$\\frac23\\vec u-\\frac13\\vec v$", "why": ["中心 $O$ 满足 $\\overrightarrow{CO}=\\frac{\\vec u+\\vec v}{3}$。$OABC$ 是菱形，$\\overrightarrow{CB}=\\overrightarrow{OA}=\\vec u-\\overrightarrow{CO}$。", "The centre $O$ has $\\overrightarrow{CO}=\\frac{\\vec u+\\vec v}{3}$. As $OABC$ is a rhombus, $\\overrightarrow{CB}=\\overrightarrow{OA}=\\vec u-\\overrightarrow{CO}$."],
+   "no": [["$\\frac23\\vec u+\\frac13\\vec v$", ["$B$ 和 $E$ 在直线 $AC$ 的两侧，$\\vec v$ 的系数应为负。", "$B$ and $E$ are on opposite sides of $AC$, so the coefficient of $\\vec v$ is negative."]],
+    ["$\\frac12\\vec u-\\frac12\\vec v$", ["这和 $\\overrightarrow{EA}$ 平行，可 $CB$ 不平行于 $EA$。", "This is parallel to $\\overrightarrow{EA}$, but $CB$ is not parallel to $EA$."]]]},
+  {"ask": ["点 $\\alpha\\vec u+\\beta\\vec v$ 在直线 $MN$ 上，当且仅当 $\\frac{\\alpha}{1-r}+\\frac{\\beta}{r}=1$。代入 $B$ 得到？", "The point $\\alpha\\vec u+\\beta\\vec v$ is on line $MN$ exactly when $\\frac{\\alpha}{1-r}+\\frac{\\beta}{r}=1$. What does $B$ give?"],
+   "ok": "$\\dfrac{2}{3(1-r)}-\\dfrac{1}{3r}=1$", "why": ["把 $\\alpha=\\frac23,\\beta=-\\frac13$ 代进去。", "Put $\\alpha=\\frac23$ and $\\beta=-\\frac13$."],
+   "no": [["$\\dfrac{2}{3r}-\\dfrac{1}{3(1-r)}=1$", ["$\\vec u$ 的系数对应 $M$，分母是 $1-r$。这里写反了。", "The coefficient of $\\vec u$ goes with $M$, whose denominator is $1-r$. These are swapped."]],
+    ["$\\dfrac{2}{3(1-r)}+\\dfrac{1}{3r}=1$", ["$\\beta=-\\frac13$，第二项是负的。", "$\\beta=-\\frac13$, so the second term is negative."]]]},
+  {"ask": ["所以 $r$ 等于？", "So what is $r$?"],
+   "ok": "$\\dfrac{\\sqrt3}{3}$", "why": ["去分母：$2r-(1-r)=3r(1-r)$，得 $3r^2=1$。$M,N$ 是内点，$0<r<1$。", "Clear denominators: $2r-(1-r)=3r(1-r)$, so $3r^2=1$. As $M,N$ are inner points, $0<r<1$."],
+   "no": [["$\\dfrac13$", ["$3r^2=1$ 给出 $r^2=\\frac13$，还要开方。", "$3r^2=1$ gives $r^2=\\frac13$. Take the square root."]],
+    ["$1-\\dfrac{\\sqrt3}{3}$", ["这是 $\\frac{CM}{CA}$，不是 $r$。", "That is $\\frac{CM}{CA}$, not $r$."]]]}
+ ],
+ "fig": {"pts": {"C": [1.0, 0.0], "D": [0.5, 0.86603], "E": [-0.5, 0.86603], "F": [-1.0, 0.0], "A": [-0.5, -0.86603], "B": [0.5, -0.86603], "M": [0.36603, -0.36603], "N": [0.13397, 0.5]}, "seg": ["AB", "BC", "CD", "DE", "EF", "FA", "AC", "CE"], "dash": ["BN"], "facts": [["eq", "AB", "BC"], ["eq", "AB", "CD"], ["eq", "AB", "DE"], ["eq", "AB", "EF"], ["eq", "AB", "FA"], ["cyc", "A", "B", "C", "D", "E", "F"], ["col", "A", "M", "C"], ["col", "C", "N", "E"], ["col", "B", "M", "N"], ["ratio", "AM", "AC", 0.57735], ["ratio", "CN", "CE", 0.57735]]}
+}

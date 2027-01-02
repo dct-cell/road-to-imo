@@ -1,0 +1,225 @@
+{
+ "key": "IMO-1972-1",
+ "sub": "C",
+ "kind": "p",
+ "d": 2.32,
+ "r": 0,
+ "min": 9,
+ "tags": [
+  "COMB",
+  "COUNT"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1972,
+  "no": "1"
+ },
+ "text": [
+  "任给十个互不相同的两位数（十进制）。证明：可以从中选出两个不相交的非空子集，使它们的元素和相等。",
+  "Prove that from any set of ten distinct two-digit numbers (in the decimal system) one can select two disjoint non-empty subsets whose members have the same sum."
+ ],
+ "hint": [
+  "子集有多少个？元素和有多少种可能？",
+  "How many subsets are there? How many different sums are possible?"
+ ],
+ "way": [
+  "子集比可能的和多，用抽屉原理找两个和相等的，再去掉公共部分。",
+  "There are more subsets than sums. Use pigeonhole to get equal sums, then remove the common part."
+ ],
+ "traps": [
+  [
+   [
+    "只看两个数的和，45 个和里总有两个相等。",
+    "Look only at sums of two numbers. Among 45 sums two must agree."
+   ],
+   [
+    "两个数的和可以从 21 到 197，抽屉比 45 多得多。",
+    "Sums of two range from 21 to 197, far more than 45 pigeonholes."
+   ]
+  ],
+  [
+   [
+    "只看五个数的子集。252 个子集比可能的和多，用抽屉原理。",
+    "Look only at five-element subsets. There are 252, more than the possible sums, so use the pigeonhole principle."
+   ],
+   [
+    "五个数的和可以从 60 到 485，可能的值超过 252 种。",
+    "Sums of five range from 60 to 485, which is more than 252 values."
+   ]
+  ],
+  [
+   [
+    "从小到大排好，首尾配对，用最小加最大等于次小加次大。",
+    "Sort the numbers and pair the ends: smallest plus largest equals second smallest plus second largest."
+   ],
+   [
+    "只有像等差数列那样的数才这样。题目里的数是任意的。",
+    "That works for numbers like an arithmetic progression. Here the numbers are arbitrary."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "这十个数组成的集合有多少个非空子集？",
+    "How many non-empty subsets does the set of ten numbers have?"
+   ],
+   "ok": "$1023$",
+   "why": [
+    "每个数选或不选，共 $2^{10}$ 个子集，去掉空集。",
+    "Each number is in or out, giving $2^{10}$ subsets. Leave out the empty one."
+   ],
+   "no": [
+    [
+     "$1024$",
+     [
+      "这里面包含了空集。",
+      "This includes the empty set."
+     ]
+    ],
+    [
+     "$55$",
+     [
+      "这只数了一个数和两个数的子集。",
+      "This counts only the subsets with one or two elements."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "一个子集的元素和，最大可能是多少？",
+    "What is the largest possible sum of a subset?"
+   ],
+   "ok": "$945$",
+   "why": [
+    "十个不同的两位数，最大是 $90,91,\\dots,99$。所以不同的和不超过 945 种。",
+    "The largest ten distinct two-digit numbers are $90,91,\\dots,99$. So there are at most 945 different sums."
+   ],
+   "no": [
+    [
+     "$990$",
+     [
+      "这要十个数都是 99，可是它们互不相同。",
+      "That needs all ten numbers to be 99, but they are distinct."
+     ]
+    ],
+    [
+     "$855$",
+     [
+      "这是九个数 $91,\\dots,99$ 的和，还可以加上 90。",
+      "That is the sum of the nine numbers $91,\\dots,99$. We can still add 90."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$1023$ 个子集，和不超过 $945$ 种。由抽屉原理直接得到什么？",
+    "There are $1023$ subsets and at most $945$ sums. What does the pigeonhole principle give directly?"
+   ],
+   "ok": [
+    "有两个不同的子集，元素和相等",
+    "Two different subsets have equal sums"
+   ],
+   "why": [
+    "这是抽屉原理。它们是不是相交，现在还不知道。",
+    "This is the pigeonhole principle. Whether they overlap is not known yet."
+   ],
+   "no": [
+    [
+     [
+      "有两个不相交的子集，元素和相等",
+      "Two disjoint subsets have equal sums"
+     ],
+     [
+      "抽屉原理只保证子集不同，它们可能有公共元素。",
+      "Pigeonhole only makes the subsets different. They may share elements."
+     ]
+    ],
+    [
+     [
+      "每个和都至少对应两个不同的子集",
+      "Every sum comes from at least two different subsets"
+     ],
+     [
+      "只保证有一个和重复，不是每个和都重复。",
+      "Only some sum must repeat, not every one."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "这两个子集可能有公共元素。怎么办？",
+    "The two subsets may share elements. What do we do?"
+   ],
+   "ok": [
+    "从两个子集里同时去掉所有公共元素",
+    "Remove all common elements from both subsets"
+   ],
+   "why": [
+    "两边减去同样的数，和仍然相等，而且不再相交。",
+    "Both sums drop by the same amount, so they stay equal, and the subsets become disjoint."
+   ],
+   "no": [
+    [
+     [
+      "只从其中一个子集里去掉公共元素",
+      "Remove the common elements from just one subset"
+     ],
+     [
+      "只有一边的和变小，就不再相等了。",
+      "Only one sum drops, so they are no longer equal."
+     ]
+    ],
+    [
+     [
+      "换别的和相等的子集，直到不相交",
+      "Try other pairs with equal sums until they are disjoint"
+     ],
+     [
+      "没有理由说一定能换到。",
+      "Nothing guarantees that such a pair turns up."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "为什么去掉以后，两个子集都不是空集？",
+    "Why is neither subset empty after the removal?"
+   ],
+   "ok": [
+    "一个变空，和就是 0，另一个也得是空集，两个子集原来就相同",
+    "If one is empty, its sum is 0, so the other is empty too and the original subsets were the same"
+   ],
+   "why": [
+    "所有数都是正数，和是 0 只能是空集。这和两个子集不同矛盾。",
+    "All numbers are positive, so only the empty set has sum 0. That contradicts the subsets being different."
+   ],
+   "no": [
+    [
+     [
+      "一个变空，说明它原来包含在另一个里面，而这十个数互不相同，不会有包含",
+      "If one is empty, it was contained in the other, which cannot happen because the ten numbers are distinct"
+     ],
+     [
+      "数互不相同，子集照样可以包含。要用和相等来排除。",
+      "Subsets of distinct numbers can still be nested. Equal sums are what rules it out."
+     ]
+    ],
+    [
+     [
+      "和相等说明两个子集的元素个数相等，去掉同样多个，剩下的个数仍相等",
+      "Equal sums mean equally many elements, and we remove the same number from each"
+     ],
+     [
+      "和相等不说明个数相等，比如 $50=20+30$。",
+      "Equal sums do not mean equal sizes: $50=20+30$."
+     ]
+    ]
+   ]
+  }
+ ]
+}

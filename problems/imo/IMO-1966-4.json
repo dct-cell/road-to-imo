@@ -1,0 +1,189 @@
+{
+ "key": "IMO-1966-4",
+ "sub": "A",
+ "kind": "p",
+ "d": 1.2,
+ "r": 0,
+ "min": 9,
+ "tags": [
+  "TRIG",
+  "SEQ"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1966,
+  "no": "4"
+ },
+ "text": [
+  "设 $n$ 是正整数，实数 $x\\ne\\dfrac{k\\pi}{2^t}$（$t=0,1,\\dots,n$，$k$ 是任意整数）。证明\n$$\\frac1{\\sin2x}+\\frac1{\\sin4x}+\\cdots+\\frac1{\\sin2^nx}=\\cot x-\\cot2^nx.$$",
+  "Let $n$ be a positive integer and let $x$ be a real number with $x\\ne\\dfrac{k\\pi}{2^t}$ for all $t=0,1,\\dots,n$ and all integers $k$. Prove that\n$$\\frac1{\\sin2x}+\\frac1{\\sin4x}+\\cdots+\\frac1{\\sin2^nx}=\\cot x-\\cot2^nx.$$"
+ ],
+ "hint": [
+  "右边只有一头一尾。左边每一项能不能写成两个余切的差？",
+  "The right side keeps only a first and a last term. Can each term on the left be a difference of cotangents?"
+ ],
+ "way": [
+  "把每一项写成两个余切的差，相加时中间全部抵消。",
+  "Write each term as a difference of two cotangents so that the middle cancels."
+ ],
+ "traps": [
+  [
+   [
+    "把左边全部通分，合并成一个大分式再化简。",
+    "Put everything on the left over one common denominator and simplify."
+   ],
+   [
+    "分母是 $n$ 个正弦的乘积，分子越来越长。$n$ 任意时没法写下去。",
+    "The denominator is a product of $n$ sines and the numerator keeps growing. For general $n$ it cannot be written out."
+   ]
+  ],
+  [
+   [
+    "把左边看成等比数列，用求和公式。",
+    "Treat the left side as a geometric series and use the sum formula."
+   ],
+   [
+    "相邻两项的比是 $\\dfrac1{2\\cos2x}$、$\\dfrac1{2\\cos4x}$……，每次都在变。",
+    "The ratios of neighbouring terms are $\\dfrac1{2\\cos2x}$, $\\dfrac1{2\\cos4x}$ and so on. They keep changing."
+   ]
+  ],
+  [
+   [
+    "用角成等差数列的正弦求和公式，乘一个因子后积化和差。",
+    "Use the sum formula for sines of angles in arithmetic progression."
+   ],
+   [
+    "$2x,4x,8x$ 是等比，不是等差，而且正弦在分母上。",
+    "$2x,4x,8x$ is a geometric progression, and the sines are in the denominators."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "想让相加时抵消。$\\dfrac1{\\sin2u}$ 等于哪个差？",
+    "We want the sum to cancel. Which difference equals $\\dfrac1{\\sin2u}$?"
+   ],
+   "ok": "$\\cot u-\\cot2u$",
+   "why": [
+    "试 $u=\\dfrac\\pi4$：$1-0=1$，左边也是 1。下一步来证明。",
+    "Try $u=\\dfrac\\pi4$: $1-0=1$, and the left side is 1 too. The proof comes next."
+   ],
+   "no": [
+    [
+     "$\\cot2u-\\cot u$",
+     [
+      "$u=\\dfrac\\pi4$ 时它是 $-1$，可 $\\dfrac1{\\sin2u}=1$。",
+      "At $u=\\dfrac\\pi4$ it is $-1$, while $\\dfrac1{\\sin2u}=1$."
+     ]
+    ],
+    [
+     "$\\tan2u-\\tan u$",
+     [
+      "$u=\\dfrac\\pi8$ 时它是 $2-\\sqrt2$，可 $\\dfrac1{\\sin2u}=\\sqrt2$。",
+      "At $u=\\dfrac\\pi8$ it is $2-\\sqrt2$, while $\\dfrac1{\\sin2u}=\\sqrt2$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "把 $\\dfrac{\\cos u}{\\sin u}-\\dfrac{\\cos2u}{\\sin2u}$ 通分，分子是什么？",
+    "Put $\\dfrac{\\cos u}{\\sin u}-\\dfrac{\\cos2u}{\\sin2u}$ over a common denominator. What is the numerator?"
+   ],
+   "ok": "$\\sin2u\\cos u-\\cos2u\\sin u=\\sin u$",
+   "why": [
+    "这是 $\\sin(2u-u)$。分母是 $\\sin u\\sin2u$，约去 $\\sin u$ 得 $\\dfrac1{\\sin2u}$。",
+    "This is $\\sin(2u-u)$. The denominator is $\\sin u\\sin2u$, and cancelling $\\sin u$ leaves $\\dfrac1{\\sin2u}$."
+   ],
+   "no": [
+    [
+     "$\\sin2u\\cos u+\\cos2u\\sin u=\\sin3u$",
+     [
+      "两个分式相减，中间是减号。",
+      "The fractions are subtracted, so the middle sign is minus."
+     ]
+    ],
+    [
+     "$\\cos2u\\cos u+\\sin2u\\sin u=\\cos u$",
+     [
+      "通分时 $\\cos u$ 要乘 $\\sin2u$，$\\cos2u$ 要乘 $\\sin u$。",
+      "In the common denominator $\\cos u$ is multiplied by $\\sin2u$, and $\\cos2u$ by $\\sin u$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "题目里 $x\\ne\\dfrac{k\\pi}{2^t}$ 的条件保证了什么？",
+    "What does the condition $x\\ne\\dfrac{k\\pi}{2^t}$ guarantee?"
+   ],
+   "ok": [
+    "$\\sin x,\\sin2x,\\dots,\\sin2^nx$ 都不是 0",
+    "$\\sin x,\\sin2x,\\dots,\\sin2^nx$ are all non-zero"
+   ],
+   "why": [
+    "$\\sin2^tx=0$ 就是 $2^tx=k\\pi$。所以每个余切、每次约分都有意义。",
+    "$\\sin2^tx=0$ means $2^tx=k\\pi$. So every cotangent and every cancellation makes sense."
+   ],
+   "no": [
+    [
+     [
+      "$\\cos x,\\cos2x,\\dots,\\cos2^nx$ 都不是 0",
+      "$\\cos x,\\cos2x,\\dots,\\cos2^nx$ are all non-zero"
+     ],
+     [
+      "$x=\\dfrac{\\pi}{2^{n+1}}$ 是允许的，这时 $\\cos2^nx=0$。",
+      "$x=\\dfrac{\\pi}{2^{n+1}}$ is allowed, and there $\\cos2^nx=0$."
+     ]
+    ],
+    [
+     [
+      "$\\sin x,\\sin2x,\\dots,\\sin2^nx$ 都是正数",
+      "$\\sin x,\\sin2x,\\dots,\\sin2^nx$ are all positive"
+     ],
+     [
+      "只排除了 0。正弦可以是负数，证明也不需要它是正数。",
+      "Only 0 is excluded. The sines may be negative, and the proof does not need them positive."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "在 $\\dfrac1{\\sin2u}=\\cot u-\\cot2u$ 里怎样取 $u$，相加后剩下什么？",
+    "Which values of $u$ do we put into $\\dfrac1{\\sin2u}=\\cot u-\\cot2u$, and what is left after adding?"
+   ],
+   "ok": [
+    "取 $x,2x,4x,\\dots,2^{n-1}x$，剩下 $\\cot x-\\cot2^nx$",
+    "$x,2x,4x,\\dots,2^{n-1}x$, leaving $\\cot x-\\cot2^nx$"
+   ],
+   "why": [
+    "前一项的 $-\\cot2u$ 正好抵消后一项的 $\\cot u$。",
+    "Each $-\\cot2u$ cancels the $\\cot u$ of the next term."
+   ],
+   "no": [
+    [
+     [
+      "取 $2x,4x,8x,\\dots,2^nx$，剩下 $\\cot2x-\\cot2^{n+1}x$",
+      "$2x,4x,8x,\\dots,2^nx$, leaving $\\cot2x-\\cot2^{n+1}x$"
+     ],
+     [
+      "这样左边从 $\\dfrac1{\\sin4x}$ 开始，和题目差一项。",
+      "Then the left side starts at $\\dfrac1{\\sin4x}$, which is not the sum we want."
+     ]
+    ],
+    [
+     [
+      "取 $x,2x,3x,\\dots,nx$，剩下 $\\cot x-\\cot nx$",
+      "$x,2x,3x,\\dots,nx$, leaving $\\cot x-\\cot nx$"
+     ],
+     [
+      "角每次要翻倍才能首尾相接。$\\cot2x-\\cot4x$ 后面接不上 $\\cot3x$。",
+      "The angle must double for neighbours to cancel. After $\\cot2x-\\cot4x$, the term $\\cot3x$ does not fit."
+     ]
+    ]
+   ]
+  }
+ ]
+}

@@ -14,7 +14,8 @@ export async function start(){
     page.on('console',m=>{if(m.type()==='error')page.errors.push(m.text())});
     page.on('response',r=>{if(r.status()>=400)page.missing.push(r.status()+' '+r.url())});
     await page.goto(server.url,{timeout:120000});
-    if(ready)await up(page);
+    // 页面一打开就报错的话，不用等满两分钟。
+    if(ready)await Promise.race([up(page),new Promise((_,no)=>{const t=setInterval(()=>{if(page.errors.length){clearInterval(t);setTimeout(()=>no(Error('页面没打开：'+page.errors[0])),3000)}},200);page.waitForSelector('#app .s-start .mainAct',{timeout:120000}).then(()=>clearInterval(t),()=>clearInterval(t))})]);
     if(en){await page.click('[data-act="lang:en"]');await nap(200)}
     return page
   }

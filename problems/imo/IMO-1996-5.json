@@ -1,0 +1,55 @@
+{
+ "key": "IMO-1996-5", "sub": "G", "kind": "p", "d": 3.8, "r": 0, "min": 11, "tags": ["TRIG", "INEQ"],
+ "source": {"series": "IMO", "year": 1996, "no": "5"},
+ "text": ["凸六边形 $ABCDEF$ 中，$AB\\parallel DE$，$BC\\parallel EF$，$CD\\parallel FA$。$R_A,R_C,R_E$ 分别是 $\\triangle FAB,\\triangle BCD,\\triangle DEF$ 的外接圆半径，$P$ 是六边形的周长。证明 $$R_A+R_C+R_E\\ge\\frac P2.$$", "Let $ABCDEF$ be a convex hexagon such that $AB$ is parallel to $DE$, $BC$ is parallel to $EF$, and $CD$ is parallel to $FA$. Let $R_A,R_C,R_E$ denote the circumradii of triangles $FAB,BCD,DEF$ respectively, and let $P$ denote the perimeter of the hexagon. Prove that $$R_A+R_C+R_E\\ge\\frac P2.$$"],
+ "hint": ["$BF$ 横跨两条平行线。它至少有多长？", "$BF$ stretches between two parallel lines. How short can it be?"],
+ "way": ["用正弦定理表示半径，再用平行线间的距离估计 $BF,BD,DF$。", "Write the radii by the sine rule, then bound $BF,BD,DF$ by distances between parallel lines."],
+ "fig": {
+  "pts": {"A": [0, 0], "B": [1.44193, -0.20265], "C": [2.67326, 1.37337], "D": [1.82821, 2.96268], "E": [-0.44941, 3.28277], "F": [-1.22063, 2.29566]},
+  "seg": ["AB", "BC", "CD", "DE", "EF", "FA"],
+  "dash": ["BF", "BD", "DF"],
+  "facts": [["para", "AB", "DE"], ["para", "BC", "EF"], ["para", "CD", "FA"], ["angeq", "FAB", "CDE"], ["angeq", "ABC", "DEF"], ["angeq", "BCD", "EFA"]]
+ },
+ "traps": [
+  [["在 $\\triangle FAB$ 里用 $BF<AB+AF$ 来估计 $R_A$，再相加。", "Use $BF<AB+AF$ in $\\triangle FAB$ to estimate $R_A$, then add."], ["这给出 $BF$ 的上界。要证半径大，需要下界。", "This is an upper bound for $BF$. To show the radii are large we need a lower bound."]],
+  [["逐个证明 $R_A\\ge\\frac{AB+AF}2$，另外两个同理，再相加。", "Show $R_A\\ge\\frac{AB+AF}2$, do the same for the others, and add."], ["单独一个不成立。$\\angle A=90^\\circ$ 时 $R_A=\\frac{BF}2<\\frac{AB+AF}2$。", "A single one can fail. If $\\angle A=90^\\circ$ then $R_A=\\frac{BF}2<\\frac{AB+AF}2$."]],
+  [["对边平行，所以对边也相等，六边形中心对称，再来计算。", "Opposite sides are parallel, hence equal, so use the central symmetry."], ["平行不保证相等。把正三角形的三个角切掉不同大小，对边就不等。", "Parallel does not mean equal. Cut corners of different sizes off an equilateral triangle."]]
+ ],
+ "steps": [
+  {"ask": ["由对边平行，$\\angle A=\\angle D,\\angle B=\\angle E,\\angle C=\\angle F$。$R_A$ 怎样用 $BF$ 表示？", "Parallel sides give $\\angle A=\\angle D,\\angle B=\\angle E,\\angle C=\\angle F$. How is $R_A$ expressed by $BF$?"],
+   "ok": "$R_A=\\dfrac{BF}{2\\sin A}$",
+   "why": ["在 $\\triangle FAB$ 里，$BF$ 对着 $\\angle A$，用正弦定理。", "In $\\triangle FAB$ the side $BF$ is opposite $\\angle A$. Use the sine rule."],
+   "no": [
+    ["$R_A=\\dfrac{BF}{\\sin A}$", ["$\\frac{BF}{\\sin A}$ 是直径，还要除以 2。", "$\\frac{BF}{\\sin A}$ is the diameter. Divide by 2."]],
+    ["$R_A=\\dfrac{BF}{2\\sin B}$", ["$BF$ 对着的角是 $\\angle A$，不是六边形的 $\\angle B$。", "$BF$ is opposite $\\angle A$, not the hexagon's angle $B$."]]
+   ]},
+  {"ask": ["$B,F$ 分别在平行线 $BC,EF$ 上，所以 $BF$ 不短于两线的距离。从 $A$ 这侧算，这个距离是多少？", "$B$ and $F$ lie on the parallel lines $BC$ and $EF$, so $BF$ is at least their distance. What is that distance, measured through $A$?"],
+   "ok": "$AB\\sin B+AF\\sin F$",
+   "why": ["$A$ 在两条平行线之间，到 $BC$ 的距离是 $AB\\sin B$，到 $EF$ 的距离是 $AF\\sin F$。", "$A$ lies between the lines. Its distance to $BC$ is $AB\\sin B$ and to $EF$ is $AF\\sin F$."],
+   "no": [
+    ["$AB\\sin A+AF\\sin A$", ["$AB$ 和 $BC$ 的夹角在 $B$ 处，要用 $\\sin B$。", "$AB$ meets $BC$ at $B$, so we need $\\sin B$."]],
+    ["$AB\\cos B+AF\\cos F$", ["余弦给出沿平行线方向的长度，距离要用正弦。", "Cosine gives the length along the lines. The distance uses sine."]]
+   ]},
+  {"ask": ["从 $D$ 那侧也能算同一个距离。两式相加，$2BF$ 至少是多少？", "The same distance can be measured through $D$. Add the two. What is a lower bound for $2BF$?"],
+   "ok": "$(AB+DE)\\sin B+(CD+FA)\\sin C$",
+   "why": ["$D$ 那侧是 $CD\\sin C+DE\\sin E$，再用 $\\sin E=\\sin B,\\sin F=\\sin C$。", "Through $D$ it is $CD\\sin C+DE\\sin E$. Then use $\\sin E=\\sin B,\\sin F=\\sin C$."],
+   "no": [
+    ["$(AB+DE)\\sin C+(CD+FA)\\sin B$", ["正弦配反了。$AB$ 在 $B$ 处和 $BC$ 相交，配 $\\sin B$。", "The sines are swapped. $AB$ meets $BC$ at $B$, so it goes with $\\sin B$."]],
+    ["$(AB+CD)\\sin B+(DE+FA)\\sin C$", ["$CD$ 在 $C$ 处和 $BC$ 相交，配 $\\sin C$。", "$CD$ meets $BC$ at $C$, so it goes with $\\sin C$."]]
+   ]},
+  {"ask": ["三个半径都这样估计。在 $4(R_A+R_C+R_E)$ 的下界里，$AB+DE$ 的系数是什么？", "Bound all three radii this way. In the lower bound for $4(R_A+R_C+R_E)$, what is the coefficient of $AB+DE$?"],
+   "ok": "$\\dfrac{\\sin B}{\\sin A}+\\dfrac{\\sin A}{\\sin B}$",
+   "why": ["第一项来自 $\\frac{2BF}{\\sin A}$，第二项来自 $\\frac{2DF}{\\sin E}$，$\\sin E=\\sin B$。", "The first comes from $\\frac{2BF}{\\sin A}$, the second from $\\frac{2DF}{\\sin E}$ with $\\sin E=\\sin B$."],
+   "no": [
+    ["$\\dfrac{\\sin B}{\\sin A}+\\dfrac{\\sin C}{\\sin A}$", ["$\\frac{\\sin C}{\\sin A}$ 是 $CD+FA$ 前面的系数。", "$\\frac{\\sin C}{\\sin A}$ belongs to $CD+FA$."]],
+    ["$\\dfrac{\\sin B}{\\sin A}+\\dfrac{\\sin B}{\\sin C}$", ["$BD$ 跨在 $AB,DE$ 两线之间，它的估计里没有 $AB,DE$。", "$BD$ spans the lines $AB$ and $DE$, so its bound contains neither $AB$ nor $DE$."]]
+   ]},
+  {"ask": ["另外两组边的系数形状一样。怎样收尾？", "The other two pairs of sides have coefficients of the same shape. How do we finish?"],
+   "ok": ["每个系数至少是 2，所以 $4(R_A+R_C+R_E)\\ge2P$", "Each coefficient is at least 2, so $4(R_A+R_C+R_E)\\ge2P$"],
+   "why": ["$t+\\frac1t\\ge2$。两边除以 4 就是结论。", "$t+\\frac1t\\ge2$. Divide by 4."],
+   "no": [
+    [["每个系数至少是 1，所以 $4(R_A+R_C+R_E)\\ge P$", "Each coefficient is at least 1, so $4(R_A+R_C+R_E)\\ge P$"], ["只得到 $\\frac P4$，不够。互为倒数的两个正数之和至少是 2。", "This gives only $\\frac P4$. A positive number plus its reciprocal is at least 2."]],
+    [["取 $\\angle A=\\angle B=\\angle C$，系数正好是 2，不等式成立", "Take $\\angle A=\\angle B=\\angle C$, where the coefficients are 2, so it holds"], ["只证了三个角相等的特殊情形。", "This only proves the special case of equal angles."]]
+   ]}
+ ]
+}

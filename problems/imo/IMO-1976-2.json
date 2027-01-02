@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1976-2", "sub": "A", "kind": "p", "d": 3.0, "r": 0, "min": 10, "tags": ["POLY", "TRIG"],
+ "source": {"series": "IMO", "year": 1976, "no": "2"},
+ "text": ["设 $P_1(x)=x^2-2$，$P_j(x)=P_1(P_{j-1}(x))$，$j=2,3,\\dots$。证明：对任意正整数 $n$，方程 $P_n(x)=x$ 的根都是实数，而且互不相同。", "Let $P_1(x)=x^2-2$ and $P_j(x)=P_1(P_{j-1}(x))$ for $j=2,3,\\dots$. Show that, for any positive integer $n$, the roots of the equation $P_n(x)=x$ are real and distinct."],
+ "hint": ["$x^2-2$ 和哪个倍角公式长得像？", "Which double-angle formula looks like $x^2-2$?"],
+ "way": ["令 $x=2\\cos t$，迭代变成角度翻倍，再数出足够多的实根。", "Put $x=2\\cos t$, so each step doubles the angle, then count enough real roots."],
+ "traps": [
+  [["归纳：由 $P_{n-1}(x)=x$ 的根都是实数，再复合一次得到 $P_n(x)=x$ 的根。", "Use induction: compose once more to get the roots of $P_n(x)=x$ from those of $P_{n-1}(x)=x$."], ["前一个方程的根不一定留下来。$\\frac{\\sqrt5-1}2$ 是 $P_2(x)=x$ 的根，却不是 $P_3(x)=x$ 的根。", "Roots need not carry over. $\\frac{\\sqrt5-1}2$ is a root of $P_2(x)=x$ but not of $P_3(x)=x$."]],
+  [["求导证明 $P_n(x)-x$ 单调，所以没有重根。", "Differentiate to show that $P_n(x)-x$ is monotonic, so it has no repeated roots."], ["单调的话只有一个实根，但 $P_1(x)=x$ 已经有 $2$ 和 $-1$ 两个根。", "A monotonic function has one real root, but $P_1(x)=x$ already has the two roots $2$ and $-1$."]],
+  [["用有理根定理把所有的根一个个找出来。", "Find all the roots one by one with the rational root theorem."], ["大多数根是无理数。$P_2(x)=x$ 就有根 $\\frac{-1\\pm\\sqrt5}2$。", "Most roots are irrational. $P_2(x)=x$ already has the roots $\\frac{-1\\pm\\sqrt5}2$."]]
+ ],
+ "steps": [
+  {"ask": ["令 $x=2\\cos t$。$P_1(x)$ 等于什么？", "Put $x=2\\cos t$. What is $P_1(x)$?"],
+   "ok": "$2\\cos2t$", "why": ["$4\\cos^2t-2=2(2\\cos^2t-1)=2\\cos2t$。", "$4\\cos^2t-2=2(2\\cos^2t-1)=2\\cos2t$."],
+   "no": [["$4\\cos2t$", ["$4\\cos^2t-2=2(2\\cos^2t-1)$，外面只有一个 2。", "$4\\cos^2t-2=2(2\\cos^2t-1)$, with just one factor 2 outside."]], ["$2\\cos^22t$", ["平方已经被倍角公式用掉了。$t=\\frac\\pi2$ 时 $P_1(0)=-2$，这里却是 $2$。", "The double-angle formula has used up the square. At $t=\\frac\\pi2$, $P_1(0)=-2$ but this gives $2$."]]]},
+  {"ask": ["重复代入，$P_n(2\\cos t)$ 等于什么？", "Repeat this. What is $P_n(2\\cos t)$?"],
+   "ok": "$2\\cos(2^nt)$", "why": ["每复合一次，角度翻一倍，外面的系数还是 2。", "Each composition doubles the angle and leaves the factor 2 outside."],
+   "no": [["$2\\cos(2nt)$", ["角度依次是 $2t,4t,8t$，是连乘，不是每次加 $2t$。", "The angles are $2t,4t,8t$. They double each time rather than growing by $2t$."]], ["$2^n\\cos(2^nt)$", ["结果仍是 $2\\cos$ 的形式，系数不累乘。$t=0$ 时 $P_n(2)=2$。", "The form stays $2\\cos$, and the factor does not multiply up. At $t=0$ we have $P_n(2)=2$."]]]},
+  {"ask": ["在 $0\\le t\\le\\pi$ 内解 $\\cos(2^nt)=\\cos t$，$t$ 是哪些？", "Solve $\\cos(2^nt)=\\cos t$ for $0\\le t\\le\\pi$. Which $t$ do we get?"],
+   "ok": ["$\\frac{2k\\pi}{2^n-1}$ 和 $\\frac{2k\\pi}{2^n+1}$，$k$ 为整数", "$\\frac{2k\\pi}{2^n-1}$ and $\\frac{2k\\pi}{2^n+1}$ for integers $k$"], "why": ["余弦相等就是 $2^nt=2k\\pi\\pm t$，两个符号各给一组。", "Equal cosines mean $2^nt=2k\\pi\\pm t$, and each sign gives one family."],
+   "no": [[["$\\frac{k\\pi}{2^n-1}$ 和 $\\frac{k\\pi}{2^n+1}$，$k$ 为整数", "$\\frac{k\\pi}{2^n-1}$ and $\\frac{k\\pi}{2^n+1}$ for integers $k$"], ["余弦的周期是 $2\\pi$。$n=1$ 时 $t=\\pi$ 给出 $x=-2$，但 $P_1(-2)=2$。", "Cosine has period $2\\pi$. For $n=1$, $t=\\pi$ gives $x=-2$, but $P_1(-2)=2$."]], [["只有 $\\frac{2k\\pi}{2^n-1}$，$k$ 为整数", "Only $\\frac{2k\\pi}{2^n-1}$ for integers $k$"], ["漏了 $2^nt=2k\\pi-t$。$n=1$ 时 $t=\\frac{2\\pi}3$ 给出根 $-1$。", "This misses $2^nt=2k\\pi-t$. For $n=1$, $t=\\frac{2\\pi}3$ gives the root $-1$."]]]},
+  {"ask": ["在 $0\\le t\\le\\pi$ 内，这两组一共给出多少个不同的 $t$？", "How many different values of $t$ in $0\\le t\\le\\pi$ do the two families give together?"],
+   "ok": "$2^n$", "why": ["第一组 $k=0,\\dots,2^{n-1}-1$，第二组 $k=0,\\dots,2^{n-1}$。$2^n-1$ 与 $2^n+1$ 互素，所以只有 $t=0$ 重复。", "The first has $k=0,\\dots,2^{n-1}-1$ and the second $k=0,\\dots,2^{n-1}$. Since $2^n-1$ and $2^n+1$ are coprime, only $t=0$ is repeated."],
+   "no": [["$2^n+1$", ["$t=0$ 在两组里都出现，只能算一次。", "$t=0$ appears in both families and counts once."]], ["$2^n-1$", ["重复的只有 $t=0$ 一个，$2^{n-1}+(2^{n-1}+1)-1=2^n$。", "Only $t=0$ is repeated, so the count is $2^{n-1}+(2^{n-1}+1)-1=2^n$."]]]},
+  {"ask": ["为什么这就说明 $P_n(x)=x$ 的根全是实数而且互不相同？", "Why does this show that all roots of $P_n(x)=x$ are real and distinct?"],
+   "ok": ["它是 $2^n$ 次方程，已经有 $2^n$ 个不同的实根", "The equation has degree $2^n$ and we already have $2^n$ different real roots"], "why": ["$2\\cos t$ 在 $[0,\\pi]$ 上严格递减，不同的 $t$ 给出不同的 $x$。根的总数不超过次数，所以没有别的根，也没有重根。", "$2\\cos t$ is strictly decreasing on $[0,\\pi]$, so different $t$ give different $x$. There are at most $2^n$ roots, so there are no others and none is repeated."],
+   "no": [[["它的实根都在 $-2$ 和 $2$ 之间，所以能写成 $2\\cos t$", "Its real roots lie between $-2$ and $2$, so they can be written as $2\\cos t$"], ["这没有排除虚根和重根，还要和次数比较。", "This does not exclude complex or repeated roots. The degree must be compared."]], [["它是 $2n$ 次方程，而我们找到的根比 $2n$ 个多", "The equation has degree $2n$ and we have found more than $2n$ roots"], ["每次复合次数翻倍，是 $2^n$ 次。根也不可能比次数多。", "Each composition doubles the degree, so it is $2^n$. There can never be more roots than the degree."]]]}
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "key": "IMO-1976-4", "sub": "A", "kind": "p", "d": 2.06, "r": 0, "min": 9, "tags": ["INEQ", "DIV"],
+ "source": {"series": "IMO", "year": 1976, "no": "4"},
+ "text": ["若干个正整数的和是 1976。求它们的乘积的最大值，并给出证明。", "Determine, with proof, the largest number which is the product of positive integers whose sum is 1976."],
+ "hint": ["大的数拆开，小的数合并，看乘积怎么变。", "Split large parts, merge small ones, and watch the product."],
+ "way": ["逐步调整：去掉 1，拆开大于 4 的数，最后只剩 2 和 3。", "Adjust step by step: remove 1s, split parts above 4, until only 2s and 3s remain."],
+ "traps": [
+  [["用均值不等式，各数相等时最大，所以求 $\\left(\\frac{1976}n\\right)^n$ 的最大值。", "By AM–GM equal parts are best, so maximise $\\left(\\frac{1976}n\\right)^n$."], ["$n=727$ 时最大，但 $\\frac{1976}{727}$ 不是整数，这个值取不到。", "The best is $n=727$, but $\\frac{1976}{727}$ is not an integer, so this value is not reached."]],
+  [["因数越多越好，所以全部取 2，得到 $2^{988}$。", "More factors are better, so take all 2s and get $2^{988}$."], ["三个 2 换成两个 3，和不变，乘积从 8 变成 9。", "Swap three 2s for two 3s. The sum is unchanged and 8 becomes 9."]],
+  [["两个数的和一定时，相等时积最大，所以取 $988\\times988$。", "For a fixed sum, two equal numbers have the largest product, so take $988\\times988$."], ["没有规定只能用两个数。988 还能继续拆得更大。", "We are not limited to two parts. Splitting 988 makes the product larger."]]
+ ],
+ "steps": [
+  {"ask": ["分法只有有限种，最大值存在。为什么乘积最大时没有 1？", "There are finitely many sums, so a maximum exists. Why does the best one contain no 1?"],
+   "ok": ["把 1 并进另一个数 $a$，因数 $a$ 变成 $a+1$", "Merge the 1 into another part $a$, which becomes $a+1$"],
+   "why": ["和不变，乘积变大。", "The sum is unchanged and the product grows."],
+   "no": [
+    [["直接把 1 去掉，乘积一点都不变", "Delete the 1, as the product does not change"], ["去掉后和变成 1975，不满足条件。", "The sum drops to 1975, which breaks the condition."]],
+    [["把 1 换成 2，别的数不动，乘积加倍", "Replace the 1 by 2 and leave the rest, doubling the product"], ["和变成 1977，不满足条件。", "The sum becomes 1977, which breaks the condition."]]
+   ]},
+  {"ask": ["如果有一个数 $t\\ge5$，怎样调整一定能让乘积变大？", "If some part is $t\\ge5$, which change always increases the product?"],
+   "ok": ["拆成 $3$ 和 $t-3$", "Split it into $3$ and $t-3$"],
+   "why": ["$3(t-3)-t=2t-9>0$。", "$3(t-3)-t=2t-9>0$."],
+   "no": [
+    [["拆成 $1$ 和 $t-1$", "Split it into $1$ and $t-1$"], ["乘积 $t-1$ 比 $t$ 小。", "The product $t-1$ is below $t$."]],
+    [["拆成 $5$ 和 $t-5$", "Split it into $5$ and $t-5$"], ["$t=5$ 时多出一个 0，$t=6$ 时 $5\\cdot1<6$。", "At $t=5$ this creates a 0, and at $t=6$ it gives $5\\cdot1<6$."]]
+   ]},
+  {"ask": ["$4$ 可以换成 $2,2$，乘积不变。所以只用 2 和 3。2 最多用几个？", "A $4$ can become $2,2$ with the same product, so use only 2s and 3s. How many 2s at most?"],
+   "ok": ["两个，因为三个 2 可以换成两个 3", "Two, since three 2s can become two 3s"],
+   "why": ["$2+2+2=3+3$，而 $8<9$。", "$2+2+2=3+3$, but $8<9$."],
+   "no": [
+    [["一个，因为两个 2 可以换成一个 4", "One, since two 2s can become one 4"], ["$2\\cdot2=4$，乘积没有变大，两个 2 不能排除。", "$2\\cdot2=4$ is no gain, so two 2s are not ruled out."]],
+    [["不限，因为两个 3 可以换成三个 2", "No limit, since two 3s can become three 2s"], ["这样乘积从 9 变成 8，变小了。", "That lowers the product from 9 to 8."]]
+   ]},
+  {"ask": ["2 至多两个，其余都是 3，和是 1976。最大乘积是多少？", "At most two 2s, the rest 3s, and the sum is 1976. What is the largest product?"],
+   "ok": "$2\\cdot3^{658}$",
+   "why": ["$1976=3\\cdot658+2$，所以恰好一个 2。", "$1976=3\\cdot658+2$, so there is exactly one 2."],
+   "no": [
+    ["$2^2\\cdot3^{657}$", ["和是 $4+1971=1975$，差 1。", "The sum is $4+1971=1975$, one short."]],
+    ["$3^{658}$", ["和是 1974，差 2。", "The sum is 1974, two short."]],
+    ["$2^2\\cdot3^{658}$", ["和是 $4+1974=1978$，多了 2。", "The sum is $4+1974=1978$, two too many."]]
+   ]}
+ ]
+}

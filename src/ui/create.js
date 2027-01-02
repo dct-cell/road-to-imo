@@ -36,6 +36,11 @@ const Create=(()=>{
     ${a?'':btn('down:'+k,'−','step',!v,`aria-label="${t('减少','Lower')} ${esc(L(item))}"`)}<i class="pips" role="img" aria-label="${v} / 5">${numbers(Math.max(5,v)).map(i=>`<b class="${i<v?'on':''}"></b>`).join('')}</i>${a?'':btn('up:'+k,'+','step',v>=5||!n,`aria-label="${t('增加','Raise')} ${esc(L(item))}"`)}</div>`}).join('')}</div>
    <details><summary>${t('起始能力','Starting skills')}</summary>${[...FIELDS,'logic','focus','creativity','writing','speed','memory'].map(bar).join('')}</details>`
  }
+ // 这所学校能给的条件，随学习环境和线下培训变。
+ function around(p){
+  const w=trainingConditions(p),row=(k,v)=>`<div class="pairRow"><span>${k}</span><b>${v}</b></div>`;
+  return row(t('一起练题的同学','Practice partners'),Kit.num(w.peers))+row(t('其中的强手','Strong ones'),Kit.num(w.strong))+row(t('每月能批改的题','Problems marked a month'),Kit.num(w.feedback))+row(t('教练最擅长','Coach’s best subject'),topicName(w.special))
+ }
  function more(c,p){
   const a=Cast.of(c),x=entryWindow(c);
   return `<div class="pairFields">
@@ -45,7 +50,7 @@ const Create=(()=>{
    ${c.id==='JPN'&&c.grade<=9?field(t('初中组赛道','Junior route'),select('jr',{0:'JMO',1:'JJMO'},+c.jr)):''}
    ${Classmates.setting(c)}</div>
    ${Cast.cadence(p)?`<p>${esc(Cast.cadence(p))}</p>`:''}<h3>${esc(hereName(c))}</h3><p>${esc(EN?x.enReason:x.reason)}</p><p>${esc(R(byId(c.id).focus))}</p>
-   ${mentorCard(p,true)}<div class="minor">${Kit.side('tiers',t('各队实力','Team strength'))}</div>`
+   ${around(p)}<div class="minor">${Kit.side('tiers',t('各队实力','Team strength'))}</div>`
  }
  function view(){
   const c=setup,p=pickSetupProfile(),a=Cast.of(c),s=Theatre.mood(p);

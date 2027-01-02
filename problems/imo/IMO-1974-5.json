@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1974-5", "sub": "A", "kind": "p", "d": 2.2, "r": 0, "min": 9, "tags": ["INEQ"],
+ "source": {"series": "IMO", "year": 1974, "no": "5"},
+ "text": ["$a,b,c,d$ 是任意正数，求 $$S=\\frac a{a+b+d}+\\frac b{a+b+c}+\\frac c{b+c+d}+\\frac d{a+c+d}$$ 的所有可能值。", "Determine all possible values of $$S=\\frac a{a+b+d}+\\frac b{a+b+c}+\\frac c{b+c+d}+\\frac d{a+c+d}$$ where $a,b,c,d$ are arbitrary positive numbers."],
+ "hint": ["每个分母都缺一个字母。补上它，或者再去掉一个，会怎样？", "Each denominator misses one letter. What if you put it back, or drop one more?"],
+ "way": ["改分母夹出上下界，再让几个数趋于 $0$，逼近两端。", "Change denominators to get both bounds, then let some numbers tend to $0$ to approach them."],
+ "traps": [
+  [["由对称性，$a=b=c=d$ 时 $S$ 最小，所以 $S\\ge\\frac43$。", "By symmetry $S$ is least when $a=b=c=d$, so $S\\ge\\frac43$."], ["$a=b=1$、$c=d=0.01$ 时 $S\\approx1.01$，比 $\\frac43$ 小。", "For $a=b=1$, $c=d=0.01$, $S\\approx1.01$, below $\\frac43$."]],
+  [["四个分数各自取遍 $(0,1)$，所以 $S$ 取遍 $(0,4)$。", "Each fraction takes every value in $(0,1)$, so $S$ takes every value in $(0,4)$."], ["四个分数互相牵制，不能同时都接近 $0$ 或 $1$。", "The fractions depend on each other and cannot all be near $0$ or near $1$."]],
+  [["求导找出 $S$ 的最大点和最小点，代进去得到范围。", "Differentiate, find where $S$ is largest and smallest, and substitute."], ["$S$ 没有最大值也没有最小值，只能无限接近两端。", "$S$ has no maximum and no minimum. It only approaches the ends."]]
+ ],
+ "steps": [
+  {"ask": ["把四个分母都换成 $a+b+c+d$，得到什么？", "Replace all four denominators by $a+b+c+d$. What do we get?"],
+   "ok": "$S>1$", "why": ["分母都变大了，每个分数都变小，新的和正好是 $1$。", "Every denominator grows, so every fraction shrinks, and the new sum is exactly $1$."],
+   "no": [["$S<1$", ["分母变大，分数变小，所以原来的 $S$ 更大。", "Larger denominators mean smaller fractions, so the original $S$ is larger."]], ["$S\\ge\\dfrac43$", ["$\\frac43$ 是四数相等时的值，换分母得到的和是 $1$。", "$\\frac43$ is the value at four equal numbers. This replacement gives the sum $1$."]]]},
+  {"ask": ["现在求上界。前两项的分母怎样改，可以放大，而且和正好是 $1$？", "Now the upper bound. How can we change the first two denominators so that the terms grow and add up to exactly $1$?"],
+   "ok": ["都改成 $a+b$", "Change both to $a+b$"], "why": ["$\\frac a{a+b}+\\frac b{a+b}=1$。后两项的分母都改成 $c+d$，同样得 $1$，所以 $S<2$。", "$\\frac a{a+b}+\\frac b{a+b}=1$. Changing the last two to $c+d$ also gives $1$, so $S<2$."],
+   "no": [[["分别改成 $a+d$ 和 $b+c$", "Change them to $a+d$ and $b+c$"], ["确实放大了，但 $\\frac a{a+d}+\\frac b{b+c}$ 不是定值，可以接近 $2$。", "The terms do grow, but $\\frac a{a+d}+\\frac b{b+c}$ is not constant and can be near $2$."]], [["都改成 $a+b+c+d$", "Change both to $a+b+c+d$"], ["分母变大，分数变小，方向反了。", "The denominators grow, so the fractions shrink. Wrong direction."]]]},
+  {"ask": ["设 $t\\to0^+$。哪两组 $(a,b,c,d)$ 依次让 $S$ 趋于 $1$ 和 $2$？", "Let $t\\to0^+$. Which two choices of $(a,b,c,d)$ make $S$ tend to $1$ and to $2$, in that order?"],
+   "ok": ["$(1,1,t,t)$ 和 $(1,t,1,t)$", "$(1,1,t,t)$ and $(1,t,1,t)$"], "why": ["第一组趋于 $\\frac12+\\frac12+0+0$，第二组趋于 $1+0+1+0$。", "The first tends to $\\frac12+\\frac12+0+0$, the second to $1+0+1+0$."],
+   "no": [[["$(1,t,1,t)$ 和 $(1,1,t,t)$", "$(1,t,1,t)$ and $(1,1,t,t)$"], ["顺序反了。$(1,t,1,t)$ 里两个 $1$ 互不出现在对方分母中，$S$ 趋于 $2$。", "The order is reversed. In $(1,t,1,t)$ neither $1$ appears in the denominator of the other, so $S\\to2$."]], [["$(1,t,t,t)$ 和 $(1,t,1,t)$", "$(1,t,t,t)$ and $(1,t,1,t)$"], ["$(1,t,t,t)$ 的第三项恒为 $\\frac13$，$S$ 趋于 $\\frac43$。", "In $(1,t,t,t)$ the third term is always $\\frac13$, so $S\\to\\frac43$."]]]},
+  {"ask": ["为什么 $1$ 和 $2$ 之间的每个数都取得到？", "Why is every number between $1$ and $2$ attained?"],
+   "ok": ["用线段连接两组数，$S$ 在线段上连续，由介值定理取到", "Join the two choices by a segment. $S$ is continuous on it, so use the intermediate value theorem"], "why": ["线段上四个数始终是正的，分母不为 $0$。$t$ 够小时两端夹住任何指定的值，所以答案是 $(1,2)$。", "All four numbers stay positive on the segment. For small $t$ the ends trap any chosen value, so the answer is $(1,2)$."],
+   "no": [[["$S$ 有下界 $1$ 和上界 $2$，所以两者之间的数都能取到", "$S$ has lower bound $1$ and upper bound $2$, so it attains everything between"], ["有上下界不等于中间都取到，比如只取两个值的函数。", "Bounds alone are not enough. A function with only two values also has bounds."]], [["$S$ 随每个字母单调变化，所以从 $1$ 一直增大到 $2$", "$S$ is monotonic in each letter, so it grows all the way from $1$ to $2$"], ["$a$ 变大时，第一项变大，第二、四项变小，$S$ 不一定单调。", "As $a$ grows the first term grows but the second and fourth shrink, so $S$ need not be monotonic."]]]}
+ ]
+}

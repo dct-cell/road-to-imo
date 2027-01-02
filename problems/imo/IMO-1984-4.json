@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1984-4", "sub": "G", "kind": "p", "d": 2.91, "r": 0, "min": 10, "tags": ["EUCLID"],
+ "source": {"series": "IMO", "year": 1984, "no": "4"},
+ "text": ["凸四边形 $ABCD$ 中，直线 $CD$ 与以 $AB$ 为直径的圆相切。证明：直线 $AB$ 与以 $CD$ 为直径的圆相切，当且仅当直线 $BC$ 与 $AD$ 平行。", "Let $ABCD$ be a convex quadrilateral such that the line $CD$ is a tangent to the circle on $AB$ as diameter. Prove that the line $AB$ is a tangent to the circle on $CD$ as diameter if and only if the lines $BC$ and $AD$ are parallel."],
+ "hint": ["相切就是圆心到直线的距离等于半径。距离乘底边，就是面积。", "Tangency means distance from centre equals radius. Distance times base is area."],
+ "way": ["取 $AB,CD$ 的中点，把两个相切条件都写成面积等式，再用四边形总面积化简。", "Use the midpoints of $AB$ and $CD$, write both tangencies as area equations, and simplify with the total area."],
+ "traps": [
+  [["由 $BC\\parallel AD$ 得 $ABCD$ 是平行四边形，再用中心对称把一个圆变到另一个圆。", "Since $BC\\parallel AD$, $ABCD$ is a parallelogram, and point symmetry swaps the circles."], ["只知道一组对边平行，一般是梯形，没有中心对称。", "Only one pair of sides is parallel. In general it is a trapezium with no such symmetry."]],
+  [["先证 $AB=CD$，这样两个圆一样大，两个相切条件就是一回事。", "First prove $AB=CD$, so the circles are equal and the two tangencies coincide."], ["一般的梯形里 $AB\\ne CD$，这一步证不出来。", "In a general trapezium $AB\\ne CD$, so this cannot be proved."]],
+  [["设 $BC\\parallel AD$，算出第二个圆也相切，证明就结束了。", "Assume $BC\\parallel AD$, show the second circle is tangent too, and stop there."], ["这只有一个方向。还要从相切推出平行。", "That is one direction only. Tangency must also imply the parallel lines."]]
+ ],
+ "fig": {"pts": {"A": [0.99281, -0.11971], "B": [3.47483, -0.41899], "C": [4.99524, 2.53132], "D": [1.42721, 0.72324], "M": [2.23382, -0.26935], "N": [3.21122, 1.62728]}, "seg": ["AB", "BC", "CD", "DA"], "circ": [["M", "A"], ["N", "C"]], "hide": ["M", "N"], "facts": [["mid", "M", "AB"], ["mid", "N", "CD"], ["tan", "CD", ["M", "A"]], ["tan", "AB", ["N", "C"]], ["para", "BC", "AD"]]},
+ "steps": [
+  {"ask": ["设 $M$ 是 $AB$ 的中点，用 $[\\ ]$ 表示面积。$CD$ 与以 $AB$ 为直径的圆相切，说明什么？", "Let $M$ be the midpoint of $AB$ and let $[\\ ]$ denote area. What does the tangency of $CD$ say?"],
+   "ok": "$[MCD]=\\frac14AB\\cdot CD$", "why": ["$M$ 到 $CD$ 的距离是半径 $\\frac12AB$，再乘 $\\frac12CD$。", "The distance from $M$ to $CD$ is the radius $\\frac12AB$. Multiply by $\\frac12CD$."],
+   "no": [["$[MCD]=\\frac12AB\\cdot CD$", ["高是半径 $\\frac12AB$，不是直径 $AB$。", "The height is the radius $\\frac12AB$, not the diameter $AB$."]], ["$[MCD]=\\frac14CD^2$", ["高由以 $AB$ 为直径的圆决定，不是 $\\frac12CD$。", "The height comes from the circle on $AB$, so it is not $\\frac12CD$."]]]},
+  {"ask": ["设 $N$ 是 $CD$ 的中点。$AB$ 与以 $CD$ 为直径的圆相切，等价于什么？", "Let $N$ be the midpoint of $CD$. When is $AB$ tangent to the circle on $CD$ as diameter?"],
+   "ok": "$[NAB]=[MCD]$", "why": ["相切就是 $N$ 到 $AB$ 的距离为 $\\frac12CD$，即 $[NAB]=\\frac14AB\\cdot CD$。", "Tangency means $N$ is at distance $\\frac12CD$ from $AB$, that is, $[NAB]=\\frac14AB\\cdot CD$."],
+   "no": [["$[NAB]=2[MCD]$", ["两边都是 $\\frac14AB\\cdot CD$，没有 2 倍。", "Both equal $\\frac14AB\\cdot CD$, with no factor 2."]], ["$[NAB]=\\frac14AB^2$", ["这表示 $N$ 到 $AB$ 的距离是 $\\frac12AB$，半径用错了。", "This puts $N$ at distance $\\frac12AB$ from $AB$, which is the wrong radius."]]]},
+  {"ask": ["$M$ 是 $AB$ 的中点。$[MCD]$ 怎样用顶点组成的三角形表示？", "$M$ is the midpoint of $AB$. How is $[MCD]$ expressed by triangles on the vertices?"],
+   "ok": "$\\frac12([ACD]+[BCD])$", "why": ["$A,B$ 在 $CD$ 同侧，$M$ 到 $CD$ 的距离是它们距离的平均数。", "$A$ and $B$ are on the same side of $CD$, and the distance from $M$ is the mean of theirs."],
+   "no": [["$[ACD]+[BCD]$", ["中点的距离是平均数，漏了 $\\frac12$。", "The midpoint gives the mean distance, so a factor $\\frac12$ is missing."]], ["$\\frac12([ABC]+[ABD])$", ["这几个三角形以 $AB$ 为底，这是 $[NAB]$。", "These triangles have base $AB$. This is $[NAB]$."]]]},
+  {"ask": ["同理 $[NAB]=\\frac12([ABC]+[ABD])$。又 $[ABC]+[ACD]=[ABD]+[BCD]$。$[NAB]=[MCD]$ 化成什么？", "Likewise $[NAB]=\\frac12([ABC]+[ABD])$. Also $[ABC]+[ACD]=[ABD]+[BCD]$. What does $[NAB]=[MCD]$ become?"],
+   "ok": "$[ABD]=[ACD]$", "why": ["$[ABC]+[ABD]=[ACD]+[BCD]$ 减去总面积的等式，得 $[ABD]-[ACD]=[ACD]-[ABD]$。倒过来也成立。", "Subtract the total-area identity from $[ABC]+[ABD]=[ACD]+[BCD]$ to get $[ABD]-[ACD]=[ACD]-[ABD]$. This reverses."],
+   "no": [["$[ABC]=[ABD]$", ["这表示 $C,D$ 到 $AB$ 等距，两式相减得不到它。", "This says $C$ and $D$ are equally far from $AB$, and it does not follow."]], ["$[ABC]=[ACD]$", ["这表示 $AC$ 平分面积，两式相减得不到它。", "This says $AC$ halves the area, and it does not follow."]]]},
+  {"ask": ["$[ABD]=[ACD]$ 等价于什么？", "What is $[ABD]=[ACD]$ equivalent to?"],
+   "ok": ["$B,C$ 到 $AD$ 等距，即 $BC\\parallel AD$", "$B,C$ are equally far from $AD$, so $BC\\parallel AD$"], "why": ["公共底是 $AD$，$B,C$ 在 $AD$ 的同一侧。每步都能倒推，两个方向都证完了。", "They share the base $AD$, with $B,C$ on the same side of it. Every step reverses, so both directions are done."],
+   "no": [[["$B,C$ 到 $AD$ 等距，即 $AB\\parallel CD$", "$B,C$ are equally far from $AD$, so $AB\\parallel CD$"], ["到 $AD$ 等距的两点，连线 $BC$ 和 $AD$ 平行。", "Points equally far from $AD$ give a line $BC$ parallel to $AD$."]], [["$A,D$ 到 $BC$ 等距，即 $AB=CD$", "$A,D$ are equally far from $BC$, so $AB=CD$"], ["公共底是 $AD$，不是 $BC$。等距也推不出 $AB=CD$。", "The common base is $AD$, not $BC$, and equal distances do not give $AB=CD$."]]]}
+ ]
+}

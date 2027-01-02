@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1994-1", "sub": "N", "kind": "p", "d": 2.8, "r": 0, "min": 10, "tags": ["NT", "INEQ"],
+ "source": {"series": "IMO", "year": 1994, "no": "1"},
+ "text": ["设 $m,n$ 是正整数，$a_1,a_2,\\dots,a_m$ 是 $\\{1,2,\\dots,n\\}$ 中互不相同的元素。只要对某组 $i,j$（$1\\le i\\le j\\le m$）有 $a_i+a_j\\le n$，就存在 $k$（$1\\le k\\le m$）使 $a_i+a_j=a_k$。证明 $$\\frac{a_1+a_2+\\cdots+a_m}m\\ge\\frac{n+1}2.$$", "Let $m$ and $n$ be positive integers. Let $a_1,a_2,\\dots,a_m$ be distinct elements of $\\{1,2,\\dots,n\\}$ such that whenever $a_i+a_j\\le n$ for some $i,j$ with $1\\le i\\le j\\le m$, there exists $k$ with $1\\le k\\le m$ and $a_i+a_j=a_k$. Prove that $$\\frac{a_1+a_2+\\cdots+a_m}m\\ge\\frac{n+1}2.$$"],
+ "hint": ["从大到小排好，把最大的和最小的配成一对。", "Sort from largest to smallest and pair the largest with the smallest."],
+ "way": ["从大到小排序，首尾配对，证明每一对的和至少是 $n+1$。", "Sort in decreasing order, pair from both ends, and show that each pair adds to at least $n+1$."],
+ "traps": [
+  [["证明每个 $a_i$ 都不小于 $\\frac{n+1}2$。", "Show that every $a_i$ is at least $\\frac{n+1}2$."], ["不对。$n=5$，集合 $\\{2,4\\}$ 满足条件，$2<3$。", "False. For $n=5$ the set $\\{2,4\\}$ is allowed and $2<3$."]],
+  [["证明这些数就是最小数 $d$ 的全部倍数，再用等差数列求平均。", "Show that the numbers are exactly the multiples of the least one, $d$, then average an arithmetic progression."], ["不一定都是倍数。$n=5$，集合 $\\{2,4,5\\}$ 也满足条件。", "They need not be. For $n=5$ the set $\\{2,4,5\\}$ is also allowed."]],
+  [["对 $m$ 归纳：去掉最大的数，剩下的仍满足条件。", "Induct on $m$: remove the largest number and the rest still satisfies the condition."], ["去掉后可能不满足。$n=4$，$\\{2,4\\}$ 去掉 $4$ 后，$2+2$ 就没有着落。", "It may fail. For $n=4$, removing $4$ from $\\{2,4\\}$ leaves $2+2$ without a partner."]]
+ ],
+ "steps": [
+  {"ask": ["设 $a_1>a_2>\\cdots>a_m$。哪组不等式总是成立，相加后又能得到结论？", "Let $a_1>a_2>\\cdots>a_m$. Which inequalities are always true and add up to the claim?"],
+   "ok": ["$a_i+a_{m+1-i}\\ge n+1$，$i=1,\\dots,m$", "$a_i+a_{m+1-i}\\ge n+1$ for $i=1,\\dots,m$"], "why": ["$m$ 个式子相加，每个数出现两次，得 $2(a_1+\\cdots+a_m)\\ge m(n+1)$。", "Adding all $m$, each number appears twice, so $2(a_1+\\cdots+a_m)\\ge m(n+1)$."],
+   "no": [[["$a_i+a_{i+1}\\ge n+1$，$i=1,\\dots,m-1$", "$a_i+a_{i+1}\\ge n+1$ for $i=1,\\dots,m-1$"], ["这组式子一般不成立。$n=5$，$\\{1,2,3,4,5\\}$ 中 $2+1<6$。", "These are false in general. For $n=5$ and $\\{1,2,3,4,5\\}$ we have $2+1<6$."]], [["$a_1+a_i\\ge n+1$，$i=1,\\dots,m$", "$a_1+a_i\\ge n+1$ for $i=1,\\dots,m$"], ["相加后 $a_1$ 出现很多次，比不出平均数。", "After adding, $a_1$ appears many times, so this does not give the average."]]]},
+  {"ask": ["反设某个 $i$ 有 $a_i+a_{m+1-i}\\le n$。由此还有哪些和也不超过 $n$？", "Suppose $a_i+a_{m+1-i}\\le n$ for some $i$. Which other sums are then at most $n$?"],
+   "ok": ["$a_i$ 加上 $a_{m+1-i},\\dots,a_m$ 中的每一个，共 $i$ 个", "$a_i$ plus each of $a_{m+1-i},\\dots,a_m$, which is $i$ sums"], "why": ["后面的数更小，和也更小。由题设，这 $i$ 个和都在集合里。", "Later numbers are smaller, so the sums are smaller. By the condition these $i$ sums are in the set."],
+   "no": [[["$a_i$ 加上 $a_1,\\dots,a_{m+1-i}$ 中的每一个，共 $m+1-i$ 个", "$a_i$ plus each of $a_1,\\dots,a_{m+1-i}$, which is $m+1-i$ sums"], ["下标小的数更大，和可能超过 $n$。", "Smaller indices mean larger numbers, so these sums may exceed $n$."]], [["$a_i$ 加上 $a_{m+1-i},\\dots,a_m$ 中的每一个，共 $m-i$ 个", "$a_i$ plus each of $a_{m+1-i},\\dots,a_m$, which is $m-i$ sums"], ["从 $m+1-i$ 到 $m$ 共有 $i$ 个下标。", "There are $i$ indices from $m+1-i$ to $m$."]]]},
+  {"ask": ["这 $i$ 个不同的和都在集合里。矛盾在哪里？", "These $i$ different sums are all in the set. Where is the contradiction?"],
+   "ok": ["它们都大于 $a_i$，而集合里比 $a_i$ 大的只有 $i-1$ 个", "They all exceed $a_i$, but only $i-1$ elements of the set do"], "why": ["比 $a_i$ 大的只有 $a_1,\\dots,a_{i-1}$，装不下 $i$ 个不同的和。", "Only $a_1,\\dots,a_{i-1}$ are larger than $a_i$. They cannot hold $i$ different sums."],
+   "no": [[["它们都大于 $a_i$，而集合里比 $a_i$ 大的只有 $m-i$ 个", "They all exceed $a_i$, but only $m-i$ elements of the set do"], ["$m-i$ 是比 $a_i$ 小的个数。从大到小排，大的在前面。", "$m-i$ counts the smaller elements. The order is decreasing, so larger ones come first."]], [["它们都大于 $a_1$，而 $a_1$ 是集合里最大的数", "They all exceed $a_1$, but $a_1$ is the largest element"], ["只知道它们大于 $a_i$，不一定大于 $a_1$。", "We only know that they exceed $a_i$, not $a_1$."]]]},
+  {"ask": ["$m$ 是奇数时，正中间的数和自己配对。这时要的 $2a_i\\ge n+1$ 怎么来？", "If $m$ is odd, the middle number is paired with itself. Where does $2a_i\\ge n+1$ come from?"],
+   "ok": ["前面的论证照样适用，因为题设允许 $i=j$", "The same argument works, because the condition allows $i=j$"], "why": ["若 $2a_i\\le n$，和 $a_i+a_i$ 也在集合里，同样得到 $i$ 个和的矛盾。所有式子成立，证完。", "If $2a_i\\le n$, then $a_i+a_i$ is in the set too and the same count gives a contradiction. All inequalities hold."],
+   "no": [[["正中间的数就是平均数，所以自动不小于 $\\frac{n+1}2$", "The middle number is the average, so it is at least $\\frac{n+1}2$"], ["中位数不一定等于平均数，而且平均数正是要估计的。", "A median need not equal the average, and the average is what we want to bound."]], [["要另外去掉这个数，只对剩下的偶数个数求平均", "Remove it and average only the remaining even number of elements"], ["题目要的是全部 $m$ 个数的平均，不能去掉一个。", "The average is over all $m$ numbers. None can be dropped."]]]}
+ ]
+}

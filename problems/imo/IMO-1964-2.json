@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1964-2", "sub": "A", "kind": "p", "d": 2.0, "r": 0, "min": 9, "tags": ["INEQ"],
+ "source": {"series": "IMO", "year": 1964, "no": "2"},
+ "text": ["设 $a,b,c$ 是三角形的三边长。证明\n$$a^2(b+c-a)+b^2(c+a-b)+c^2(a+b-c)\\le3abc.$$", "Let $a,b,c$ be the side lengths of a triangle. Prove that\n$$a^2(b+c-a)+b^2(c+a-b)+c^2(a+b-c)\\le3abc.$$"],
+ "hint": ["把 $(b+c-a)(c+a-b)(a+b-c)$ 展开，和左边比一比。", "Expand $(b+c-a)(c+a-b)(a+b-c)$ and compare it with the left side."],
+ "way": ["把左边写成 $(b+c-a)(c+a-b)(a+b-c)$ 加一项，再两两配对估计。", "Write the left side as $(b+c-a)(c+a-b)(a+b-c)$ plus a term, then estimate in pairs."],
+ "traps": [
+  [["三项都是正的，对左边三项用均值不等式。", "All three terms are positive, so apply AM–GM to the left side."], ["均值不等式给出和的下界，这里要的是上界。", "AM–GM bounds the sum from below. Here we need an upper bound."]],
+  [["设 $a$ 最大，把左边的 $b,c$ 都换成 $a$，左边放大到 $3a^3$，再和右边比。", "Let $a$ be largest. Replace $b,c$ by $a$ on the left to get $3a^3$, then compare with the right."], ["$a$ 最大时 $3a^3\\ge3abc$，放过头了。", "If $a$ is largest then $3a^3\\ge3abc$, so the bound is too weak."]],
+  [["验证 $a=b=c$ 时取等号，再由对称性断定这就是左边减右边的最大值。", "Check equality at $a=b=c$ and conclude by symmetry that the difference is largest there."], ["对称式的最值不一定在三数相等处取到，必须证明。", "A symmetric expression need not be extreme where the variables are equal. That needs proof."]]
+ ],
+ "steps": [
+  {"ask": ["记 $P=(b+c-a)(c+a-b)(a+b-c)$。原不等式左边等于？", "Let $P=(b+c-a)(c+a-b)(a+b-c)$. What does the left side equal?"],
+   "ok": "$P+2abc$", "why": ["两边展开都是 $a^2b+a^2c+b^2a+b^2c+c^2a+c^2b-a^3-b^3-c^3$。所以只要证 $P\\le abc$。", "Both expand to $a^2b+a^2c+b^2a+b^2c+c^2a+c^2b-a^3-b^3-c^3$. So it is enough to prove $P\\le abc$."],
+   "no": [["$P-2abc$", ["取 $a=b=c=1$：左边是 3，$P=1$，差 $+2$。", "Take $a=b=c=1$. The left side is 3 and $P=1$, so the difference is $+2$."]],
+    ["$3P$", ["$a=b=c$ 时碰巧相等。取 $a=b=2,c=1$：左边 $11$，$P=3$。", "It only happens to match at $a=b=c$. For $a=b=2,c=1$ the left side is 11 and $P=3$."]]]},
+  {"ask": ["怎样估计 $(b+c-a)(c+a-b)$？", "How do you estimate $(b+c-a)(c+a-b)$?"],
+   "ok": "$=c^2-(a-b)^2\\le c^2$", "why": ["两个因子是 $c-(a-b)$ 和 $c+(a-b)$，用平方差。另外两对同理。", "The factors are $c-(a-b)$ and $c+(a-b)$, a difference of squares. The other two pairs work the same way."],
+   "no": [["$=c^2-(a+b)^2\\le0$", ["两个因子里 $a,b$ 都是一正一负，得到的是 $a-b$。", "In each factor $a$ and $b$ have opposite signs, so the square is of $a-b$."]],
+    ["$=c^2+(a-b)^2\\ge c^2$", ["平方差公式中间是减号。", "The difference of two squares has a minus sign."]]]},
+  {"ask": ["三个估计怎样合成 $P\\le abc$？", "How do the three estimates combine into $P\\le abc$?"],
+   "ok": ["$P$ 的三个因子都为正，三式相乘得 $P^2\\le a^2b^2c^2$，再开方", "The factors of $P$ are positive, so multiply to get $P^2\\le a^2b^2c^2$, then take roots"], "why": ["三角形两边之和大于第三边，所以三式两边都为正，可以相乘。", "The triangle inequality makes every side positive, so multiplying is allowed."],
+   "no": [[["三式相加得 $P\\le a^2+b^2+c^2$，再用均值不等式得到 $P\\le abc$", "Add them to get $P\\le a^2+b^2+c^2$, then use AM–GM to get $P\\le abc$"], ["相加得不到三个因子的乘积，次数也对不上。", "Adding never produces the product of three factors, and the degrees do not match."]],
+    [["三式相乘得 $P\\le a^2b^2c^2$，因为每个因子出现一次", "Multiply to get $P\\le a^2b^2c^2$, since each factor appears once"], ["每个因子在三式中出现两次，左边是 $P^2$。", "Each factor appears twice among the three estimates, so the left side is $P^2$."]]]}
+ ]
+}

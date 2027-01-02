@@ -1,0 +1,26 @@
+{
+ "key": "QUEST-5-2", "sub": "N", "kind": "p", "d": 2.8, "r": 0, "min": 10, "tags": ["DIV", "COMB"],
+ "source": {"series": ["原创题", "Original problem"]},
+ "text": ["求最小的正整数 $k$，使得从 $1,2,\\dots,100$ 中任取 $k$ 个不同的数，其中总有若干个数（可以只有一个）的乘积是完全平方数。", "Find the least positive integer $k$ such that among any $k$ different numbers chosen from $1,2,\\dots,100$ there are always some (possibly just one) whose product is a perfect square."],
+ "hint": ["完全平方数里，每个质因数的次数都是偶数。100 以内有几个质数？", "In a perfect square every prime has an even exponent. How many primes are there up to 100?"],
+ "way": ["只看质因数次数的奇偶，再比较子集个数和奇偶情况的种数。", "Track only the parity of prime exponents, then compare the number of subsets with the number of parity patterns."],
+ "traps": [
+  [["避开 10 个完全平方数，能取 90 个，所以 $k=91$。", "Avoid the 10 perfect squares. You can take 90 numbers, so $k=91$."], ["几个数相乘也可以，比如 $2\\cdot8=16$。", "Products of several numbers count too, such as $2\\cdot8=16$."]],
+  [["只找乘积是平方数的两个数，用抽屉原理求 $k$。", "Look only for two numbers with a square product and use pigeonhole."], ["三个数也行，比如 $2\\cdot3\\cdot6=36$。只看两个，求出的 $k$ 太大。", "Three numbers can work, as in $2\\cdot3\\cdot6=36$. Using pairs only gives a $k$ that is too big."]],
+  [["100 以内有 25 个质数，所以 $k=25$。", "There are 25 primes up to 100, so $k=25$."], ["取这 25 个质数，任何几个的积都不是平方数，25 不够。", "Take those 25 primes: no product of some of them is a square, so 25 is not enough."]]
+ ],
+ "steps": [
+  {"ask": ["哪 25 个数能说明 $k=25$ 还不够？", "Which 25 numbers show that $k=25$ is not enough?"],
+   "ok": ["100 以内的 25 个质数", "The 25 primes up to 100"], "why": ["任取几个相乘，每个质数都只出现一次，不是平方数。", "In any product of some of them each prime appears once, so it is not a square."],
+   "no": [[["100 以内最大的 25 个数", "The 25 largest numbers up to 100"], ["里面有 $81$ 和 $100$，本身就是平方数。", "They include $81$ and $100$, which are squares themselves."]], [["从 2 开始的 25 个偶数", "The first 25 even numbers"], ["$2\\cdot8=16$ 就是平方数，$4$ 本身也是。", "$2\\cdot8=16$ is a square, and so is $4$ itself."]]]},
+  {"ask": ["几个数的乘积什么时候是完全平方数？", "When is a product of several numbers a perfect square?"],
+   "ok": ["每个质因数的总次数都是偶数", "When every prime has an even total exponent"], "why": ["所以只要记下每个质数的次数是奇还是偶。", "So it is enough to record whether each exponent is odd or even."],
+   "no": [[["每个质因数都恰好出现两次", "When every prime appears exactly twice"], ["出现四次也行，$16=2^4$。", "Four times is fine too: $16=2^4$."]], [["质因数的总个数是偶数", "When the total number of prime factors is even"], ["$6=2\\cdot3$ 有两个质因数，却不是平方数。", "$6=2\\cdot3$ has two prime factors but is not a square."]]]},
+  {"ask": ["任取 26 个数，它们有 $2^{26}$ 个子集（含空集，积算 1）。子集的积，25 个质数次数的奇偶情况最多有几种？", "Take any 26 numbers. They have $2^{26}$ subsets (the empty one has product 1). How many parity patterns for the 25 primes can the products show at most?"],
+   "ok": ["$2^{25}$ 种，所以有两个子集情况相同", "$2^{25}$, so two subsets share a pattern"], "why": ["每个质数有奇、偶两种可能，共 $2^{25}$ 种，比 $2^{26}$ 少。", "Each prime is odd or even, giving $2^{25}$ patterns, fewer than $2^{26}$."],
+   "no": [[["$2^{26}$ 种，所以可能每个子集都不同", "$2^{26}$, so all subsets may differ"], ["奇偶是按质数记的，只有 25 个质数，不是 26 个。", "Parity is recorded per prime, and there are 25 primes, not 26."]], [["$25$ 种，所以有两个子集情况相同", "$25$, so two subsets share a pattern"], ["每个质数都有两种可能，要相乘，不是 25 种。", "Each prime has two options and these multiply, so it is not 25."]]]},
+  {"ask": ["设子集 $U\\ne V$ 的奇偶情况相同。哪些数的乘积是完全平方数？", "Let subsets $U\\ne V$ share a pattern. Which numbers have a square product?"],
+   "ok": ["只在 $U,V$ 其中一个里的数", "Those in exactly one of $U,V$"], "why": ["$U$ 的积乘 $V$ 的积，次数全是偶数。公共的数出现两次，去掉也不影响奇偶。所以 $k=26$。", "The product of $U$ times that of $V$ has even exponents. Common numbers occur twice and can go. So $k=26$."],
+   "no": [[["同时在 $U$ 和 $V$ 里的数", "Those in both $U$ and $V$"], ["奇偶相同说的是整个子集，公共部分可以是任何数。", "The shared pattern is about the whole subsets. The common part can be anything."]], [["在 $U$ 或 $V$ 里的所有数，各取一次", "All numbers in $U$ or $V$, each once"], ["公共的数只算了一次，奇偶会变。", "Common numbers are counted only once, which changes the parity."]]]}
+ ]
+}

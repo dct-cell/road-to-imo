@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1959-4", "sub": "G", "kind": "p", "d": 1.99, "r": 0, "min": 9, "tags": ["EUCLID"],
+ "source": {"series": "IMO", "year": 1959, "no": "4"},
+ "text": ["已知斜边长 $c$，用尺规作一个直角三角形，使斜边上的中线等于两条直角边的几何平均。", "Construct a right-angled triangle with given hypotenuse $c$ such that the median to the hypotenuse is the geometric mean of the two legs."],
+ "hint": ["几何平均里藏着两条直角边的乘积。这个乘积还能表示什么？", "The geometric mean hides the product of the legs. What else does that product measure?"],
+ "way": ["把条件化成面积，求出斜边上的高，再用圆和平行线定出直角顶点。", "Read the condition as an area, find the height on the hypotenuse, then fix the right-angle vertex with a circle and a parallel line."],
+ "traps": [
+  [["作等腰直角三角形。两条直角边相等，几何平均最好算。", "Take the isosceles right triangle, where the geometric mean is easiest."], ["这时几何平均是 $c/\\sqrt2$，中线是 $c/2$，不相等。", "There the geometric mean is $c/\\sqrt2$ but the median is $c/2$. They differ."]],
+  [["以斜边为直径作圆，在圆上任取一点当直角顶点。", "Draw the circle on the hypotenuse as diameter and take any point of it as the right-angle vertex."], ["中线总是 $c/2$，两条直角边的乘积却随点变化，位置还没有定下来。", "The median is always $c/2$, but the product of the legs changes with the point. The position is not fixed yet."]],
+  [["把几何平均换成算术平均，令两直角边之和等于 $c$，再作图。", "Replace the geometric mean by the arithmetic mean and make the legs add to $c$."], ["几何平均是 $\\sqrt{ab}$。而且 $a+b=c$ 时三点共线，作不出三角形。", "The geometric mean is $\\sqrt{ab}$. Besides, $a+b=c$ puts the three points on a line."]]
+ ],
+ "fig": {"pts": {"A": [-2, 0], "B": [2, 0], "M": [0, 0], "C": [-1.732051, 1]}, "seg": ["AB", "BC", "CA", "CM"], "right": [["A", "C", "B"]], "facts": [["len", "AB", 4], ["mid", "M", "AB"], ["perp", "CA", "CB"], ["len", "CM", 2], ["len", "CA", 1.0352761804100832], ["len", "CB", 3.8637033051562732]]},
+ "steps": [
+  {"ask": ["设斜边 $AB=c$，直角顶点是 $C$。斜边上的中线 $CM$ 有多长？", "Let the hypotenuse be $AB=c$ and the right angle be at $C$. How long is the median $CM$?"],
+   "ok": "$\\dfrac{c}{2}$", "why": ["$C$ 在以 $AB$ 为直径的圆上，中线是这个圆的半径。", "$C$ lies on the circle with diameter $AB$, and the median is a radius."],
+   "no": [["$\\dfrac{c}{\\sqrt2}$", ["这是等腰直角三角形的直角边，不是中线。", "That is a leg of the isosceles right triangle, not the median."]], ["$\\dfrac{AC+BC}{2}$", ["$AC+BC>AB$，所以它大于 $c/2$，比半径长。", "Since $AC+BC>AB$, this exceeds $c/2$, the radius."]]]},
+  {"ask": ["设两条直角边是 $a,b$。题目的条件变成什么？", "Let the legs be $a$ and $b$. What does the condition become?"],
+   "ok": "$ab=\\dfrac{c^2}{4}$", "why": ["$\\sqrt{ab}=\\dfrac c2$，两边平方。", "Square both sides of $\\sqrt{ab}=\\dfrac c2$."],
+   "no": [["$ab=\\dfrac{c}{2}$", ["右边也要平方。长度乘长度不会等于长度。", "The right side must be squared too. A length times a length is not a length."]], ["$ab=\\dfrac{c^2}{2}$", ["$\\left(\\dfrac c2\\right)^2=\\dfrac{c^2}{4}$，分母也要平方。", "$\\left(\\dfrac c2\\right)^2=\\dfrac{c^2}{4}$. The denominator is squared as well."]]]},
+  {"ask": ["$C$ 到 $AB$ 的距离 $h$ 是多少？", "What is the distance $h$ from $C$ to $AB$?"],
+   "ok": "$\\dfrac{c}{4}$", "why": ["面积算两次：$ab=ch$，所以 $h=c/4$。反过来，$h=c/4$ 也给出 $ab=c^2/4$。", "Compute the area twice: $ab=ch$, so $h=c/4$. Conversely $h=c/4$ gives $ab=c^2/4$."],
+   "no": [["$\\dfrac{c}{2}$", ["$h=c/2$ 时 $ab=c^2/2$，大了一倍。", "With $h=c/2$ we get $ab=c^2/2$, twice too big."]], ["$\\dfrac{c}{8}$", ["$\\dfrac12ab=\\dfrac12ch$，两边的 $\\dfrac12$ 会约掉。", "In $\\dfrac12ab=\\dfrac12ch$ the factors $\\dfrac12$ cancel."]]]},
+  {"ask": ["怎样作出点 $C$？", "How do we construct $C$?"],
+   "ok": ["作以 $AB$ 为直径的圆，和与 $AB$ 相距 $c/4$ 的平行线，取交点", "Intersect the circle on diameter $AB$ with a line parallel to $AB$ at distance $c/4$"], "why": ["在圆上保证直角，在平行线上保证高是 $c/4$。把 $c$ 平分两次就得到 $c/4$。", "The circle gives the right angle and the line gives height $c/4$. Bisect $c$ twice to get $c/4$."],
+   "no": [[["作以 $AB$ 为直径的圆，和以 $A$ 为圆心、$c/4$ 为半径的圆，取交点", "Intersect the circle on diameter $AB$ with the circle of centre $A$ and radius $c/4$"], ["这样得到 $AC=c/4$，不是 $C$ 到 $AB$ 的距离等于 $c/4$。", "That makes $AC=c/4$, not the distance from $C$ to $AB$."]], [["作 $AB$ 的中垂线，在它上面取与 $AB$ 相距 $c/4$ 的点", "On the perpendicular bisector of $AB$, take the point at distance $c/4$ from $AB$"], ["这点到 $AB$ 中点只有 $c/4$，在圆内，所以 $\\angle C$ 是钝角。", "It is only $c/4$ from the midpoint of $AB$, inside the circle, so $\\angle C$ is obtuse."]]]},
+  {"ask": ["平行线和圆一定相交吗？能作出几种三角形？", "Must the parallel line meet the circle? How many triangles do we get?"],
+   "ok": ["一定相交，因为 $c/4<c/2$；两个交点左右对称，三角形全等", "Yes, as $c/4<c/2$. The two points are mirror images, so the triangles are congruent"], "why": ["两个交点关于 $AB$ 的中垂线对称，只是交换了 $a$ 和 $b$。", "The two points are symmetric in the perpendicular bisector of $AB$. This only swaps $a$ and $b$."],
+   "no": [[["一定相交，因为 $c/4<c/2$；两个交点给出两种不全等的三角形", "Yes, as $c/4<c/2$. The two points give two triangles that are not congruent"], ["两个三角形的三边都是 $a,b,c$，所以全等。", "Both triangles have sides $a,b,c$, so they are congruent."]], [["不一定相交，要看 $c$ 够不够长；相交时三角形只有一种", "Not always, it depends on how long $c$ is. If they meet, there is one triangle"], ["距离 $c/4$ 和半径 $c/2$ 同比例变化，总能相交。", "The distance $c/4$ and the radius $c/2$ scale together, so they always meet."]]]}
+ ]
+}

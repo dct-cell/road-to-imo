@@ -1,0 +1,155 @@
+{
+ "key": "QUEST-7-3",
+ "sub": "N",
+ "kind": "q",
+ "d": 0,
+ "r": 1350,
+ "min": 5,
+ "tags": [
+  "EQ",
+  "DIV"
+ ],
+ "source": {
+  "series": [
+   "爱沙尼亚数学奥林匹克",
+   "Estonian Mathematical Olympiad"
+  ],
+  "year": 1999
+ },
+ "text": [
+  "两张牌，每张写着一个三位数。并排放，读出一个六位数。左右对调，读出的新六位数正好是原来的 6 倍。两张牌上各是什么数？",
+  "Two cards each show a three-digit number. Side by side they make a six-digit number. Swap them and the new six-digit number is exactly 6 times the old one. What are the two numbers?"
+ ],
+ "hint": [
+  "左边的数记作 $x$，六位数就是 $1000x+y$。",
+  "Call the left number $x$. The six-digit number is $1000x+y$."
+ ],
+ "way": [
+  "把每张牌当成一个整体，设成 $x$ 和 $y$。",
+  "Treat each card as one block, $x$ and $y$."
+ ],
+ "traps": [
+  [
+   [
+    "只看末位：对调以后，末位从右边的牌换成左边的牌。一位就够定下答案。",
+    "Look only at the last digit. The swap brings in the left card’s last digit, and that settles it."
+   ],
+   [
+    "末位只给出一个条件，符合的数还有很多。",
+    "The last digit gives one condition. Many numbers still fit."
+   ]
+  ],
+  [
+   [
+    "对调以后变成 6 倍，所以右边的数是左边的 6 倍。",
+    "The number becomes 6 times as large, so the right card is 6 times the left."
+   ],
+   [
+    "右边的数还在后三位里，$y=6x$ 时得到 $6001x$，不是 $6$ 倍的 $1006x$。",
+    "The other card still matters. With $y=6x$ the new number is $6001x$, not 6 times $1006x$."
+   ]
+  ],
+  [
+   [
+    "两张牌加起来没变，所以对调前后的六位数一样大。",
+    "The two cards still add up to the same total, so the six-digit numbers are equal."
+   ],
+   [
+    "左边的牌占前三位，要乘 1000。换了位置，六位数就变了。",
+    "The left card counts 1000 times, so swapping changes the six-digit number."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "左边是 $x$，右边是 $y$。“对调后是原来的 6 倍”怎么写？",
+    "The left card is $x$ and the right card is $y$. How do you write the swap?"
+   ],
+   "ok": "$1000y+x=6(1000x+y)$",
+   "why": [
+    "左边的牌占前三位，要乘 1000。",
+    "The left card fills the first three places, so it counts 1000 times."
+   ],
+   "no": [
+    [
+     "$y+x=6(x+y)$",
+     [
+      "左边的数占前三位，要乘 1000。",
+      "The left card must be multiplied by 1000."
+     ]
+    ],
+    [
+     "$6(1000y+x)=1000x+y$",
+     [
+      "对调后的更大，6 要乘在原来那边。",
+      "The new number is larger, so the 6 goes with the old one."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "整理得到 $994y=5999x$。两边同除以 7，是什么？",
+    "This becomes $994y=5999x$. What do you get after dividing by 7?"
+   ],
+   "ok": "$142y=857x$",
+   "why": [
+    "$994=7\\times142$，$5999=7\\times857$。",
+    "$994=7\\times142$ and $5999=7\\times857$."
+   ],
+   "no": [
+    [
+     "$142y=856x$",
+     [
+      "$7\\times856=5992$，差 7。",
+      "$7\\times856=5992$, which is 7 short."
+     ]
+    ],
+    [
+     "$141y=857x$",
+     [
+      "$7\\times141=987$，差 7。",
+      "$7\\times141=987$, which is 7 short."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "142 和 857 没有大于 1 的公因数。两张牌上是什么？",
+    "142 and 857 have no common factor above 1. What are the two cards?"
+   ],
+   "ok": [
+    "左 142，右 857",
+    "142 on the left, 857 on the right"
+   ],
+   "why": [
+    "$y$ 是 857 的倍数，三位数里只有 857。验算：$142857\\times6=857142$。",
+    "$y$ is a multiple of 857, and 857 is the only one with three digits. Check: $142857\\times6=857142$."
+   ],
+   "no": [
+    [
+     [
+      "左 857，右 142",
+      "857 on the left, 142 on the right"
+     ],
+     [
+      "对调后变小了。",
+      "Swapping would make the number smaller."
+     ]
+    ],
+    [
+     [
+      "左 284，右 857",
+      "284 on the left, 857 on the right"
+     ],
+     [
+      "$x=284$ 时 $y=1714$，不是三位数。",
+      "With $x=284$ you get $y=1714$, which has four digits."
+     ]
+    ]
+   ]
+  }
+ ]
+}

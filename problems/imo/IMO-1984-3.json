@@ -1,0 +1,49 @@
+{
+ "key": "IMO-1984-3", "sub": "C", "kind": "p", "d": 3.0, "r": 0, "min": 10, "tags": ["COMB", "COUNT"],
+ "source": {"series": "IMO", "year": 1984, "no": "3"},
+ "text": ["平面上给定两个不同的点 $O$ 和 $A$。对平面上每个不同于 $O$ 的点 $X$，$a(X)$ 表示从 $OA$ 逆时针转到 $OX$ 的角的弧度数，$0\\le a(X)<2\\pi$。$C(X)$ 是以 $O$ 为圆心、半径为 $OX+\\dfrac{a(X)}{OX}$ 的圆。平面上每个点染成有限种颜色中的一种。证明：存在一点 $Y$，$a(Y)>0$，且 $Y$ 的颜色出现在圆 $C(Y)$ 的圆周上。", "In the plane two different points $O$ and $A$ are given. For each point $X$ of the plane, other than $O$, denote by $a(X)$ the measure of the angle between $OA$ and $OX$ in radians, counterclockwise from $OA$ ($0\\le a(X)<2\\pi$). Let $C(X)$ be the circle with centre $O$ and radius of length $OX+\\dfrac{a(X)}{OX}$. Each point of the plane is coloured by one of a finite number of colours. Prove that there exists a point $Y$ for which $a(Y)>0$ such that its colour appears on the circumference of the circle $C(Y)$."],
+ "hint": ["别盯着点，把每个圆当成一个整体。", "Do not look at single points. Treat each circle as one object."],
+ "way": ["给每个圆记下它上面的颜色集合，用抽屉原理找两个集合相同的圆。", "Record the set of colours on each circle and use the pigeonhole principle to find two that match."],
+ "traps": [
+  [["找一个圆，上面所有颜色都出现，再让 $C(Y)$ 正好是它。", "Find a circle on which every colour appears and make $C(Y)$ that circle."], ["这样的圆不一定有。某种颜色可以只在一个点上出现。", "There may be no such circle. A colour could be used at a single point only."]],
+  [["取同色的两点 $Y,Z$，调整位置，让 $Z$ 落在 $C(Y)$ 上。", "Take two points $Y,Z$ of one colour and move them until $Z$ lies on $C(Y)$."], ["点一动，颜色就可能变。染色是任意的，不能跟着点走。", "Moving a point may change its colour. The colouring is arbitrary and does not follow the point."]],
+  [["$C(Y)$ 的半径随 $Y$ 连续变化，由连续性得到同色点。", "The radius of $C(Y)$ changes continuously with $Y$, so continuity gives a matching colour."], ["颜色没有连续性可言，相邻两点可以颜色不同。", "Colours have no continuity. Neighbouring points may have different colours."]]
+ ],
+ "steps": [
+  {"ask": ["对每个以 $O$ 为圆心的圆，记录什么，才能保证两个圆记录相同时，其中一个上的每个点在另一个上都有同色点？", "For each circle centred at $O$, what should we record so that, when two circles match, every point of one has a point of the same colour on the other?"],
+   "ok": ["圆上出现的所有颜色的集合", "The set of all colours that appear on it"],
+   "why": ["集合相同，一个圆上有的颜色，另一个圆上也有。", "If the sets agree, any colour on one circle is also on the other."],
+   "no": [
+    [["圆与射线 $OA$ 交点的颜色", "The colour where it meets the ray $OA$"], ["只管住一个点。圆上别的点，颜色可能不在另一个圆上。", "That controls one point. Other points may have colours missing from the other circle."]],
+    [["圆上出现的颜色的种数", "The number of colours that appear on it"], ["种数相同，颜色可以完全不同，比如全红和全蓝。", "Equal numbers can hide different colours, such as all red and all blue."]]
+   ]},
+  {"ask": ["共有 $r$ 种颜色，半径取在 $[1,2]$ 里。不管 $r$ 是几，取多少个圆一定够，使其中两个颜色集合相同？", "There are $r$ colours and the radii are in $[1,2]$. Which number of circles is always enough, for every $r$, to force two equal colour sets?"],
+   "ok": "$2^r+1$",
+   "why": ["颜色集合是 $r$ 种颜色的子集，至多 $2^r$ 个。设这两个圆的半径是 $\\rho<\\sigma$。", "A colour set is a subset of the $r$ colours, so there are at most $2^r$. Call the two radii $\\rho<\\sigma$."],
+   "no": [
+    ["$r+1$", ["$r$ 是颜色数，不是集合数。$r=2$ 时三个圆可以是红、蓝、红蓝，互不相同。", "$r$ counts colours, not sets. For $r=2$, three circles can have the sets red, blue and both."]],
+    ["$r^2+1$", ["$r=5$ 时是 26 个圆，颜色集合却有 31 种非空的，可以互不相同。", "For $r=5$ this is 26 circles, but there are 31 non-empty colour sets, so all could differ."]]
+   ]},
+  {"ask": ["$Y$ 在半径 $\\rho$ 的圆上。$a(Y)$ 取多少，$C(Y)$ 的半径正好是 $\\sigma$？", "Let $Y$ be on the circle of radius $\\rho$. Which $a(Y)$ makes the radius of $C(Y)$ exactly $\\sigma$?"],
+   "ok": "$\\rho(\\sigma-\\rho)$",
+   "why": ["$\\rho+\\frac{a(Y)}\\rho=\\sigma$，解出 $a(Y)$。", "Solve $\\rho+\\frac{a(Y)}\\rho=\\sigma$ for $a(Y)$."],
+   "no": [
+    ["$\\sigma-\\rho$", ["漏了分母 $OY=\\rho$。", "The denominator $OY=\\rho$ was ignored."]],
+    ["$\\sigma(\\sigma-\\rho)$", ["分母是 $OY=\\rho$，不是 $\\sigma$。", "The denominator is $OY=\\rho$, not $\\sigma$."]]
+   ]},
+  {"ask": ["为什么这样的 $Y$ 真的存在，而且 $a(Y)>0$？", "Why does such a point $Y$ exist, with $a(Y)>0$?"],
+   "ok": ["$1\\le\\rho<\\sigma\\le2$，所以 $0<\\rho(\\sigma-\\rho)<2\\pi$", "$1\\le\\rho<\\sigma\\le2$, so $0<\\rho(\\sigma-\\rho)<2\\pi$"],
+   "why": ["$\\rho(\\sigma-\\rho)<2\\cdot1=2$，在允许的角度范围里。", "$\\rho(\\sigma-\\rho)<2\\cdot1=2$, which is an allowed angle."],
+   "no": [
+    [["任何正数都能当角度，超过 $2\\pi$ 就多转几圈", "Any positive number is an angle, going round again past $2\\pi$"], ["题目规定 $a(X)<2\\pi$，多转一圈后 $a$ 的值就变了。", "The problem requires $a(X)<2\\pi$. Going round again changes the value of $a$."]],
+    [["$\\rho<\\sigma$，所以 $0<\\rho(\\sigma-\\rho)$，只要是正数就够", "$\\rho<\\sigma$, so $0<\\rho(\\sigma-\\rho)$, and being positive is enough"], ["还要小于 $2\\pi$。所以才把半径限制在 $[1,2]$ 里。", "It must also be below $2\\pi$. That is why the radii were kept in $[1,2]$."]]
+   ]},
+  {"ask": ["最后，$Y$ 的颜色为什么出现在 $C(Y)$ 上？", "Finally, why does the colour of $Y$ appear on $C(Y)$?"],
+   "ok": ["$Y$ 所在的圆和 $C(Y)$ 的颜色集合相同", "The circle through $Y$ and $C(Y)$ have the same colour set"],
+   "why": ["$Y$ 在半径 $\\rho$ 的圆上，$C(Y)$ 是半径 $\\sigma$ 的圆。", "$Y$ is on the circle of radius $\\rho$, and $C(Y)$ is the circle of radius $\\sigma$."],
+   "no": [
+    [["$Y$ 所在的圆和 $C(Y)$ 就是同一个圆", "The circle through $Y$ and $C(Y)$ are the same circle"], ["$a(Y)>0$，$C(Y)$ 的半径更大，是另一个圆。", "Since $a(Y)>0$, the radius of $C(Y)$ is larger. They are different circles."]],
+    [["$C(Y)$ 上所有 $r$ 种颜色都会出现", "All $r$ colours appear on $C(Y)$"], ["没有这个保证。只知道两个圆的颜色集合相同。", "Nothing guarantees that. We only know that the two colour sets agree."]]
+   ]}
+ ]
+}

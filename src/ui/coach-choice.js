@@ -50,7 +50,7 @@ const CoachChoice=(()=>{
     `<strong>${esc(x.goal)}</strong><span class="gains"><span>${esc(coachTitles()[x.action])}</span>${Kit.gains(x.delta)}</span>`,'choice')).join('')+'</div>'
  }
  function take(p,id){
-   if(p!==game||ui!=='life'||anyWaiting())return;
+   if(p!==game||ui!=='life')return;
    const entry=offers(p).find(x=>x.id===id);if(!entry)return;
    if(!selectTrainingSubject(p,entry.sub))return;
    train(entry.action)

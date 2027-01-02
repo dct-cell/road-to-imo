@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1967-5", "sub": "A", "kind": "p", "d": 2.6, "r": 0, "min": 10, "tags": ["SEQ", "INEQ"],
+ "source": {"series": "IMO", "year": 1967, "no": "5"},
+ "text": ["设 $a_1,a_2,\\dots,a_8$ 是不全为 0 的实数，对每个正整数 $n$ 令 $$c_n=a_1^n+a_2^n+\\cdots+a_8^n.$$ 已知数列 $\\{c_n\\}$ 中有无穷多项等于 0。求所有使 $c_n=0$ 的正整数 $n$。", "Let $a_1,a_2,\\dots,a_8$ be real numbers, not all equal to zero, and for each positive integer $n$ let $$c_n=a_1^n+a_2^n+\\cdots+a_8^n.$$ Suppose that infinitely many terms of the sequence $\\{c_n\\}$ are equal to zero. Find all positive integers $n$ for which $c_n=0$."],
+ "hint": ["$n$ 很大时，绝对值最大的那几个数说了算。", "For large $n$ the numbers of largest absolute value dominate."],
+ "way": ["按绝对值从大到小分组，让 $n$ 趋于无穷，逐组比较正负个数。", "Group by absolute value, let $n\\to\\infty$, and compare signs group by group."],
+ "traps": [
+  [["先得 $c_1=\\cdots=c_8=0$，再用牛顿恒等式求出八个数。", "Start from $c_1=\\cdots=c_8=0$ and use Newton's identities to find the eight numbers."], ["题目只说有无穷多项是 0，没说前 8 项是 0。$c_2=0$ 就已经不可能。", "We only know that infinitely many terms vanish, not the first 8. Already $c_2=0$ is impossible."]],
+  [["证明 $\\{c_n\\}$ 是周期数列，在一个周期里找 0。", "Show that $\\{c_n\\}$ is periodic and look for zeros in one period."], ["取 $2,-2$ 和六个 0，偶数项是 $2\\cdot2^n$，越来越大，没有周期。", "Take $2,-2$ and six zeros. The even terms are $2\\cdot2^n$, which grow without bound."]],
+  [["由无穷多个 $c_n=0$ 直接推出每个 $a_i=0$，得到矛盾。", "Deduce from infinitely many zeros that every $a_i=0$, a contradiction."], ["取 $1,-1$ 和六个 0，所有奇数项都是 0，数却不全为 0。", "Take $1,-1$ and six zeros. All odd terms vanish, yet not every number is zero."]]
+ ],
+ "steps": [
+  {"ask": ["$n$ 是偶数时，$c_n$ 能等于 0 吗？", "Can $c_n$ be 0 when $n$ is even?"],
+   "ok": ["不能，各项都不小于 0，且至少一项大于 0", "No, every term is at least 0 and some term is positive"], "why": ["偶次幂非负，而 $a_i$ 不全为 0。所以 $c_n=0$ 的那些 $n$ 全是奇数。", "Even powers are non-negative and the $a_i$ are not all 0. So every $n$ with $c_n=0$ is odd."],
+   "no": [[["能，只要正数和负数的个数一样多，就会抵消", "Yes, if there are as many positive as negative numbers they cancel"], ["负数的偶次幂是正的，抵消不了。", "Even powers of negative numbers are positive, so nothing cancels."]], [["能，只要八个数加起来等于 0，$c_n$ 就是 0", "Yes, if the eight numbers add to 0 then $c_n$ is 0"], ["和为 0 只说明 $c_1=0$。例如 $1,-1$ 时 $c_2=2$。", "A zero sum only says $c_1=0$. For $1,-1$ we have $c_2=2$."]]]},
+  {"ask": ["设最大的绝对值是 $r$，八个数里有 $p$ 个 $r$、$q$ 个 $-r$。沿着 $c_n=0$ 的奇数 $n$ 让 $n\\to\\infty$，$\\frac{c_n}{r^n}$ 趋于什么？", "Let $r$ be the largest absolute value, with $p$ of the numbers equal to $r$ and $q$ equal to $-r$. Let $n\\to\\infty$ along the odd $n$ with $c_n=0$. What does $\\frac{c_n}{r^n}$ tend to?"],
+   "ok": "$p-q$", "why": ["其余的比值绝对值小于 1，$n$ 次幂趋于 0。而 $\\frac{c_n}{r^n}$ 一直是 0，所以 $p=q$。", "The other ratios are below 1 in absolute value, so their powers tend to 0. But $\\frac{c_n}{r^n}$ is always 0, so $p=q$."],
+   "no": [["$p+q$", ["$n$ 是奇数，$(-r)^n=-r^n$，每个 $-r$ 贡献 $-1$。", "For odd $n$, $(-r)^n=-r^n$, so each $-r$ contributes $-1$."]], ["$p-q+(8-p-q)$", ["其余 $8-p-q$ 个数的绝对值小于 $r$，除以 $r^n$ 后趋于 0，不是 1。", "The other $8-p-q$ numbers are smaller than $r$ in absolute value. Divided by $r^n$ they tend to 0, not 1."]]]},
+  {"ask": ["得到 $p=q$ 以后，下一步做什么？", "We have $p=q$. What comes next?"],
+   "ok": ["这组在奇数项里总抵消，删掉它，对剩下的数重复", "This group always cancels for odd $n$, so remove it and repeat"], "why": ["删掉后，同样那些奇数 $n$ 仍使剩下的和为 0，论证可以照用。数只有 8 个，有限步就做完。", "After removal the same odd $n$ still give sum 0, so the argument applies again. With 8 numbers it ends after finitely many steps."],
+   "no": [[["这组在所有项里总抵消，删掉它，对剩下的数重复", "This group always cancels for every $n$, so remove it and repeat"], ["$n$ 是偶数时 $r^n$ 和 $(-r)^n$ 相加，不抵消。", "For even $n$ the powers $r^n$ and $(-r)^n$ add up and do not cancel."]], [["由 $p=q$ 得 $p=q=4$，八个数已经配完", "From $p=q$ we get $p=q=4$, and all eight numbers are paired"], ["$p+q$ 不一定是 8，可能还有绝对值更小的数。", "$p+q$ need not be 8. There may be numbers of smaller absolute value."]]]},
+  {"ask": ["重复到最后，这八个数是什么样子？", "At the end of this process, what do the eight numbers look like?"],
+   "ok": ["非零的数两两互为相反数，其余是 0", "The non-zero numbers form opposite pairs, the rest are 0"], "why": ["每个非零的绝对值，正负个数一样多，可以配对。0 的个数不受限制。", "For each non-zero absolute value there are as many positive as negative numbers, so they pair up. Zeros are not restricted."],
+   "no": [[["恰好是四对非零的相反数，没有 0", "Exactly four pairs of non-zero opposites, with no 0"], ["可以有 0，例如 $1,-1,0,0,0,0,0,0$。", "Zeros are allowed, as in $1,-1,0,0,0,0,0,0$."]], [["绝对值全都相等，四个正、四个负", "All have the same absolute value, four positive and four negative"], ["不同的组可以有不同的绝对值，例如 $1,-1,2,-2$ 和四个 0。", "Different groups may have different absolute values, as in $1,-1,2,-2$ and four zeros."]]]},
+  {"ask": ["使 $c_n=0$ 的正整数 $n$ 是哪些？", "Which positive integers $n$ satisfy $c_n=0$?"],
+   "ok": ["全体正奇数", "All positive odd integers"], "why": ["$n$ 是奇数时每对相反数的幂都抵消，$c_n=0$。偶数在第一步已经排除。", "For odd $n$ the powers in every opposite pair cancel, so $c_n=0$. Even $n$ was excluded in the first step."],
+   "no": [[["全体正整数", "All positive integers"], ["$n$ 是偶数时 $c_n>0$。", "For even $n$ we have $c_n>0$."]], [["无穷多个奇数，但未必是全部", "Infinitely many odd integers, perhaps not all"], ["配对以后每个奇数都行，没有例外。", "Once the numbers are paired, every odd $n$ works without exception."]]]}
+ ]
+}

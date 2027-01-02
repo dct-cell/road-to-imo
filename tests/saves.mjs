@@ -7,11 +7,11 @@ const sample=f=>fs.readFileSync(new URL(f,dir),'utf8'),file=(name,text)=>({name,
 // 一次读几份，互不影响。
 const queue=[
  async()=>{ // 更新前的进度是明文：更新后直接能继续，之后写进去的都是密文
-  const page=await open(),old=sample('v3.3.0-exam.json');
+  const page=await open(),old=sample('v3.3.0-plan.json');
   await page.evaluate(x=>{localStorage.clear();localStorage.setItem(saveName(0),x);localStorage.setItem(saveName(1),x)},old);await page.reload();await up(page);
   await act(page,'resume');await page.waitForFunction(()=>ui==='life');await nap(200);
   const r=await page.evaluate(()=>{persist();return {phase:game.phase,mark:game.stats?.oldFile,now:localStorage.getItem('rti:'+saveName(0)),was:localStorage.getItem(saveName(0)),slot:!!readSilent(1)}});
-  check(r.phase==='exam'&&!r.mark&&/^RTI1\./.test(r.now)&&r.was===old&&r.slot,'更新前的进度直接能继续，写入后是密文，原来那份没动');
+  check(r.phase==='plan'&&!r.mark&&/^RTI1\./.test(r.now)&&r.was===old&&r.slot,'更新前的进度直接能继续，写入后是密文，原来那份没动');
   // 改密文、改旧明文都不起作用
   await page.evaluate(()=>{const k=saveName(0);localStorage.setItem(k,localStorage.getItem(k).replace(/"energy":\d+/,'"energy":99'))});await page.reload();await up(page);
   check(await page.evaluate(()=>savedGame.energy)!==99,'改旧的明文：不起作用');
@@ -41,12 +41,18 @@ const queue=[
  }
 ];
 for(const file of fs.readdirSync(dir).filter(f=>f.endsWith('.json')))queue.push(async()=>{
-  const page=await open(),path=fileURLToPath(new URL(file,dir)),raw=JSON.parse(fs.readFileSync(path,'utf8')).player;
+  const page=await open(),path=fileURLToPath(new URL(file,dir)),text=fs.readFileSync(path,'utf8'),raw=JSON.parse(await page.evaluate(x=>Vault.unwrap(x).raw,text)).player;
   await page.setInputFiles('#readsave',path);
   await act(page,'importNow');await page.waitForFunction(()=>ui==='life');
   const paper=p=>!!p.ex&&JSON.stringify(p.ex.papers.map(b=>[b.spent,b.qs.map(q=>[q.id,q.path,q.answers])]));
   const now=JSON.parse(await page.evaluate(()=>JSON.stringify(game)));
-  check(now.phase===raw.phase&&paper(now)===paper(raw),file+' 读入后进度、作答、用时都一致');
+  // 3.3.0 及以前没考完的卷子要重考：生涯、成绩、能力都不变，只是回到开考前。
+  const old=!!raw.ex&&!raw.ex.papers.every(b=>b.qs.every(q=>q.flow===35)),contest=old&&!raw.ex.event.drill,done=contest&&!!raw.ex.result;
+  const rest=p=>JSON.stringify(['A','N','G','C','energy','cash','bond','confidence','solved','grade','term','storyIds','misses','agenda'].map(k=>p[k]).concat([p.record.slice(p===raw&&done?1:0)]));
+  if(old){
+   check(now.phase===(contest?'event':raw.ex.returnPhase)&&!now.ex&&rest(now)===rest(raw),file+' 没考完的卷子重考，其余进度一致');
+   check(await page.evaluate(()=>$('toast').className==='show'&&/重新考/.test($('toast').textContent)),file+' 说明要重新考');raw.phase=now.phase
+  }else check(now.phase===raw.phase&&paper(now)===paper(raw)&&rest(now)===rest(raw),file+' 读入后进度、作答、用时都一致');
   await page.reload();await up(page);await act(page,'resume');await page.waitForFunction(()=>ui==='life');
   check(await page.evaluate(()=>game.phase)===raw.phase,file+' 刷新后能继续');
   const moved=await page.evaluate(async()=>{

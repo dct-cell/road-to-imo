@@ -17,11 +17,10 @@ dialog#modal:has(>.v4){width:min(560px,calc(100% - 32px));padding:0;border:0;ove
  .v4.dlg>footer{padding:0 18px calc(22px + env(safe-area-inset-bottom))}
 }
 /* 图多、表多的弹窗放宽 */
-@media (min-width:621px){dialog#modal:has(.cgLobby,.cgGrid,.awardTop,.albumGrid,.lookBook,.printGallery,.palCards,.taBoard,.duet,.playback,.calendarGrid,.localDesk,.szmThread,.diagramFrame){width:min(960px,calc(100% - 32px))}}
+@media (min-width:621px){dialog#modal:has(.cgLobby,.cgGrid,.awardTop,.albumGrid,.lookBook,.printGallery,.palCards,.duet,.playback,.szmThread,.diagramFrame){width:min(960px,calc(100% - 32px))}}
 .v4 .getBar{height:12px;margin-top:8px;border-radius:6px;background:#e6ecf5;overflow:hidden}
 .v4 .getBar i{display:block;height:100%;border-radius:6px;background:var(--v-sky);transform-origin:0 50%;transform:scaleX(0);transition:transform .25s}
 .v4 .getBar+p{margin-top:10px;font-size:16px;color:var(--v-soft)}
-
 .v4.dlg .modePick+*{margin-top:16px}
 .v4 .slotsList{margin-top:8px}.v4 .slotsList .pairRow{padding:12px 0;border-top:1px solid #e6ecf5}.v4 .slotsList .quick{margin:0;flex:none}
 .v4 .bad{color:var(--v-no)}.v4 .good{color:var(--v-ok)}

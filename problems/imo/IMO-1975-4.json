@@ -1,0 +1,49 @@
+{
+ "key": "IMO-1975-4", "sub": "N", "kind": "p", "d": 1.9, "r": 0, "min": 9, "tags": ["MOD", "DIV"],
+ "source": {"series": "IMO", "year": 1975, "no": "4"},
+ "text": ["把 $4444^{4444}$ 写成十进制数，它的各位数字之和是 $A$。$B$ 是 $A$ 的各位数字之和。求 $B$ 的各位数字之和。（$A,B$ 都写成十进制。）", "When $4444^{4444}$ is written in decimal notation, the sum of its digits is $A$. Let $B$ be the sum of the digits of $A$. Find the sum of the digits of $B$. ($A$ and $B$ are written in decimal notation.)"],
+ "hint": ["一个数和它的数位和，除以几余数总相同？", "A number and its digit sum always leave the same remainder on division by what?"],
+ "way": ["用模 9 求余数，再估计 $B$ 有多大，只剩一种可能。", "Find the remainder modulo 9, then bound $B$ until one value is left."],
+ "traps": [
+  [["用对数求出 $4444^{4444}$ 的前几位，再按平均每位 4.5 估算 $A$。", "Use logarithms for the leading digits, then estimate $A$ at 4.5 per digit."], ["估算只给大概值，$A$ 差 1，后面的数位和就全变了。", "An estimate is not exact. If $A$ is off by 1, the later digit sums change."]],
+  [["找 $4444^n$ 末几位的循环，从末几位求数位和。", "Find the cycle in the last digits of $4444^n$ and get the digit sum from them."], ["这个数有一万多位，末几位定不了全部数字之和。", "The number has over ten thousand digits. The last few cannot fix the whole sum."]],
+  [["算出它除以 9 余几，余数就是答案，不用估计大小。", "Find its remainder on division by 9. That is the answer, and no bound is needed."], ["余数一样的还有 16、25 等。不估计大小就排除不掉。", "16, 25 and others leave the same remainder. Only a bound rules them out."]]
+ ],
+ "steps": [
+  {"ask": ["记 $N=4444^{4444}$。$N,A,B$ 和 $B$ 的数位和，一定满足什么？", "Let $N=4444^{4444}$. What always holds for $N,A,B$ and the digit sum of $B$?"],
+   "ok": ["除以 9 的余数都相同", "They all leave the same remainder modulo 9"],
+   "why": ["$10^k\\equiv1\\pmod9$，所以每取一次数位和，模 9 不变。", "$10^k\\equiv1\\pmod9$, so taking a digit sum never changes the value modulo 9."],
+   "no": [
+    [["除以 11 的余数都相同", "They all leave the same remainder modulo 11"], ["$10\\equiv-1\\pmod{11}$，要交替加减才行。", "$10\\equiv-1\\pmod{11}$, so that needs an alternating sum."]],
+    [["除以 10 的余数都相同", "They all leave the same remainder modulo 10"], ["模 10 看的是末位。$12$ 的数位和是 3，末位却是 2。", "Modulo 10 sees the last digit only. 12 has digit sum 3 but last digit 2."]]
+   ]},
+  {"ask": ["$N=4444^{4444}$ 除以 9 余几？", "What is the remainder of $N=4444^{4444}$ on division by 9?"],
+   "ok": "$7$",
+   "why": ["$4444\\equiv7$，$7^3\\equiv1\\pmod9$，而 $4444=3\\cdot1481+1$，所以 $N\\equiv7$。", "$4444\\equiv7$ and $7^3\\equiv1\\pmod9$. As $4444=3\\cdot1481+1$, we get $N\\equiv7$."],
+   "no": [
+    ["$4$", ["$4=7^2$ 的余数，说明把 $4444\\div3$ 的余数当成 2 了，其实是 1。", "This is $7^2$ modulo 9, which takes $4444$ as 2 modulo 3. It is 1."]],
+    ["$1$", ["指数 4444 不是 3 的倍数，$7^{4444}$ 不余 1。", "The exponent 4444 is not a multiple of 3, so $7^{4444}$ is not 1."]]
+   ]},
+  {"ask": ["$N<10000^{4444}$。由此 $A$ 至多是多少？", "$N<10000^{4444}$. What upper bound does this give for $A$?"],
+   "ok": "$9\\times17776=159984$",
+   "why": ["$10000^{4444}=10^{17776}$，$N$ 至多 17776 位，每位至多 9。", "$10000^{4444}=10^{17776}$, so $N$ has at most 17776 digits, each at most 9."],
+   "no": [
+    ["$9\\times4444=39996$", ["位数不是 4444。底数 10000 一次就带来 4 位。", "There are more than 4444 digits. Each factor 10000 brings 4 digits."]],
+    ["$1\\times17776=17776$", ["每一位可以到 9，不是 1。", "Each digit can be as large as 9, not 1."]]
+   ]},
+  {"ask": ["$A\\le159984$。$B$ 是 $A$ 的数位和，最大可能是多少？", "$A\\le159984$ and $B$ is its digit sum. How large can $B$ be?"],
+   "ok": "$45$",
+   "why": ["五位数最多 $9\\times5=45$。六位数以 1 开头，第二位至多 5，到不了 45。", "Five digits give at most $9\\times5=45$. A six-digit $A$ starts with 1 and its second digit is at most 5, so it gives less."],
+   "no": [
+    ["$36$", ["这是 159984 自己的数位和。更小的 99999 有 45。", "That is the digit sum of 159984 itself. The smaller number 99999 gives 45."]],
+    ["$9$", ["取一次数位和不一定就变成一位数。", "One digit sum does not have to leave a single digit."]]
+   ]},
+  {"ask": ["$B\\le45$，$B$ 除以 9 余 7。$B$ 的数位和是多少？", "$B\\le45$ and $B$ leaves remainder 7 modulo 9. What is the digit sum of $B$?"],
+   "ok": ["一定是 7", "It must be 7"],
+   "why": ["$B$ 只能是 7、16、25、34、43，数位和都是 7。", "$B$ is one of 7, 16, 25, 34, 43. Each has digit sum 7."],
+   "no": [
+    [["一定是 16", "It must be 16"], ["数位和是 16 的最小的数是 79，超过 45。", "The least number with digit sum 16 is 79, which is above 45."]],
+    [["7 或 16，定不下来", "7 or 16, we cannot tell"], ["16 要求 $B\\ge79$，但 $B\\le45$。", "16 would need $B\\ge79$, but $B\\le45$."]]
+   ]}
+ ]
+}

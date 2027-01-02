@@ -1,0 +1,49 @@
+{
+ "key": "IMO-1999-4", "sub": "N", "kind": "p", "d": 3.3, "r": 0, "min": 10, "tags": ["MOD", "DIV"],
+ "source": {"series": "IMO", "year": 1999, "no": "4"},
+ "text": ["求所有正整数对 $(n,p)$，满足：$p$ 是素数，$n\\le2p$，并且 $(p-1)^n+1$ 能被 $n^{p-1}$ 整除。", "Determine all pairs $(n,p)$ of positive integers such that $p$ is a prime, $n$ does not exceed $2p$, and $(p-1)^n+1$ is divisible by $n^{p-1}$."],
+ "hint": ["看 $n$ 的最小素因子。", "Look at the smallest prime factor of $n$."],
+ "way": ["取 $n$ 的最小素因子 $q$，用费马小定理证 $q=p$，再数 $p$ 的次数。", "Take the smallest prime factor $q$ of $n$, use Fermat to get $q=p$, then count powers of $p$."],
+ "traps": [
+  [["只对模 $p$ 看：$p-1\\equiv-1$，$n$ 是奇数就都满足。", "Work modulo $p$ only: $p-1\\equiv-1$, so every odd $n$ works."], ["这只说明 $p$ 能整除，条件要的是 $n^{p-1}$。$n=3,p=5$ 时 $65$ 不被 $81$ 整除。", "That shows divisibility by $p$, not by $n^{p-1}$. For $n=3,p=5$, $81$ does not divide $65$."]],
+  [["只比较大小：由 $n^{p-1}\\le(p-1)^n+1$ 就只剩有限几对。", "Compare sizes: $n^{p-1}\\le(p-1)^n+1$ leaves only finitely many pairs."], ["$n\\ge p\\ge5$ 时总是右边大，这些 $n$ 一个也排除不了。", "For $n\\ge p\\ge5$ the right side is always larger, so none of these $n$ is ruled out."]],
+  [["任取 $n$ 的一个素因子 $q$，由费马小定理推出 $q=p$。", "Take any prime factor $q$ of $n$ and use Fermat to get $q=p$."], ["$q-1$ 可能和 $n$ 有公因数，比如 $n=21,q=7$。要取最小的素因子。", "$q-1$ may share a factor with $n$, as in $n=21,q=7$. We need the smallest prime factor."]]
+ ],
+ "steps": [
+  {"ask": ["$n=1$ 总满足。$p=2$ 时 $n\\mid2$，得 $n=1,2$。设 $p$ 是奇素数，$n>1$。$n$ 的奇偶怎样？", "$n=1$ always works. If $p=2$ then $n\\mid2$, so $n=1,2$. Now let $p$ be odd and $n>1$. What is the parity of $n$?"],
+   "ok": ["奇数，因为 $(p-1)^n+1$ 是奇数", "Odd, because $(p-1)^n+1$ is odd"],
+   "why": ["$p-1$ 是偶数，$(p-1)^n+1$ 是奇数，它的因数也是奇数。", "$p-1$ is even, so $(p-1)^n+1$ is odd and so are its divisors."],
+   "no": [
+    [["偶数，因为 $p-1$ 是偶数", "Even, because $p-1$ is even"], ["偶数 $n$ 的幂是偶数，除不尽奇数 $(p-1)^n+1$。", "A power of an even $n$ is even and cannot divide the odd number $(p-1)^n+1$."]],
+    [["奇偶都行，因为 $n\\le2p$ 没有限制", "Either, since $n\\le2p$ puts no limit on it"], ["限制来自整除。$n$ 是偶数时，偶数除不尽奇数。", "The divisibility is the limit. An even $n$ would make an even number divide an odd one."]]
+   ]},
+  {"ask": ["设 $q$ 是 $n$ 的最小素因子。$\\gcd(2n,q-1)$ 是多少？", "Let $q$ be the smallest prime factor of $n$. What is $\\gcd(2n,q-1)$?"],
+   "ok": "$2$",
+   "why": ["$q-1$ 的素因子都小于 $q$，不能整除 $n$。$n$ 是奇数，$q-1$ 是偶数，只剩一个 2。", "Every prime factor of $q-1$ is below $q$, so it does not divide $n$. As $n$ is odd and $q-1$ is even, only 2 is left."],
+   "no": [
+    ["$1$", ["$q$ 是奇素数，$q-1$ 是偶数，和 $2n$ 有公因数 2。", "$q$ is odd, so $q-1$ is even and shares the factor 2 with $2n$."]],
+    ["$q-1$", ["那要 $q-1\\mid2n$，但 $q-1$ 的奇素因子都不整除 $n$。", "That needs $q-1\\mid2n$, but no odd prime factor of $q-1$ divides $n$."]]
+   ]},
+  {"ask": ["$(p-1)^{2n}\\equiv1$，$(p-1)^{q-1}\\equiv1\\pmod q$，所以 $(p-1)^2\\equiv1$，即 $q\\mid p(p-2)$。为什么 $q\\nmid p-2$？", "$(p-1)^{2n}\\equiv1$ and $(p-1)^{q-1}\\equiv1\\pmod q$, so $(p-1)^2\\equiv1$ and $q\\mid p(p-2)$. Why does $q\\nmid p-2$?"],
+   "ok": ["否则 $(p-1)^n+1\\equiv2\\pmod q$", "Otherwise $(p-1)^n+1\\equiv2\\pmod q$"],
+   "why": ["$q\\mid(p-1)^n+1$，那样 $q\\mid2$，但 $q$ 是奇数。所以 $q=p$。", "But $q\\mid(p-1)^n+1$, which would give $q\\mid2$ with $q$ odd. Hence $q=p$."],
+   "no": [
+    [["否则 $(p-1)^n+1\\equiv0\\pmod q$", "Otherwise $(p-1)^n+1\\equiv0\\pmod q$"], ["$p-1\\equiv1$ 时，$(p-1)^n+1\\equiv2$，不是 0。", "If $p-1\\equiv1$ then $(p-1)^n+1\\equiv2$, not 0."]],
+    [["$q$ 总比 $p-2$ 大，不可能整除它", "$q$ is always larger than $p-2$, so it cannot divide it"], ["这时还不知道 $q$ 有多大，它是 $n$ 的最小素因子，可以很小。", "We do not know the size of $q$ yet. The smallest prime factor of $n$ can be small."]]
+   ]},
+  {"ask": ["$p\\mid n$，$n\\le2p$，$n$ 是奇数，所以 $n=p$。$(p-1)^p+1$ 最多被 $p$ 的几次方整除？", "$p\\mid n$, $n\\le2p$ and $n$ is odd, so $n=p$. What is the highest power of $p$ dividing $(p-1)^p+1$?"],
+   "ok": "$p^2$",
+   "why": ["展开 $(p-1)^p+1$，常数项抵消，一次项是 $p\\cdot p=p^2$，其余各项都被 $p^3$ 整除。", "Expand $(p-1)^p+1$. The constants cancel, the linear term is $p\\cdot p=p^2$, and all other terms are divisible by $p^3$."],
+   "no": [
+    ["$p$", ["一次项是 $\\binom p1p=p^2$，组合数里还有一个 $p$。", "The linear term is $\\binom p1p=p^2$. The binomial coefficient brings another $p$."]],
+    ["$p^p$", ["只有首项 $p^p$ 有这么多因子，一次项 $p^2$ 没有。", "Only the leading term $p^p$ has that many factors. The linear term $p^2$ does not."]]
+   ]},
+  {"ask": ["所以 $p^{p-1}\\mid p^2$。合起来，全部解是什么？", "So $p^{p-1}\\mid p^2$. What are all the solutions?"],
+   "ok": "$(1,p),\\ (2,2),\\ (3,3)$",
+   "why": ["$p-1\\le2$，$p=3$，$n=3$。验证：$2^3+1=9=3^2$。$p$ 是任意素数时 $(1,p)$ 都行。", "$p-1\\le2$ gives $p=3$ and $n=3$. Check: $2^3+1=9=3^2$. And $(1,p)$ works for every prime $p$."],
+   "no": [
+    ["$(1,p),\\ (3,3)$", ["漏了 $p=2$：$1^2+1=2$ 被 $2^1$ 整除。", "The case $p=2$ is missing: $1^2+1=2$ is divisible by $2^1$."]],
+    ["$(1,p),\\ (2,2),\\ (3,3),\\ (5,5)$", ["$4^5+1=1025$，不被 $5^4=625$ 整除。", "$4^5+1=1025$ is not divisible by $5^4=625$."]]
+   ]}
+ ]
+}

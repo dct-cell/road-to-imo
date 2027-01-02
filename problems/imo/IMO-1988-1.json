@@ -1,0 +1,37 @@
+{
+ "key": "IMO-1988-1", "sub": "G", "kind": "p", "d": 2.3, "r": 0, "min": 9, "tags": ["EUCLID"],
+ "source": {"series": "IMO", "year": 1988, "no": "1"},
+ "text": ["同一平面内有两个同心圆，半径为 $R$ 和 $r$（$R>r$）。$P$ 是小圆上的定点，$B$ 是大圆上的动点。直线 $BP$ 与大圆的另一个交点是 $C$。过 $P$ 作 $BP$ 的垂线 $l$，与小圆的另一个交点是 $A$（如果 $l$ 与小圆切于 $P$，就取 $A=P$）。\n(i) 求 $BC^2+CA^2+AB^2$ 所有可能的值。\n(ii) 求 $BC$ 中点的轨迹。", "Two coplanar circles have the same centre and radii $R$ and $r$, where $R>r$. Let $P$ be a fixed point on the smaller circle and $B$ a variable point on the larger circle. The line $BP$ meets the larger circle again at $C$. The perpendicular $l$ to $BP$ at $P$ meets the smaller circle again at $A$. (If $l$ is tangent to the circle at $P$, then $A=P$.)\n(i) Find the set of values of $BC^2+CA^2+AB^2$.\n(ii) Find the locus of the midpoint of $BC$."],
+ "hint": ["设 $M$ 是 $BC$ 的中点，把各条弦都用 $OM$ 表示。", "Let $M$ be the midpoint of $BC$ and express the chords through $OM$."],
+ "way": ["取 $BC$ 中点 $M$，用弦长和圆幂把平方和算出来。", "Take the midpoint $M$ of $BC$ and use chord lengths and power of a point."],
+ "traps": [
+  [["取 $BP$ 过圆心的位置，算出的值就是 (i) 的答案。", "Put $BP$ through the centre. The value found there answers (i)."], ["一个位置只给出一个值，还要说明其他位置也是它。", "One position gives one value. You still have to show that others agree."]],
+  [["$AP\\perp BC$，所以 $\\angle BAC=90^\\circ$，和等于 $2BC^2$。", "$AP\\perp BC$, so $\\angle BAC=90^\\circ$ and the sum is $2BC^2$."], ["$AP$ 只是高。$A$ 在小圆上，不在以 $BC$ 为直径的圆上。", "$AP$ is only an altitude. $A$ is on the small circle, not on the circle with diameter $BC$."]],
+  [["$A,B,C$ 都在动，所以和会取遍一段区间。", "$A,B,C$ all move, so the sum runs through an interval."], ["点在动，平方和也可以不变，要算出来才知道。", "Points can move while the sum of squares stays fixed. You have to compute it."]]
+ ],
+ "steps": [
+  {"ask": ["设 $O$ 是圆心，$M$ 是 $BC$ 的中点。$l$ 在小圆上截出的弦 $AP$ 等于什么？", "Let $O$ be the centre and $M$ the midpoint of $BC$. What is the chord $AP$ that $l$ cuts from the small circle?"],
+   "ok": "$2OM$", "why": ["$O$ 到 $l$ 的垂足 $H$ 平分 $AP$，而 $OMPH$ 是矩形，$PH=OM$。", "The foot $H$ from $O$ to $l$ bisects $AP$, and $OMPH$ is a rectangle, so $PH=OM$."],
+   "no": [["$2\\sqrt{r^2-OM^2}$", ["这是直线 $BP$ 在小圆上截出的弦。$O$ 到 $l$ 的距离是 $PM$，不是 $OM$。", "That is the chord cut by line $BP$. The distance from $O$ to $l$ is $PM$, not $OM$."]], ["$2\\sqrt{R^2-OM^2}$", ["这是大圆的弦 $BC$。", "That is the chord $BC$ of the large circle."]]]},
+  {"ask": ["$BC^2+AP^2$ 等于什么？", "What is $BC^2+AP^2$?"],
+   "ok": "$4R^2$", "why": ["$BC^2=4(R^2-OM^2)$，$AP^2=4OM^2$，$OM$ 抵消。", "$BC^2=4(R^2-OM^2)$ and $AP^2=4OM^2$, so $OM$ cancels."],
+   "no": [["$4R^2-4r^2$", ["弦 $BC$ 到圆心的距离是 $OM$，不是 $r$。", "The distance from $O$ to the chord $BC$ is $OM$, not $r$."]], ["$4R^2-4OM^2$", ["这只是 $BC^2$，还没加 $AP^2$。", "That is $BC^2$ alone, without $AP^2$."]]]},
+  {"ask": ["$P$ 在大圆内。$PB\\cdot PC$ 等于什么？", "$P$ is inside the large circle. What is $PB\\cdot PC$?"],
+   "ok": "$R^2-r^2$", "why": ["圆幂定理，$OP=r$。看过 $P$ 的直径，就是 $(R-r)(R+r)$。", "Power of a point with $OP=r$. On the diameter through $P$ it is $(R-r)(R+r)$."],
+   "no": [["$(R-r)^2$", ["过 $P$ 的直径被分成 $R-r$ 和 $R+r$，两段不相等。", "The diameter through $P$ is split into $R-r$ and $R+r$, which are not equal."]], ["$R^2+r^2$", ["圆内一点的圆幂是 $R^2-OP^2$，要减。", "For an interior point it is $R^2-OP^2$, with a minus sign."]]]},
+  {"ask": ["$AB^2+CA^2=PB^2+PC^2+2AP^2$，$PB^2+PC^2=BC^2-2PB\\cdot PC$。平方和 $BC^2+CA^2+AB^2$ 是多少？", "$AB^2+CA^2=PB^2+PC^2+2AP^2$ and $PB^2+PC^2=BC^2-2PB\\cdot PC$. What is $BC^2+CA^2+AB^2$?"],
+   "ok": "$6R^2+2r^2$", "why": ["它是 $2(BC^2+AP^2)-2PB\\cdot PC=8R^2-2(R^2-r^2)$，与 $B$ 无关。", "It is $2(BC^2+AP^2)-2PB\\cdot PC=8R^2-2(R^2-r^2)$, whatever $B$ is."],
+   "no": [["$10R^2-2r^2$", ["$2PB\\cdot PC$ 要减去，不是加上。", "$2PB\\cdot PC$ is subtracted, not added."]], ["$2R^2+2r^2$", ["$BC^2+AP^2$ 出现两次，是 $8R^2$，不是 $4R^2$。", "$BC^2+AP^2$ appears twice, giving $8R^2$, not $4R^2$."]]]},
+  {"ask": ["再看 (ii)。$B$ 走遍大圆时，$M$ 的轨迹是什么？", "Now (ii). As $B$ runs over the large circle, what is the locus of $M$?"],
+   "ok": ["以 $OP$ 为直径的整个圆", "The whole circle with diameter $OP$"], "why": ["$OM\\perp PM$，所以 $M$ 在圆上。反过来，圆上任一点 $X$ 都是直线 $PX$（$X=P$ 时取 $OP$ 的垂线）截大圆的弦的中点。", "$OM\\perp PM$ puts $M$ on it. Conversely each point $X$ of it is the midpoint of the chord along $PX$ (for $X=P$, along the perpendicular to $OP$)."],
+   "no": [[["以 $OP$ 为直径的圆，去掉 $O$ 和 $P$", "The circle with diameter $OP$, without $O$ and $P$"], ["$BP$ 过圆心时 $M=O$，$BP\\perp OP$ 时 $M=P$，两点都取得到。", "$M=O$ when $BP$ passes through the centre, and $M=P$ when $BP\\perp OP$. Both occur."]], [["以 $O$ 为圆心、$\\frac r2$ 为半径的圆", "The circle with centre $O$ and radius $\\frac r2$"], ["半径对，圆心错了。圆心是 $OP$ 的中点。", "The radius is right but the centre is the midpoint of $OP$."]]]}
+ ],
+ "fig": {
+  "pts": {"O": [0, 0], "P": [1.993877, 0.92976], "B": [-0.694593, 3.939231], "C": [3.836292, -1.132637], "A": [-1.147822, -1.876834], "N": [0.996939, 0.46488], "M": [1.570849, 1.403297]},
+  "hide": ["N", "M"],
+  "seg": ["BC", "AB", "CA", "AP"],
+  "circ": [["O", 4], ["O", 2.2]],
+  "right": [["B", "P", "A"]],
+  "facts": [["on", "B", ["O", 4]], ["on", "C", ["O", 4]], ["on", "P", ["O", 2.2]], ["on", "A", ["O", 2.2]], ["col", "B", "P", "C"], ["perp", "AP", "BC"], ["mid", "M", "BC"], ["on", "M", ["N", "P"]]]
+ }
+}

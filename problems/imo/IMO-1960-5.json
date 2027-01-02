@@ -1,0 +1,35 @@
+{
+ "key": "IMO-1960-5", "sub": "G", "kind": "p", "d": 4.25, "r": 0, "min": 11, "tags": ["SOLID", "VECTOR"],
+ "source": {"series": "IMO", "year": 1960, "no": "5"},
+ "text": ["正方体 $ABCDA'B'C'D'$ 中，面 $ABCD$ 在面 $A'B'C'D'$ 的正上方。\n(a) $X$ 是 $AC$ 上任意一点，$Y$ 是 $B'D'$ 上任意一点，求线段 $XY$ 中点的轨迹。\n(b) 在 (a) 的线段 $XY$ 上取点 $Z$，使 $ZY=2XZ$，求 $Z$ 的轨迹。", "Consider the cube $ABCDA'B'C'D'$, with face $ABCD$ directly above face $A'B'C'D'$.\n(a) Find the locus of the midpoints of segments $XY$, where $X$ is any point of $AC$ and $Y$ is any point of $B'D'$.\n(b) Find the locus of points $Z$ which lie on the segments $XY$ of part (a) with $ZY=2XZ$."],
+ "hint": ["$X$ 和 $Y$ 各有一个自由度，而且 $AC\\perp B'D'$。", "$X$ and $Y$ each have one degree of freedom, and $AC\\perp B'D'$."],
+ "way": ["让坐标轴平行于 $AC$ 和 $B'D'$，$X,Y$ 各用一个参数，看分点的坐标范围。", "Take axes parallel to $AC$ and $B'D'$, give $X$ and $Y$ one parameter each, and read off the range."],
+ "traps": [
+  [["固定 $X$ 让 $Y$ 走完 $B'D'$，中点画出的线段就是全部轨迹。", "Fix $X$ and let $Y$ run along $B'D'$. The segment traced by the midpoint is the whole locus."], ["$X$ 也能动。这条线段会跟着平移，扫出一块平面区域。", "$X$ moves too. The segment then slides and sweeps out a plane region."]],
+  [["作 $AC$ 与 $B'D'$ 的公垂线，轨迹就是它的整个中垂面。", "Take the common perpendicular of $AC$ and $B'D'$. The locus is the whole plane bisecting it."], ["中点都在这个平面上，但 $X,Y$ 只在有限的线段上动，轨迹有边界。", "The midpoints do lie in that plane, but $X$ and $Y$ stay on bounded segments, so the locus is bounded."]],
+  [["只取 $X,Y$ 为端点的四种情形，四个中点连成的边框就是轨迹。", "Use only the four cases with $X,Y$ at endpoints. The outline joining the four midpoints is the locus."], ["$X,Y$ 都取线段中点时，$XY$ 的中点在边框里面，也是轨迹上的点。", "If $X$ and $Y$ are the midpoints of their segments, the midpoint of $XY$ is inside the outline and still belongs to the locus."]]
+ ],
+ "fig": {
+  "pts": {"A": [0.0, 0.0, 1.0], "B": [1.0, 0.0, 1.0], "C": [1.0, 1.0, 1.0], "D": [0.0, 1.0, 1.0], "A'": [0.0, 0.0, 0.0], "B'": [1.0, 0.0, 0.0], "C'": [1.0, 1.0, 0.0], "D'": [0.0, 1.0, 0.0], "X": [0.3, 0.3, 1.0], "Y": [0.32, 0.68, 0.0]},
+  "seg": ["AB", "BC", "CD", "DA", "AA'", "BB'", "DD'", "A'B'", "D'A'", "AC"],
+  "dash": ["CC'", "B'C'", "C'D'", "B'D'", "XY"],
+  "facts": [["eq", "AB", "BC"], ["eq", "AB", "CD"], ["eq", "AB", "DA"], ["eq", "AB", "AA'"], ["eq", "AB", "A'B'"], ["eq", "AB", "B'C'"], ["perp", "AB", "BC"], ["perp", "AB", "AA'"], ["perp", "BC", "CC'"], ["para", "AA'", "DD'"], ["col", "A", "X", "C"], ["col", "B'", "Y", "D'"], ["perp", "AC", "B'D'"]]
+ },
+ "steps": [
+  {"ask": ["设棱长为 $a$，原点取在下底面中心，$x$ 轴平行 $AC$，$y$ 轴沿 $B'D'$，$z$ 轴朝上。$X,Y$ 怎样表示？", "Let the edge be $a$. Put the origin at the centre of the lower face, the $x$-axis parallel to $AC$, the $y$-axis along $B'D'$ and the $z$-axis upwards. How do we write $X$ and $Y$?"],
+   "ok": "$X=(u,0,a),\\ Y=(0,v,0),\\ |u|,|v|\\le\\frac{\\sqrt2}2a$", "why": ["面对角线长 $\\sqrt2a$，一半是 $\\frac{\\sqrt2}2a$。$X,Y$ 各自任取，所以 $u,v$ 互不影响。", "A face diagonal is $\\sqrt2a$ long, so half of it is $\\frac{\\sqrt2}2a$. $X$ and $Y$ are chosen freely, so $u$ and $v$ are independent."],
+   "no": [["$X=(u,0,a),\\ Y=(0,v,0),\\ |u|,|v|\\le\\frac12a$", ["$\\frac12a$ 是棱长的一半，$X,Y$ 在面对角线上。", "$\\frac12a$ is half an edge, but $X$ and $Y$ are on face diagonals."]], ["$X=(u,0,a),\\ Y=(0,u,0),\\ |u|\\le\\frac{\\sqrt2}2a$", ["这样 $X$ 一动 $Y$ 就被带着动。两点其实互不相关。", "This ties $Y$ to $X$. The two points are in fact independent."]]]},
+  {"ask": ["中点是 $\\left(\\frac u2,\\frac v2,\\frac a2\\right)$。它的轨迹是什么？", "The midpoint is $\\left(\\frac u2,\\frac v2,\\frac a2\\right)$. What is its locus?"],
+   "ok": ["一个正方形（含内部），边长 $\\frac{\\sqrt2}2a$", "A square with its interior, side $\\frac{\\sqrt2}2a$"], "why": ["$\\frac u2,\\frac v2$ 各自走遍长为 $\\frac{\\sqrt2}2a$ 的区间，合起来填满正方形。", "$\\frac u2$ and $\\frac v2$ each run over an interval of length $\\frac{\\sqrt2}2a$, and together they fill a square."],
+   "no": [[["一个正方形（含内部），边长 $\\sqrt2a$", "A square with its interior, side $\\sqrt2a$"], ["这是 $u,v$ 的范围，中点的坐标要减半。", "That is the range of $u$ and $v$. The midpoint has half of each."]], [["一个圆盘，半径 $\\frac{\\sqrt2}4a$", "A disc of radius $\\frac{\\sqrt2}4a$"], ["$u,v$ 可以同时取到最大，这时中点在正方形的角上，圆盘盖不住。", "$u$ and $v$ can both be largest at once. That gives a corner of the square, outside the disc."]]]},
+  {"ask": ["在正方体里，这个正方形的四个顶点是哪些点？", "Where are the four corners of this square in the cube?"],
+   "ok": ["四个侧面的中心", "The centres of the four side faces"], "why": ["$X,Y$ 都取端点时，$XY$ 是 $AB',AD',CB',CD'$，正好是四个侧面的对角线。", "When $X,Y$ are endpoints, $XY$ is $AB'$, $AD'$, $CB'$ or $CD'$. These are diagonals of the four side faces."],
+   "no": [[["四条竖直棱的中点", "The midpoints of the four vertical edges"], ["竖直棱 $AA'$ 的中点要求 $Y=A'$，但 $A'$ 不在 $B'D'$ 上。四条棱的中点围成边长 $a$ 的正方形，也太大。", "Those four points form a square of side $a$, which is too big. The midpoint of $AA'$ would need $Y=A'$, which is not on $B'D'$."]], [["上底面四条边的中点", "The midpoints of the edges of the top face"], ["轨迹在高 $\\frac a2$ 处，不在上底面。", "The locus is at height $\\frac a2$, not in the top face."]]]},
+  {"ask": ["(b) 里 $ZY=2XZ$，$Z$ 怎样用 $X,Y$ 表示？", "In (b), $ZY=2XZ$. How is $Z$ written in terms of $X$ and $Y$?"],
+   "ok": "$Z=\\frac{2X+Y}3$", "why": ["$Z$ 离 $X$ 近，$XZ$ 占全长的 $\\frac13$，所以 $X$ 的权重大。", "$Z$ is nearer to $X$, with $XZ$ one third of the length, so $X$ has the larger weight."],
+   "no": [["$Z=\\frac{X+2Y}3$", ["这个点离 $Y$ 更近，满足的是 $XZ=2ZY$。", "This point is nearer to $Y$. It satisfies $XZ=2ZY$."]], ["$Z=\\frac{2X-Y}3$", ["两个权重加起来要等于 1，这里只有 $\\frac13$。", "The weights must add to 1. Here they add to $\\frac13$."]]]},
+  {"ask": ["$Z$ 的轨迹是什么？", "What is the locus of $Z$?"],
+   "ok": ["高 $\\frac{2a}3$ 处的矩形（含内部），边长 $\\frac{2\\sqrt2}3a$ 和 $\\frac{\\sqrt2}3a$", "A rectangle with its interior at height $\\frac{2a}3$, sides $\\frac{2\\sqrt2}3a$ and $\\frac{\\sqrt2}3a$"], "why": ["$Z=\\left(\\frac{2u}3,\\frac v3,\\frac{2a}3\\right)$，$u,v$ 各走遍长 $\\sqrt2a$ 的区间。顶点是 $AB',AD',CB',CD'$ 上靠近 $A$ 或 $C$ 的三等分点。", "$Z=\\left(\\frac{2u}3,\\frac v3,\\frac{2a}3\\right)$, where $u$ and $v$ each run over an interval of length $\\sqrt2a$. The corners trisect $AB',AD',CB',CD'$, nearer to $A$ or $C$."],
+   "no": [[["高 $\\frac a3$ 处的矩形（含内部），边长 $\\frac{2\\sqrt2}3a$ 和 $\\frac{\\sqrt2}3a$", "A rectangle with its interior at height $\\frac a3$, sides $\\frac{2\\sqrt2}3a$ and $\\frac{\\sqrt2}3a$"], ["$Z$ 离上底面更近，高度是 $\\frac{2a+0}3$。", "$Z$ is nearer to the top face. Its height is $\\frac{2a+0}3$."]], [["高 $\\frac{2a}3$ 处的正方形（含内部），边长 $\\frac{\\sqrt2}2a$", "A square with its interior at height $\\frac{2a}3$, side $\\frac{\\sqrt2}2a$"], ["$u$ 和 $v$ 的系数是 $\\frac23$ 和 $\\frac13$，两个方向不一样长。", "$u$ and $v$ have coefficients $\\frac23$ and $\\frac13$, so the two sides differ."]]]}
+ ]
+}

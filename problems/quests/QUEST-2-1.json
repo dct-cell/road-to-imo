@@ -1,0 +1,209 @@
+{
+ "key": "QUEST-2-1",
+ "sub": "C",
+ "kind": "p",
+ "d": 2.0,
+ "r": 0,
+ "min": 10,
+ "tags": [
+  "COMB",
+  "EUCLID"
+ ],
+ "source": {
+  "series": [
+   "捷克斯洛伐克数学奥林匹克",
+   "Czechoslovak Mathematical Olympiad"
+  ],
+  "year": 1974
+ },
+ "text": [
+  "平面上有 $3n$ 个点（$n\\ge1$），任意三点不共线。证明：能以这些点为顶点作 $n$ 个三角形，使它们两两没有公共点。",
+  "There are $3n$ points in the plane ($n\\ge1$), no three of them collinear. Prove that one can draw $n$ triangles with vertices among these points so that no two of the triangles have a point in common."
+ ],
+ "hint": [
+  "拿一把直尺，从左往右平移着扫过去。",
+  "Imagine sliding a straight ruler across the plane from left to right."
+ ],
+ "way": [
+  "用一条平行移动的直线扫过所有点，按碰到的先后分组。",
+  "Sweep a line across the plane and group the points in the order it meets them."
+ ],
+ "traps": [
+  [
+   [
+    "随便分组，有两个三角形相交就交换顶点，直到都不相交。",
+    "Group at random. If two triangles meet, swap vertices until none do."
+   ],
+   [
+    "换完可能又和别的三角形相交，没说明为什么会停。",
+    "A swap may create new crossings, and nothing shows that the process stops."
+   ]
+  ],
+  [
+   [
+    "每次取面积最小的三角形，拿走它的三个顶点。",
+    "Keep taking the triangle of least area and removing its three vertices."
+   ],
+   [
+    "别的点不在它里面，可别的三角形仍可能穿过它。",
+    "No other point lies inside it, but another triangle can still cut across it."
+   ]
+  ],
+  [
+   [
+    "把平面分成 $n$ 个方格，每格里的点组成一个三角形。",
+    "Divide the plane into $n$ squares and use the points in each."
+   ],
+   [
+    "点的位置是任意的，每格里不一定正好 3 个点。",
+    "The points are anywhere, so a square need not contain exactly 3."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "让一条直线平行移动，扫过平面。选什么方向，才能一次只碰到一个点？",
+    "A line sweeps across the plane, staying parallel to itself. Which direction makes it meet the points one at a time?"
+   ],
+   "ok": [
+    "不和任何两点的连线平行的方向",
+    "One not parallel to any line through two of the points"
+   ],
+   "why": [
+    "两点的连线只有有限条，方向却有无穷多，一定选得到。",
+    "There are finitely many such lines and infinitely many directions, so one is available."
+   ],
+   "no": [
+    [
+     [
+      "和某两点的连线平行的方向",
+      "One parallel to a line through two of the points"
+     ],
+     [
+      "扫到这条连线时，会同时碰到两个点。",
+      "When it reaches that line, it meets two points at once."
+     ]
+    ],
+    [
+     [
+      "任何方向都行，因为任意三点不共线",
+      "Any direction, because no three points are collinear"
+     ],
+     [
+      "两个点总在一条直线上，方向不巧就会同时碰到两点。",
+      "Two points always lie on a line, so a bad direction meets two at once."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "按碰到的先后，给点编号 $B_1,B_2,\\dots,B_{3n}$。怎样分组，才能保证三角形不相交？",
+    "Number the points $B_1,B_2,\\dots,B_{3n}$ in the order they are met. Which grouping guarantees that the triangles do not meet?"
+   ],
+   "ok": [
+    "编号相连的三个一组：$B_1B_2B_3,\\ B_4B_5B_6,\\dots$",
+    "Three consecutive numbers: $B_1B_2B_3,\\ B_4B_5B_6,\\dots$"
+   ],
+   "why": [
+    "正好分成 $n$ 组，每个点用一次。",
+    "This gives exactly $n$ groups, using each point once."
+   ],
+   "no": [
+    [
+     [
+      "编号隔 $n$ 的三个一组：$B_1B_{n+1}B_{2n+1},\\dots$",
+      "Numbers $n$ apart: $B_1B_{n+1}B_{2n+1},\\dots$"
+     ],
+     [
+      "每个三角形都横跨很大一片，容易相交。",
+      "Each triangle then stretches right across, so they can easily cross."
+     ]
+    ],
+    [
+     [
+      "从两头往中间取：$B_1B_2B_{3n},\\ B_3B_4B_{3n-1},\\dots$",
+      "Work in from both ends: $B_1B_2B_{3n},\\ B_3B_4B_{3n-1},\\dots$"
+     ],
+     [
+      "第一个三角形从头跨到尾，会挡住别的三角形。",
+      "The first triangle reaches from one end to the other and can cut the rest."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "为什么这些三角形两两没有公共点？",
+    "Why do no two of these triangles share a point?"
+   ],
+   "ok": [
+    "相邻两组之间，能放一条扫描线把它们隔开",
+    "Between consecutive groups a sweep line fits and separates them"
+   ],
+   "why": [
+    "一个三角形的顶点都在线的同一侧，整个三角形也就在这一侧。",
+    "If all vertices of a triangle lie on one side of a line, so does the whole triangle."
+   ],
+   "no": [
+    [
+     [
+      "各组没有公共的顶点，所以三角形不相交",
+      "The groups share no vertex, so the triangles cannot meet"
+     ],
+     [
+      "顶点不同，边也可以交叉。",
+      "Triangles with different vertices can still have crossing sides."
+     ]
+    ],
+    [
+     [
+      "每个三角形里面没有别的给定点，所以不相交",
+      "No triangle contains another given point, so they cannot meet"
+     ],
+     [
+      "里面没有点，两个三角形的边仍可能交叉。",
+      "Even with no points inside, the sides of two triangles can cross."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "「任意三点不共线」用在了哪里？",
+    "Where is the condition that no three points are collinear used?"
+   ],
+   "ok": [
+    "保证每组三点真的能连成三角形",
+    "It makes each group of three a genuine triangle"
+   ],
+   "why": [
+    "三点共线时只能连成线段。",
+    "Three collinear points would only give a segment."
+   ],
+   "no": [
+    [
+     [
+      "保证扫描线一次只碰到一个点",
+      "It makes the sweep line meet one point at a time"
+     ],
+     [
+      "这靠的是方向选得好，和三点共线无关。",
+      "That comes from the choice of direction, not from this condition."
+     ]
+    ],
+    [
+     [
+      "保证相邻两组能用直线隔开",
+      "It lets a line separate consecutive groups"
+     ],
+     [
+      "隔开靠的是碰到的先后，三点共线时也隔得开。",
+      "Separation comes from the order of meeting and would hold even with collinear points."
+     ]
+    ]
+   ]
+  }
+ ]
+}

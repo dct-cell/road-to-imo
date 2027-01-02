@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1984-6", "sub": "N", "kind": "p", "d": 3.2, "r": 0, "min": 10, "tags": ["DIO", "DIV"],
+ "source": {"series": "IMO", "year": 1984, "no": "6"},
+ "text": ["设 $a,b,c,d$ 是奇数，$0<a<b<c<d$，且 $ad=bc$。证明：如果存在整数 $k,m$ 使 $a+d=2^k$，$b+c=2^m$，那么 $a=1$。", "Let $a,b,c$ and $d$ be odd integers such that $0<a<b<c<d$ and $ad=bc$. Prove that if $a+d=2^k$ and $b+c=2^m$ for some integers $k$ and $m$, then $a=1$."],
+ "hint": ["消去 $c,d$，看 $b^2-a^2$ 含多少个因子 2。", "Eliminate $c$ and $d$, then ask how many factors 2 there are in $b^2-a^2$."],
+ "way": ["消去 $c,d$，用 2 的幂整除 $(b-a)(b+a)$，再用大小定死。", "Eliminate $c,d$, use a power of 2 dividing $(b-a)(b+a)$, and finish by size."],
+ "traps": [
+  [["对 4 或 8 取模，逐类讨论 $a,b,c,d$ 的余数。", "Work modulo 4 or 8 and go through the residues of $a,b,c,d$."], ["小模数只能说明 $a$ 除以 8 余几，$9$ 和 $1$ 分不开。", "A small modulus only gives $a$ modulo 8. It cannot tell $9$ from $1$."]],
+  [["由 $ad=bc$ 得 $a\\mid b$ 或 $a\\mid c$，再约掉 $a$。", "Deduce from $ad=bc$ that $a\\mid b$ or $a\\mid c$, then cancel $a$."], ["$a$ 不一定是素数。$15\\cdot35=21\\cdot25$，$15$ 既不整除 $21$ 也不整除 $25$。", "$a$ need not be prime. In $15\\cdot35=21\\cdot25$, $15$ divides neither $21$ nor $25$."]],
+  [["只比较 $a+d$ 和 $b+c$ 的大小，把 $a$ 夹出来。", "Only compare the sizes of $a+d$ and $b+c$ and squeeze $a$."], ["大小比较只给出 $k>m$，没有用到 2 的幂的整除性，定不出 $a$。", "Sizes only give $k>m$. Without divisibility by powers of 2, $a$ is not determined."]]
+ ],
+ "steps": [
+  {"ask": ["积相等，$a<b<c<d$。$k$ 和 $m$ 谁大？", "The products are equal and $a<b<c<d$. Which of $k$ and $m$ is larger?"],
+   "ok": "$k>m$", "why": ["$(a+d)-(b+c)=\\frac{(b-a)(c-a)}a>0$。积相同，相差越远和越大。", "$(a+d)-(b+c)=\\frac{(b-a)(c-a)}a>0$. For a fixed product, numbers further apart have a larger sum."],
+   "no": [["$k<m$", ["$a,d$ 比 $b,c$ 离得更远，和更大。例如 $1+15>3+5$。", "$a,d$ are further apart than $b,c$, so their sum is larger. For example $1+15>3+5$."]], ["$k=m$", ["和与积都相等，两组数就相同，与 $a<b$ 矛盾。", "Equal sums and equal products would make the two pairs the same, against $a<b$."]]]},
+  {"ask": ["把 $d=2^k-a$，$c=2^m-b$ 代入 $ad=bc$，整理成什么？", "Substitute $d=2^k-a$ and $c=2^m-b$ into $ad=bc$. What do we get?"],
+   "ok": "$b^2-a^2=2^m(b-2^{k-m}a)$", "why": ["$2^ka-a^2=2^mb-b^2$，移项后提出 $2^m$。所以 $2^m\\mid(b-a)(b+a)$。", "$2^ka-a^2=2^mb-b^2$. Rearrange and take out $2^m$. So $2^m\\mid(b-a)(b+a)$."],
+   "no": [["$b^2-a^2=2^m(2^{k-m}a-b)$", ["移项后是 $b^2-a^2=2^mb-2^ka$，括号里的符号反了。", "Rearranging gives $b^2-a^2=2^mb-2^ka$, so the bracket has the wrong sign."]], ["$b^2+a^2=2^m(b+2^{k-m}a)$", ["$a^2$ 和 $b^2$ 在等式两边，移到同一边时符号相反。", "$a^2$ and $b^2$ are on opposite sides, so they get opposite signs."]]]},
+  {"ask": ["$a,b$ 是奇数，$2^m\\mid(b-a)(b+a)$。能推出什么？", "$a,b$ are odd and $2^m\\mid(b-a)(b+a)$. What follows?"],
+   "ok": ["$b-a,b+a$ 中有一个被 $2^{m-1}$ 整除", "One of $b-a,b+a$ is divisible by $2^{m-1}$"], "why": ["两数都是偶数，差是 $2a$，$a$ 为奇数，所以恰有一个不被 4 整除。它只含一个 2，其余的 2 都在另一个里。", "Both are even and they differ by $2a$ with $a$ odd, so exactly one is not divisible by 4. It holds a single 2, and the other holds the rest."],
+   "no": [[["$b-a,b+a$ 中有一个被 $2^m$ 整除", "One of $b-a,b+a$ is divisible by $2^m$"], ["两个都是偶数，各分到至少一个 2。$a=1,b=7$ 时积是 $48=2^4\\cdot3$，两数是 $6,8$。", "Both are even, so each takes at least one 2. For $a=1,b=7$ the product is $48=2^4\\cdot3$ with factors $6,8$."]], [["$b-a,b+a$ 两个都被 4 整除", "Both $b-a$ and $b+a$ are divisible by 4"], ["那样它们的差 $2a$ 也被 4 整除，但 $a$ 是奇数。", "Then their difference $2a$ would be divisible by 4, but $a$ is odd."]]]},
+  {"ask": ["又 $a<b<c$，$b+c=2^m$。被 $2^{m-1}$ 整除的是哪一个，等于多少？", "Also $a<b<c$ and $b+c=2^m$. Which one is divisible by $2^{m-1}$, and what is its value?"],
+   "ok": "$b+a=2^{m-1}$", "why": ["$b<2^{m-1}$，所以 $0<b-a<2^{m-1}$，排除它。而 $0<b+a<b+c=2^m$，只能等于 $2^{m-1}$。", "$b<2^{m-1}$, so $0<b-a<2^{m-1}$ rules it out. And $0<b+a<b+c=2^m$ leaves only $2^{m-1}$."],
+   "no": [["$b-a=2^{m-1}$", ["$b<\\frac{b+c}2=2^{m-1}$，减去 $a$ 更小，达不到。", "$b<\\frac{b+c}2=2^{m-1}$, and subtracting $a$ makes it smaller still."]], ["$b+a=2^m$", ["$a<c$，所以 $b+a<b+c=2^m$。", "$a<c$, so $b+a<b+c=2^m$."]]]},
+  {"ask": ["于是 $b=2^{m-1}-a$，$c=2^{m-1}+a$。代回 $a(2^k-a)=bc$，得到什么？", "So $b=2^{m-1}-a$ and $c=2^{m-1}+a$. Put these into $a(2^k-a)=bc$. What results?"],
+   "ok": ["$2^ka=2^{2m-2}$，$a$ 是奇数，所以 $a=1$", "$2^ka=2^{2m-2}$, and $a$ is odd, so $a=1$"], "why": ["$bc=2^{2m-2}-a^2$，两边的 $a^2$ 消掉。$a$ 整除 2 的幂又是奇数，只能是 1。", "$bc=2^{2m-2}-a^2$, and $a^2$ cancels. An odd divisor of a power of 2 must be 1."],
+   "no": [[["$2^ka=2^{2m-2}$，所以 $a$ 可以是任意一个 2 的幂", "$2^ka=2^{2m-2}$, so $a$ can be any power of 2"], ["题目说 $a$ 是奇数，2 的幂里只有 1 是奇数。", "$a$ is odd, and the only odd power of 2 is 1."]], [["$2^ka=2^{2m-2}-2a^2$，所以 $a$ 整除 $2^{2m-2}$", "$2^ka=2^{2m-2}-2a^2$, so $a$ divides $2^{2m-2}$"], ["两边都有 $-a^2$，正好消掉，不会剩下 $2a^2$。", "Both sides contain $-a^2$, which cancels. No $2a^2$ is left."]]]}
+ ]
+}

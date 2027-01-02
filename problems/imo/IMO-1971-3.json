@@ -1,0 +1,207 @@
+{
+ "key": "IMO-1971-3",
+ "sub": "N",
+ "kind": "p",
+ "d": 2.7,
+ "r": 0,
+ "min": 10,
+ "tags": [
+  "MOD",
+  "DIV"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1971,
+  "no": "3"
+ },
+ "text": [
+  "证明：形如 $2^k-3$（$k=2,3,\\dots$）的整数组成的集合里，有一个无穷子集，其中任意两个数互素。",
+  "Prove that the set of integers of the form $2^k-3$ ($k=2,3,\\dots$) contains an infinite subset in which every two members are relatively prime."
+ ],
+ "hint": [
+  "一个一个往里加。新数要和前面所有数的乘积互素。",
+  "Add numbers one at a time. Each new one must be coprime to the product of all earlier ones."
+ ],
+ "way": [
+  "设已选各数的积为 $N$，用欧拉定理找 $k$ 使 $2^k\\equiv1\\pmod N$。",
+  "Let $N$ be the product of the numbers chosen so far. Use Euler's theorem to find $k$ with $2^k\\equiv1\\pmod N$."
+ ],
+ "traps": [
+  [
+   [
+    "证明 $2^k-3$ 里有无穷多个素数，不同的素数自然互素。",
+    "Show that $2^k-3$ is prime infinitely often. Different primes are coprime."
+   ],
+   [
+    "$2^k-3$ 里有没有无穷多个素数，目前没有人证出来。",
+    "Nobody has proved that $2^k-3$ is prime infinitely often."
+   ]
+  ],
+  [
+   [
+    "取 $k$ 为所有素数，说明这些 $2^k-3$ 两两互素。",
+    "Take $k$ over all primes and show these $2^k-3$ are pairwise coprime."
+   ],
+   [
+    "$k=3$ 得 5，$k=7$ 得 125，不互素。",
+    "$k=3$ gives 5 and $k=7$ gives 125, which are not coprime."
+   ]
+  ],
+  [
+   [
+    "相邻两项 $2^k-3$ 和 $2^{k+1}-3$ 互素，所以全部取上就行。",
+    "Consecutive terms $2^k-3$ and $2^{k+1}-3$ are coprime, so take all of them."
+   ],
+   [
+    "相邻互素不等于两两互素。5 和 125 就有公因数 5。",
+    "Coprime neighbours do not make every pair coprime. 5 and 125 share the factor 5."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "设已选的数两两互素，乘积是 $N$。$2^k$ 除以 $N$ 可以余几，使新数 $2^k-3$ 和 $N$ 互素？",
+    "The chosen numbers are pairwise coprime with product $N$. Which remainder can $2^k$ leave modulo $N$ that makes $2^k-3$ coprime to $N$?"
+   ],
+   "ok": [
+    "余 1",
+    "Remainder 1"
+   ],
+   "why": [
+    "这时 $2^k-3\\equiv-2\\pmod N$，而 $N$ 是奇数的乘积，和 2 互素。",
+    "Then $2^k-3\\equiv-2\\pmod N$, and $N$ is a product of odd numbers, so it is coprime to 2."
+   ],
+   "no": [
+    [
+     [
+      "余 3",
+      "Remainder 3"
+     ],
+     [
+      "那样 $N\\mid2^k-3$，新数和前面的全都不互素。",
+      "Then $N\\mid2^k-3$, which is the opposite of what we want."
+     ]
+    ],
+    [
+     [
+      "余 0",
+      "Remainder 0"
+     ],
+     [
+      "$N$ 是大于 1 的奇数，不可能整除 $2^k$。",
+      "$N$ is odd and greater than 1, so it cannot divide $2^k$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "怎样取 $k$，能保证 $2^k\\equiv1\\pmod N$？",
+    "Which $k$ guarantees $2^k\\equiv1\\pmod N$?"
+   ],
+   "ok": [
+    "$k$ 是 $\\varphi(N)$ 的倍数",
+    "$k$ a multiple of $\\varphi(N)$"
+   ],
+   "why": [
+    "$N$ 是奇数，和 2 互素，用欧拉定理 $2^{\\varphi(N)}\\equiv1$。",
+    "$N$ is odd, so it is coprime to 2 and Euler's theorem gives $2^{\\varphi(N)}\\equiv1$."
+   ],
+   "no": [
+    [
+     [
+      "$k$ 是 $N-1$ 的倍数",
+      "$k$ a multiple of $N-1$"
+     ],
+     [
+      "这要求 $N$ 是素数。$N=5\\times13=65$ 时 $2^{64}\\equiv16$。",
+      "That needs $N$ prime. For $N=5\\times13=65$, $2^{64}\\equiv16$."
+     ]
+    ],
+    [
+     [
+      "$k$ 是 $N$ 的倍数",
+      "$k$ a multiple of $N$"
+     ],
+     [
+      "$N=5$ 时 $2^5=32\\equiv2$，不是 1。",
+      "For $N=5$, $2^5=32\\equiv2$, not 1."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "设 $d$ 是 $2^k-3$ 和 $N$ 的公因数。为什么 $d=1$？",
+    "Let $d$ be a positive common divisor of $2^k-3$ and $N$. Why is $d=1$?"
+   ],
+   "ok": [
+    "$d$ 整除 2，又是奇数",
+    "$d$ divides 2 and is odd"
+   ],
+   "why": [
+    "$d\\mid N\\mid2^k-1$，又 $d\\mid2^k-3$，相减得 $d\\mid2$。$N$ 是奇数，所以 $d=1$。",
+    "$d\\mid N\\mid2^k-1$ and $d\\mid2^k-3$, so $d\\mid2$. Since $N$ is odd, $d=1$."
+   ],
+   "no": [
+    [
+     [
+      "$d$ 整除 $2^k$，又是奇数",
+      "$d$ divides $2^k$ and is odd"
+     ],
+     [
+      "$d$ 整除的是 $2^k-1$ 和 $2^k-3$，不是 $2^k$。",
+      "$d$ divides $2^k-1$ and $2^k-3$, not $2^k$."
+     ]
+    ],
+    [
+     [
+      "$d$ 整除 3，又不是 3",
+      "$d$ divides 3 and is not 3"
+     ],
+     [
+      "$(2^k-1)-(2^k-3)=2$，不是 3。",
+      "$(2^k-1)-(2^k-3)=2$, not 3."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "从 $2^3-3=5$ 开始反复加数。为什么能得到无穷多个？",
+    "Start from $2^3-3=5$ and keep adding. Why does this give infinitely many numbers?"
+   ],
+   "ok": [
+    "每次都能取更大的 $k$，新数比以前的都大",
+    "Each time a larger $k$ is available, so the new number is bigger than all before"
+   ],
+   "why": [
+    "$\\varphi(N)$ 有无穷多个倍数，总能取到比以前都大的。选出来的数两两互素，个数没有尽头。",
+    "$\\varphi(N)$ has infinitely many multiples, so a larger $k$ always exists. The numbers are pairwise coprime and never run out."
+   ],
+   "no": [
+    [
+     [
+      "$2^k-3$ 有无穷多个，随便挑无穷多个就行",
+      "There are infinitely many $2^k-3$, so any infinite choice works"
+     ],
+     [
+      "随便挑不保证互素。$5$ 和 $2^7-3=125$ 就不行。",
+      "A random choice need not be coprime: $5$ and $2^7-3=125$ fail."
+     ]
+    ],
+    [
+     [
+      "使 $2^k\\equiv1\\pmod N$ 的 $k$ 只有一个，每次选法唯一",
+      "Only one $k$ satisfies $2^k\\equiv1\\pmod N$, so each choice is forced"
+     ],
+     [
+      "这样的 $k$ 有无穷多个。而且选法唯一也说明不了能一直选下去。",
+      "There are infinitely many such $k$. Forced choices would not show the process continues anyway."
+     ]
+    ]
+   ]
+  }
+ ]
+}

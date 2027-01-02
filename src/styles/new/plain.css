@@ -30,7 +30,7 @@
 
 /* 各弹窗里的旧装饰统一去掉 */
 .v4.plain .modalBody :is(span,b,strong,em,p,div,a,li,summary,label){letter-spacing:0;text-transform:none}
-.v4 :is(.cgHead,.szmRibbon,.legacyRibbon,.paintedLine,.playbackNote,.memoryChoice,.awardTop,.taBoard,.taNav,.taCard,.palCard,.awardTile,.cupCard,.legacyList,.tile,.photoPrint,.cgBlank,.cgLocked,.cgNote,.reviewCoach,.schoolMetrics>div,.coachBands span,.szmThread,.programSource,.trainingChoice,.taskLine){border-image:none;box-shadow:none;transform:none;clip-path:none;font-style:normal;text-shadow:none}
+.v4 :is(.cgHead,.szmRibbon,.legacyRibbon,.paintedLine,.playbackNote,.memoryChoice,.awardTop,.palCard,.awardTile,.cupCard,.legacyList,.tile,.photoPrint,.cgBlank,.cgLocked,.cgNote,.reviewCoach,.szmThread,.programSource){border-image:none;box-shadow:none;transform:none;clip-path:none;font-style:normal;text-shadow:none}
 .v4 :is(.cgHead,.szmRibbon,.legacyRibbon){display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 0 8px;border:0;border-bottom:1px solid var(--v-line);background:none;color:var(--v-ink);font-size:18px;font-weight:700}
 .v4 :is(.cgHead,.szmRibbon) :is(b,span,strong){color:inherit;background:none;font-style:normal;font-size:16px}
 .v4 :is(.cgHeading,.cgGrid h4){padding:0;border:0;color:var(--v-ink);font-size:17px}.v4 .cgHeading::before{display:none}
@@ -38,23 +38,14 @@
 .v4 :is(.paintedLine,.playbackNote) :is(b,p){color:inherit;font-size:16px;background:none}
 .v4 .awardTop{display:flex;align-items:center;gap:28px;padding:16px 20px;border:0;border-radius:var(--v-r);background:var(--v-page);color:var(--v-ink)}
 .v4 .awardTop :is(div,strong,small){color:inherit;font-size:15px}.v4 .awardTop strong{font:400 32px/1.2 KaTeX_Main,Georgia,serif}.v4 .awardTop strong small{font-size:18px}
-.v4 :is(.awardTile,.cupCard,.legacyList,.taCard,.palCard,.photoPrint,.tile){border:1.5px solid var(--v-line);border-radius:var(--v-r);background:#fff}
+.v4 :is(.awardTile,.cupCard,.legacyList,.palCard,.photoPrint,.tile){border:1.5px solid var(--v-line);border-radius:var(--v-r);background:#fff}
 .v4 .palCard{overflow:hidden}
 .v4 :is(.awardTile,.cupCard,.legacyList,.tile) :is(p,span,small,div){font-size:14px}.v4 :is(.awardTile,.cupCard,.legacyList,.tile) :is(b,strong){font-size:16px}
 .v4 button.tile{display:block;text-align:left;font-weight:400}.v4 button.tile.active{background:var(--v-tint);color:var(--v-ink)}
 .v4 .legacySkills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.v4 :is(.taBoard,.taNav,.szmThread){max-width:none;padding:0;border:0;background:none}
-.v4 .taBoard :is(span,small,b,strong,p,a,div){font-size:15px;color:inherit}.v4 .taBoard h3,.v4 .taCard>h4{font-size:18px}
-.v4 .taBoard{display:grid;gap:12px}.v4 .taNav{display:grid;gap:12px}
-.v4 .taCaption{padding:0;border:0;background:none}.v4 .taCaption strong{display:block;color:var(--v-ok)}
-.v4 .taCard{padding:16px}.v4 .taCard::before{display:none}
-.v4 :is(.taTab,.palActs button){min-height:44px;padding:6px 14px;font-size:16px}
-.v4 button.taTab[aria-pressed=true]{border-color:var(--v-sky);background:var(--v-sky);color:#fff}
-.v4 .taFilters{display:flex;flex-wrap:wrap;gap:10px 24px}.v4 .taFilters>div{display:flex;flex-wrap:wrap;gap:6px}
-.v4 .schoolMetrics{gap:10px}.v4 .schoolMetrics>div{border:0;border-radius:var(--v-r);background:var(--v-page);color:var(--v-ink)}
-.v4 .schoolMetrics :is(small,strong){color:inherit}.v4 .schoolMetrics strong{font:400 26px/1.2 KaTeX_Main,Georgia,serif}
-.v4 .coachBands span{border:1.5px solid var(--v-line);border-radius:var(--v-r);background:#fff;color:var(--v-ink)}.v4 .coachBands .em{border-color:var(--v-sky);background:var(--v-tint)}
-.v4 :is(.schoolMetrics small,.coachBands span,.coachBands b,.mentorLine,.mentorLine :is(b,span),.teacherName,.resourceRow :is(span,b,small),.links,.guideChapter~* span,.cgGrid :is(span,em),.palWords,.palWords *,.palCard :is(small,span),.szmPost,.szmPost *,.szmHint,.szmHistory button,.memoryHeader,.memoryHeader *,.photoPrint span,.picHours){font-size:15px;font-style:normal}
+.v4 :is(.szmThread){max-width:none;padding:0;border:0;background:none}
+.v4 :is(.palActs button){min-height:44px;padding:6px 14px;font-size:16px}
+.v4 :is(.links,.guideChapter~* span,.cgGrid :is(span,em),.palWords,.palWords *,.palCard :is(small,span),.szmPost,.szmPost *,.szmHint,.szmHistory button,.memoryHeader,.memoryHeader *,.photoPrint span,.picHours){font-size:15px;font-style:normal}
 .v4 .photoPrint{flex-direction:column;align-items:stretch;padding:6px;font-weight:500}.v4 .photoPrint span{text-align:center}
 .v4 .photoPrint .illustration{width:100%;aspect-ratio:16/10;height:auto;border-radius:8px}
 .v4 .albumGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}

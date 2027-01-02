@@ -1,0 +1,295 @@
+{
+ "key": "IMO-1962-7",
+ "sub": "G",
+ "kind": "p",
+ "d": 4.7,
+ "r": 0,
+ "min": 11,
+ "tags": [
+  "SOLID",
+  "EUCLID"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1962,
+  "no": "7"
+ },
+ "text": [
+  "四面体 $SABC$ 有如下性质：存在五个球，每个球都与六条棱 $SA,SB,SC,BC,CA,AB$ 或它们的延长线相切。\n(a) 证明四面体 $SABC$ 是正四面体。\n(b) 反过来，证明对每个正四面体，这样的五个球都存在。",
+  "The tetrahedron $SABC$ has the following property: there exist five spheres, each tangent to the edges $SA,SB,SC,BC,CA,AB$ or to their extensions.\n(a) Prove that the tetrahedron $SABC$ is regular.\n(b) Prove conversely that for every regular tetrahedron five such spheres exist."
+ ],
+ "hint": [
+  "看每个球在平面 $ABC$ 上截出的圆。这样的圆有几个？",
+  "Look at the circle each sphere cuts on the plane $ABC$. How many such circles are there?"
+ ],
+ "way": [
+  "看球在底面截出的圆，用抽屉原理找两个截圆相同的球，再比较切线长。",
+  "Look at the circles cut on the base, find two spheres with the same circle, then compare tangent lengths."
+ ],
+ "traps": [
+  [
+   [
+    "五个球都与六条棱相切，所以球心都到四个面等距，由此直接得出正四面体。",
+    "All five spheres touch the six edges, so each centre is equidistant from the four faces, and regularity follows."
+   ],
+   [
+    "球心到棱等距，不等于到面等距。",
+    "Equal distances to the edges do not give equal distances to the faces."
+   ]
+  ],
+  [
+   [
+    "只用与六条棱都内切的那个球，得到三组对棱的和相等，推出正四面体。",
+    "Use only the sphere touching all six edges internally. The three sums of opposite edges agree, so the solid is regular."
+   ],
+   [
+    "对棱和相等时不一定是正四面体，比如底面是正三角形、侧棱等长但更长。",
+    "Equal sums do not force regularity. Take an equilateral base with three equal but longer lateral edges."
+   ]
+  ],
+  [
+   [
+    "设球心坐标 $(x,y,z)$ 和半径 $r$，六个相切条件是六个方程，解出来只有一种四面体。",
+    "Let the centre be $(x,y,z)$ and the radius $r$. The six tangency equations then force a single tetrahedron."
+   ],
+   [
+    "一个球的方程只约束这个球。要用上「有五个」，必须比较不同的球。",
+    "The equations of one sphere only describe that sphere. To use five of them, you must compare spheres."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "每个球截平面 $ABC$ 得到一个圆。五个球里为什么必有两个截出同一个圆？",
+    "Each sphere cuts the plane $ABC$ in a circle. Why must two of the five spheres give the same circle?"
+   ],
+   "ok": [
+    "截圆与直线 $AB,BC,CA$ 都相切，这样的圆只有 4 个",
+    "The circle touches the lines $AB,BC,CA$, and only 4 circles do that"
+   ],
+   "why": [
+    "一个内切圆，三个旁切圆。五个球必有两个同类。它们在 $S$ 处的切线长不同，否则到 $S,A,B,C$ 的幂全相同，两球重合。",
+    "One incircle and three excircles, so two of the five spheres share a circle. Their tangent lengths at $S$ differ, or else $S,A,B,C$ would have equal powers and the spheres would coincide."
+   ],
+   "no": [
+    [
+     [
+      "截圆与三条边都相切，只能是内切圆，所以五个全相同",
+      "The circle touches all three sides, so it is the incircle for all five"
+     ],
+     [
+      "题目允许切在延长线上，旁切圆也可以。",
+      "Tangency on extensions is allowed, so excircles occur too."
+     ]
+    ],
+    [
+     [
+      "球心都在过三角形外心的垂线上，截圆都是同心圆",
+      "All centres lie on the perpendicular through the circumcentre, so the circles are concentric"
+     ],
+     [
+      "截圆的圆心到三边所在直线等距，是内心或旁心，不是外心。",
+      "The circle's centre is equidistant from the side lines, so it is the incentre or an excentre."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "这两个球在 $A,B,C$ 处的切线长相同，记 $t_A,t_B,t_C$，都大于 0；在 $S$ 处的切线长不同，记 $p>q$。对 $X=A,B,C$ 有？",
+    "These two spheres have the same tangent lengths $t_A,t_B,t_C>0$ at $A,B,C$, but different ones $p>q$ at $S$. What holds for $X=A,B,C$?"
+   ],
+   "ok": "$SX+t_X=p,\\ |SX-t_X|=q$",
+   "why": [
+    "看棱 $SX$ 上的切点：$S$ 处的切线长只能是 $SX+t_X$ 或 $|SX-t_X|$。两个值不同，各取一个。",
+    "Locate the tangency point on line $SX$. The tangent length at $S$ is $SX+t_X$ or $|SX-t_X|$. As $p\\ne q$, each value is used once."
+   ],
+   "no": [
+    [
+     "$SX+t_X=q,\\ |SX-t_X|=p$",
+     [
+      "和不会小于差的绝对值，可这里 $q<p$。",
+      "A sum cannot be smaller than the absolute difference, but $q<p$."
+     ]
+    ],
+    [
+     "$SX+t_X=p+q,\\ |SX-t_X|=p-q$",
+     [
+      "$S$ 处的切线长就是 $SX\\pm t_X$ 本身，不用再相加减。",
+      "The tangent lengths at $S$ are $SX\\pm t_X$ themselves. No further sum is needed."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "于是 $SA$ 与 $t_A$、$SB$ 与 $t_B$ 是同样的两个数。若 $t_A\\ne t_B$，矛盾在哪？",
+    "So $SA,t_A$ and $SB,t_B$ are the same pair of numbers. If $t_A\\ne t_B$, where is the contradiction?"
+   ],
+   "ok": [
+    "$t_A=SB,\\ t_B=SA$，于是 $AB=SA+SB$ 或 $|SA-SB|$",
+    "$t_A=SB$ and $t_B=SA$, so $AB=SA+SB$ or $|SA-SB|$"
+   ],
+   "why": [
+    "这时 $S,A,B$ 共线，不可能。所以三个切线长相等，设为 $t$，底边都是 $2t$，侧棱相等，设为 $L$，且 $L>t$。",
+    "Then $S,A,B$ would be collinear. So all three tangent lengths equal some $t$, the base sides are $2t$, and the lateral edges equal some $L>t$."
+   ],
+   "no": [
+    [
+     [
+      "$SA=SB$，于是 $t_A=t_B$，与假设矛盾",
+      "$SA=SB$, so $t_A=t_B$, against the assumption"
+     ],
+     [
+      "$t_A\\ne t_B$ 时两数互换，$SA$ 与 $SB$ 也不相等。",
+      "If $t_A\\ne t_B$ the two numbers swap places, so $SA\\ne SB$ as well."
+     ]
+    ],
+    [
+     [
+      "$t_A=SA,\\ t_B=SB$，两球都缩成一点 $S$",
+      "$t_A=SA$ and $t_B=SB$, so both spheres shrink to the point $S$"
+     ],
+     [
+      "由两数相同推不出 $t_A=SA$。互换得到的是 $t_A=SB$。",
+      "Having the same pair does not give $t_A=SA$. The swap gives $t_A=SB$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "截出内切圆的球至多两个，所以还有一个球截出旁切圆，底面三个顶点处的切线长是 $3t,t,t$。侧面 $SAB$ 不能压扁，所以 $L>t$。由它在 $S$ 处的切线长得出什么？",
+    "At most two spheres cut the incircle, so another one cuts an excircle, with tangent lengths $3t,t,t$ at the base vertices. Face $SAB$ is not flat, so $L>t$. What does the tangent length at $S$ give?"
+   ],
+   "ok": [
+    "$|L-3t|=L-t$，所以 $L=2t$",
+    "$|L-3t|=L-t$, so $L=2t$"
+   ],
+   "why": [
+    "它既是 $L+3t$ 或 $|L-3t|$，又是 $L+t$ 或 $L-t$。$L+3t$ 太大，$|L-3t|=L+t$ 给出 $L=t$，不行。六条棱都是 $2t$。",
+    "It is $L+3t$ or $|L-3t|$, and also $L+t$ or $L-t$. $L+3t$ is too big, and $|L-3t|=L+t$ gives $L=t$, which is impossible. So all six edges are $2t$."
+   ],
+   "no": [
+    [
+     [
+      "$|L-3t|=L+t$，所以 $L=t$",
+      "$|L-3t|=L+t$, so $L=t$"
+     ],
+     [
+      "$L=t$ 时 $SA+SB=2t=AB$，三角形 $SAB$ 退化。",
+      "If $L=t$ then $SA+SB=2t=AB$ and triangle $SAB$ is degenerate."
+     ]
+    ],
+    [
+     [
+      "$L-3t=0$，所以 $L=3t$",
+      "$L-3t=0$, so $L=3t$"
+     ],
+     [
+      "这时切线长应为 0 或 $6t$，与 $L+t=4t$、$L-t=2t$ 都不等。",
+      "Then the length would be 0 or $6t$, matching neither $L+t=4t$ nor $L-t=2t$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "(b) 正四面体取顶点 $V_1(1,1,1)$，$V_2(1,-1,-1)$，$V_3(-1,1,-1)$，$V_4(-1,-1,1)$。以原点为心、1 为半径的球合要求。另外四个球是？",
+    "(b) Take a regular tetrahedron with vertices $V_1(1,1,1)$, $V_2(1,-1,-1)$, $V_3(-1,1,-1)$, $V_4(-1,-1,1)$. The unit sphere about the origin works. What are the other four?"
+   ],
+   "ok": [
+    "球心 $-2V_i$，半径 $3$",
+    "Centre $-2V_i$, radius $3$"
+   ],
+   "why": [
+    "以 $(-2,-2,-2)$ 为例，它到 $V_1V_2$ 和 $V_2V_3$ 的距离都是 3，其余由对称得到。加上原来的共五个。",
+    "The point $(-2,-2,-2)$ is at distance 3 from both $V_1V_2$ and $V_2V_3$. Symmetry gives the rest. That makes five."
+   ],
+   "no": [
+    [
+     [
+      "球心 $-V_i$，半径 $2$",
+      "Centre $-V_i$, radius $2$"
+     ],
+     [
+      "$-V_1$ 到 $V_1V_2$ 的距离是 2，到 $V_2V_3$ 却是 $\\sqrt2$。",
+      "$-V_1$ is at distance 2 from $V_1V_2$ but $\\sqrt2$ from $V_2V_3$."
+     ]
+    ],
+    [
+     [
+      "球心 $-3V_i$，半径 $4$",
+      "Centre $-3V_i$, radius $4$"
+     ],
+     [
+      "$-3V_1$ 到 $V_1V_2$ 的距离是 4，到 $V_2V_3$ 却是 $\\sqrt{22}$。",
+      "$-3V_1$ is at distance 4 from $V_1V_2$ but $\\sqrt{22}$ from $V_2V_3$."
+     ]
+    ]
+   ]
+  }
+ ],
+ "fig": {
+  "pts": {
+   "S": [
+    0.0,
+    0.0,
+    1.63299
+   ],
+   "A": [
+    -0.67954,
+    0.93357,
+    0.0
+   ],
+   "B": [
+    -0.46873,
+    -1.05529,
+    0.0
+   ],
+   "C": [
+    1.14827,
+    0.12172,
+    0.0
+   ]
+  },
+  "seg": [
+   "SA",
+   "SB",
+   "SC",
+   "AB",
+   "BC"
+  ],
+  "dash": [
+   "CA"
+  ],
+  "facts": [
+   [
+    "eq",
+    "SA",
+    "SB"
+   ],
+   [
+    "eq",
+    "SA",
+    "SC"
+   ],
+   [
+    "eq",
+    "SA",
+    "AB"
+   ],
+   [
+    "eq",
+    "SA",
+    "BC"
+   ],
+   [
+    "eq",
+    "SA",
+    "CA"
+   ]
+  ]
+ }
+}

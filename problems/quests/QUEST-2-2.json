@@ -1,0 +1,23 @@
+{
+ "key": "QUEST-2-2", "sub": "C", "kind": "p", "d": 2.0, "r": 0, "min": 10, "tags": ["GRAPH", "COMB"],
+ "source": {"series": ["原创题", "Original problem"]},
+ "text": ["一个班里有些同学互相认识，共有 $m$ 对。证明：能把全班分成 $S,T$ 两组，使 $S$ 组内部互相认识的对数、$T$ 组内部互相认识的对数，都不超过 $\\dfrac m3$。", "In a class there are $m$ pairs of students who know each other. Prove that the class can be split into two groups $S$ and $T$ so that the number of such pairs inside $S$ and the number inside $T$ are both at most $\\dfrac m3$."],
+ "hint": ["让跨组的对数尽量多。这时每个人在自己组里认识的人多不多？", "Make the number of pairs across the groups as large as possible. How many acquaintances does each person then have in their own group?"],
+ "way": ["取跨组对数最多的分法，看每个人换组会怎样。", "Take a split with the most pairs across the groups and see what happens if one person moves."],
+ "traps": [
+  [["随机分组，每组内部平均有 $\\frac m4$ 对，所以一定有合适的分法。", "Split at random. Each group has $\\frac m4$ pairs on average, so a good split exists."], ["两组各自平均不大，不保证同一次分组里两边都不超过 $\\frac m3$。", "Small averages for each group do not put both below $\\frac m3$ in the same split."]],
+  [["按人数平均分成两半就行。", "Just split the class into two halves of equal size."], ["人数相等不管用，认识的对可能全在一组里。", "Equal sizes do not help. All the pairs might fall in one group."]],
+  [["对 $m$ 归纳：去掉一对，分好后再加回来。", "Induct on $m$: drop one pair, split, then put it back."], ["加回一对，某组可能多 $1$，界却只多 $\\frac13$。", "Putting it back may add $1$ to a group, while the bound rises by only $\\frac13$."]]
+ ],
+ "steps": [
+  {"ask": ["取跨组对数最多的分法。$S$ 组的每个人 $v$ 满足什么？", "Take a split with the most pairs across. What is true of each person $v$ in $S$?"],
+   "ok": ["$v$ 在 $S$ 组认识的人不比在 $T$ 组多", "$v$ knows no more people in $S$ than in $T$"], "why": ["否则让 $v$ 换到 $T$ 组，跨组的对数就会变多。", "Otherwise moving $v$ to $T$ would increase the pairs across."],
+   "no": [[["$v$ 在 $S$ 组认识的人不比在 $T$ 组少", "$v$ knows no fewer people in $S$ than in $T$"], ["反了。组内认识的更多时，换组就能增加跨组的对。", "Reversed. If $v$ knew more people inside, moving would add pairs across."]], [["$v$ 在 $S$ 组一个人也不认识", "$v$ knows nobody in $S$"], ["三个人互相认识时，不管怎么分，总有两个认识的人同组。", "With three people who all know each other, two of them always share a group."]]]},
+  {"ask": ["设 $S$ 内部有 $s$ 对，跨组有 $c$ 对。把 $S$ 组每个人的这个关系加起来，得到什么？", "Let there be $s$ pairs inside $S$ and $c$ pairs across. Add this up over everyone in $S$. What do you get?"],
+   "ok": "$2s\\le c$", "why": ["组内的一对，两个人各数一次。跨组的一对，只有 $S$ 组那个人数一次。", "A pair inside $S$ is counted by both people. A pair across is counted once, by its member in $S$."],
+   "no": [["$2s\\le\\dfrac c2$", ["跨组的对只有一个人在 $S$ 组，不用除以 $2$。三人互相认识时 $s=1,c=2$。", "A pair across has one person in $S$, so do not halve it. Three mutual friends give $s=1,c=2$."]], ["$2s\\ge c$", ["每个人在组内认识的不更多，加起来方向不变。", "Each person knows no more people inside, and adding keeps the direction."]]]},
+  {"ask": ["设 $T$ 内部有 $t$ 对，$m=s+t+c$。怎样得到 $s\\le\\dfrac m3$？", "Let there be $t$ pairs inside $T$, so $m=s+t+c$. How do you get $s\\le\\dfrac m3$?"],
+   "ok": "$m\\ge s+c\\ge s+2s$", "why": ["所以 $m\\ge3s$。$T$ 组同样有 $2t\\le c$，得 $m\\ge3t$。", "So $m\\ge3s$. In the same way $2t\\le c$ gives $m\\ge3t$."],
+   "no": [[["$s+t\\le\\dfrac12m$，所以 $s\\le\\dfrac13m$", "$s+t\\le\\dfrac12m$, so $s\\le\\dfrac13m$"], ["和不超过一半，其中一个仍可能超过三分之一。", "If a sum is at most a half, one part may still exceed a third."]], ["$m\\ge 2s+c\\ge 2s+2s$", ["$m$ 里 $s$ 只有一份，不是两份。", "The total $m$ contains $s$ once, not twice."]]]}
+ ]
+}

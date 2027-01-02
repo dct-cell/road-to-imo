@@ -68,9 +68,7 @@ const Kit=(()=>{
    ${item('saves','save',t('存档','Saves'))}
    ${item('legacyBook','star',t('传承','New Game+'),Legacy.points()?num(Legacy.points()):'')}
    ${item('trophies','cup',t('成就','Achievements'))}
-   ${item('bank','book',t('题库','Problem library'))}
-   ${item('guide','info',t('玩法','How to play'))}
-   ${item('trainingGuide','chart',t('成长规则','Skill guide'))}
+   ${item('guide','info',t('怎么玩','How to play'))}
    ${item('sound','bell',t('声音','Sound'),Sound.on()?t('开','On'):t('关','Off'))}
    ${item('language','lang',t('语言','Language'),t('中文','English'))}
    ${document.documentElement.requestFullscreen&&Shell.kind!=='android'?item('fullscreen','full',document.fullscreenElement?t('退出全屏','Exit full screen'):t('全屏','Full screen')):''}

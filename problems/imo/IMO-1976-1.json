@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1976-1", "sub": "G", "kind": "p", "d": 4.73, "r": 0, "min": 11, "tags": ["EUCLID", "INEQ"],
+ "source": {"series": "IMO", "year": 1976, "no": "1"},
+ "text": ["平面凸四边形的面积是 $32$，一组对边与一条对角线的长度之和是 $16$。求另一条对角线所有可能的长度。\n（下面设四边形为 $ABCD$，$AB+CD+AC=16$，求 $BD$。）", "In a plane convex quadrilateral of area $32$, the sum of the lengths of two opposite sides and one diagonal is $16$. Determine all possible lengths of the other diagonal.\n(Below, the quadrilateral is $ABCD$ with $AB+CD+AC=16$, and we want $BD$.)"],
+ "hint": ["对角线 $AC$ 把四边形分成两个三角形。在周长条件下，面积最多能有多大？", "The diagonal $AC$ cuts the shape into two triangles. With the given sum, how large can the area be?"],
+ "way": ["以 $AC$ 为底估计面积的最大值，发现 $32$ 正好是上限。", "Bound the area using base $AC$ and find that $32$ is exactly the maximum."],
+ "traps": [
+  [["用 $\\frac12AC\\cdot BD\\cdot\\sin\\theta=32$ 直接解出 $BD$。", "Solve $\\frac12AC\\cdot BD\\cdot\\sin\\theta=32$ directly for $BD$."], ["$AC$ 和 $\\theta$ 都不知道，一个式子解不出来。", "Both $AC$ and $\\theta$ are unknown, so one equation is not enough."]],
+  [["猜它是正方形，用面积 $32$ 算出对角线 $8$。", "Guess it is a square and get the diagonal $8$ from the area $32$."], ["面积 $32$ 的正方形，两条对边加对角线约是 $19.3$，不是 $16$。", "In a square of area $32$, two opposite sides plus a diagonal come to about $19.3$, not $16$."]],
+  [["三段相等时面积最大，取 $AB=CD=AC=\\frac{16}{3}$。", "The area is largest when the three lengths are equal: $AB=CD=AC=\\frac{16}{3}$."], ["这时面积最多是 $\\frac12\\cdot\\frac{16}3\\cdot\\frac{32}3\\approx28.4$，不到 $32$。", "Then the area is at most $\\frac12\\cdot\\frac{16}3\\cdot\\frac{32}3\\approx28.4$, below $32$."]]
+ ],
+ "steps": [
+  {"ask": ["把面积拆成三角形 $ABC$ 和 $ACD$。面积 $32$ 不超过什么？", "Split the area into triangles $ABC$ and $ACD$. Which upper bound holds for the area $32$?"],
+   "ok": "$\\frac12AC\\cdot(AB+CD)$", "why": ["以 $AC$ 为底，两条高分别不超过 $AB$ 和 $CD$。", "With base $AC$, the two heights are at most $AB$ and $CD$."],
+   "no": [["$\\frac14AC\\cdot(AB+CD)$", ["每个三角形的面积是底乘高的 $\\frac12$，相加后还是 $\\frac12$。", "Each triangle has area $\\frac12$ base times height. Adding keeps the $\\frac12$."]], ["$\\frac12AB\\cdot CD$", ["$AB$ 和 $CD$ 是对边，不在同一个三角形里。", "$AB$ and $CD$ are opposite sides and do not share a triangle."]]]},
+  {"ask": ["设 $AC=e$，则 $AB+CD=16-e$。由 $32\\le\\frac12e(16-e)$ 推出什么？", "Let $AC=e$, so $AB+CD=16-e$. What follows from $32\\le\\frac12e(16-e)$?"],
+   "ok": ["$e=8$", "$e=8$"], "why": ["移项得 $(e-8)^2\\le0$，只能取等号。", "It rearranges to $(e-8)^2\\le0$, so equality must hold."],
+   "no": [[["$e$ 可取 $8$ 到 $16$ 之间的任何值", "$e$ can be anything from $8$ to $16$"], ["$e=10$ 时右边是 $30$，不够 $32$。", "For $e=10$ the right side is $30$, short of $32$."]], [["$e=4$ 或 $e=12$", "$e=4$ or $e=12$"], ["这时右边只有 $24$，不够 $32$。", "Then the right side is only $24$, short of $32$."]]]},
+  {"ask": ["上一步每个不等号都取等。对 $AB$、$CD$ 说明什么？", "Equality holds everywhere above. What does this say about $AB$ and $CD$?"],
+   "ok": ["$AB$、$CD$ 都垂直于 $AC$", "Both $AB$ and $CD$ are perpendicular to $AC$"], "why": ["两条高正好等于 $AB$ 和 $CD$，边就是高。", "The heights equal $AB$ and $CD$, so these sides are the heights."],
+   "no": [[["$AB$、$CD$ 只要互相平行就行", "$AB$ and $CD$ only need to be parallel"], ["斜着平行时，高小于边长，面积达不到 $32$。", "If they are parallel but slanted, the heights are shorter than the sides and the area stays below $32$."]], [["$AB$、$CD$ 都等于 $4$", "$AB$ and $CD$ both equal $4$"], ["只知道 $AB+CD=8$。$3$ 和 $5$ 也可以。", "We only know $AB+CD=8$. The lengths $3$ and $5$ also work."]]]},
+  {"ask": ["$B$、$D$ 在 $AC$ 的两侧。$BD^2$ 等于什么？", "$B$ and $D$ lie on opposite sides of $AC$. What is $BD^2$?"],
+   "ok": "$AC^2+(AB+CD)^2$", "why": ["沿 $AC$ 方向相距 $AC$，垂直方向相距 $AB+CD$。$BD=\\sqrt{8^2+8^2}=8\\sqrt2$。", "The distance along $AC$ is $AC$ and across it is $AB+CD$. So $BD=\\sqrt{8^2+8^2}=8\\sqrt2$."],
+   "no": [["$AC^2+(AB-CD)^2$", ["这是 $B,D$ 在同侧的情况。凸四边形里它们在两侧。", "That is for $B,D$ on the same side. In a convex quadrilateral they are on opposite sides."]], ["$AC^2+AB^2+CD^2$", ["$AB$ 和 $CD$ 平行，长度要先相加再平方。", "$AB$ and $CD$ are parallel, so add the lengths before squaring."]]]},
+  {"ask": ["要说 $8\\sqrt2$ 就是全部答案，还差什么？", "What is still needed to claim that $8\\sqrt2$ is the full answer?"],
+   "ok": ["举出一个满足条件的凸四边形，比如 $AB=CD=4$", "Show one convex quadrilateral that works, say with $AB=CD=4$"], "why": ["取 $AC=8$，两边都垂直于 $AC$：面积 $\\frac12\\cdot8\\cdot8=32$，和是 $4+4+8=16$。", "Take $AC=8$ with both sides perpendicular to it: the area is $\\frac12\\cdot8\\cdot8=32$ and the sum is $4+4+8=16$."],
+   "no": [[["什么都不差，推出来的值一定能取到", "Nothing. A value we derived is always attained"], ["前面只说明 $BD$ 若存在就是 $8\\sqrt2$，没说明这样的图形存在。", "So far, $BD$ must be $8\\sqrt2$ if the shape exists. Existence is not shown."]], [["再算 $AB\\ne CD$ 的情形，会得到别的长度", "Treat $AB\\ne CD$ too, which gives other lengths"], ["$BD$ 只和 $AB+CD=8$ 有关，长度不变。", "$BD$ depends only on $AB+CD=8$, so the length does not change."]]]}
+ ]
+}

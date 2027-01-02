@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1978-6", "sub": "C", "kind": "p", "d": 4.05, "r": 0, "min": 11, "tags": ["COMB"],
+ "source": {"series": "IMO", "year": 1978, "no": "6"},
+ "text": ["一个国际团体的成员来自六个不同的国家。名单上有 $1978$ 个人，编号为 $1,2,\\dots,1978$。证明：至少有一名成员，他的编号等于来自他本国的两名成员的编号之和，或者等于来自他本国的一名成员编号的两倍。", "An international society has its members from six different countries. The list of members contains $1978$ names, numbered $1,2,\\dots,1978$. Prove that there is at least one member whose number is the sum of the numbers of two members from his own country, or twice as large as the number of one member from his own country."],
+ "hint": ["人最多的国家里，用最大的编号减去其余编号。这些差会是哪国的？", "In the largest country subtract the other numbers from the biggest one. Which countries hold these differences?"],
+ "way": ["反设没有，反复用抽屉原理，每次取差，可用的国家就少一个。", "Assume there is none. Use pigeonhole and take differences again and again, losing one country each time."],
+ "traps": [
+  [["某国至少有 $330$ 人。$330$ 个编号里必有 $x+y=z$，直接完成。", "Some country has at least $330$ members. Among $330$ numbers there must be $x+y=z$, and we are done."], ["不一定。$330$ 个奇数里，任何两数之和都是偶数。", "Not so. Among $330$ odd numbers every sum of two is even."]],
+  [["只看 $1,2,4,8,\\dots$，由两倍关系找出同国的两个编号。", "Look only at $1,2,4,8,\\dots$ and find two numbers from one country, one double the other."], ["让 $1,4,16,\\dots$ 属一国，$2,8,32,\\dots$ 属另一国，两倍关系就没有了。", "Put $1,4,16,\\dots$ in one country and $2,8,32,\\dots$ in another. No doubles remain."]],
+  [["找三个连续编号属于同一国，再用它们凑出和。", "Find three consecutive numbers in one country and build a sum from them."], ["编号可以按六国轮流分，同国就没有相邻编号。", "Numbers can rotate through the six countries, so no neighbours share one."]]
+ ],
+ "steps": [
+  {"ask": ["六个国家，$1978$ 个编号。一定有一个国家 $A$ 至少有多少个编号？取能保证的最大值。", "Six countries, $1978$ numbers. Some country $A$ must hold at least how many? Give the largest number that is guaranteed."],
+   "ok": "$330$", "why": ["$6\\times329=1974<1978$。", "$6\\times329=1974<1978$."],
+   "no": [["$329$", ["每国都只有 $329$ 个，总共才 $1974$ 个。", "If every country had only $329$, the total would be just $1974$."]], ["$331$", ["四国各 $330$，两国各 $329$，总数正好是 $1978$。", "Four countries with $330$ and two with $329$ give exactly $1978$."]]]},
+  {"ask": ["反设结论不成立。用 $A$ 中最大的编号减去其余 $329$ 个，得到 $329$ 个差。它们为什么都不属于 $A$？", "Suppose the claim is false. Subtract the other $329$ numbers of $A$ from its largest. Why is none of the $329$ differences in $A$?"],
+   "ok": ["差加上减去的那个编号，等于 $A$ 中最大的编号", "The difference plus the number subtracted equals the largest number of $A$"], "why": ["若差也在 $A$ 中，$A$ 里就有 $x+y=z$，或者一个是另一个的两倍。", "If it were in $A$, then $A$ would contain $x+y=z$, or a number and its double."],
+   "no": [[["这些差都比 $A$ 中最小的编号还小", "The differences are all smaller than the least number of $A$"], ["不一定。$A$ 中有 $5$ 和 $1900$ 时，差是 $1895$。", "Not so. If $A$ contains $5$ and $1900$, one difference is $1895$."]], [["这些差两两不同，又都小于 $1978$", "The differences are distinct and all less than $1978$"], ["这说明不了它们属于哪国。", "That says nothing about their countries."]]]},
+  {"ask": ["$329$ 个差分在五国，某国 $B$ 至少有 $66$ 个。用其中最大的减去其余的，得 $65$ 个新差。它们为什么也不属于 $A$？", "The $329$ differences lie in five countries, so some $B$ holds at least $66$. Subtract the others from the largest of these to get $65$ new differences. Why is none of them in $A$?"],
+   "ok": "$(a-a_i)-(a-a_j)=a_j-a_i$", "why": ["新差还是 $A$ 中两个编号的差，所以不在 $A$。它又是 $B$ 中两个编号的差，所以也不在 $B$。", "A new difference is still a difference of two numbers of $A$, so it is not in $A$. It is also one for $B$, so it is not in $B$."],
+   "no": [["$(a-a_i)-(a-a_j)=a_i+a_j$", ["符号错了。$a$ 抵消后是 $a_j-a_i$。", "Sign error. After $a$ cancels we get $a_j-a_i$."]], [["$A$ 和 $B$ 没有共同成员", "$A$ and $B$ share no members"], ["新差只知道不在 $B$。不在 $B$ 推不出不在 $A$。", "That a number is not in $B$ does not show that it is not in $A$."]]]},
+  {"ask": ["照这样继续，依次在第 $1$ 到第 $6$ 个国家里，能保证的个数是什么？", "Continue like this. What are the guaranteed counts in the 1st to the 6th country?"],
+   "ok": "$330,66,17,6,3,2$", "why": ["每次减 $1$，再除以剩下的国家数，向上取整：$65\\div4,\\ 16\\div3,\\ 5\\div2,\\ 2\\div1$。", "Each time subtract $1$, divide by the number of countries left and round up: $65\\div4,\\ 16\\div3,\\ 5\\div2,\\ 2\\div1$."],
+   "no": [["$330,66,16,5,2,1$", ["$65$ 个分给 $4$ 国，要向上取整，是 $17$，不是 $16$。", "$65$ numbers in $4$ countries force $17$, not $16$. Round up."]], ["$330,66,17,5,2,1$", ["$16$ 个分给 $3$ 国，每国 $5$ 个只装下 $15$ 个，所以有一国至少 $6$ 个。", "$16$ numbers in $3$ countries: $5$ each holds only $15$, so one has at least $6$."]]]},
+  {"ask": ["第六国里有 $2$ 个不同的数，它们的差是 $d$。矛盾在哪里？", "The sixth country holds $2$ different numbers, with difference $d$. Where is the contradiction?"],
+   "ok": ["$d$ 是 $1$ 到 $1978$ 的编号，却不属于任何一国", "$d$ is a number from $1$ to $1978$ but belongs to no country"], "why": ["$d$ 在六国里都是两个编号的差，所以哪国都不能要它。反设不成立。", "$d$ is a difference of two numbers in each of the six countries, so none of them can contain it."],
+   "no": [[["$d$ 只能属于第六国，所以第六国至少有 $3$ 个编号", "$d$ must lie in the sixth country, so that country holds at least $3$ numbers"], ["$d$ 加上较小的数等于较大的数，$d$ 也不能在第六国。", "$d$ plus the smaller number is the larger, so $d$ cannot be in the sixth country either."]], [["$d$ 比 $1$ 小，不在 $1$ 到 $1978$ 的编号里", "$d$ is less than $1$, so it is not a number from $1$ to $1978$"], ["两个不同的正整数，差至少是 $1$。", "Two different positive integers differ by at least $1$."]]]}
+ ]
+}

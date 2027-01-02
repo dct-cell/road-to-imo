@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1972-4", "sub": "A", "kind": "p", "d": 3.7, "r": 0, "min": 11, "tags": ["INEQ", "EQ"],
+ "source": {"series": "IMO", "year": 1972, "no": "4"},
+ "text": ["求不等式组的所有正实数解 $(x_1,x_2,x_3,x_4,x_5)$：\n$$\\begin{aligned}(x_1^2-x_3x_5)(x_2^2-x_3x_5)&\\le0\\\\(x_2^2-x_4x_1)(x_3^2-x_4x_1)&\\le0\\\\(x_3^2-x_5x_2)(x_4^2-x_5x_2)&\\le0\\\\(x_4^2-x_1x_3)(x_5^2-x_1x_3)&\\le0\\\\(x_5^2-x_2x_4)(x_1^2-x_2x_4)&\\le0\\end{aligned}$$", "Find all solutions $(x_1,x_2,x_3,x_4,x_5)$ in positive real numbers of the system of inequalities\n$$\\begin{aligned}(x_1^2-x_3x_5)(x_2^2-x_3x_5)&\\le0\\\\(x_2^2-x_4x_1)(x_3^2-x_4x_1)&\\le0\\\\(x_3^2-x_5x_2)(x_4^2-x_5x_2)&\\le0\\\\(x_4^2-x_1x_3)(x_5^2-x_1x_3)&\\le0\\\\(x_5^2-x_2x_4)(x_1^2-x_2x_4)&\\le0\\end{aligned}$$"],
+ "hint": ["五个式子地位相同。合在一起看，能不能配出平方？", "The five inequalities play equal parts. Put them together. Can you find squares?"],
+ "way": ["把五个不等式相加，配成平方和，再看什么时候等于 0。", "Add the five inequalities, complete squares, and see when the sum is 0."],
+ "traps": [
+  [["把五个不等式两边相乘，从乘积的符号入手。", "Multiply the five inequalities and study the sign of the product."], ["五个非正数相乘仍然非正，得不到新的信息。", "A product of five non-positive numbers is again non-positive. Nothing new comes out."]],
+  [["不妨设 $x_1\\ge x_2\\ge x_3\\ge x_4\\ge x_5$，再逐个比较。", "Assume $x_1\\ge x_2\\ge x_3\\ge x_4\\ge x_5$ without loss and compare."], ["不等式组只能轮换，不能任意交换。最多只能设 $x_1$ 最大。", "The system allows cyclic shifts, not arbitrary swaps. At most we may assume $x_1$ is the largest."]],
+  [["令五个不等式都取等号，解出五个方程的公共解。", "Set all five inequalities to equality and solve the five equations."], ["题目给的是不等式，没有理由一开始就取等号。", "These are inequalities. Nothing allows equality from the start."]]
+ ],
+ "steps": [
+  {"ask": ["把五个左边展开后相加。形如 $x_i^2x_j^2$（$i<j$）的项有哪些？", "Expand the five left sides and add them. Which terms $x_i^2x_j^2$ with $i<j$ appear?"],
+   "ok": ["十对 $(i,j)$ 各出现一次", "All ten pairs $(i,j)$, once each"], "why": ["第一式给出 $x_1^2x_2^2$ 和 $x_3^2x_5^2$，一对相邻，一对相隔。轮换后各有五对。", "The first gives $x_1^2x_2^2$ and $x_3^2x_5^2$, one adjacent pair and one not. The cycle gives five of each."],
+   "no": [[["十对 $(i,j)$ 各出现两次", "All ten pairs $(i,j)$, twice each"], ["每个左边只给两项，五个一共十项，正好各一次。", "Each left side gives two such terms, ten in all, so each pair occurs once."]], [["只有五对相邻的，各出现一次", "Only the five adjacent pairs, once each"], ["漏了 $(x_3x_5)^2$ 这样的项，它们来自两个括号里后一项的乘积。", "This misses terms like $(x_3x_5)^2$, which come from the last terms of the two brackets."]]]},
+  {"ask": ["在这个和里，带 $x_1^2$ 的负项合起来是什么？", "In this sum, what are the negative terms containing $x_1^2$?"],
+   "ok": "$-x_1^2(x_2x_4+x_3x_5)$", "why": ["$x_1^2$ 在第一式里乘 $-x_3x_5$，在第五式里乘 $-x_2x_4$。", "$x_1^2$ meets $-x_3x_5$ in the first inequality and $-x_2x_4$ in the fifth."],
+   "no": [["$-x_1^2(x_2x_5+x_3x_4)$", ["看第一式和第五式：减去的是 $x_3x_5$ 和 $x_2x_4$。", "Check the first and the fifth: the subtracted products are $x_3x_5$ and $x_2x_4$."]], ["$-x_1^2(x_2x_3+x_4x_5)$", ["减去的乘积下标相隔一位，是 $x_3x_5$ 和 $x_2x_4$，不是相邻的两数。", "The subtracted products have indices two apart, $x_3x_5$ and $x_2x_4$, not neighbours."]]]},
+  {"ask": ["把和乘以 2 再配方。带 $x_1^2$ 的部分是哪一个？其余部分轮换得到。", "Double the sum and complete squares. Which is the part with $x_1^2$? The rest follows cyclically."],
+   "ok": "$x_1^2\\left[(x_2-x_4)^2+(x_3-x_5)^2\\right]$", "why": ["乘 2 以后，$x_1^2$ 正好配上另外四个数的平方，负项是 $-2x_1^2(x_2x_4+x_3x_5)$。", "After doubling, $x_1^2$ meets the squares of the other four, and the negative part is $-2x_1^2(x_2x_4+x_3x_5)$."],
+   "no": [["$x_1^2\\left[(x_2+x_4)^2+(x_3+x_5)^2\\right]$", ["交叉项是负的，括号里应当是减号。", "The cross terms are negative, so the brackets need minus signs."]], ["$x_1^2\\left[(x_2-x_3)^2+(x_4-x_5)^2\\right]$", ["交叉项是 $x_2x_4$ 和 $x_3x_5$，要按它们配对。", "The cross terms are $x_2x_4$ and $x_3x_5$. Pair accordingly."]]]},
+  {"ask": ["五个左边都不大于 0，它们的和又是平方和的一半。能推出什么？", "All five left sides are at most 0, yet their sum is half a sum of squares. What follows?"],
+   "ok": ["所有平方都是 0，轮换后五个数全相等", "All squares are 0, and cycling makes all five numbers equal"], "why": ["$x_2=x_4$，$x_3=x_5$，轮换一次 $x_3=x_5$，$x_4=x_1$，再轮换得到全相等。反过来，五数相等时每个因子都是 0。", "$x_2=x_4$, $x_3=x_5$, then $x_4=x_1$ and so on, so all agree. Conversely, equal numbers make every factor 0."],
+   "no": [[["所有平方都是 0，所以 $x_2=x_4$、$x_3=x_5$，$x_1$ 任意", "All squares are 0, so $x_2=x_4$, $x_3=x_5$, and $x_1$ is free"], ["只用了 $x_1^2$ 那一部分。$x_2^2$ 的部分给出 $x_4=x_1$。", "This uses only the part with $x_1^2$. The part with $x_2^2$ gives $x_4=x_1$."]], [["每个左边恰有一个因子是 0，要分 32 种情形讨论", "Exactly one factor of each left side is 0, leaving 32 cases"], ["不用分情形，平方都是 0 已经够了。五数相等时两个因子都是 0。", "No cases are needed, since all squares are 0. With equal numbers both factors are 0."]]]}
+ ]
+}

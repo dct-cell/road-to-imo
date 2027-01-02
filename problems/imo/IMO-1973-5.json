@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1973-5", "sub": "A", "kind": "p", "d": 3.5, "r": 0, "min": 11, "tags": ["FE", "FUNC"],
+ "source": {"series": "IMO", "year": 1973, "no": "5"},
+ "text": ["$G$ 是一个由实变量 $x$ 的非常值函数组成的集合，这些函数都形如 $f(x)=ax+b$，$a,b$ 是实数。$G$ 有以下性质：\n(a) 若 $f,g$ 在 $G$ 中，则 $g\\circ f$ 也在 $G$ 中，这里 $(g\\circ f)(x)=g[f(x)]$。\n(b) 若 $f$ 在 $G$ 中，则反函数 $f^{-1}$ 也在 $G$ 中，这里 $f(x)=ax+b$ 的反函数是 $f^{-1}(x)=\\frac{x-b}a$。\n(c) 对 $G$ 中每个 $f$，存在实数 $x_f$ 使 $f(x_f)=x_f$。\n证明：存在实数 $k$，使得 $f(k)=k$ 对 $G$ 中所有 $f$ 成立。", "$G$ is a set of non-constant functions of the real variable $x$ of the form $f(x)=ax+b$, where $a$ and $b$ are real numbers, and $G$ has the following properties:\n(a) If $f$ and $g$ are in $G$, then $g\\circ f$ is in $G$, where $(g\\circ f)(x)=g[f(x)]$.\n(b) If $f$ is in $G$, then its inverse $f^{-1}$ is in $G$, where the inverse of $f(x)=ax+b$ is $f^{-1}(x)=\\frac{x-b}a$.\n(c) For every $f$ in $G$, there exists a real number $x_f$ such that $f(x_f)=x_f$.\nProve that there exists a real number $k$ such that $f(k)=k$ for all $f$ in $G$."],
+ "hint": ["什么样的一次函数 $x+b$ 会有不动点？", "Which functions of the form $x+b$ have a fixed point?"],
+ "way": ["用 $f,g$ 和它们的反函数拼出一个斜率为 1 的函数。", "Combine $f,g$ and their inverses into a function of slope 1."],
+ "traps": [
+  [["只用条件 (c)：每个函数都有不动点，把它们取成同一个。", "Use only (c): each function has a fixed point, so choose them all to be the same."], ["不动点不能随便选。$2x$ 的不动点是 0，$2x-1$ 的不动点是 1。", "Fixed points cannot be chosen freely. $2x$ fixes only 0 and $2x-1$ fixes only 1."]],
+  [["证明 $G$ 只有有限个函数，再取所有不动点的平均数。", "Show that $G$ is finite and take the average of all the fixed points."], ["$G$ 可以是无限的，例如所有 $ax$（$a\\ne0$）。", "$G$ can be infinite, for example all functions $ax$ with $a\\ne0$."]],
+  [["取一个 $f$ 反复迭代，把极限当作公共的 $k$。", "Iterate one function $f$ and take the limit as the common $k$."], ["$|a|>1$ 时迭代一般发散。就算收敛，也只得到 $f$ 自己的不动点。", "For $|a|>1$ the iterates usually diverge. Even a limit is only a fixed point of $f$ itself."]]
+ ],
+ "steps": [
+  {"ask": ["$G$ 里如果有斜率为 1 的函数 $x+b$，它是什么？", "Suppose $G$ contains a function $x+b$ of slope 1. What can it be?"],
+   "ok": ["只能是恒等函数 $x$", "Only the identity $x$"], "why": ["由 (c)，$x+b=x$ 有解，所以 $b=0$。", "By (c) the equation $x+b=x$ has a solution, so $b=0$."],
+   "no": [[["可以是任意的平移 $x+b$", "Any translation $x+b$"], ["$b\\ne0$ 时 $x+b=x$ 无解，违反 (c)。", "If $b\\ne0$, then $x+b=x$ has no solution, against (c)."]], [["这种函数不会在 $G$ 里", "$G$ contains no such function"], ["$f\\circ f^{-1}=x$ 在 $G$ 里，它的斜率就是 1。", "$f\\circ f^{-1}=x$ is in $G$ and has slope 1."]]]},
+  {"ask": ["若 $G$ 里只有恒等函数，$k$ 任取。否则取一个不是恒等的 $f(x)=ax+b$。它的不动点有几个？", "If $G$ contains only the identity, any $k$ works. Otherwise take a non-identity $f(x)=ax+b$. What are its fixed points?"],
+   "ok": ["恰好一个，$k=\\frac b{1-a}$", "Exactly one, $k=\\frac b{1-a}$"], "why": ["上一步说明 $a\\ne1$，所以 $ax+b=x$ 有唯一解。", "The previous step gives $a\\ne1$, so $ax+b=x$ has a unique solution."],
+   "no": [[["恰好一个，$k=-\\frac ba$", "Exactly one, $k=-\\frac ba$"], ["$-\\frac ba$ 是 $f(x)=0$ 的解，不是 $f(x)=x$ 的解。", "$-\\frac ba$ solves $f(x)=0$, not $f(x)=x$."]], [["至少一个，可能有无穷多个", "At least one, possibly infinitely many"], ["只有恒等函数才有无穷多个不动点。", "Only the identity has infinitely many fixed points."]]]},
+  {"ask": ["再任取 $G$ 中的 $g$。下面哪个函数在 $G$ 里，而且斜率一定是 1？", "Now take any $g$ in $G$. Which function is in $G$ and always has slope 1?"],
+   "ok": "$f\\circ g\\circ f^{-1}\\circ g^{-1}$", "why": ["由 (a)(b) 它在 $G$ 里。设 $g$ 的斜率是 $c$，它的斜率是 $a\\cdot c\\cdot\\frac1a\\cdot\\frac1c=1$。", "It is in $G$ by (a) and (b). If $g$ has slope $c$, the slope is $a\\cdot c\\cdot\\frac1a\\cdot\\frac1c=1$."],
+   "no": [["$f\\circ g\\circ f\\circ g^{-1}$", ["斜率是 $a^2$，不一定是 1。", "Its slope is $a^2$, which need not be 1."]], ["$f\\circ g^{-1}$", ["斜率是 $\\frac ac$，$f,g$ 斜率不同时不是 1。", "Its slope is $\\frac ac$, which is not 1 when the slopes differ."]]]},
+  {"ask": ["$f\\circ g\\circ f^{-1}\\circ g^{-1}$ 斜率为 1，又在 $G$ 里。由此得到什么？", "$f\\circ g\\circ f^{-1}\\circ g^{-1}$ has slope 1 and is in $G$. What follows?"],
+   "ok": "$f\\circ g=g\\circ f$", "why": ["它是恒等函数。右边依次复合 $g$ 和 $f$，就得到 $f\\circ g=g\\circ f$。", "It is the identity. Composing on the right with $g$ and then $f$ gives $f\\circ g=g\\circ f$."],
+   "no": [["$f=g$", ["$2x$ 和 $3x$ 可交换，但不相等。", "$2x$ and $3x$ commute but are not equal."]], ["$f\\circ g=x$", ["恒等的是四个函数的复合，不是 $f\\circ g$。", "The identity is the composition of all four functions, not $f\\circ g$."]]]},
+  {"ask": ["怎样推出 $g(k)=k$？", "How do we deduce $g(k)=k$?"],
+   "ok": ["$f(g(k))=g(f(k))=g(k)$，而 $f$ 的不动点只有 $k$", "$f(g(k))=g(f(k))=g(k)$, and $k$ is the only fixed point of $f$"], "why": ["$g(k)$ 也是 $f$ 的不动点，由唯一性 $g(k)=k$。$g$ 是任取的，证完。", "$g(k)$ is also a fixed point of $f$, so $g(k)=k$ by uniqueness. Since $g$ was arbitrary, we are done."],
+   "no": [[["$f(g(k))=g(f(k))=k$，两边作用 $f^{-1}$ 得 $g(k)=f^{-1}(k)=k$", "$f(g(k))=g(f(k))=k$, and applying $f^{-1}$ gives $g(k)=f^{-1}(k)=k$"], ["$g(f(k))=g(k)$。说它等于 $k$，就是先用了要证的结论。", "$g(f(k))=g(k)$. Calling this $k$ already assumes the claim."]], [["$f\\circ g$ 与 $g\\circ f$ 相等，所以 $f$ 和 $g$ 的斜率相同，不动点也相同", "$f\\circ g$ and $g\\circ f$ are equal, so $f$ and $g$ have the same slope and the same fixed point"], ["可交换不要求斜率相同，$2x$ 和 $3x$ 就可交换。", "Commuting does not need equal slopes. $2x$ and $3x$ commute."]]]}
+ ]
+}

@@ -1,0 +1,353 @@
+{
+ "key": "IMO-1978-4",
+ "sub": "G",
+ "kind": "p",
+ "d": 1.93,
+ "r": 0,
+ "min": 9,
+ "tags": [
+  "EUCLID"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1978,
+  "no": "4"
+ },
+ "text": [
+  "$\\triangle ABC$ 中，$AB=AC$。一个圆与 $\\triangle ABC$ 的外接圆内切，又与边 $AB,AC$ 分别相切于 $P,Q$。证明：线段 $PQ$ 的中点 $M$ 是 $\\triangle ABC$ 的内心。",
+  "In $\\triangle ABC$, $AB=AC$. A circle is tangent internally to the circumcircle of $\\triangle ABC$ and also to the sides $AB,AC$ at $P,Q$ respectively. Prove that the midpoint $M$ of the segment $PQ$ is the centre of the incircle of $\\triangle ABC$."
+ ],
+ "hint": [
+  "两圆切于 $D$。连 $DB$ 和 $DP$，找直角。",
+  "Let the circles touch at $D$. Join $DB$ and $DP$ and look for right angles."
+ ],
+ "way": [
+  "设两圆切于 $D$，用 $B,P,M,D$ 共圆导角，证 $BM$ 平分 $\\angle ABC$。",
+  "Let the circles touch at $D$, use the cyclic points $B,P,M,D$, and show $BM$ bisects $\\angle ABC$."
+ ],
+ "fig": {
+  "pts": {
+   "A": [
+    0,
+    5
+   ],
+   "B": [
+    -3,
+    0
+   ],
+   "C": [
+    3,
+    0
+   ],
+   "P": [
+    -1.98086,
+    1.69857
+   ],
+   "Q": [
+    1.98086,
+    1.69857
+   ],
+   "M": [
+    0,
+    1.69857
+   ],
+   "S": [
+    0,
+    0.51006
+   ],
+   "D": [
+    0,
+    -1.8
+   ]
+  },
+  "seg": [
+   "AB",
+   "BC",
+   "CA",
+   "PQ"
+  ],
+  "circ": [
+   [
+    "A",
+    "B",
+    "C"
+   ],
+   [
+    "S",
+    "P"
+   ]
+  ],
+  "hide": [
+   "S",
+   "D"
+  ],
+  "facts": [
+   [
+    "eq",
+    "AB",
+    "AC"
+   ],
+   [
+    "tan",
+    "AB",
+    [
+     "S",
+     "P"
+    ]
+   ],
+   [
+    "tan",
+    "AC",
+    [
+     "S",
+     "P"
+    ]
+   ],
+   [
+    "on",
+    "Q",
+    [
+     "S",
+     "P"
+    ]
+   ],
+   [
+    "touch",
+    [
+     "S",
+     "P"
+    ],
+    [
+     "A",
+     "B",
+     "C"
+    ]
+   ],
+   [
+    "col",
+    "A",
+    "P",
+    "B"
+   ],
+   [
+    "col",
+    "A",
+    "Q",
+    "C"
+   ],
+   [
+    "mid",
+    "M",
+    "PQ"
+   ],
+   [
+    "angeq",
+    "ABM",
+    "MBC"
+   ],
+   [
+    "angeq",
+    "BAM",
+    "MAC"
+   ],
+   [
+    "angeq",
+    "ACM",
+    "MCB"
+   ]
+  ]
+ },
+ "traps": [
+  [
+   [
+    "$MP=MQ$，所以 $M$ 到 $AB,AC$ 距离相等，$M$ 就是内心。",
+    "$MP=MQ$, so $M$ is equally far from $AB$ and $AC$, hence the incentre."
+   ],
+   [
+    "这只说明 $M$ 在 $\\angle A$ 的平分线上，没有说到 $BC$ 的距离。",
+    "That only puts $M$ on the bisector of $\\angle A$. The distance to $BC$ is not covered."
+   ]
+  ],
+  [
+   [
+    "小圆与 $AB,AC$ 相切，证明它的圆心就是内心。",
+    "The small circle touches $AB,AC$, so show that its centre is the incentre."
+   ],
+   [
+    "小圆不和 $BC$ 相切，它的圆心比内心离 $A$ 更远。",
+    "The small circle is not tangent to $BC$. Its centre is further from $A$ than the incentre."
+   ]
+  ],
+  [
+   [
+    "证明 $P,Q$ 是 $AB,AC$ 的中点，再用中位线。",
+    "Show that $P,Q$ are the midpoints of $AB,AC$ and use the midline."
+   ],
+   [
+    "$P,Q$ 一般不是中点。$AB=AC=BC$ 时 $AP=\\frac23AB$。",
+    "$P,Q$ are not midpoints in general. If $AB=AC=BC$ then $AP=\\frac23AB$."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "图形关于 $\\angle A$ 的平分线对称。两圆的切点 $D$ 在哪里？",
+    "The figure is symmetric about the bisector of $\\angle A$. Where is the point $D$ where the circles touch?"
+   ],
+   "ok": [
+    "$AD$ 是外接圆的直径",
+    "$AD$ is a diameter of the circumcircle"
+   ],
+   "why": [
+    "两个圆心都在对称轴上，切点在连心线上，所以 $D$ 是轴与外接圆的另一个交点。",
+    "Both centres lie on the axis, and the contact point is on the line of centres. So $D$ is the other point where the axis meets the circumcircle."
+   ],
+   "no": [
+    [
+     [
+      "$D$ 是边 $BC$ 的中点",
+      "$D$ is the midpoint of side $BC$"
+     ],
+     [
+      "$D$ 在外接圆上，$BC$ 的中点在圆内部。",
+      "$D$ is on the circumcircle, but the midpoint of $BC$ is inside it."
+     ]
+    ],
+    [
+     [
+      "$D$ 在直线 $PQ$ 上",
+      "$D$ lies on the line $PQ$"
+     ],
+     [
+      "$P,Q$ 已经是小圆上两点，直线 $PQ$ 不会再过小圆上第三点。",
+      "$P,Q$ are already two points of the small circle. The line $PQ$ cannot pass through a third."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$B,P,M,D$ 为什么四点共圆？",
+    "Why are $B,P,M,D$ concyclic?"
+   ],
+   "ok": "$\\angle PBD=\\angle PMD=90^\\circ$",
+   "why": [
+    "$AD$ 是直径，所以 $\\angle ABD=90^\\circ$。$PQ\\perp AD$，所以 $\\angle PMD=90^\\circ$。",
+    "$AD$ is a diameter, so $\\angle ABD=90^\\circ$. Also $PQ\\perp AD$, so $\\angle PMD=90^\\circ$."
+   ],
+   "no": [
+    [
+     "$\\angle BPM=\\angle BDM=90^\\circ$",
+     [
+      "$\\angle BPM=180^\\circ-\\angle APQ$，是钝角。",
+      "$\\angle BPM=180^\\circ-\\angle APQ$, which is obtuse."
+     ]
+    ],
+    [
+     [
+      "$AP=AQ$，$AB=AC$",
+      "$AP=AQ$ and $AB=AC$"
+     ],
+     [
+      "这说明 $B,C,Q,P$ 共圆，和 $M,D$ 无关。",
+      "This shows $B,C,Q,P$ are concyclic. It says nothing about $M$ and $D$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "设 $S$ 是小圆的圆心。为什么 $DP$ 平分 $\\angle ADB$？",
+    "Let $S$ be the centre of the small circle. Why does $DP$ bisect $\\angle ADB$?"
+   ],
+   "ok": [
+    "$SP\\parallel DB$，且 $SP=SD$",
+    "$SP\\parallel DB$ and $SP=SD$"
+   ],
+   "why": [
+    "$SP$ 和 $DB$ 都垂直于 $AB$。所以 $\\angle PDB=\\angle SPD=\\angle SDP$。",
+    "$SP$ and $DB$ are both perpendicular to $AB$. So $\\angle PDB=\\angle SPD=\\angle SDP$."
+   ],
+   "no": [
+    [
+     [
+      "弦切角 $\\angle BPD=\\angle ADP$",
+      "The tangent angle gives $\\angle BPD=\\angle ADP$"
+     ],
+     [
+      "两个角对的弧不同，它们互余，一般不相等。",
+      "These angles stand on different arcs. They add to $90^\\circ$ and are usually unequal."
+     ]
+    ],
+    [
+     [
+      "$DA,DB$ 都是小圆的切线",
+      "$DA,DB$ are both tangent to the small circle"
+     ],
+     [
+      "$DA$ 过小圆的圆心 $S$，不是切线。",
+      "$DA$ passes through the centre $S$, so it is not a tangent."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$\\angle PDB=\\angle PDM$，又 $B,P,M,D$ 共圆。得到哪两条线段相等？",
+    "Now $\\angle PDB=\\angle PDM$ and $B,P,M,D$ are concyclic. Which two segments are equal?"
+   ],
+   "ok": "$PB=PM$",
+   "why": [
+    "同一个圆里，相等的圆周角对相等的弦。",
+    "In one circle, equal inscribed angles stand on equal chords."
+   ],
+   "no": [
+    [
+     "$PB=BM$",
+     [
+      "$BM$ 对的圆周角是 $\\angle BDM$，是 $\\angle PDB$ 的两倍。",
+      "The chord $BM$ has inscribed angle $\\angle BDM$, twice $\\angle PDB$."
+     ]
+    ],
+    [
+     "$PM=MD$",
+     [
+      "$MD$ 对的圆周角是 $\\angle MPD$，题设没有说它等于 $\\angle PDM$。",
+      "The chord $MD$ has inscribed angle $\\angle MPD$, which is not known to equal $\\angle PDM$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "最后怎样推出 $M$ 是内心？",
+    "How do we conclude that $M$ is the incentre?"
+   ],
+   "ok": "$\\angle PBM=\\angle PMB=\\angle MBC$",
+   "why": [
+    "第二个等号用 $PQ\\parallel BC$。$BM$ 平分 $\\angle ABC$，$AM$ 平分 $\\angle BAC$，交点是内心。",
+    "The second equality uses $PQ\\parallel BC$. So $BM$ bisects $\\angle ABC$ and $AM$ bisects $\\angle BAC$. They meet at the incentre."
+   ],
+   "no": [
+    [
+     "$\\angle PBM=\\angle BPM=\\angle MBC$",
+     [
+      "$PB=PM$ 时相等的是 $\\angle PBM$ 和 $\\angle PMB$。$\\angle BPM$ 是钝角。",
+      "$PB=PM$ gives $\\angle PBM=\\angle PMB$. The angle $BPM$ is obtuse."
+     ]
+    ],
+    [
+     [
+      "$PM\\perp AB$，$MQ\\perp AC$，$PM=MQ$，所以 $M$ 到两边距离相等",
+      "$PM\\perp AB$, $MQ\\perp AC$ and $PM=MQ$, so $M$ is equally far from the two sides"
+     ],
+     [
+      "$PM$ 不垂直于 $AB$，它不是 $M$ 到 $AB$ 的距离。",
+      "$PM$ is not perpendicular to $AB$, so it is not the distance from $M$ to $AB$."
+     ]
+    ]
+   ]
+  }
+ ]
+}

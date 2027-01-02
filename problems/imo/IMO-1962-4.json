@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1962-4", "sub": "A", "kind": "p", "d": 1.5, "r": 0, "min": 9, "tags": ["TRIG", "EQ"],
+ "source": {"series": "IMO", "year": 1962, "no": "4"},
+ "text": ["解方程 $\\cos^2x+\\cos^22x+\\cos^23x=1$。", "Solve the equation $\\cos^2x+\\cos^22x+\\cos^23x=1$."],
+ "hint": ["先降幂，再和差化积，目标是写成乘积等于 0。", "Lower the powers, then turn sums into products. Aim for a product equal to 0."],
+ "way": ["用倍角公式降幂，再和差化积，把方程变成几个余弦的乘积为 0。", "Lower the powers with double angles, then factor into a product of cosines equal to 0."],
+ "traps": [
+  [["三个平方都不超过 1，和为 1，所以一个是 1，另外两个是 0。", "Each square is at most 1 and the sum is 1, so one of them is 1 and the other two are 0."], ["和为 1 不必这样分。$x=45^\\circ$ 时三项是 $\\frac12,0,\\frac12$。", "The sum can split differently. At $x=45^\\circ$ the terms are $\\frac12,0,\\frac12$."]],
+  [["两边开方，变成 $\\cos x+\\cos2x+\\cos3x=\\pm1$ 再解。", "Take square roots to get $\\cos x+\\cos2x+\\cos3x=\\pm1$ and solve that."], ["平方和开方不等于和。$x=45^\\circ$ 是解，可这时 $\\cos x+\\cos2x+\\cos3x=0$。", "The root of a sum of squares is not the sum. $x=45^\\circ$ is a solution, yet $\\cos x+\\cos2x+\\cos3x=0$ there."]],
+  [["两边除以 $\\cos^2x$，化成只含 $\\tan x$ 的方程，写出它的全部解。", "Divide by $\\cos^2x$, get an equation in $\\tan x$, and list all its solutions."], ["$\\cos x=0$ 时不能除。$x=\\frac{\\pi}{2}$ 恰好是解，会被丢掉。", "You cannot divide when $\\cos x=0$. But $x=\\frac{\\pi}{2}$ is a solution and would be lost."]]
+ ],
+ "steps": [
+  {"ask": ["用 $\\cos^2t=\\dfrac{1+\\cos2t}{2}$ 换掉三项，方程变成？", "Replace all three terms using $\\cos^2t=\\dfrac{1+\\cos2t}{2}$. What does the equation become?"],
+   "ok": "$\\cos2x+\\cos4x+\\cos6x=-1$", "why": ["左边是 $\\frac{3+\\cos2x+\\cos4x+\\cos6x}{2}$，令它等于 1。", "The left side is $\\frac{3+\\cos2x+\\cos4x+\\cos6x}{2}$. Set it equal to 1."],
+   "no": [["$\\cos2x+\\cos4x+\\cos6x=1$", ["右边乘 2 得 2，再减去 3，是 $-1$。", "Doubling the right side gives 2, and subtracting 3 leaves $-1$."]],
+    ["$\\cos2x+\\cos4x+\\cos6x=-2$", ["三个 $\\frac12$ 移到右边是 $1-\\frac32=-\\frac12$，再乘 2 得 $-1$。", "Moving three halves across gives $1-\\frac32=-\\frac12$, and doubling gives $-1$."]]]},
+  {"ask": ["把 $\\cos2x+\\cos6x$ 与 $1+\\cos4x$ 分别化积，再合并。方程变成？", "Turn $\\cos2x+\\cos6x$ and $1+\\cos4x$ into products, then combine. What is the equation now?"],
+   "ok": "$\\cos x\\cos2x\\cos3x=0$", "why": ["$2\\cos4x\\cos2x+2\\cos^22x=2\\cos2x(\\cos4x+\\cos2x)=4\\cos x\\cos2x\\cos3x$。", "$2\\cos4x\\cos2x+2\\cos^22x=2\\cos2x(\\cos4x+\\cos2x)=4\\cos x\\cos2x\\cos3x$."],
+   "no": [["$\\sin x\\cos2x\\sin3x=0$", ["$\\cos4x+\\cos2x=2\\cos3x\\cos x$。差 $\\cos4x-\\cos2x$ 才化成正弦。", "$\\cos4x+\\cos2x=2\\cos3x\\cos x$. Sines come from the difference $\\cos4x-\\cos2x$."]],
+    ["$\\cos x\\cos2x\\cos4x=0$", ["$\\cos4x+\\cos2x$ 的半和是 $3x$，不是 $4x$。", "The half sum of $4x$ and $2x$ is $3x$, not $4x$."]]]},
+  {"ask": ["为什么 $\\cos x=0$ 不用单独列出来？", "Why does $\\cos x=0$ not need its own case?"],
+   "ok": ["$\\cos3x$ 含因子 $\\cos x$，已包含在 $\\cos3x=0$ 里", "$\\cos3x$ has the factor $\\cos x$, so $\\cos3x=0$ already covers it"], "why": ["$\\cos3x=4\\cos^3x-3\\cos x$，$\\cos x=0$ 时它也是 0。", "$\\cos3x=4\\cos^3x-3\\cos x$ vanishes whenever $\\cos x=0$."],
+   "no": [[["$\\cos x=0$ 时 $\\cos2x=0$，已包含在 $\\cos2x=0$ 里", "$\\cos x=0$ gives $\\cos2x=0$, so that case already covers it"], ["$\\cos x=0$ 时 $\\cos2x=2\\cos^2x-1=-1$，不是 0。", "When $\\cos x=0$, $\\cos2x=2\\cos^2x-1=-1$, not 0."]],
+    [["$\\cos x=0$ 代回原方程不成立，是增根，应当舍去", "$\\cos x=0$ fails in the original equation, so it is a false root"], ["代回去是 $0+1+0=1$，成立。", "Substituting gives $0+1+0=1$, which is true."]]]},
+  {"ask": ["全部解是？$k$ 取任意整数。", "What are all the solutions, for any integer $k$?"],
+   "ok": ["$x=\\frac{\\pi}{4}+\\frac{k\\pi}{2}$ 或 $x=\\frac{\\pi}{6}+\\frac{k\\pi}{3}$", "$x=\\frac{\\pi}{4}+\\frac{k\\pi}{2}$ or $x=\\frac{\\pi}{6}+\\frac{k\\pi}{3}$"], "why": ["$\\cos2x=0$ 给第一组，$\\cos3x=0$ 给第二组。每步都可逆，不用再舍根。", "$\\cos2x=0$ gives the first family and $\\cos3x=0$ the second. Every step is reversible."],
+   "no": [[["$x=\\frac{\\pi}{4}+k\\pi$ 或 $x=\\frac{\\pi}{6}+k\\pi$", "$x=\\frac{\\pi}{4}+k\\pi$ or $x=\\frac{\\pi}{6}+k\\pi$"], ["周期写大了。$2x=\\frac{\\pi}{2}+k\\pi$ 要整个除以 2，$x=\\frac{3\\pi}{4}$ 也是解。", "The periods are too long. Divide all of $2x=\\frac{\\pi}{2}+k\\pi$ by 2. For instance $x=\\frac{3\\pi}{4}$ also works."]],
+    [["$x=\\frac{\\pi}{4}+\\frac{k\\pi}{2}$ 或 $x=\\frac{\\pi}{2}+k\\pi$", "$x=\\frac{\\pi}{4}+\\frac{k\\pi}{2}$ or $x=\\frac{\\pi}{2}+k\\pi$"], ["漏了 $\\cos3x=0$ 里 $\\cos x\\ne0$ 的解，比如 $x=\\frac{\\pi}{6}$。", "This misses solutions of $\\cos3x=0$ with $\\cos x\\ne0$, such as $x=\\frac{\\pi}{6}$."]]]}
+ ]
+}

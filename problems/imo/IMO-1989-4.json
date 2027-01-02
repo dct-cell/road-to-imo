@@ -1,0 +1,313 @@
+{
+ "key": "IMO-1989-4",
+ "sub": "G",
+ "kind": "p",
+ "d": 4.6,
+ "r": 0,
+ "min": 11,
+ "tags": [
+  "EUCLID",
+  "INEQ"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1989,
+  "no": "4"
+ },
+ "text": [
+  "凸四边形 $ABCD$ 的边满足 $AB=AD+BC$。四边形内有一点 $P$，到直线 $CD$ 的距离为 $h$，并且 $AP=h+AD$，$BP=h+BC$。证明：\n$$\\frac1{\\sqrt h}\\ge\\frac1{\\sqrt{AD}}+\\frac1{\\sqrt{BC}}.$$",
+  "Let $ABCD$ be a convex quadrilateral such that the sides $AB$, $AD$, $BC$ satisfy $AB=AD+BC$. There exists a point $P$ inside the quadrilateral at a distance $h$ from the line $CD$ such that $AP=h+AD$ and $BP=h+BC$. Show that\n$$\\frac1{\\sqrt h}\\ge\\frac1{\\sqrt{AD}}+\\frac1{\\sqrt{BC}}.$$"
+ ],
+ "hint": [
+  "以 $A,B,P$ 为圆心，半径取 $AD,BC,h$，看三个圆的位置。",
+  "Draw circles about $A,B,P$ with radii $AD,BC,h$. How do they sit?"
+ ],
+ "way": [
+  "画三个两两外切的圆，证明圆 $P$ 最大时恰好碰到另两圆的外公切线。",
+  "Draw three mutually tangent circles and show that circle $P$ is largest when it touches the common tangent of the other two."
+ ],
+ "traps": [
+  [
+   [
+    "把 $CD$ 当成圆 $A$ 和圆 $B$ 的外公切线，直接算出 $h$。",
+    "Treat $CD$ as the common tangent of circles $A$ and $B$, and compute $h$ directly."
+   ],
+   [
+    "$D,C$ 只是在两个圆上，$CD$ 一般会穿过圆。那只是取等的情形。",
+    "$D$ and $C$ merely lie on the circles, and $CD$ usually cuts them. That is only the equality case."
+   ]
+  ],
+  [
+   [
+    "只用 $\\triangle ABP$ 的三边 $a+b,a+h,b+h$，从三角形不等式推出结论。",
+    "Use only the sides $a+b,a+h,b+h$ of triangle $ABP$ and the triangle inequality."
+   ],
+   [
+    "对任意正数 $a,b,h$ 这样的三角形都存在，限制不了 $h$。必须用到 $CD$。",
+    "Such a triangle exists for all positive $a,b,h$, so $h$ is not restricted. $CD$ must be used."
+   ]
+  ],
+  [
+   [
+    "对 $AD$ 和 $BC$ 用均值不等式，$AB=AD+BC\\ge2\\sqrt{AD\\cdot BC}$，再变形。",
+    "Apply AM–GM to $AD$ and $BC$: $AB=AD+BC\\ge2\\sqrt{AD\\cdot BC}$, then rearrange."
+   ],
+   [
+    "式子里没有 $h$，变形也得不到关于 $h$ 的结论。",
+    "There is no $h$ in it, so no statement about $h$ can come out."
+   ]
+  ]
+ ],
+ "fig": {
+  "pts": {
+   "A": [
+    0,
+    0
+   ],
+   "B": [
+    5,
+    0
+   ],
+   "C": [
+    6.22407,
+    1.58166
+   ],
+   "D": [
+    -0.94797,
+    2.84629
+   ],
+   "P": [
+    3.1,
+    1.62481
+   ],
+   "H": [
+    3.18682,
+    2.11721
+   ]
+  },
+  "seg": [
+   "AB",
+   "BC",
+   "CD",
+   "DA"
+  ],
+  "dash": [
+   "AP",
+   "BP",
+   "PH"
+  ],
+  "right": [
+   [
+    "P",
+    "H",
+    "C"
+   ]
+  ],
+  "hide": [
+   "H"
+  ],
+  "facts": [
+   [
+    "sum",
+    "AD",
+    "BC",
+    "AB"
+   ],
+   [
+    "sum",
+    "PH",
+    "AD",
+    "AP"
+   ],
+   [
+    "sum",
+    "PH",
+    "BC",
+    "BP"
+   ],
+   [
+    "perp",
+    "PH",
+    "CD"
+   ],
+   [
+    "col",
+    "C",
+    "H",
+    "D"
+   ],
+   [
+    "inside",
+    "P",
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  ]
+ },
+ "steps": [
+  {
+   "ask": [
+    "设 $AD=a$，$BC=b$。以 $A,B,P$ 为圆心，$a,b,h$ 为半径作圆。它们的位置关系是什么？",
+    "Let $AD=a$, $BC=b$. Draw circles with centres $A,B,P$ and radii $a,b,h$. How do they sit?"
+   ],
+   "ok": [
+    "三个圆两两外切，圆 $P$ 和 $CD$ 相切",
+    "All three touch externally, and circle $P$ touches $CD$"
+   ],
+   "why": [
+    "$AB=a+b$，$AP=a+h$，$BP=b+h$，$P$ 到 $CD$ 的距离是 $h$。",
+    "$AB=a+b$, $AP=a+h$, $BP=b+h$, and $P$ is at distance $h$ from $CD$."
+   ],
+   "no": [
+    [
+     [
+      "三个圆两两外切，并且都和 $CD$ 相切",
+      "All three touch externally, and all touch $CD$"
+     ],
+     [
+      "$D,C$ 在圆 $A$、圆 $B$ 上，但 $AD,BC$ 不一定垂直于 $CD$。",
+      "$D$ and $C$ lie on circles $A$ and $B$, but $AD,BC$ need not be perpendicular to $CD$."
+     ]
+    ],
+    [
+     [
+      "圆 $P$ 和圆 $A$、圆 $B$ 都内切，和 $CD$ 相切",
+      "Circle $P$ touches $A$ and $B$ internally, and touches $CD$"
+     ],
+     [
+      "圆心距等于半径之和，是外切。",
+      "The distance between centres equals the sum of radii, so the contact is external."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "设 $\\ell$ 是圆 $A$、圆 $B$ 在 $CD$ 这一侧的外公切线。为什么圆 $P$ 不会越过 $\\ell$？",
+    "Let $\\ell$ be the external common tangent of circles $A$ and $B$ on the side of $CD$. Why can circle $P$ not cross $\\ell$?"
+   ],
+   "ok": [
+    "圆 $P$ 在四边形里，而四个顶点都不越过 $\\ell$",
+    "It lies in the quadrilateral, whose vertices do not cross $\\ell$"
+   ],
+   "why": [
+    "边 $AD,BC,AB$ 都被圆 $A$、圆 $B$ 盖住，圆 $P$ 出不去，$CD$ 也只是相切。$D,C$ 在两圆上，不越过 $\\ell$。",
+    "Circles $A$ and $B$ cover $AD,BC,AB$, and $CD$ is only touched, so circle $P$ cannot leave. $D$ and $C$ are on the circles, hence not beyond $\\ell$."
+   ],
+   "no": [
+    [
+     [
+      "圆 $P$ 和 $CD$ 相切，而 $CD$ 和 $\\ell$ 平行",
+      "It touches $CD$, and $CD$ is parallel to $\\ell$"
+     ],
+     [
+      "$CD$ 一般不和 $\\ell$ 平行。",
+      "$CD$ is not parallel to $\\ell$ in general."
+     ]
+    ],
+    [
+     [
+      "圆 $P$ 比圆 $A$、圆 $B$ 都小，所以碰不到 $\\ell$",
+      "It is smaller than circles $A$ and $B$, so it cannot reach $\\ell$"
+     ],
+     [
+      "小圆如果位置靠上，照样会越过 $\\ell$。大小说明不了位置。",
+      "A small circle placed high enough would still cross $\\ell$. Size does not fix position."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "让 $h$ 变大，圆 $P$ 始终和圆 $A$、圆 $B$ 外切，$P$ 还没越过 $\\ell$。$P$ 到 $\\ell$ 的距离 $f(h)$ 怎样变？",
+    "Let $h$ grow while circle $P$ keeps touching circles $A$ and $B$ externally, with $P$ still on the same side of $\\ell$. How does its distance $f(h)$ from $\\ell$ change?"
+   ],
+   "ok": [
+    "一直变小",
+    "It keeps decreasing"
+   ],
+   "why": [
+    "设 $\\sin\\varphi=\\frac{a-b}{a+b}$，$P$ 到 $AB$ 的高是 $v$，则 $f(h)=\\frac{2ab}{a+b}-h\\sin^2\\varphi-v\\cos\\varphi$，$v$ 随 $h$ 增大。",
+    "With $\\sin\\varphi=\\frac{a-b}{a+b}$ and $v$ the height of $P$ above $AB$, $f(h)=\\frac{2ab}{a+b}-h\\sin^2\\varphi-v\\cos\\varphi$, and $v$ grows with $h$."
+   ],
+   "no": [
+    [
+     [
+      "一直变大",
+      "It keeps increasing"
+     ],
+     [
+      "圆 $P$ 变大时被两个圆往外挤，离 $AB$ 更远，离 $\\ell$ 更近。",
+      "A bigger circle $P$ is pushed outwards, away from $AB$ and towards $\\ell$."
+     ]
+    ],
+    [
+     [
+      "始终等于 $h$",
+      "It always equals $h$"
+     ],
+     [
+      "只有圆 $P$ 恰好和 $\\ell$ 相切时才等于 $h$。",
+      "It equals $h$ only when circle $P$ touches $\\ell$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "设 $r$ 是夹在圆 $A$、圆 $B$ 和 $\\ell$ 之间、与三者都相切的圆的半径。$h$ 和 $r$ 谁大？",
+    "Let $r$ be the radius of the circle in the gap that touches circle $A$, circle $B$ and $\\ell$. How do $h$ and $r$ compare?"
+   ],
+   "ok": "$h\\le r$",
+   "why": [
+    "圆 $P$ 不越过 $\\ell$，即 $f(h)\\ge h$。$f(r)=r$，而 $f(h)-h$ 递减，所以 $h\\le r$。",
+    "Not crossing $\\ell$ means $f(h)\\ge h$. Since $f(r)=r$ and $f(h)-h$ decreases, $h\\le r$."
+   ],
+   "no": [
+    [
+     "$h\\ge r$",
+     [
+      "$h>r$ 时 $f(h)<f(r)=r<h$，圆 $P$ 就越过 $\\ell$ 了。",
+      "If $h>r$ then $f(h)<f(r)=r<h$, and circle $P$ would cross $\\ell$."
+     ]
+    ],
+    [
+     "$h=r$",
+     [
+      "只有 $CD$ 和 $\\ell$ 重合时才相等，一般 $CD$ 更低。",
+      "Equality needs $CD$ to be $\\ell$ itself. In general $CD$ lies lower."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "圆 $A$、半径为 $r$ 的圆、圆 $B$ 依次切 $\\ell$，相邻两个外切。圆 $A$ 和圆 $B$ 也外切。比较切点之间的距离，$r$ 满足什么？",
+    "Circle $A$, the circle of radius $r$ and circle $B$ touch $\\ell$ in this order, and each two of them touch. Compare the distances between contact points. What does $r$ satisfy?"
+   ],
+   "ok": "$2\\sqrt{ar}+2\\sqrt{rb}=2\\sqrt{ab}$",
+   "why": [
+    "半径 $x,y$ 的外切圆，切点相距 $2\\sqrt{xy}$。除以 $2\\sqrt{abr}$ 得 $\\frac1{\\sqrt r}=\\frac1{\\sqrt a}+\\frac1{\\sqrt b}$，再用 $h\\le r$。",
+    "For touching circles of radii $x,y$ the contact points are $2\\sqrt{xy}$ apart. Divide by $2\\sqrt{abr}$ to get $\\frac1{\\sqrt r}=\\frac1{\\sqrt a}+\\frac1{\\sqrt b}$, and use $h\\le r$."
+   ],
+   "no": [
+    [
+     "$(a+r)+(r+b)=a+b$",
+     [
+      "这些是圆心距，不是切点之间的距离。这个式子还会给出 $r=0$。",
+      "These are distances between centres, not contact points. It would even give $r=0$."
+     ]
+    ],
+    [
+     "$2\\sqrt{ar}+2\\sqrt{rb}=a+b$",
+     [
+      "圆 $A$、圆 $B$ 的切点相距 $\\sqrt{(a+b)^2-(a-b)^2}=2\\sqrt{ab}$。",
+      "The contact points of circles $A$ and $B$ are $\\sqrt{(a+b)^2-(a-b)^2}=2\\sqrt{ab}$ apart."
+     ]
+    ]
+   ]
+  }
+ ]
+}

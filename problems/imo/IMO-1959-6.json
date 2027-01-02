@@ -1,0 +1,36 @@
+{
+ "key": "IMO-1959-6", "sub": "G", "kind": "p", "d": 3.7273, "r": 0, "min": 11, "tags": ["SOLID", "EUCLID"],
+ "source": {"series": "IMO", "year": 1959, "no": "6"},
+ "text": ["两个平面 $P,Q$ 相交于直线 $p$。点 $A$ 在平面 $P$ 内，点 $C$ 在平面 $Q$ 内，两点都不在 $p$ 上。求作等腰梯形 $ABCD$（$AB\\parallel CD$），使它有内切圆，并且顶点 $B,D$ 分别在平面 $P,Q$ 内。", "Two planes $P$ and $Q$ intersect along the line $p$. The point $A$ lies in the plane $P$ and the point $C$ lies in the plane $Q$; neither lies on $p$. Construct an isosceles trapezium $ABCD$ (with $AB\\parallel CD$) in which a circle can be inscribed, with $B$ and $D$ lying in the planes $P$ and $Q$ respectively."],
+ "hint": ["先弄清两条底边的方向，把问题搬到一个平面里。", "Find the direction of the two bases first. Then everything happens in one plane."],
+ "way": ["两底都平行于 $p$，所以在 $A,C$ 定出的平面里作图，再把内切圆换成边长关系。", "Both bases are parallel to $p$, so work in one plane through $A$ and $C$, and turn the incircle into a relation between sides."],
+ "traps": [
+  [["在平面 $P$ 里任选一条过 $A$ 的直线放 $AB$，再到平面 $Q$ 里过 $C$ 作它的平行线。", "Pick any line through $A$ in $P$ for $AB$, then draw the parallel to it through $C$ in $Q$."], ["方向不能任选。$P$ 内不平行于 $p$ 的直线和 $Q$ 相交，$Q$ 里没有它的平行线。", "The direction is not free. A line in $P$ not parallel to $p$ meets $Q$, so $Q$ contains no line parallel to it."]],
+  [["取 $AC$ 的中点当内切圆的圆心，向四条边作切线。", "Take the midpoint of $AC$ as the centre of the incircle and draw tangents from it."], ["等腰梯形两底不等时，圆心在两底中点的连线上，不在 $AC$ 的中点。", "When the bases differ, the centre is halfway between the midpoints of the bases, not at the midpoint of $AC$."]],
+  [["作 $AC$ 的中垂线，它和两条底边所在直线的交点就是 $B$ 和 $D$。", "Draw the perpendicular bisector of $AC$; it meets the lines of the bases at $B$ and $D$."], ["这样作出的是菱形，$AD\\parallel BC$，不是等腰梯形。", "That gives a rhombus with $AD\\parallel BC$, not an isosceles trapezium."]]
+ ],
+ "steps": [
+  {"ask": ["$AB$ 在平面 $P$ 内，$CD$ 在平面 $Q$ 内，$AB\\parallel CD$。两条底边是什么方向？", "$AB$ lies in $P$, $CD$ lies in $Q$, and $AB\\parallel CD$. What direction do the bases have?"],
+   "ok": ["都平行于 $p$", "Both are parallel to $p$"], "why": ["$AB\\parallel CD$，所以 $AB$ 平行于平面 $Q$。平面 $P$ 过 $AB$，交 $Q$ 于 $p$，于是 $AB\\parallel p$。", "Since $AB\\parallel CD$, the line $AB$ is parallel to the plane $Q$. The plane $P$ contains $AB$ and meets $Q$ in $p$, so $AB\\parallel p$."],
+   "no": [[["都垂直于 $p$", "Both are perpendicular to $p$"], ["$P$ 内垂直于 $p$ 的直线会和 $p$ 相交，也就和 $Q$ 相交，不会平行于 $CD$。", "A line in $P$ perpendicular to $p$ meets $p$, hence meets $Q$, so it is not parallel to $CD$."]], [["互相平行就够了，方向可以任选", "Any direction will do, as long as they are parallel"], ["$P$ 内的直线只要和 $p$ 相交，$Q$ 里就没有它的平行线。", "If a line in $P$ meets $p$, then no line in $Q$ is parallel to it."]]]},
+  {"ask": ["过 $A,C$ 作 $p$ 的平行线 $a,c$，梯形就在它们定出的平面里。作 $CH\\perp a$ 于 $H$，设 $AB=x,CD=y$。$AH$ 是多少？", "Draw lines $a,c$ through $A,C$ parallel to $p$; the trapezium lies in their plane. Let $CH\\perp a$ with $H$ on $a$, and let $AB=x$, $CD=y$. What is $AH$?"],
+   "ok": "$\\dfrac{x+y}2$", "why": ["两底的中点上下对齐。$A$ 离对称轴 $\\dfrac x2$，$C$ 在另一侧，离轴 $\\dfrac y2$。", "The midpoints of the bases line up. $A$ is $\\dfrac x2$ from the axis, and $C$ is $\\dfrac y2$ from it on the other side."],
+   "no": [["$\\dfrac{|x-y|}2$", ["这是 $BH$，也就是腰在底边上的投影。", "That is $BH$, the projection of a leg onto the base."]], ["$x-\\dfrac y2$", ["对称轴在 $AB$ 中点，$AH=\\dfrac x2+\\dfrac y2$。", "The axis passes through the midpoint of $AB$, so $AH=\\dfrac x2+\\dfrac y2$."]]]},
+  {"ask": ["梯形有内切圆。腰 $BC$ 等于哪条已知线段？", "The trapezium has an incircle. Which known segment equals the leg $BC$?"],
+   "ok": "$BC=AH$", "why": ["有内切圆时对边之和相等：$x+y=2BC$。所以 $BC=\\dfrac{x+y}2=AH$。", "With an incircle, opposite sides have equal sums: $x+y=2BC$. So $BC=\\dfrac{x+y}2=AH$."],
+   "no": [["$BC=CH$", ["$CH$ 是高。腰等于高只在正方形时才行。", "$CH$ is the height. The leg equals the height only for a square."]], ["$BC=2AH$", ["$2AH=x+y$ 是两条腰的和，不是一条腰。", "$2AH=x+y$ is the sum of both legs, not one leg."]], ["$BC=AC$", ["$AC$ 是对角线。$AC^2=AH^2+CH^2$，比 $AH$ 长。", "$AC$ is a diagonal, and $AC^2=AH^2+CH^2$ is larger than $AH^2$."]]]},
+  {"ask": ["现在怎样定出 $B$？", "How do we locate $B$?"],
+   "ok": ["以 $C$ 为圆心、$AH$ 为半径画弧，交 $a$ 于 $B$", "Draw the arc with centre $C$ and radius $AH$; it meets $a$ at $B$"], "why": ["再在 $c$ 上从 $C$ 朝 $A$ 那一侧取 $CD=2AH-AB$。这时两腰都等于 $AH$，对边之和相等，内切圆存在。", "Then take $CD=2AH-AB$ on $c$, from $C$ towards the side of $A$. Both legs equal $AH$, opposite sides have equal sums, so an incircle exists."],
+   "no": [[["以 $A$ 为圆心、$AH$ 为半径画弧，交 $a$ 于 $B$", "Draw the arc with centre $A$ and radius $AH$; it meets $a$ at $B$"], ["这样 $B$ 和 $H$ 重合，腰 $BC$ 成了高 $CH$。", "Then $B$ coincides with $H$, and the leg $BC$ becomes the height $CH$."]], [["以 $C$ 为圆心、$CA$ 为半径画弧，交 $a$ 于 $B$", "Draw the arc with centre $C$ and radius $CA$; it meets $a$ at $B$"], ["腰应当等于 $AH$，不是对角线 $CA$。", "The leg must equal $AH$, not the diagonal $CA$."]]]},
+  {"ask": ["这个作图有几个解？", "How many solutions does the construction give?"],
+   "ok": ["$AH>CH$ 时两个，相等时只有正方形，$AH<CH$ 时没有", "Two if $AH>CH$, only a square if equal, none if $AH<CH$"], "why": ["圆心 $C$ 到 $a$ 的距离是 $CH$，半径是 $AH$。$AH>CH$ 时有两个交点，都和 $H$ 在 $A$ 的同一侧。", "The centre $C$ is at distance $CH$ from $a$ and the radius is $AH$. If $AH>CH$ there are two intersections, both on the same side of $A$ as $H$."],
+   "no": [[["总有两个，因为圆和直线 $a$ 总有两个交点", "Always two, since the circle always meets the line $a$ twice"], ["半径 $AH$ 小于 $CH$ 时，圆碰不到 $a$。", "If the radius $AH$ is less than $CH$, the circle misses $a$."]], [["$AH>CH$ 时只有一个，另一个交点让 $CD$ 变成负数", "One if $AH>CH$, since the other point makes $CD$ negative"], ["$BH=\\sqrt{AH^2-CH^2}<AH$，所以 $CD=AH\\pm BH$ 都是正的。", "$BH=\\sqrt{AH^2-CH^2}<AH$, so $CD=AH\\pm BH$ is positive both times."]]]}
+ ],
+ "fig": {
+  "pts": {"A": [0.0, -3.6, 0.0], "B": [7.30713, -3.6, 0.0], "C": [5.2, 0.8, 1.8], "D": [2.10713, 0.8, 1.8], "p": [8.5, 0, 0], "U": [-1, 0, 0], "P": [8.5, -5, 0], "V": [-1, -5, 0], "Q": [8.5, 1.2, 2.7], "W": [-1, 1.2, 2.7], "E": [10.4, -3.6, 0.0]},
+  "fill": [["A", "B", "C", "D"]],
+  "seg": ["AB", "BC", "CD", "DA", ["U", "p"], ["p", "P"], ["P", "V"], ["V", "U"], ["p", "Q"], ["Q", "W"], ["W", "U"]],
+  "hide": ["U", "V", "W", "E"],
+  "facts": [["para", "AB", "CD"], ["para", "AB", ["U", "p"]], ["eq", "AD", "BC"], ["sum", "AB", "CD", "AE"], ["ratio", "AE", "AD", 2]]
+ }
+}

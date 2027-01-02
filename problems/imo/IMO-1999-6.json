@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1999-6", "sub": "A", "kind": "p", "d": 5.05, "r": 0, "min": 11, "tags": ["FE"],
+ "source": {"series": "IMO", "year": 1999, "no": "6"},
+ "text": ["求所有的函数 $f:\\mathbb R\\to\\mathbb R$，使得对一切实数 $x,y$ 都有 $$f(x-f(y))=f(f(y))+xf(y)+f(x)-1.$$", "Determine all functions $f:\\mathbb R\\to\\mathbb R$ such that $$f(x-f(y))=f(f(y))+xf(y)+f(x)-1$$ for all real numbers $x,y$."],
+ "hint": ["先求 $f$ 在自己值域上的值。", "First find $f$ on its own range."],
+ "way": ["先求值域上的 $f$，再利用函数值的差推到所有实数。", "Find $f$ on its range, then use differences of values to reach all reals."],
+ "traps": [
+  [["证明 $f$ 的值域是全体实数，再把 $f(y)$ 换成任意实数。", "Show that the range of $f$ is all of $\\mathbb R$ and replace $f(y)$ by any real number."], ["值域不是全体实数。答案里的 $f$ 有最大值。", "The range is not all of $\\mathbb R$. The actual solution has a maximum value."]],
+  [["设 $f$ 是多项式，比较两边的次数和系数。", "Assume that $f$ is a polynomial and compare degrees and coefficients."], ["题目没说 $f$ 是多项式，连连续都没有给。这样会漏掉别的可能。", "Nothing says $f$ is a polynomial, or even continuous. Other functions would be missed."]],
+  [["令 $x=y=0$ 求出 $f(0)$，再依次求 $f(1),f(2),\\dots$。", "Put $x=y=0$ to find $f(0)$, then find $f(1),f(2),\\dots$ in turn."], ["只得到 $f(-c)=f(c)+c-1$，其中 $c=f(0)$，求不出 $c$。", "This only gives $f(-c)=f(c)+c-1$ with $c=f(0)$, which does not determine $c$."]]
+ ],
+ "steps": [
+  {"ask": ["记 $c=f(0)$，$t$ 是 $f$ 的任意一个函数值。取 $f(y)=t$，$x=t$，$f(t)$ 等于什么？", "Let $c=f(0)$ and let $t$ be any value taken by $f$. Put $f(y)=t$ and $x=t$. What is $f(t)$?"],
+   "ok": "$\\frac{c+1-t^2}2$", "why": ["$f(0)=f(t)+t^2+f(t)-1$，解出 $f(t)$。", "$f(0)=f(t)+t^2+f(t)-1$. Solve for $f(t)$."],
+   "no": [["$\\frac{c-1-t^2}2$", ["$-1$ 移到左边变成 $+1$。", "The $-1$ becomes $+1$ when moved across."]], ["$c+1-t^2$", ["右边有两个 $f(t)$，还要除以 2。", "There are two copies of $f(t)$ on the right, so divide by 2."]]]},
+  {"ask": ["$f$ 不恒为 0（否则 $0=-1$）。取一个函数值 $t\\ne0$，有 $f(x-t)-f(x)=xt+f(t)-1$。让 $x$ 走遍实数，能推出什么？", "$f$ is not identically 0 (that would give $0=-1$). Take a value $t\\ne0$. Then $f(x-t)-f(x)=xt+f(t)-1$. What follows as $x$ runs over $\\mathbb R$?"],
+   "ok": ["每个实数都是两个函数值之差", "Every real is a difference of two values of $f$"], "why": ["右边是 $x$ 的一次函数，系数 $t\\ne0$，能取到一切实数。左边正是两个函数值之差。", "The right side is linear in $x$ with $t\\ne0$, so it takes every real value. The left side is a difference of two values of $f$."],
+   "no": [[["每个实数都是 $f$ 的一个函数值", "Every real is a value of $f$"], ["取遍实数的是差 $f(x-t)-f(x)$，不是 $f$ 本身。", "It is the difference $f(x-t)-f(x)$ that takes all values, not $f$ itself."]], [["$f$ 是一次函数，斜率等于 $t$", "$f$ is linear with slope $t$"], ["一次函数的差 $f(x-t)-f(x)$ 是常数，这里随 $x$ 变化。", "For a linear $f$ the difference $f(x-t)-f(x)$ is constant, but here it varies with $x$."]]]},
+  {"ask": ["设 $t_1,t_2$ 都是函数值。在原方程里取 $x=t_1$，$f(y)=t_2$，再用第一步，$f(t_1-t_2)$ 等于什么？", "Let $t_1,t_2$ be values of $f$. Put $x=t_1$ and $f(y)=t_2$ and use step one. What is $f(t_1-t_2)$?"],
+   "ok": "$c-\\frac{(t_1-t_2)^2}2$", "why": ["$f(t_2)+t_1t_2+f(t_1)-1=(c+1)-\\frac{t_1^2+t_2^2}2+t_1t_2-1$。", "$f(t_2)+t_1t_2+f(t_1)-1=(c+1)-\\frac{t_1^2+t_2^2}2+t_1t_2-1$."],
+   "no": [["$c-\\frac{(t_1+t_2)^2}2$", ["交叉项是 $+t_1t_2$，配出来是差的平方。", "The cross term is $+t_1t_2$, which gives the square of the difference."]], ["$c+1-\\frac{(t_1-t_2)^2}2$", ["方程末尾还有一个 $-1$，和 $+1$ 消掉。", "The equation ends with $-1$, which cancels the $+1$."]]]},
+  {"ask": ["每个实数都能写成 $t_1-t_2$，所以 $f(x)=c-\\frac{x^2}2$ 对一切 $x$ 成立。和第一步比较，$c$ 是多少？", "Every real is some $t_1-t_2$, so $f(x)=c-\\frac{x^2}2$ for all $x$. Compare with step one. What is $c$?"],
+   "ok": "$c=1$", "why": ["$c-\\frac{t^2}2=\\frac{c+1-t^2}2$。代回检验，令 $t=f(y)$，两边都是 $1-\\frac{(x-t)^2}2$，所以 $f(x)=1-\\frac{x^2}2$ 是唯一的解。", "$c-\\frac{t^2}2=\\frac{c+1-t^2}2$. To check, let $t=f(y)$: both sides equal $1-\\frac{(x-t)^2}2$. So $f(x)=1-\\frac{x^2}2$ is the only solution."],
+   "no": [["$c=0$", ["$c=0$ 时第一步给出 $\\frac{1-t^2}2$，和 $-\\frac{t^2}2$ 不相等。", "With $c=0$ step one gives $\\frac{1-t^2}2$, which is not $-\\frac{t^2}2$."]], [["$c$ 可以是任意实数", "$c$ can be any real number"], ["两个式子在函数值 $t$ 处要相等，$c=\\frac{c+1}2$，只有一个解。", "The two formulas must agree at a value $t$, so $c=\\frac{c+1}2$, which has one solution."]]]}
+ ]
+}

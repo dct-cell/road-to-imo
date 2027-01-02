@@ -198,20 +198,8 @@ button.stat.resource:hover{background:#e8f6ef;border-color:#117867}
 .entryReport summary .row{display:inline-flex}
 .entryReport .mat{white-space:pre-wrap}
 #stepView{scroll-margin-top:78px}
-
-.schoolMetrics,.coachBands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}
-.schoolMetrics>div{padding:10px 9px;display:flex;flex-direction:column;justify-content:space-between;background:#eef5f3;border-radius:11px;gap:3px}
-.schoolMetrics small,.coachBands span{font-size:12px;color:#47635d}
-.schoolMetrics strong{font-size:21px;font-weight:650}
-.mentorLine{display:flex;flex-wrap:wrap;gap:9px;align-items:center;font-size:14px}.mentorLine span{color:#466659}
-.coachBands{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0}
-.coachBands span{border:1px solid #d3e3e0;padding:5px 0;text-align:center;overflow-wrap:anywhere;border-radius:9px}.coachBands span.em{border-color:#398473;color:#0f6855;background:#f2fbf9}.coachBands b{font-size:14px}
-.resourceRow{padding:19px 0;border-bottom:1px solid #d4e0dd}.resourceRow strong{font-size:16px}.resourceRow p{margin:9px 0;font-size:14px;line-height:1.65}
-.teacherName{font-size:13px;color:#24465b}.resourceRules,.trainingChoice{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
-.trainingChoice{justify-content:space-between;background:#f7f9f8;padding:8px 12px;border-radius:11px}
 .programSource,.programSource a{font-size:13px;color:#176e60;overflow-wrap:anywhere;margin:4px 0}
 .programSource details{max-width:100%;overflow-wrap:anywhere;user-select:text}
-@media(max-width:480px){.coachBands{grid-template-columns:repeat(2,minmax(0,1fr))}.schoolMetrics{gap:4px}.schoolMetrics>div{padding:9px 6px}.schoolMetrics small{font-size:11.5px}}
 
 .reviewCoach{padding:15px 16px;margin:14px 0;background:#f1f7f6;border-radius:12px;color:#1d483f}.reviewCoach p{margin-top:7px}
 
@@ -276,5 +264,3 @@ dialog#modal:has(.diagramFrame) .modalBody{display:flex;flex-direction:column;ov
 .diagramFrame+.small{margin-block:8px 0;font-size:12px}
 @media(max-width:480px){dialog#modal:has(.diagramFrame) .modalBody{padding:6px 8px 10px}.diagramTools button{padding:5px 6px;font-size:12px;min-width:26px}.diagramTools{flex-wrap:wrap;gap:4px}.diagramTools button .ic{display:none}}
 @media(max-height:480px){.diagramFrame+.small{display:none}}
-
-.optionalOffer{background:#f7faf9;border:1px solid #d9e6e1;border-radius:12px;padding:14px;margin-top:15px}.optionalOffer h3{font-size:15px}.optionalOffer p{font-size:13px;line-height:1.65;margin:7px 0}.optionalOffer button{min-height:40px;font-size:14px;background:white}.optionalOffer .faint{margin:8px 0 0}

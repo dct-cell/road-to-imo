@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1968-3", "sub": "A", "kind": "p", "d": 1.8, "r": 0, "min": 9, "tags": ["EQ", "INEQ"],
+ "source": {"series": "IMO", "year": 1968, "no": "3"},
+ "text": ["考虑关于 $x_1,x_2,\\dots,x_n$ 的方程组 $$\\begin{cases}ax_1^2+bx_1+c=x_2\\\\ax_2^2+bx_2+c=x_3\\\\\\cdots\\cdots\\\\ax_{n-1}^2+bx_{n-1}+c=x_n\\\\ax_n^2+bx_n+c=x_1\\end{cases}$$ 其中 $a,b,c$ 是实数，$a\\ne0$。令 $\\Delta=(b-1)^2-4ac$。证明在实数范围内：\n(a) 若 $\\Delta<0$，方程组无解；\n(b) 若 $\\Delta=0$，方程组恰有一组解；\n(c) 若 $\\Delta>0$，方程组有不止一组解。", "Consider the system of equations $$\\begin{cases}ax_1^2+bx_1+c=x_2\\\\ax_2^2+bx_2+c=x_3\\\\\\cdots\\cdots\\\\ax_{n-1}^2+bx_{n-1}+c=x_n\\\\ax_n^2+bx_n+c=x_1\\end{cases}$$ with unknowns $x_1,x_2,\\dots,x_n$, where $a,b,c$ are real and $a\\ne0$. Let $\\Delta=(b-1)^2-4ac$. Prove that, over the real numbers,\n(a) if $\\Delta<0$, there is no solution;\n(b) if $\\Delta=0$, there is exactly one solution;\n(c) if $\\Delta>0$, there is more than one solution."],
+ "hint": ["把所有方程加起来，右边正好是全部未知数。", "Add all the equations. The right sides give every unknown once."],
+ "way": ["把 $n$ 个方程相加，配成平方和，再看它等于什么。", "Add the $n$ equations, complete the squares, and see what the sum equals."],
+ "traps": [
+  [["逐个代入消元，最后只剩一个关于 $x_1$ 的方程，看它的判别式。", "Eliminate by substitution until one equation in $x_1$ remains, then study its discriminant."], ["那是 $2^n$ 次方程，根的个数看不出来。", "That equation has degree $2^n$. Its number of roots is out of reach."]],
+  [["证明任何解都满足 $x_1=\\cdots=x_n$，只剩一个二次方程。", "Show that every solution has $x_1=\\cdots=x_n$, leaving a single quadratic."], ["$a=1,b=0,c=-1,n=2$ 时，$(0,-1)$ 是解，两个数不相等。", "For $a=1,b=0,c=-1,n=2$ the pair $(0,-1)$ is a solution with unequal entries."]],
+  [["逐个方程看 $b^2-4ac$，用它的符号判断有没有解。", "Look at $b^2-4ac$ in each equation and use its sign to decide."], ["右边不是 0。$a=1,b=-1,c=\\frac12$ 时 $b^2-4ac=-1$，但 $\\Delta=2$，有解。", "The right side is not 0. For $a=1,b=-1,c=\\frac12$ we have $b^2-4ac=-1$, yet $\\Delta=2$ and solutions exist."]]
+ ],
+ "steps": [
+  {"ask": ["把 $n$ 个方程相加，全部移到左边，得到什么？", "Add the $n$ equations and move everything to the left. What do we get?"],
+   "ok": "$\\sum\\left(ax_i^2+(b-1)x_i+c\\right)=0$", "why": ["右边加起来是 $x_1+x_2+\\cdots+x_n$，每个 $x_i$ 减掉一个。", "The right sides add to $x_1+x_2+\\cdots+x_n$, so one $x_i$ is taken from each term."],
+   "no": [["$\\sum\\left(ax_i^2+(b+1)x_i+c\\right)=0$", ["右边移到左边要变号，是 $b-1$。", "Moving $x_i$ across changes its sign, which gives $b-1$."]], ["$\\sum\\left(ax_i^2+bx_i+c\\right)=0$", ["右边的和是 $\\sum x_i$，不是 0。", "The right sides add to $\\sum x_i$, not 0."]]]},
+  {"ask": ["两边乘 $4a$，对每个 $x_i$ 配方，得到什么？", "Multiply by $4a$ and complete the square for each $x_i$. What results?"],
+   "ok": "$\\sum(2ax_i+b-1)^2=n\\Delta$", "why": ["$4a\\left(ax^2+(b-1)x+c\\right)=(2ax+b-1)^2-\\Delta$，对 $n$ 项求和。", "$4a\\left(ax^2+(b-1)x+c\\right)=(2ax+b-1)^2-\\Delta$. Sum over the $n$ terms."],
+   "no": [["$\\sum(2ax_i+b-1)^2=\\Delta$", ["每一项都多出一个 $\\Delta$，一共 $n$ 个。", "Each term contributes one $\\Delta$, so there are $n$ of them."]], ["$\\sum(2ax_i+b-1)^2=-n\\Delta$", ["$(b-1)^2-4ac$ 移到右边是正的 $\\Delta$。", "$(b-1)^2-4ac$ appears on the right as $+\\Delta$."]]]},
+  {"ask": ["左边是平方和。$\\Delta<0$ 和 $\\Delta=0$ 时分别得到什么？", "The left side is a sum of squares. What follows when $\\Delta<0$ and when $\\Delta=0$?"],
+   "ok": ["$\\Delta<0$ 无解；$\\Delta=0$ 时每个 $x_i=\\frac{1-b}{2a}$", "No solution if $\\Delta<0$; every $x_i=\\frac{1-b}{2a}$ if $\\Delta=0$"], "why": ["平方和不会是负数。平方和为 0，每一项都是 0。", "A sum of squares is never negative. If it is 0, every term is 0."],
+   "no": [[["$\\Delta<0$ 无解；$\\Delta=0$ 时每个 $x_i=\\frac{-b}{2a}$", "No solution if $\\Delta<0$; every $x_i=\\frac{-b}{2a}$ if $\\Delta=0$"], ["由 $2ax_i+b-1=0$ 解出来，分子是 $1-b$。", "Solving $2ax_i+b-1=0$ gives $1-b$ on top."]], [["$\\Delta<0$ 无解；$\\Delta=0$ 时只知道 $\\sum x_i=\\frac{n(1-b)}{2a}$", "No solution if $\\Delta<0$; only $\\sum x_i=\\frac{n(1-b)}{2a}$ is known if $\\Delta=0$"], ["平方和为 0 说明每一项都是 0，每个 $x_i$ 都定下来了。", "A zero sum of squares makes each term 0, so each $x_i$ is fixed."]]]},
+  {"ask": ["$\\Delta=0$ 时，$x_i=\\frac{1-b}{2a}$ 这组数真的是解吗？", "When $\\Delta=0$, do the values $x_i=\\frac{1-b}{2a}$ really solve the system?"],
+   "ok": ["是，它是 $ax^2+(b-1)x+c=0$ 的重根，代入后左边等于 $x$", "Yes, it is the double root of $ax^2+(b-1)x+c=0$, so each left side equals $x$"], "why": ["$ax^2+(b-1)x+c=0$ 就是 $ax^2+bx+c=x$，每个方程都成立。所以恰有一组解。", "$ax^2+(b-1)x+c=0$ says $ax^2+bx+c=x$, so every equation holds. There is exactly one solution."],
+   "no": [[["是，前面已经由方程组推出了它，所以不必再代回去检验", "Yes, it was derived from the system, so there is no need to substitute back"], ["相加只得到必要条件。推出来的数要代回去才知道是不是解。", "Adding the equations gives only a necessary condition. The values must be checked in the system."]], [["不一定，只有 $n$ 是偶数时，这组相等的数才满足每个方程", "Not always, equal values satisfy every equation only when $n$ is even"], ["每个方程都变成 $ax^2+bx+c=x$，与 $n$ 的奇偶无关。", "Every equation becomes $ax^2+bx+c=x$, whatever the parity of $n$."]]]},
+  {"ask": ["$\\Delta>0$ 时，怎样说明解不止一组？", "When $\\Delta>0$, why is there more than one solution?"],
+   "ok": ["$ax^2+(b-1)x+c=0$ 有两个不同的根，让所有 $x_i$ 都等于其中一个", "$ax^2+(b-1)x+c=0$ has two different roots; let all $x_i$ equal one of them"], "why": ["两个根各给一组全相等的解，已经有两组。题目只要求不止一组。", "Each root gives a constant solution, so there are at least two. Nothing more is asked."],
+   "no": [[["$ax^2+(b-1)x+c=0$ 有两个不同的根，每个 $x_i$ 任选一个，共 $2^n$ 组", "$ax^2+(b-1)x+c=0$ has two different roots; each $x_i$ picks either, giving $2^n$ solutions"], ["$x_i$ 取一个根，$x_{i+1}$ 就必须等于同一个根，不能混着取。", "If $x_i$ is a root, then $x_{i+1}$ must equal that same root, so they cannot be mixed."]], [["$\\sum(2ax_i+b-1)^2=n\\Delta$ 右边是正数，满足它的 $x_i$ 有无穷多组", "In $\\sum(2ax_i+b-1)^2=n\\Delta$ the right side is positive, so infinitely many $x_i$ fit"], ["满足相加后的式子，不代表满足原来的每个方程。", "Satisfying the summed equation does not mean satisfying each original one."]]]}
+ ]
+}

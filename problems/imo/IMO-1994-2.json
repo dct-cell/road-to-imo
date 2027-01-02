@@ -1,0 +1,27 @@
+{
+ "key": "IMO-1994-2", "sub": "G", "kind": "p", "d": 1.55, "r": 0, "min": 9, "tags": ["EUCLID"],
+ "source": {"series": "IMO", "year": 1994, "no": "2"},
+ "text": ["在等腰三角形 $ABC$ 中，$AB=AC$。设\n1. $M$ 是 $BC$ 的中点，$O$ 是直线 $AM$ 上使 $OB\\perp AB$ 的点；\n2. $Q$ 是线段 $BC$ 上不同于 $B,C$ 的任意一点；\n3. $E$ 在直线 $AB$ 上，$F$ 在直线 $AC$ 上，$E,Q,F$ 互不相同且共线。\n证明：$OQ\\perp EF$ 当且仅当 $QE=QF$。", "$ABC$ is an isosceles triangle with $AB=AC$. Suppose that\n1. $M$ is the midpoint of $BC$ and $O$ is the point on the line $AM$ such that $OB$ is perpendicular to $AB$;\n2. $Q$ is an arbitrary point on the segment $BC$ different from $B$ and $C$;\n3. $E$ lies on the line $AB$ and $F$ lies on the line $AC$ such that $E,Q,F$ are distinct and collinear.\nProve that $OQ$ is perpendicular to $EF$ if and only if $QE=QF$."],
+ "hint": ["图里有好几个直角，先找共圆。反方向可以再作一条垂线来比较。", "There are several right angles, so look for circles. For the converse, compare with a second line through $Q$."],
+ "way": ["由直角得两个四点共圆，推出 $OE=OF$。反过来过 $Q$ 作 $OQ$ 的垂线来比较。", "Right angles give two circles, hence $OE=OF$. For the converse, compare with the perpendicular to $OQ$ at $Q$."],
+ "traps": [
+  [["$QE=QF$ 时 $Q$ 就是 $M$，图形左右对称，结论直接成立。", "If $QE=QF$ then $Q$ is $M$, and the result follows by symmetry."], ["$Q$ 是任意一点。一点靠近 $A$，另一点在延长线上时，也能有 $QE=QF$。", "$Q$ is arbitrary. $QE=QF$ also occurs with one point nearer $A$ and the other on an extension."]],
+  [["证明 $AE=AF$，再由 $\\triangle AEF$ 等腰得到 $OQ\\perp EF$。", "Prove $AE=AF$ and use the isosceles triangle $AEF$ to get $OQ\\perp EF$."], ["$Q\\ne M$ 时 $AE\\ne AF$，$EF$ 是斜的。", "When $Q\\ne M$ we have $AE\\ne AF$, and $EF$ is slanted."]],
+  [["设 $OQ\\perp EF$，推出 $QE=QF$，证明就结束了。", "Assume $OQ\\perp EF$, deduce $QE=QF$, and stop there."], ["题目是当且仅当，还要从 $QE=QF$ 推出垂直。", "The statement is “if and only if”, so $QE=QF$ must also give the right angle."]]
+ ],
+ "fig": {"pts": {"A": [0, 2.2], "B": [-1.5, 0], "C": [1.5, 0], "M": [0, 0], "O": [0, -1.02273], "Q": [0.45, 0], "E": [-1.05, 0.66], "F": [1.95, -0.66]}, "seg": ["AB", "BC", "AF", "AO", "OB", "EF", "OQ"], "right": [["A", "B", "O"]], "facts": [["eq", "AB", "AC"], ["mid", "M", "BC"], ["col", "A", "M", "O"], ["perp", "OB", "AB"], ["col", "B", "Q", "C"], ["col", "A", "E", "B"], ["col", "A", "F", "C"], ["col", "E", "Q", "F"], ["perp", "OQ", "EF"], ["eq", "QE", "QF"]]},
+ "steps": [
+  {"ask": ["先设 $OQ\\perp EF$（$EF$ 不是 $BC$）。哪四点共圆？", "First let $OQ\\perp EF$, with $EF$ not the line $BC$. Which four points are concyclic?"],
+   "ok": ["$O,B,E,Q$，直径是 $OE$", "$O,B,E,Q$, with diameter $OE$"], "why": ["$\\angle OBE=\\angle OQE=90^\\circ$，所对的边都是 $OE$。$EF$ 就是 $BC$ 时 $Q=M$，结论显然。", "$\\angle OBE=\\angle OQE=90^\\circ$, both facing $OE$. If $EF$ is $BC$, then $Q=M$ and the result is clear."],
+   "no": [[["$A,B,O,Q$，直径是 $AO$", "$A,B,O,Q$, with diameter $AO$"], ["这个圆经过 $A,B,O,C$。$Q$ 在弦 $BC$ 内部，不在圆上。", "That circle passes through $A,B,O,C$. $Q$ is inside the chord $BC$, not on the circle."]], [["$B,E,C,F$，直径是 $EF$", "$B,E,C,F$, with diameter $EF$"], ["没有条件说明 $\\angle EBF=90^\\circ$。", "Nothing gives $\\angle EBF=90^\\circ$."]]]},
+  {"ask": ["同理 $O,C,F,Q$ 共圆，直径是 $OF$。为什么 $OE=OF$？", "Likewise $O,C,F,Q$ are concyclic with diameter $OF$. Why is $OE=OF$?"],
+   "ok": ["$\\angle OBQ=\\angle OCQ$，是两圆中弦 $OQ$ 所对的角", "$\\angle OBQ=\\angle OCQ$, each facing the chord $OQ$"], "why": ["由正弦定理，直径 $=OQ/\\sin\\angle OBQ$，两圆一样大。$\\triangle OEF$ 等腰，高 $OQ$ 平分 $EF$，所以 $QE=QF$。", "By the sine rule each diameter is $OQ/\\sin\\angle OBQ$. So $\\triangle OEF$ is isosceles, its altitude $OQ$ bisects $EF$, and $QE=QF$."],
+   "no": [[["两圆有公共弦 $OQ$，所以直径相等", "The circles share the chord $OQ$, so the diameters are equal"], ["有公共弦的两个圆可以一大一小。还要看弦所对的角。", "Circles sharing a chord can differ in size. The angles on the chord matter."]], [["$OB=OC$，它们就是两圆的直径", "$OB=OC$, and these are the two diameters"], ["直径是 $OE$ 和 $OF$，$OB,OC$ 只是弦。", "The diameters are $OE$ and $OF$. $OB$ and $OC$ are only chords."]]]},
+  {"ask": ["反过来设 $QE=QF$。过 $Q$ 作 $OQ$ 的垂线，交 $AB$ 于 $E'$，交 $AC$ 于 $F'$。由前半部分得到什么？", "Conversely let $QE=QF$. The perpendicular to $OQ$ at $Q$ meets $AB$ at $E'$ and $AC$ at $F'$. What does the first part give?"],
+   "ok": "$QE'=QF'$", "why": ["$OQ\\perp E'F'$，正好满足前半部分的条件。", "$OQ\\perp E'F'$ is exactly the assumption of the first part."],
+   "no": [["$QE'=QE$", ["前半部分比较的是同一条线上的两段，不是两条线之间的。", "The first part compares two pieces of one line, not pieces of two lines."]], ["$E'F'\\parallel BC$", ["$E'F'$ 和 $BC$ 都经过 $Q$，不会是两条平行线。", "$E'F'$ and $BC$ both pass through $Q$, so they are not parallel lines."]]]},
+  {"ask": ["如果 $EF$ 和 $E'F'$ 是两条不同的直线，$Q$ 就是两条线段的公共中点。矛盾在哪里？", "Suppose $EF$ and $E'F'$ are different lines. Then $Q$ is the midpoint of both segments. Where is the contradiction?"],
+   "ok": ["$EE'\\parallel FF'$，即 $AB\\parallel AC$，但它们交于 $A$", "$EE'\\parallel FF'$, so $AB\\parallel AC$, but they meet at $A$"], "why": ["对角线互相平分，$EE'$ 和 $FF'$ 是平行四边形的对边。所以 $EF$ 就是 $E'F'$，和 $OQ$ 垂直。", "The diagonals bisect each other, so $EE'$ and $FF'$ are opposite sides of a parallelogram. Hence $EF$ is $E'F'$, perpendicular to $OQ$."],
+   "no": [[["$EF\\parallel E'F'$，但它们交于 $Q$", "$EF\\parallel E'F'$, but they meet at $Q$"], ["$EF$ 和 $E'F'$ 是对角线，本来就相交。平行的是对边。", "$EF$ and $E'F'$ are the diagonals and do meet. It is the sides that are parallel."]], [["$EF\\perp E'F'$，所以 $EF$ 经过 $O$", "$EF\\perp E'F'$, so $EF$ passes through $O$"], ["对角线互相平分只说明是平行四边形，不一定垂直。", "Diagonals that bisect each other give a parallelogram, not a right angle."]]]}
+ ]
+}

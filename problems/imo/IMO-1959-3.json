@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1959-3", "sub": "A", "kind": "p", "d": 2.2, "r": 0, "min": 9, "tags": ["TRIG", "POLY"],
+ "source": {"series": "IMO", "year": 1959, "no": "3"},
+ "text": ["设 $a,b,c$ 是实数，$a\\ne0$，$x$ 满足 $a\\cos^2x+b\\cos x+c=0$。用 $a,b,c$ 写出一个关于 $\\cos2x$ 的二次方程，使原方程的每个根 $x$ 都是它的根。\n取 $a=4,\\ b=2,\\ c=-1$，比较这两个方程。", "Let $a,b,c$ be real numbers with $a\\ne0$, and consider the equation $a\\cos^2x+b\\cos x+c=0$. Using $a,b,c$, form a quadratic equation in $\\cos2x$ that is satisfied by every root $x$ of the original equation.\nCompare the two equations for $a=4,\\ b=2,\\ c=-1$."],
+ "hint": ["$\\cos2x$ 只和 $\\cos^2x$ 有关。想办法去掉 $\\cos x$ 的一次项。", "$\\cos2x$ depends only on $\\cos^2x$. Find a way to remove the first power of $\\cos x$."],
+ "way": ["把 $b\\cos x$ 单独放在一边再平方，只留下 $\\cos^2x$，最后换成 $\\cos2x$。", "Isolate $b\\cos x$ and square, so only $\\cos^2x$ is left. Then switch to $\\cos2x$."],
+ "traps": [
+  [["把 $\\cos x$ 直接换成 $\\cos2x$，系数 $a,b,c$ 不变，就是所求方程。", "Replace $\\cos x$ by $\\cos2x$ and keep the coefficients $a,b,c$."], ["试 $\\cos^2x-\\cos x=0$：$x=\\frac\\pi2$ 是根，但 $\\cos2x=-1$，代进去得 2。", "Try $\\cos^2x-\\cos x=0$: $x=\\frac\\pi2$ is a root, yet $\\cos2x=-1$ gives 2, not 0."]],
+  [["把 $\\cos x=\\sqrt{\\frac{1+\\cos2x}2}$ 代进原方程，代完就是所求方程。", "Substitute $\\cos x=\\sqrt{\\frac{1+\\cos2x}2}$ and stop there."], ["$\\cos x<0$ 时这个式子不成立。代完还有根号，也不是二次方程。", "This fails when $\\cos x<0$, and the result still has a root, so it is not a quadratic."]],
+  [["两边乘以 $2\\cos x$，凑出 $2\\cos^2x$，再换成 $1+\\cos2x$。", "Multiply by $2\\cos x$ to create $2\\cos^2x$, then write it as $1+\\cos2x$."], ["乘完多出 $\\cos^3x$，奇数次的项还在，换不干净。", "This creates $\\cos^3x$. Odd powers remain, so the change of variable is incomplete."]]
+ ],
+ "steps": [
+  {"ask": ["记 $t=\\cos x$，$at^2+bt+c=0$。怎样移项再平方，结果里只有 $t$ 的偶次项？", "Write $t=\\cos x$, so $at^2+bt+c=0$. How should you rearrange before squaring so that only even powers of $t$ remain?"],
+   "ok": "$at^2+c=-bt$", "why": ["平方得 $(at^2+c)^2=b^2t^2$，只有 $t^4,t^2$ 和常数。", "Squaring gives $(at^2+c)^2=b^2t^2$, with only $t^4$, $t^2$ and a constant."],
+   "no": [["$at^2+bt=-c$", ["左边平方会出现 $2abt^3$。", "Squaring the left side produces $2abt^3$."]], ["$at^2=-bt-c$", ["右边平方会出现 $2bct$。", "Squaring the right side produces $2bct$."]]]},
+  {"ask": ["令 $u=t^2$，$(at^2+c)^2=b^2t^2$ 变成什么？", "Put $u=t^2$. What does $(at^2+c)^2=b^2t^2$ become?"],
+   "ok": "$a^2u^2+(2ac-b^2)u+c^2=0$", "why": ["展开左边得 $a^2u^2+2acu+c^2$，再把 $b^2u$ 移过来。", "The left side expands to $a^2u^2+2acu+c^2$. Then move $b^2u$ across."],
+   "no": [["$a^2u^2+(2ac+b^2)u+c^2=0$", ["$b^2u$ 从右边移过来要变号。", "Moving $b^2u$ across changes its sign."]], ["$a^2u^2-b^2u+c^2=0$", ["漏了交叉项 $2acu$。", "The cross term $2acu$ is missing."]]]},
+  {"ask": ["设 $y=\\cos2x$。$t^2=\\cos^2x$ 怎样用 $y$ 表示？", "Let $y=\\cos2x$. How is $t^2=\\cos^2x$ written in terms of $y$?"],
+   "ok": "$t^2=\\dfrac{1+y}2$", "why": ["由 $\\cos2x=2\\cos^2x-1$ 解出来。", "Solve $\\cos2x=2\\cos^2x-1$ for $\\cos^2x$."],
+   "no": [["$t^2=\\dfrac{1-y}2$", ["这是 $\\sin^2x$。", "That is $\\sin^2x$."]], ["$t^2=2y-1$", ["$y$ 和 $t^2$ 放反了，应是 $y=2t^2-1$。", "$y$ and $t^2$ are swapped. It should be $y=2t^2-1$."]]]},
+  {"ask": ["把 $u=\\frac{1+y}2$ 代入，两边乘以 4，得到哪个方程？", "Substitute $u=\\frac{1+y}2$ and multiply by 4. Which equation results?"],
+   "ok": "$a^2y^2+(2a^2+4ac-2b^2)y+(a+2c)^2-2b^2=0$", "why": ["$a^2(1+y)^2+(4ac-2b^2)(1+y)+4c^2=0$，展开合并。", "Expand $a^2(1+y)^2+(4ac-2b^2)(1+y)+4c^2=0$ and collect terms."],
+   "no": [["$a^2y^2+(4ac-2b^2)y+(a+2c)^2-2b^2=0$", ["$a^2(1+y)^2$ 展开还有一项 $2a^2y$。", "Expanding $a^2(1+y)^2$ also gives $2a^2y$."]], ["$a^2y^2+(2a^2+4ac-2b^2)y+a^2+4c^2=0$", ["$(4ac-2b^2)(1+y)$ 里的常数 $4ac-2b^2$ 漏了。", "The constant $4ac-2b^2$ from $(4ac-2b^2)(1+y)$ is missing."]]]},
+  {"ask": ["$a=4,b=2,c=-1$ 时，新方程和原方程比起来怎样？", "For $a=4,b=2,c=-1$, how does the new equation compare with the original?"],
+   "ok": ["是 $4y^2+2y-1=0$，系数相同，但多出 $x=\\frac\\pi5$ 这样的根", "It is $4y^2+2y-1=0$: same coefficients, but extra roots such as $x=\\frac\\pi5$"], "why": ["$16y^2+8y-4=0$ 约去 4。$\\cos\\frac{2\\pi}5=\\frac{\\sqrt5-1}4$ 满足它，$\\cos\\frac\\pi5=\\frac{\\sqrt5+1}4$ 不满足原方程。", "Divide $16y^2+8y-4=0$ by 4. It holds for $\\cos\\frac{2\\pi}5=\\frac{\\sqrt5-1}4$, but $\\cos\\frac\\pi5=\\frac{\\sqrt5+1}4$ fails the original."],
+   "no": [[["是 $4y^2+2y-1=0$，系数相同，所以两个方程的根 $x$ 也完全相同", "It is $4y^2+2y-1=0$: same coefficients, so exactly the same roots $x$"], ["一个是关于 $\\cos x$ 的，一个是关于 $\\cos2x$ 的。$x=\\frac\\pi5$ 只满足新方程。", "One is in $\\cos x$, the other in $\\cos2x$. $x=\\frac\\pi5$ satisfies only the new one."]], [["是 $4y^2-2y-1=0$，一次项系数和原方程差一个负号", "It is $4y^2-2y-1=0$: the middle coefficient changes sign"], ["一次项是 $2\\cdot16-16-8=8$，约去 4 得 $+2$。", "The middle coefficient is $2\\cdot16-16-8=8$, which gives $+2$ after dividing by 4."]]]}
+ ]
+}

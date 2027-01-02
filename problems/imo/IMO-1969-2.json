@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1969-2", "sub": "A", "kind": "p", "d": 2.0, "r": 0, "min": 9, "tags": ["TRIG"],
+ "source": {"series": "IMO", "year": 1969, "no": "2"},
+ "text": ["设 $a_1,a_2,\\dots,a_n$ 是实常数，$x$ 是实变量，$$f(x)=\\cos(a_1+x)+\\frac12\\cos(a_2+x)+\\frac14\\cos(a_3+x)+\\cdots+\\frac1{2^{n-1}}\\cos(a_n+x).$$ 已知 $f(x_1)=f(x_2)=0$，证明存在整数 $m$，使 $x_2-x_1=m\\pi$。", "Let $a_1,a_2,\\dots,a_n$ be real constants, $x$ a real variable, and $$f(x)=\\cos(a_1+x)+\\frac12\\cos(a_2+x)+\\frac14\\cos(a_3+x)+\\cdots+\\frac1{2^{n-1}}\\cos(a_n+x).$$ Given that $f(x_1)=f(x_2)=0$, prove that $x_2-x_1=m\\pi$ for some integer $m$."],
+ "hint": ["这么多余弦，频率都一样。加起来会是什么形状？", "All the cosines have the same frequency. What shape is their sum?"],
+ "way": ["把 $f$ 合并成 $R\\cos(x+\\theta)$，再说明 $R\\ne0$。", "Combine $f$ into $R\\cos(x+\\theta)$ and show that $R\\ne0$."],
+ "traps": [
+  [["证明 $f(x+\\pi)=-f(x)$，所以零点相差 $\\pi$ 的整数倍。", "Show $f(x+\\pi)=-f(x)$, so zeros differ by multiples of $\\pi$."], ["这只说明零点平移 $\\pi$ 还是零点。两个零点之间会不会有别的间隔，没有回答。", "This only shows that a zero shifted by $\\pi$ is a zero. It does not exclude other gaps."]],
+  [["对 $n$ 归纳：前 $n-1$ 项之和的零点就是 $f$ 的零点。", "Induct on $n$: the sum of the first $n-1$ terms has the same zeros as $f$."], ["加上最后一项后零点会移动，不再是原来那些点。", "Adding the last term moves the zeros, so they are not the same points."]],
+  [["用介值定理，在每段长 $\\pi$ 的区间里找出一个零点。", "Use the intermediate value theorem to find a zero in every interval of length $\\pi$."], ["介值定理只说至少有一个零点，不能说只有一个。", "The theorem gives at least one zero, never at most one."]]
+ ],
+ "steps": [
+  {"ask": ["设 $A=\\sum\\frac{\\cos a_k}{2^{k-1}}$，$B=\\sum\\frac{\\sin a_k}{2^{k-1}}$，都对 $k=1,\\dots,n$ 求和。$f(x)$ 等于什么？", "Let $A=\\sum\\frac{\\cos a_k}{2^{k-1}}$ and $B=\\sum\\frac{\\sin a_k}{2^{k-1}}$, summed over $k=1,\\dots,n$. What is $f(x)$?"],
+   "ok": "$A\\cos x-B\\sin x$", "why": ["逐项用 $\\cos(a_k+x)=\\cos a_k\\cos x-\\sin a_k\\sin x$。", "Use $\\cos(a_k+x)=\\cos a_k\\cos x-\\sin a_k\\sin x$ in each term."],
+   "no": [["$A\\cos x+B\\sin x$", ["和角的余弦，中间是减号。", "The cosine of a sum has a minus sign."]], ["$A\\sin x+B\\cos x$", ["这是 $\\sin(a_k+x)$ 展开后的和。", "That is the sum of the expansions of $\\sin(a_k+x)$."]]]},
+  {"ask": ["要排除 $f$ 恒等于 $0$。取哪个 $x$，一定有 $f(x)\\ne0$？", "We must rule out $f\\equiv0$. Which $x$ always gives $f(x)\\ne0$?"],
+   "ok": "$x=-a_1$", "why": ["第一项变成 $\\cos0=1$，它的系数比后面所有系数的和还大。", "The first term becomes $\\cos0=1$, and its coefficient exceeds the sum of all later ones."],
+   "no": [["$x=0$", ["$a_1=\\frac\\pi2$、$n=1$ 时，$f(0)=0$。", "With $a_1=\\frac\\pi2$ and $n=1$, $f(0)=0$."]], ["$x=\\dfrac\\pi2-a_1$", ["第一项是 $\\cos\\frac\\pi2=0$，最大的一项被丢掉了。", "The first term is $\\cos\\frac\\pi2=0$, so the largest term is lost."]]]},
+  {"ask": ["后面各项都用 $\\cos\\ge-1$ 估计。$f(-a_1)$ 的下界是多少？", "Estimate each later term by $\\cos\\ge-1$. What lower bound does $f(-a_1)$ get?"],
+   "ok": "$1-\\dfrac12-\\cdots-\\dfrac1{2^{n-1}}=\\dfrac1{2^{n-1}}$", "why": ["所以 $f(-a_1)>0$，$A,B$ 不全为 $0$。", "So $f(-a_1)>0$, and $A,B$ are not both $0$."],
+   "no": [["$1-\\dfrac12-\\cdots-\\dfrac1{2^{n-1}}=0$", ["无穷多项加起来才是 $1$。这里项数有限，还剩 $\\frac1{2^{n-1}}$。", "Only the infinite sum equals $1$. With finitely many terms $\\frac1{2^{n-1}}$ is left."]], ["$1+\\dfrac12+\\cdots+\\dfrac1{2^{n-1}}=2-\\dfrac1{2^{n-1}}$", ["这是每项都取 $\\cos=1$ 的上界，不是下界。", "This takes $\\cos=1$ everywhere. It is an upper bound."]]]},
+  {"ask": ["令 $R=\\sqrt{A^2+B^2}>0$，写 $f(x)=R\\cos(x+\\theta)$。$f(x)=0$ 等价于什么？", "Let $R=\\sqrt{A^2+B^2}>0$ and write $f(x)=R\\cos(x+\\theta)$. What is $f(x)=0$ equivalent to?"],
+   "ok": ["$x+\\theta=\\frac\\pi2+k\\pi$，$k$ 是整数", "$x+\\theta=\\frac\\pi2+k\\pi$ for an integer $k$"], "why": ["两个零点的式子相减，$x_2-x_1=(k_2-k_1)\\pi$。", "Subtract the two relations: $x_2-x_1=(k_2-k_1)\\pi$."],
+   "no": [[["$x+\\theta=\\frac\\pi2+2k\\pi$，$k$ 是整数", "$x+\\theta=\\frac\\pi2+2k\\pi$ for an integer $k$"], ["漏了 $-\\frac\\pi2$ 那一半零点。", "Half of the zeros, those at $-\\frac\\pi2$, are missing."]], [["$x+\\theta=k\\pi$，$k$ 是整数", "$x+\\theta=k\\pi$ for an integer $k$"], ["那是 $\\sin$ 的零点。这些点上 $\\cos=\\pm1$。", "Those are zeros of $\\sin$. There $\\cos=\\pm1$."]]]}
+ ]
+}

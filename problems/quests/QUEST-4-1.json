@@ -1,0 +1,173 @@
+{
+ "key": "QUEST-4-1",
+ "sub": "G",
+ "kind": "q",
+ "d": 0,
+ "r": 700,
+ "min": 2,
+ "tags": [
+  "SHAPE",
+  "ARITH"
+ ],
+ "source": {
+  "series": [
+   "Crux 数学杂志",
+   "Crux Mathematicorum"
+  ],
+  "year": 2010
+ },
+ "text": [
+  "一张长方形纸，横剪一刀，竖剪一刀，都剪到底，得到四张小长方形。左上、右上、左下三张的周长分别是 2、3、5 分米。右下那张的周长是多少？",
+  "A rectangular sheet gets one full cut across and one full cut down, making four smaller rectangles. The top left, top right and bottom left pieces have perimeters 2, 3 and 5 dm. What is the perimeter of the bottom right piece?"
+ ],
+ "hint": [
+  "比一比左上和右上，它们哪条边一样长？",
+  "Compare the two top pieces. Which side do they share?"
+ ],
+ "way": [
+  "不求每条边，只比左右两列的周长差多少。",
+  "Skip the side lengths. Compare how much the two columns differ."
+ ],
+ "traps": [
+  [
+   [
+    "先求出大长方形的长和宽，再算右下那张。",
+    "First find the length and width of the whole sheet, then work out the last piece."
+   ],
+   [
+    "三个周长定不出长和宽，很多张纸都符合。",
+    "Three perimeters do not fix the length and width. Many sheets fit."
+   ]
+  ],
+  [
+   [
+    "四张的周长加起来，就是大长方形的周长。",
+    "The four perimeters add up to the perimeter of the whole sheet."
+   ],
+   [
+    "剪开的边会算进去两次，加起来比大长方形的周长大。",
+    "Every cut edge is counted twice, so the total is larger."
+   ]
+  ],
+  [
+   [
+    "四张的周长成倍数关系，用乘除来算。",
+    "The perimeters are in proportion, so multiply and divide."
+   ],
+   [
+    "面积才有这种倍数关系，周长没有。",
+    "Areas behave that way. Perimeters do not."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "右上比左上的周长多 1 分米。多出来的是哪里？",
+    "The top right piece has 1 dm more perimeter than the top left. Where does it come from?"
+   ],
+   "ok": [
+    "两张一样高，只是右边更宽",
+    "They are equally tall. The right one is wider"
+   ],
+   "why": [
+    "横着的一刀让上面两张同高，所以差别全在宽上。",
+    "The cut across makes both top pieces equally tall, so the difference is all in the width."
+   ],
+   "no": [
+    [
+     [
+      "两张一样宽，只是右边更高",
+      "They are equally wide. The right one is taller"
+     ],
+     [
+      "它们并排在同一条横线上面，高是一样的。",
+      "They sit side by side above the same cut, so the heights match."
+     ]
+    ],
+    [
+     [
+      "右边的长和宽都更大",
+      "The right one is both taller and wider"
+     ],
+     [
+      "高是同一段，不可能更高。",
+      "They share the same height."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "再看下面两张。右下和左下比，周长怎么样？",
+    "Now the bottom pieces. How does the bottom right compare with the bottom left?"
+   ],
+   "ok": [
+    "也多 1 分米",
+    "Also 1 dm more"
+   ],
+   "why": [
+    "下面两张也同高，左右的宽和上面完全一样，所以差得也一样多。",
+    "The bottom pieces are equally tall too, and their widths match the top ones, so the gap is the same."
+   ],
+   "no": [
+    [
+     [
+      "多 2.5 分米",
+      "2.5 dm more"
+     ],
+     [
+      "这是按倍数算的。周长看的是差。",
+      "That uses a ratio. Perimeters keep the difference, not the ratio."
+     ]
+    ],
+    [
+     [
+      "少 1 分米",
+      "1 dm less"
+     ],
+     [
+      "右边那一列更宽，周长应该更大。",
+      "The right column is wider, so its perimeter is larger."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "右下那张的周长是多少？",
+    "What is the perimeter of the bottom right piece?"
+   ],
+   "ok": [
+    "6 分米",
+    "6 dm"
+   ],
+   "why": [
+    "左下是 5 分米，再加 1 分米。",
+    "The bottom left is 5 dm. Add 1 dm."
+   ],
+   "no": [
+    [
+     [
+      "7.5 分米",
+      "7.5 dm"
+     ],
+     [
+      "$5\\times3\\div2$ 用了倍数，周长不按倍数变。",
+      "$5\\times3\\div2$ uses a ratio, which does not hold for perimeters."
+     ]
+    ],
+    [
+     [
+      "4 分米",
+      "4 dm"
+     ],
+     [
+      "应该加 1，不是减 1。",
+      "Add 1 instead of taking it away."
+     ]
+    ]
+   ]
+  }
+ ]
+}

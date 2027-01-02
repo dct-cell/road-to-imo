@@ -41,6 +41,16 @@ const Daily=(()=>{
   for(const k of Object.keys(b.days).sort().slice(0,-90))delete b.days[k];
   storeLocal(key,JSON.stringify(b))
  }
+ const packet=()=>book();
+ function accept(x){
+  if(!x||typeof x!=='object')return;
+  const b=book(),n=v=>Number.isSafeInteger(v)&&v>0?v:0,day=k=>/^20\d{6}$/.test(k);
+  for(const [k,v] of Object.entries(x.days||{}))if(day(k)&&/^[012]{5}$/.test(v)&&!b.days[k])b.days[k]=v;
+  for(const k of Object.keys(b.days).sort().slice(0,-90))delete b.days[k];
+  if(day(x.last)&&n(x.run)<4000&&(x.last>b.last||x.last===b.last&&n(x.run)>b.run)){b.last=x.last;b.run=n(x.run)||1}
+  if(n(x.best)<4000)b.best=Math.max(b.best,b.run,n(x.best));
+  storeLocal(key,JSON.stringify(b))
+ }
  const tiles=s=>`<div class="five" role="img" aria-label="${t(`五题里做对 ${[...s].filter(x=>x<2).length} 题`,`${[...s].filter(x=>x<2).length} of 5 solved`)}">${[...s].map((x,i)=>`<i class="${grade[x]}" style="--i:${i}"></i>`).join('')}</div>`;
  const streak=()=>run()>1?t(`连续 ${run()} 天`,`${run()} days in a row`):'';
  const text=(day=dayOf())=>[t('走向IMO 每日五题 ','Road to the IMO, daily five, ')+label(day),[...done(day)].map(x=>shape[x]).join(''),streak(),site].filter(Boolean).join('\n');
@@ -59,5 +69,5 @@ const Daily=(()=>{
   toast(ok?t('已复制，去粘贴给朋友吧。','Copied. Paste it to a friend.'):t('没能复制。','Could not copy.'))
  }
  const panel=ex=>{record(ex);const r=done(ex.event.daily);return `<div class="today left">${tiles(r)}${streak()?`<h3>${streak()}</h3>`:''}</div>`};
- return {open,start,panel,send,share:()=>send(text()),done,deal,dayOf,run}
+ return {packet,accept,mark,open,start,panel,send,share:()=>send(text()),done,deal,dayOf,run}
 })();

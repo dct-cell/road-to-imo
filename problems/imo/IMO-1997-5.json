@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1997-5", "sub": "N", "kind": "p", "d": 3.4, "r": 0, "min": 10, "tags": ["DIO", "NT"],
+ "source": {"series": "IMO", "year": 1997, "no": "5"},
+ "text": ["求所有满足\n$$a^{b^2}=b^a$$\n的整数对 $(a,b)$，其中 $a,b\\ge1$。", "Find all pairs $(a,b)$ of integers $a,b\\ge1$ that satisfy the equation\n$$a^{b^2}=b^a.$$"],
+ "hint": ["两边的素因子一样。比较每个素数的次数，能看出 $a$ 和 $b$ 的关系。", "Both sides have the same primes. Compare exponents to see how $a$ and $b$ are related."],
+ "way": ["比较每个素数的次数，证明其中一个是另一个的整数次幂。", "Compare the exponent of each prime to show that one number is an integer power of the other."],
+ "traps": [
+  [["由 $a^{b^2}=b^a$ 得到 $a\\mid b$，设 $b=ac$ 再代入。", "Deduce $a\\mid b$ from $a^{b^2}=b^a$, write $b=ac$ and substitute."], ["$a\\mid b^a$ 推不出 $a\\mid b$。$a=16,b=2$ 就是一组解。", "$a\\mid b^a$ does not give $a\\mid b$. In fact $a=16,b=2$ is a solution."]],
+  [["底数相等时指数才相等，所以 $a=b$ 并且 $b^2=a$。", "Equal powers need equal bases, so $a=b$ and $b^2=a$."], ["底数可以不同，比如 $16^4=2^{16}$。", "The bases may differ, for example $16^4=2^{16}$."]],
+  [["取对数得 $\\dfrac{\\ln a}{a}=\\dfrac{\\ln b}{b^2}$，用单调性证明只有一组解。", "Take logarithms: $\\dfrac{\\ln a}{a}=\\dfrac{\\ln b}{b^2}$, and use monotonicity to show there is one solution."], ["$\\dfrac{\\ln a}a$ 先增后减。作为实数方程它有无穷多组解，要用到整数。", "$\\dfrac{\\ln a}a$ rises and then falls. Over the reals there are infinitely many solutions, so integrality is needed."]]
+ ],
+ "steps": [
+  {"ask": ["$a,b$ 有一个是 1 时只有 $(1,1)$。设 $a,b\\ge2$，$k=\\dfrac{a}{b^2}$。素数 $p$ 在 $a,b$ 中的次数 $\\alpha,\\beta$ 有什么关系？", "If $a$ or $b$ is 1 we only get $(1,1)$. Let $a,b\\ge2$ and $k=\\dfrac{a}{b^2}$. How are the exponents $\\alpha,\\beta$ of a prime $p$ in $a,b$ related?"],
+   "ok": "$\\alpha=k\\beta$", "why": ["两边 $p$ 的次数相等：$b^2\\alpha=a\\beta$。对每个素数，$k$ 都是同一个。", "The exponents of $p$ agree: $b^2\\alpha=a\\beta$. The same $k$ serves for every prime."],
+   "no": [["$\\beta=k\\alpha$", ["$a^{b^2}$ 中 $p$ 的次数是 $b^2\\alpha$，所以 $b^2\\alpha=a\\beta$，除的是 $b^2$。", "The exponent of $p$ in $a^{b^2}$ is $b^2\\alpha$, so $b^2\\alpha=a\\beta$. We divide by $b^2$."]], ["$\\alpha^{b^2}=\\beta^a$", ["乘方以后，素因子的次数是乘上指数，不是再乘方。", "Raising to a power multiplies the exponent of $p$. It does not raise it to a power."]]]},
+  {"ask": ["先看 $k<2$，这时 $p\\mid b$ 就有 $\\alpha<2\\beta$。能推出什么？", "First let $k<2$, so $\\alpha<2\\beta$ for every $p\\mid b$. What follows?"],
+   "ok": ["$a\\mid b^2$ 且 $a\\ne b^2$，所以 $m=\\dfrac{b^2}a\\ge2$ 是整数，$b=a^m$", "$a\\mid b^2$ and $a\\ne b^2$, so $m=\\dfrac{b^2}a\\ge2$ is an integer and $b=a^m$"], "why": ["$m=\\dfrac1k$，所以每个素数都有 $\\beta=m\\alpha$，也就是 $b=a^m$。", "$m=\\dfrac1k$, so $\\beta=m\\alpha$ for every prime, which means $b=a^m$."],
+   "no": [[["$b^2\\mid a$，所以 $k$ 是正整数，只能是 $k=1$，$a=b^2$", "$b^2\\mid a$, so $k$ is a positive integer, which must be $k=1$, and $a=b^2$"], ["$b^2$ 中 $p$ 的次数 $2\\beta$ 更大，所以是 $a\\mid b^2$，方向反了。", "$p$ has the larger exponent $2\\beta$ in $b^2$. So $a\\mid b^2$, the other way round."]], [["$a\\mid b$ 且 $a\\ne b$，所以 $m=\\dfrac ba\\ge2$ 是整数，$b=ma$", "$a\\mid b$ and $a\\ne b$, so $m=\\dfrac ba\\ge2$ is an integer and $b=ma$"], ["$\\alpha<2\\beta$ 推不出 $\\alpha\\le\\beta$，所以不能说 $a\\mid b$。", "$\\alpha<2\\beta$ does not give $\\alpha\\le\\beta$, so $a\\mid b$ does not follow."]]]},
+  {"ask": ["把 $b=a^m$ 代入 $m=\\dfrac{b^2}{a}$，得到什么？", "Substitute $b=a^m$ into $m=\\dfrac{b^2}{a}$. What do we get?"],
+   "ok": ["$m=a^{2m-1}\\ge2^{2m-1}>m$，矛盾", "$m=a^{2m-1}\\ge2^{2m-1}>m$, a contradiction"], "why": ["所以 $k<2$ 时没有 $a,b\\ge2$ 的解。", "So there is no solution with $a,b\\ge2$ and $k<2$."],
+   "no": [[["$m=a^{m-1}$，所以 $m=2,a=2$", "$m=a^{m-1}$, so $m=2,a=2$"], ["$b^2=a^{2m}$，除以 $a$ 得 $a^{2m-1}$。$a=2,b=4$ 也不满足原方程。", "$b^2=a^{2m}$, and dividing by $a$ gives $a^{2m-1}$. Also $a=2,b=4$ fails the equation."]], [["$m=a^{2-m}$，所以 $m=1,a=1$", "$m=a^{2-m}$, so $m=1,a=1$"], ["$b^2=(a^m)^2=a^{2m}$，指数是 $2m$，不是 2。", "$b^2=(a^m)^2=a^{2m}$, so the exponent is $2m$, not 2."]]]},
+  {"ask": ["再看 $k\\ge2$，这时 $\\alpha\\ge2\\beta$。能推出什么？", "Now let $k\\ge2$, so $\\alpha\\ge2\\beta$. What follows?"],
+   "ok": ["$b^2\\mid a$，所以 $k$ 是整数，$a=b^k$，$k=b^{k-2}$", "$b^2\\mid a$, so $k$ is an integer, $a=b^k$ and $k=b^{k-2}$"], "why": ["$\\alpha=k\\beta$ 对每个素数成立，所以 $a=b^k$。再用 $k=\\dfrac a{b^2}$。", "$\\alpha=k\\beta$ for every prime gives $a=b^k$. Then use $k=\\dfrac a{b^2}$."],
+   "no": [[["$b^2\\mid a$，所以 $k$ 是整数，$a=b^k$，$k=b^{k-1}$", "$b^2\\mid a$, so $k$ is an integer, $a=b^k$ and $k=b^{k-1}$"], ["$k=\\dfrac a{b^2}$，除的是 $b^2$，指数少 2。", "$k=\\dfrac a{b^2}$. We divide by $b^2$, so the exponent drops by 2."]], [["$a\\mid b^2$，所以 $\\dfrac1k$ 是整数，和 $k\\ge2$ 矛盾，没有解", "$a\\mid b^2$, so $\\dfrac1k$ is an integer, against $k\\ge2$. No solution"], ["$\\alpha\\ge2\\beta$ 说明 $a$ 中的次数更大，是 $b^2\\mid a$。", "$\\alpha\\ge2\\beta$ puts the larger exponent in $a$, so $b^2\\mid a$."]]]},
+  {"ask": ["$b\\ge2$，$k\\ge2$。$k=b^{k-2}$ 有哪些解？", "With $b\\ge2$ and $k\\ge2$, which solutions does $k=b^{k-2}$ have?"],
+   "ok": ["$k=3,b=3$ 和 $k=4,b=2$", "$k=3,b=3$ and $k=4,b=2$"], "why": ["$k=2$ 得 $2=1$，不行。$k\\ge5$ 时 $2^{k-2}>k$。所以答案是 $(1,1),(27,3),(16,2)$。", "$k=2$ would give $2=1$. For $k\\ge5$, $2^{k-2}>k$. So the answer is $(1,1),(27,3),(16,2)$."],
+   "no": [[["只有 $k=3,b=3$", "Only $k=3,b=3$"], ["漏了 $k=4$：$b^2=4$，$b=2$。", "This misses $k=4$: $b^2=4$, so $b=2$."]], [["$k=3,b=3$ 和 $k=2$、$b$ 任意", "$k=3,b=3$ and $k=2$ with any $b$"], ["$k=2$ 时右边是 $b^0=1$，不等于 2。", "For $k=2$ the right side is $b^0=1$, not 2."]]]}
+ ]
+}

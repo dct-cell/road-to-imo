@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1986-6", "sub": "C", "kind": "p", "d": 4.14, "r": 0, "min": 11, "tags": ["GRAPH", "COMB"],
+ "source": {"series": "IMO", "year": 1986, "no": "6"},
+ "text": ["平面上给定有限个点，坐标都是整数。是否总能把其中一些点染成红色，其余染成白色，使得每条平行于坐标轴的直线上，红点个数与白点个数之差的绝对值都不超过 $1$？说明理由。", "A finite set of points in the plane is given, each with integer coordinates. Is it always possible to colour some of the points red and the remaining points white so that, on every line parallel to either coordinate axis, the numbers of red and white points differ by at most $1$? Justify your answer."],
+ "hint": ["每条线上把点两两配对，要求每对一红一白。配对连成的图长什么样？", "Pair up the points on each line and ask for one red and one white in each pair. What graph do the pairs form?"],
+ "way": ["总能做到。横线竖线上各自两两配对，连成图，再红白相间地染。", "Always possible. Pair points on each horizontal and vertical line, view the pairs as a graph and alternate colours."],
+ "traps": [
+  [["像棋盘那样，按横纵坐标之和的奇偶染色。", "Colour like a chessboard, by the parity of the sum of the coordinates."], ["$(0,0),(2,0),(4,0)$ 会全是同一种颜色。", "$(0,0),(2,0),(4,0)$ would all get the same colour."]],
+  [["每条横线上从左到右红白相间，竖线自然就平衡了。", "Alternate red and white along each horizontal line. The vertical lines then balance."], ["横线都从红色开始时，左边第一列可能全是红色。", "If every row starts with red, the first column may be entirely red."]],
+  [["归纳：去掉一点，染好其余的点，再把它加回来。", "Induct: remove a point, colour the rest, then put it back."], ["它所在的横线可能缺红，竖线却缺白，放回去没有颜色可用。", "Its row may need red while its column needs white, so no colour fits."]]
+ ],
+ "steps": [
+  {"ask": ["在哪些点之间连线，才能既保证「每条连线两端不同色就满足要求」，又保证这样染得出来？", "Which points should be joined, so that giving the two ends of every link different colours is enough, and is also always possible?"],
+   "ok": ["每条横线、竖线上依次两两配对，$1$ 连 $2$，$3$ 连 $4$，落单的不连", "On each row and column pair points in order, $1$ with $2$, $3$ with $4$, leaving an odd one alone"], "why": ["后面会看到，这样连出的图一定能红白相间地染。", "We will see that the resulting graph can always be coloured alternately."],
+   "no": [[["每条横线、竖线上相邻的两点都连，$1$ 连 $2$，$2$ 连 $3$，依次连下去", "On each row and column join all neighbours, $1$ with $2$, $2$ with $3$, and so on"], ["$(0,0),(1,0),(2,0),(2,1),(0,1)$ 会连成五个点的环，染不出来。", "$(0,0),(1,0),(2,0),(2,1),(0,1)$ would form a cycle of five points, which cannot be coloured."]], [["只在每条横线上依次两两配对，$1$ 连 $2$，$3$ 连 $4$，竖线不管", "Pair points in order on rows only, $1$ with $2$, $3$ with $4$, and ignore columns"], ["竖线上没有任何限制，可能整列同色。", "Nothing controls the columns, so a whole column could share a colour."]]]},
+  {"ask": ["为什么每对两端不同色，就满足题目要求？", "Why is it enough that each pair has two different colours?"],
+   "ok": ["每条线上配对的点红白各半，最多多出一个落单的", "On each line the paired points split evenly, with at most one point left over"], "why": ["所以红白个数之差是 $0$ 或 $1$。", "So the numbers of red and white differ by $0$ or $1$."],
+   "no": [[["每条线上的点从头到尾一定是红白相间排列的", "The points on each line must alternate red and white all the way along"], ["不一定。两对可以是红白、白红，中间两个同色。差仍然是 $0$。", "Not so. Two pairs can read red-white, white-red, with equal neighbours. The difference is still $0$."]], [["每条线上的点数都是偶数，所以红点白点正好一样多", "Each line has an even number of points, so red and white are equal"], ["一条线上可以有奇数个点，这时会落单一个。", "A line may hold an odd number of points, leaving one over."]]]},
+  {"ask": ["把点和连线看成一个图，它是什么样子？", "View the points and links as a graph. What does it look like?"],
+   "ok": ["每点最多连两条线，所以是一些路和环", "Each point has at most two links, so it consists of paths and cycles"], "why": ["每个点在横线上最多一条，在竖线上最多一条。", "Each point has at most one link in its row and one in its column."],
+   "no": [[["每点最多连一条线，所以是一些单独的对", "Each point has at most one link, so it consists of separate pairs"], ["一个点可以横着配一次，竖着再配一次。", "A point can be paired once in its row and once in its column."]], [["每点最多连四条线，所以会有分叉", "Each point has up to four links, so there are branches"], ["上下左右都连是「相邻就连」的做法。配对时横竖各最多一条。", "Four links come from joining all neighbours. With pairs there is at most one each way."]]]},
+  {"ask": ["环能红白相间地染，要求环上有偶数个点。为什么一定是偶数？", "A cycle can be coloured alternately only if it has an even number of points. Why is that so here?"],
+   "ok": ["环上横的连线和竖的连线交替出现", "Horizontal and vertical links alternate round the cycle"], "why": ["每个点恰好一横一竖，所以横竖条数相等，总数是偶数。", "Every point on it has one of each, so the two kinds are equally many and the total is even."],
+   "no": [[["任何图里的环都有偶数个点", "Every cycle in any graph has an even number of points"], ["三角形就是三个点的环。", "A triangle is a cycle with three points."]], [["连线两端的横纵坐标之和奇偶不同", "The coordinate sums at the two ends of a link have different parity"], ["连线可以很长。$(0,0)$ 和 $(2,0)$ 的坐标和都是偶数。", "Links can be long. $(0,0)$ and $(2,0)$ both have an even coordinate sum."]]]},
+  {"ask": ["最后怎样染色？", "How do you colour the points in the end?"],
+   "ok": ["沿每条路、每个环红白相间，孤立的点随便染", "Alternate red and white along each path and cycle, and colour isolated points freely"], "why": ["每条连线两端都不同色，由第二步就满足要求。所以总能做到。", "Every link then has different ends, so the second step applies. It is always possible."],
+   "no": [[["横的连线两端同色，竖的连线两端不同色", "Give horizontal links equal ends and vertical links different ends"], ["那样一条横线上可能全是同色的对，差就很大。", "Then a row may hold many pairs of the same colour, and the difference is large."]], [["先把每条路、每个环整个染成一种颜色，再调整孤立的点", "Give each path and cycle a single colour, then adjust the isolated points"], ["每一对的两端就同色了，红白不能抵消。", "Both ends of every pair would match, so red and white do not cancel."]]]}
+ ]
+}

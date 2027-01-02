@@ -10,8 +10,6 @@
 .spoken h3{position:absolute;background:var(--verm);color:white;top:-22px;left:21px;line-height:1.2;font-weight:900;font-style:italic;padding:7px 27px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);font-size:19px;margin:0}
 .spoken :is(p,.says){margin:3px 0;line-height:1.65;letter-spacing:.015em;white-space:pre-line}
 .spoken .says{color:#fff9de;font-weight:700;font-size:clamp(17px,1.24vw,23px);margin-top:8px}
-.novel button.locate{color:var(--navy);border:0;background:var(--foil);font-size:15px;line-height:1.25;min-height:36px;box-shadow:none;transform:skew(-7deg);border-radius:2px}
-.novel button.locate:hover{background:white}
 .reaction{position:relative;margin:0 24px 24px;grid-row:2;padding:18px 24px;background:#0b1a3cf5;border-left:6px solid var(--foil);box-shadow:5px 5px #0002;color:white}
 .reaction p{font-weight:500;line-height:1.62;font-size:clamp(15px,1.14vw,20px);margin:0 0 4px}
 .reaction .changes .pill{color:#9dffde;font-size:14px}
@@ -24,8 +22,6 @@
 .novel button.practiceAct:hover:not(:disabled){background:#fff5d1;border-color:#d99516;box-shadow:0 3px 0 #ecb746}
 .novel button.practiceAct:disabled{opacity:.69;background:#edece7}
 .practiceAct .changes{margin-top:3px}
-.localDesk .panel{border-radius:2px;background:#ffffffb0}
-.localDesk .rule:first-child{display:none}
 .upcoming{display:flex;flex-direction:column-reverse;gap:6px;text-align:center;max-width:50%}
 .upcoming small{line-height:1.35;color:#3f4e68;font-size:12px}
 .novel .panel{border-radius:var(--radius);background:#fffefa;border-color:#ced3dd;box-shadow:var(--shadow)}

@@ -226,7 +226,7 @@ const Easy=(()=>{
    const final=currentText(a).solutions[0].steps.at(-1);
    return final.ok.map(i=>{
       const raw=final.integer??final.options[i];
-      return a.digits&&/^\d{1,3}$/.test(String(raw))?String(raw).padStart(a.digits,'0'):math(shownOption(a,final.options[i]))
+      return a.digits&&/^\d{1,3}$/.test(String(raw))?String(raw).padStart(a.digits,'0'):math(final.options[i])
    }).join(t(' 或 ',' or '))
  }
  function solutions(a,q){

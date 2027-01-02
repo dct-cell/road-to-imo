@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1968-2", "sub": "N", "kind": "p", "d": 1.5, "r": 0, "min": 9, "tags": ["DIO", "INEQ"],
+ "source": {"series": "IMO", "year": 1968, "no": "2"},
+ "text": ["求所有的自然数 $x$，使得 $x$ 的各位数字（十进制）的乘积等于 $x^2-10x-22$。", "Find all natural numbers $x$ such that the product of their digits (in decimal notation) is equal to $x^2-10x-22$."],
+ "hint": ["各位数字的乘积和 $x$ 本身，谁大？", "Which is larger, the product of the digits or $x$ itself?"],
+ "way": ["估计数字之积的范围，把 $x$ 夹在很小的区间里。", "Bound the product of the digits and trap $x$ in a tiny range."],
+ "traps": [
+  [["对 10 取模，用末位数字确定 $x$。", "Work modulo 10 and find $x$ from its last digit."], ["数字之积模 10 还和其他各位有关，只看末位定不下来。", "Modulo 10 the digit product also depends on the other digits, so the last digit does not decide it."]],
+  [["把 $x^2-10x-22$ 分解成两个整系数因式，再分给各位数字。", "Factorise $x^2-10x-22$ over the integers and share the factors among the digits."], ["判别式是 188，不是平方数，分解不了。", "The discriminant is 188, not a square, so it does not factorise."]],
+  [["从 1 开始逐个代入，试到第一个解就停下。", "Substitute $1,2,3,\\dots$ and stop at the first solution."], ["题目要所有的解。没有上界，就不知道后面还有没有。", "All solutions are wanted. Without an upper bound there might be more later on."]]
+ ],
+ "steps": [
+  {"ask": ["设 $x>0$，各位数字之积是 $P$。$P$ 和 $x$ 比较，总有哪个关系？", "Let $x>0$ and let $P$ be the product of its digits. Which relation with $x$ always holds?"],
+   "ok": "$P\\le x$", "why": ["设 $x$ 有 $k+1$ 位，首位是 $a$，则 $P\\le a\\cdot9^k\\le a\\cdot10^k\\le x$。", "If $x$ has $k+1$ digits and leading digit $a$, then $P\\le a\\cdot9^k\\le a\\cdot10^k\\le x$."],
+   "no": [["$P\\ge x$", ["$x=12$ 时 $P=2$，比 $x$ 小。", "For $x=12$ we have $P=2$, less than $x$."]], ["$P\\le\\frac x2$", ["$x=9$ 时 $P=9$，不能少一半。", "For $x=9$ we have $P=9$, so the half is not allowed."]]]},
+  {"ask": ["又有 $P\\ge0$。由 $x^2-10x-22\\ge0$，正整数 $x$ 至少是多少？", "Also $P\\ge0$. From $x^2-10x-22\\ge0$, what is the least possible positive integer $x$?"],
+   "ok": "$12$", "why": ["$x^2-10x-22=x(x-10)-22$。$x=11$ 时是 $-11$，$x=12$ 时是 $2$。", "$x^2-10x-22=x(x-10)-22$. It is $-11$ at $x=11$ and $2$ at $x=12$."],
+   "no": [["$11$", ["$121-110-22=-11$，是负数。", "$121-110-22=-11$, which is negative."]], ["$13$", ["$x=12$ 已经可以：$144-120-22=2$。", "$x=12$ already works: $144-120-22=2$."]]]},
+  {"ask": ["由 $P\\le x$ 得 $x^2-11x-22\\le0$。$x$ 至多是多少？", "From $P\\le x$ we get $x^2-11x-22\\le0$. What is the largest possible $x$?"],
+   "ok": "$12$", "why": ["$x(x-11)\\le22$。$x=12$ 时左边是 $12$，$x=13$ 时是 $26$，再大只会更大。", "$x(x-11)\\le22$. The left side is $12$ at $x=12$ and $26$ at $x=13$, and it keeps growing."],
+   "no": [["$13$", ["$13\\times2=26>22$，已经超了。", "$13\\times2=26>22$, which is too big."]], ["$11$", ["$x=12$ 时 $12\\times1=12\\le22$，仍然满足。", "At $x=12$ we have $12\\times1=12\\le22$, which still holds."]]]},
+  {"ask": ["所以只剩 $x=12$。检验的结果是什么？", "Only $x=12$ is left. What does the check give?"],
+   "ok": ["两边都是 $2$，唯一的解是 $12$", "Both sides are $2$, and $12$ is the only solution"], "why": ["$1\\times2=2$，$144-120-22=2$。$x=0$ 时右边是 $-22$，不行。", "$1\\times2=2$ and $144-120-22=2$. At $x=0$ the right side is $-22$, which fails."],
+   "no": [[["数字之积是 $3$，右边是 $2$，所以无解", "The digit product is $3$ and the right side is $2$, so there is no solution"], ["$3$ 是 $1+2$，题目要的是乘积 $1\\times2$。", "$3$ is $1+2$. The product is $1\\times2$."]], [["两边都是 $2$，另外 $x=0$ 也是解", "Both sides are $2$, and $x=0$ is a solution too"], ["$x=0$ 时左边是 0，右边是 $-22$。", "At $x=0$ the left side is 0 and the right side is $-22$."]]]}
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "key": "IMO-1987-3", "sub": "C", "kind": "p", "d": 2.5, "r": 0, "min": 10, "tags": ["COMB", "INEQ"],
+ "source": {"series": "IMO", "year": 1987, "no": "3"},
+ "text": ["设实数 $x_1,x_2,\\dots,x_n$ 满足 $x_1^2+x_2^2+\\cdots+x_n^2=1$。证明：对每个整数 $k\\ge2$，存在不全为 0 的整数 $a_1,a_2,\\dots,a_n$，使得对所有 $i$ 有 $|a_i|\\le k-1$，并且\n$$|a_1x_1+a_2x_2+\\cdots+a_nx_n|\\le\\frac{(k-1)\\sqrt n}{k^n-1}.$$", "Let $x_1,x_2,\\dots,x_n$ be real numbers satisfying $x_1^2+x_2^2+\\cdots+x_n^2=1$. Prove that for every integer $k\\ge2$ there are integers $a_1,a_2,\\dots,a_n$, not all 0, such that $|a_i|\\le k-1$ for all $i$ and\n$$|a_1x_1+a_2x_2+\\cdots+a_nx_n|\\le\\frac{(k-1)\\sqrt n}{k^n-1}.$$"],
+ "hint": ["分母 $k^n-1$ 像是什么的个数？试试抽屉原理。", "What could $k^n-1$ be counting? Think of the pigeonhole principle."],
+ "way": ["取很多个整系数的和，用抽屉原理找两个靠得很近的，再相减。", "Take many sums with integer coefficients, find two that are very close, and subtract."],
+ "traps": [
+  [["对 $|a_1x_1+\\cdots+a_nx_n|$ 直接用柯西不等式，就得到所要的界。", "Apply Cauchy–Schwarz directly to $|a_1x_1+\\cdots+a_nx_n|$ to get the bound."], ["这样只得到不超过 $(k-1)\\sqrt n$，分母 $k^n-1$ 出不来。", "That only gives $(k-1)\\sqrt n$. The denominator $k^n-1$ never appears."]],
+  [["取 $a_i$ 使 $a_1x_1+\\cdots+a_nx_n=0$，左边就是 0。", "Choose the $a_i$ so that $a_1x_1+\\cdots+a_nx_n=0$."], ["$x_i$ 之比是无理数时，除了全取 0，常常没有整数解。", "If the $x_i$ have irrational ratios, often only all zeros works."]],
+  [["取绝对值最小的 $x_i$，令它的系数为 1，其余系数为 0。", "Take the $x_i$ of least absolute value with coefficient 1 and all others 0."], ["$x_i$ 都等于 $\\frac1{\\sqrt n}$ 时，左边是 $\\frac1{\\sqrt n}$，$n\\ge2$ 时比右边大。", "If every $x_i=\\frac1{\\sqrt n}$, the left side is $\\frac1{\\sqrt n}$, above the bound when $n\\ge2$."]]
+ ],
+ "steps": [
+  {"ask": ["要用抽屉原理，先取哪些和式 $b_1x_1+\\cdots+b_nx_n$，相减后系数仍合要求？", "Which sums $b_1x_1+\\cdots+b_nx_n$ should go into the pigeonholes, so that differences still have allowed coefficients?"],
+   "ok": ["$b_i$ 取 $0,1,\\dots,k-1$，共 $k^n$ 个", "$b_i$ from $0,1,\\dots,k-1$, giving $k^n$ sums"], "why": ["两组系数相减，每个差都在 $-(k-1)$ 到 $k-1$ 之间。", "Differences of two such coefficients lie between $-(k-1)$ and $k-1$."],
+   "no": [[["$b_i$ 取 $-(k-1),\\dots,k-1$，共 $(2k-1)^n$ 个", "$b_i$ from $-(k-1),\\dots,k-1$, giving $(2k-1)^n$ sums"], ["相减后系数可能到 $2(k-1)$，超出范围。", "A difference can reach $2(k-1)$, which is out of range."]],
+    [["$b_i$ 取 $0,1,\\dots,k$，共 $(k+1)^n$ 个", "$b_i$ from $0,1,\\dots,k$, giving $(k+1)^n$ sums"], ["相减后系数可能是 $k$，超出范围。", "A difference can equal $k$, which is out of range."]]]},
+  {"ask": ["这些和的最大值减最小值等于？", "What is the largest of these sums minus the smallest?"],
+   "ok": "$(k-1)(|x_1|+\\cdots+|x_n|)$", "why": ["最大时正的 $x_i$ 配 $k-1$，负的配 0；最小时反过来。", "For the largest, positive $x_i$ get $k-1$ and negative ones get 0. For the smallest it is reversed."],
+   "no": [["$2(k-1)(|x_1|+\\cdots+|x_n|)$", ["系数在 0 到 $k-1$ 之间，每项只贡献一份 $(k-1)|x_i|$。", "Coefficients run from 0 to $k-1$, so each term contributes $(k-1)|x_i|$ once."]],
+    ["$(k-1)|x_1+\\cdots+x_n|$", ["$x_i$ 有正有负时不会抵消。$n=2$、$x_1=-x_2$ 时差不是 0。", "Opposite signs do not cancel here. For $n=2$ and $x_1=-x_2$ the spread is not 0."]]]},
+  {"ask": ["由 $x_1^2+\\cdots+x_n^2=1$，可知 $|x_1|+\\cdots+|x_n|$ 不超过？", "Given $x_1^2+\\cdots+x_n^2=1$, what is an upper bound for $|x_1|+\\cdots+|x_n|$?"],
+   "ok": "$\\sqrt n$", "why": ["柯西不等式：$(\\sum|x_i|)^2\\le n\\sum x_i^2=n$。", "By Cauchy–Schwarz, $(\\sum|x_i|)^2\\le n\\sum x_i^2=n$."],
+   "no": [["$1$", ["$x_i$ 都是 $\\frac1{\\sqrt n}$ 时，和是 $\\sqrt n$。", "If every $x_i=\\frac1{\\sqrt n}$ the sum is $\\sqrt n$."]],
+    ["$\\frac{1}{\\sqrt n}$", ["一个 $x_i=1$、其余为 0 时，和已经是 1。", "With one $x_i=1$ and the rest 0 the sum is already 1."]]]},
+  {"ask": ["所以 $k^n$ 个和都落在长为 $(k-1)\\sqrt n$ 的区间里。从小到大排好，必有相邻两个相差不超过？", "So all $k^n$ sums lie in an interval of length $(k-1)\\sqrt n$. Sort them. Some neighbours differ by at most?"],
+   "ok": "$\\dfrac{(k-1)\\sqrt n}{k^n-1}$", "why": ["$k^n$ 个数之间有 $k^n-1$ 个间隔，间隔之和不超过总长。", "There are $k^n-1$ gaps between $k^n$ numbers, and the gaps add up to at most the length."],
+   "no": [["$\\dfrac{(k-1)\\sqrt n}{k^n}$", ["间隔比数少一个。均匀排列时每个间隔比这大。", "There is one gap fewer than numbers. With equal spacing each gap is larger than this."]],
+    ["$\\dfrac{(k-1)\\sqrt n}{k^n+1}$", ["$k^n$ 个数只有 $k^n-1$ 个间隔，不会有 $k^n+1$ 个。", "There are only $k^n-1$ gaps, not $k^n+1$."]]]},
+  {"ask": ["设这两个和的系数是 $(b_i)$ 和 $(c_i)$，取 $a_i=b_i-c_i$。为什么 $a_i$ 不全为 0？", "Let these two sums have coefficients $(b_i)$ and $(c_i)$ and put $a_i=b_i-c_i$. Why are the $a_i$ not all 0?"],
+   "ok": ["它们来自两组不同的系数，至少有一个位置不同", "They come from two different coefficient lists, which differ somewhere"], "why": ["即使两个和的值相等，系数组仍不同，所以也不影响。于是 $a_i$ 满足全部要求。", "Even if the two sums are equal, the lists differ, so nothing breaks. The $a_i$ meet every condition."],
+   "no": [[["两个和的值不相等，所以相减后不会是 0", "The two sums have different values, so the difference is not 0"], ["两个和可能恰好相等，比如 $x_1=x_2$ 时。", "Two sums may be equal, for instance when $x_1=x_2$."]],
+    [["每个 $x_i$ 都不是 0，所以系数也都不是 0", "No $x_i$ is 0, so no coefficient is 0 either"], ["$x_i$ 可以是 0，而且系数和 $x_i$ 是否为 0 无关。", "Some $x_i$ may be 0, and the coefficients do not depend on that."]]]}
+ ]
+}

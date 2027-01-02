@@ -1,0 +1,301 @@
+{
+ "key": "IMO-1970-5",
+ "sub": "G",
+ "kind": "p",
+ "d": 2.3,
+ "r": 0,
+ "min": 9,
+ "tags": [
+  "SOLID",
+  "INEQ"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1970,
+  "no": "5"
+ },
+ "text": [
+  "四面体 $ABCD$ 中，$\\angle BDC$ 是直角。从 $D$ 向平面 $ABC$ 作垂线，垂足 $H$ 恰是 $\\triangle ABC$ 三条高的交点。证明 $$(AB+BC+CA)^2\\le6(AD^2+BD^2+CD^2).$$ 并问对哪些四面体等号成立？",
+  "In the tetrahedron $ABCD$, angle $BDC$ is a right angle. The foot $H$ of the perpendicular from $D$ to the plane $ABC$ is the intersection of the altitudes of $\\triangle ABC$. Prove that $$(AB+BC+CA)^2\\le6(AD^2+BD^2+CD^2).$$ For what tetrahedra does equality hold?"
+ ],
+ "hint": [
+  "垂足是垂心，这说明 $D$ 处还有别的直角。",
+  "The foot is the orthocentre. That forces more right angles at $D$."
+ ],
+ "way": [
+  "先证 $DA,DB,DC$ 两两垂直，再用勾股定理和柯西不等式。",
+  "Prove $DA,DB,DC$ are mutually perpendicular, then use Pythagoras and Cauchy."
+ ],
+ "traps": [
+  [
+   [
+    "用 $AB<AD+BD$ 等三个不等式，把周长换成 $AD,BD,CD$ 的和。",
+    "Use $AB<AD+BD$ and the two similar inequalities to replace the perimeter by $AD,BD,CD$."
+   ],
+   [
+    "周长 $<2(AD+BD+CD)$，平方后系数是 $12$，不是 $6$。",
+    "The perimeter is below $2(AD+BD+CD)$. Squaring gives the constant $12$, not $6$."
+   ]
+  ],
+  [
+   [
+    "只用 $\\angle BDC=90^\\circ$，其余两个面用余弦定理放缩。",
+    "Use only $\\angle BDC=90^\\circ$, and estimate the other two faces by the cosine rule."
+   ],
+   [
+    "$\\angle ADB,\\angle ADC$ 若都是钝角，不等式会不成立。垂心条件不能丢。",
+    "If $\\angle ADB,\\angle ADC$ are obtuse the inequality can fail. The orthocentre condition is needed."
+   ]
+  ],
+  [
+   [
+    "由 $\\angle BDC=90^\\circ$ 断定 $H$ 是 $BC$ 的中点，再算各边。",
+    "Deduce from $\\angle BDC=90^\\circ$ that $H$ is the midpoint of $BC$, then compute the sides."
+   ],
+   [
+    "直角只说明 $D$ 到 $BC$ 中点的距离是 $\\frac{BC}2$，和 $H$ 无关。",
+    "The right angle only puts $D$ at distance $\\frac{BC}2$ from the midpoint of $BC$. It says nothing about $H$."
+   ]
+  ]
+ ],
+ "fig": {
+  "pts": {
+   "A": [
+    -0.487128,
+    1.338374,
+    0.0
+   ],
+   "B": [
+    1.715846,
+    -0.148032,
+    0.0
+   ],
+   "C": [
+    -0.690942,
+    -1.024031,
+    -0.0
+   ],
+   "D": [
+    -0.0,
+    -0.0,
+    1.016838
+   ],
+   "H": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "seg": [
+   "DA",
+   "DB",
+   "DC",
+   "CA",
+   "BC"
+  ],
+  "dash": [
+   "AB",
+   "DH"
+  ],
+  "facts": [
+   [
+    "ang",
+    "BDC",
+    90
+   ],
+   [
+    "perp",
+    "DH",
+    "AB"
+   ],
+   [
+    "perp",
+    "DH",
+    "AC"
+   ],
+   [
+    "perp",
+    "AH",
+    "BC"
+   ],
+   [
+    "perp",
+    "BH",
+    "AC"
+   ],
+   [
+    "perp",
+    "CH",
+    "AB"
+   ],
+   [
+    "perp",
+    "DA",
+    "DB"
+   ],
+   [
+    "perp",
+    "DA",
+    "DC"
+   ]
+  ]
+ },
+ "steps": [
+  {
+   "ask": [
+    "$DH\\perp$ 平面 $ABC$，$BH\\perp AC$。可以得到什么？",
+    "$DH\\perp$ plane $ABC$ and $BH\\perp AC$. What follows?"
+   ],
+   "ok": "$DB\\perp AC$",
+   "why": [
+    "$AC$ 垂直于 $DH$ 和 $BH$，所以垂直于它们所在的平面 $DBH$。",
+    "$AC$ is perpendicular to $DH$ and $BH$, hence to the plane $DBH$."
+   ],
+   "no": [
+    [
+     "$DB\\perp BC$",
+     [
+      "$\\triangle BDC$ 的直角在 $D$，$B$ 处不能再有直角。",
+      "Triangle $BDC$ already has its right angle at $D$."
+     ]
+    ],
+    [
+     [
+      "$DB\\perp$ 平面 $ABC$",
+      "$DB\\perp$ plane $ABC$"
+     ],
+     [
+      "垂足是 $H$。垂足若是 $B$，$\\triangle BDC$ 就有两个直角了。",
+      "The foot is $H$. If it were $B$, triangle $BDC$ would have two right angles."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$DB\\perp AC$，又 $DB\\perp DC$。所以 $DB$ 垂直于哪个平面？",
+    "$DB\\perp AC$ and $DB\\perp DC$. Which plane is $DB$ perpendicular to?"
+   ],
+   "ok": [
+    "平面 $ACD$，所以 $DB\\perp DA$",
+    "Plane $ACD$, so $DB\\perp DA$"
+   ],
+   "why": [
+    "$AC,DC$ 是平面 $ACD$ 里两条相交直线。换成 $C$，同理得 $DC\\perp DA$。",
+    "$AC,DC$ are two intersecting lines of plane $ACD$. In the same way, with $C$ for $B$, $DC\\perp DA$."
+   ],
+   "no": [
+    [
+     [
+      "平面 $ABC$，所以 $DB\\perp AB$",
+      "Plane $ABC$, so $DB\\perp AB$"
+     ],
+     [
+      "$DC$ 不在平面 $ABC$ 里。",
+      "$DC$ does not lie in plane $ABC$."
+     ]
+    ],
+    [
+     [
+      "平面 $ABD$，所以 $DB\\perp AD$",
+      "Plane $ABD$, so $DB\\perp AD$"
+     ],
+     [
+      "$DB$ 自己就在平面 $ABD$ 里，不可能和它垂直。",
+      "$DB$ lies in plane $ABD$, so it cannot be perpendicular to it."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "同理 $DC\\perp DA$，所以 $DA,DB,DC$ 两两垂直。$AB^2+BC^2+CA^2$ 等于什么？",
+    "Likewise $DC\\perp DA$, so $DA,DB,DC$ are mutually perpendicular. What is $AB^2+BC^2+CA^2$?"
+   ],
+   "ok": "$2(AD^2+BD^2+CD^2)$",
+   "why": [
+    "三次勾股定理相加，每条侧棱的平方出现两次。",
+    "Add three Pythagorean relations. Each edge from $D$ appears twice."
+   ],
+   "no": [
+    [
+     "$AD^2+BD^2+CD^2$",
+     [
+      "$AB^2=AD^2+BD^2$，$AD^2$ 在 $CA^2$ 里还会再出现一次。",
+      "$AB^2=AD^2+BD^2$, and $AD^2$ appears again in $CA^2$."
+     ]
+    ],
+    [
+     "$3(AD^2+BD^2+CD^2)$",
+     [
+      "每条侧棱只在两个侧面里出现，不是三个。",
+      "Each edge from $D$ lies in two of the faces, not three."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "最后比较 $(AB+BC+CA)^2$ 和三边的平方和。用哪个？",
+    "Finally compare $(AB+BC+CA)^2$ with the sum of squares. Which inequality?"
+   ],
+   "ok": "$(AB+BC+CA)^2\\le3(AB^2+BC^2+CA^2)$",
+   "why": [
+    "这是柯西不等式。右边正好是 $6(AD^2+BD^2+CD^2)$。",
+    "This is Cauchy. The right side is exactly $6(AD^2+BD^2+CD^2)$."
+   ],
+   "no": [
+    [
+     "$(AB+BC+CA)^2\\le2(AB^2+BC^2+CA^2)$",
+     [
+      "三边相等时左边是 $9$ 份，右边只有 $6$ 份。",
+      "With equal sides the left is $9$ units and the right only $6$."
+     ]
+    ],
+    [
+     "$(AB+BC+CA)^2\\le AB^2+BC^2+CA^2$",
+     [
+      "左边展开还有正的交叉项，方向反了。",
+      "The left side also contains positive cross terms, so this is reversed."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "等号什么时候成立？",
+    "When does equality hold?"
+   ],
+   "ok": [
+    "$DA,DB,DC$ 两两垂直，而且 $DA=DB=DC$",
+    "$DA,DB,DC$ are mutually perpendicular and $DA=DB=DC$"
+   ],
+   "why": [
+    "柯西取等要 $AB=BC=CA$，由勾股定理等价于三条侧棱相等。这时 $H$ 是正三角形的中心，条件都满足。",
+    "Equality in Cauchy needs $AB=BC=CA$, which means equal edges at $D$. Then $H$ is the centre of an equilateral triangle, as required."
+   ],
+   "no": [
+    [
+     [
+      "$ABCD$ 是正四面体，六条棱全都相等",
+      "$ABCD$ is a regular tetrahedron with six equal edges"
+     ],
+     [
+      "正四面体里 $\\angle BDC=60^\\circ$，不满足条件。",
+      "There $\\angle BDC=60^\\circ$, against the condition."
+     ]
+    ],
+    [
+     [
+      "$DA,DB,DC$ 两两垂直，而且 $DB=DC$，$DA$ 任意",
+      "$DA,DB,DC$ are mutually perpendicular and $DB=DC$, with any $DA$"
+     ],
+     [
+      "还要 $AB=BC$，这就逼出 $DA=DC$。",
+      "We also need $AB=BC$, and that forces $DA=DC$."
+     ]
+    ]
+   ]
+  }
+ ]
+}

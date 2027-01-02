@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1992-5", "sub": "C", "kind": "p", "d": 3.5, "r": 0, "min": 11, "tags": ["COUNT", "INEQ"],
+ "source": {"series": "IMO", "year": 1992, "no": "5"},
+ "text": ["设 $S$ 是三维空间中的一个有限点集，$S_x,S_y,S_z$ 分别是 $S$ 的点在 $yz$ 平面、$zx$ 平面、$xy$ 平面上的正投影组成的集合。证明：\n$$|S|^2\\le|S_x|\\cdot|S_y|\\cdot|S_z|,$$\n其中 $|A|$ 表示有限集 $A$ 的元素个数。（一点在平面上的正投影，就是从该点向平面所作垂线的垂足。）", "Let $S$ be a finite set of points in three-dimensional space. Let $S_x,S_y,S_z$ be the sets consisting of the orthogonal projections of the points of $S$ onto the $yz$-plane, $zx$-plane, $xy$-plane, respectively. Prove that\n$$|S|^2\\le|S_x|\\cdot|S_y|\\cdot|S_z|,$$\nwhere $|A|$ denotes the number of elements in the finite set $A$. (The orthogonal projection of a point onto a plane is the foot of the perpendicular from that point to the plane.)"],
+ "hint": ["把 $S$ 按 $xy$ 平面上的投影分成一柱一柱，再用柯西不等式。", "Split $S$ into vertical columns over the $xy$-plane, then use Cauchy–Schwarz."],
+ "way": ["按竖直的柱子计数，用柯西得到平方和，再把平方和看成点对来数。", "Count by columns, get a sum of squares from Cauchy–Schwarz, and read that sum as a number of pairs."],
+ "traps": [
+  [["对 $|S|$ 归纳，每次加一个点，左右两边同时变大。", "Use induction on $|S|$: adding a point makes both sides grow."], ["新点的三个投影可能都已经有了，右边不变，左边却变大。", "All three projections of the new point may already be present. Then the right side stays while the left grows."]],
+  [["一点由两个投影决定，所以 $|S|\\le|S_x||S_y|$ 等三式，相乘就行。", "Two projections determine a point, so $|S|\\le|S_x||S_y|$ and so on. Multiply the three."], ["相乘得 $|S|^3\\le(|S_x||S_y||S_z|)^2$，指数不够，比要证的弱。", "The product gives $|S|^3\\le(|S_x||S_y||S_z|)^2$, whose exponent is too weak."]],
+  [["把 $S$ 换成包住它的长方体格点，对长方体直接验证等号。", "Replace $S$ by the box of grid points around it and check equality for the box."], ["换成长方体后投影也变多了，右边变大，推不回原来的 $S$。", "The box also has larger projections, so the right side grows and nothing follows for $S$."]]
+ ],
+ "steps": [
+  {"ask": ["设 $S$ 中投影到 $(x,y)\\in S_z$ 的点有 $n_{xy}$ 个，$|S|=\\sum n_{xy}$。用柯西不等式得到什么？", "Let $n_{xy}$ be the number of points of $S$ projecting to $(x,y)\\in S_z$, so $|S|=\\sum n_{xy}$. What does Cauchy–Schwarz give?"],
+   "ok": "$|S|^2\\le|S_z|\\sum n_{xy}^2$", "why": ["一共 $|S_z|$ 项，$(\\sum1\\cdot n_{xy})^2\\le\\sum1^2\\cdot\\sum n_{xy}^2$。", "There are $|S_z|$ terms, and $(\\sum1\\cdot n_{xy})^2\\le\\sum1^2\\cdot\\sum n_{xy}^2$."],
+   "no": [["$|S|^2\\le\\sum n_{xy}^2$", ["展开 $(\\sum n_{xy})^2$ 还有交叉项，少了系数 $|S_z|$。", "Expanding $(\\sum n_{xy})^2$ gives cross terms too. The factor $|S_z|$ is missing."]], ["$|S|^2\\ge|S_z|\\sum n_{xy}^2$", ["方向反了。两项是 $1$ 和 $2$ 时，$9<2\\times5$。", "The direction is reversed. With terms $1$ and $2$, $9<2\\times5$."]]]},
+  {"ask": ["$\\sum n_{xy}^2$ 数的是什么？", "What does $\\sum n_{xy}^2$ count?"],
+   "ok": ["同一柱里的有序点对 $(p,q)$，允许 $p=q$", "Ordered pairs $(p,q)$ in the same column, $p=q$ allowed"], "why": ["一柱有 $n_{xy}$ 个点，$p$ 和 $q$ 各有 $n_{xy}$ 种选法。", "A column has $n_{xy}$ points, and $p$ and $q$ each have $n_{xy}$ choices."],
+   "no": [[["同一柱里的有序点对 $(p,q)$，要求 $p\\ne q$", "Ordered pairs $(p,q)$ in the same column with $p\\ne q$"], ["那是 $n_{xy}(n_{xy}-1)$，少了 $p=q$ 的。", "That gives $n_{xy}(n_{xy}-1)$, which omits $p=q$."]], [["同一柱里的无序点对 $\\{p,q\\}$，允许 $p=q$", "Unordered pairs $\\{p,q\\}$ in the same column, $p=q$ allowed"], ["那是 $\\frac12n_{xy}(n_{xy}+1)$，次序没有算进去。", "That gives $\\frac12n_{xy}(n_{xy}+1)$, which ignores order."]]]},
+  {"ask": ["设 $p=(x,y,z_1)$，$q=(x,y,z_2)$。把这一对对应到 $S_x\\times S_y$ 的哪个元素？", "Let $p=(x,y,z_1)$, $q=(x,y,z_2)$. Which element of $S_x\\times S_y$ should the pair be sent to?"],
+   "ok": ["$p$ 的投影 $(y,z_1)$ 和 $q$ 的投影 $(x,z_2)$", "The projections $(y,z_1)$ of $p$ and $(x,z_2)$ of $q$"], "why": ["$(y,z_1)\\in S_x$，$(x,z_2)\\in S_y$。四个数 $x,y,z_1,z_2$ 都留着。", "$(y,z_1)\\in S_x$ and $(x,z_2)\\in S_y$. All four numbers $x,y,z_1,z_2$ are kept."],
+   "no": [[["$p$ 的两个投影 $(y,z_1)$ 和 $(x,z_1)$", "Both projections $(y,z_1)$ and $(x,z_1)$ of $p$"], ["$z_2$ 丢了，不同的 $q$ 会对应到同一个元素。", "$z_2$ is lost, so different $q$ go to the same element."]], [["$p$ 的投影 $(y,z_1)$ 和 $q$ 的投影 $(y,z_2)$", "The projections $(y,z_1)$ of $p$ and $(y,z_2)$ of $q$"], ["$(y,z_2)$ 在 $S_x$ 里，不在 $S_y$ 里，而且 $x$ 丢了。", "$(y,z_2)$ belongs to $S_x$, not $S_y$, and $x$ is lost."]]]},
+  {"ask": ["这个对应怎样推出 $\\sum n_{xy}^2\\le|S_x|\\cdot|S_y|$？", "How does this map give $\\sum n_{xy}^2\\le|S_x|\\cdot|S_y|$?"],
+   "ok": ["由像能读出 $x,y,z_1,z_2$，不同的点对有不同的像", "The image shows $x,y,z_1,z_2$, so different pairs have different images"], "why": ["单射说明点对个数不超过 $|S_x||S_y|$。代回第一步的柯西不等式就证完了。", "The map is injective, so there are at most $|S_x||S_y|$ pairs. Put this into the Cauchy–Schwarz bound to finish."],
+   "no": [[["$S_x\\times S_y$ 的每个元素都恰好是某个点对的像", "Every element of $S_x\\times S_y$ is the image of exactly one pair"], ["$((y,z_1),(x,z_2))$ 不一定有点对对应，因为 $(x,y)$ 可能不在 $S_z$ 里。", "$((y,z_1),(x,z_2))$ may come from no pair, since $(x,y)$ may not be in $S_z$."]], [["每个点对都有像，所以点对不会比像多", "Every pair has an image, so there are no more pairs than images"], ["有像还不够。几个点对共用一个像时，点对就会更多。", "Having an image is not enough. If several pairs shared one image, there would be more pairs."]]]}
+ ]
+}

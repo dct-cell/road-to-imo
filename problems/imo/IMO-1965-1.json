@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1965-1", "sub": "A", "kind": "p", "d": 1.8, "r": 0, "min": 9, "tags": ["TRIG", "INEQ"],
+ "source": {"series": "IMO", "year": 1965, "no": "1"},
+ "text": ["在 $0\\le x\\le2\\pi$ 内，求所有满足下式的 $x$：$$2\\cos x\\le\\left|\\sqrt{1+\\sin2x}-\\sqrt{1-\\sin2x}\\right|\\le\\sqrt2.$$", "Determine all values $x$ in the interval $0\\le x\\le2\\pi$ which satisfy the inequality $$2\\cos x\\le\\left|\\sqrt{1+\\sin2x}-\\sqrt{1-\\sin2x}\\right|\\le\\sqrt2.$$"],
+ "hint": ["中间那个式子不是负数，把它平方看看。", "The middle expression is not negative. Try squaring it."],
+ "way": ["把中间式平方化简，再按 $\\cos x$ 的正负处理左边的不等式。", "Square the middle expression to simplify it, then treat the left inequality by the sign of $\\cos x$."],
+ "traps": [
+  [["写成 $\\sqrt{1+\\sin2x}=\\sin x+\\cos x$，$\\sqrt{1-\\sin2x}=\\sin x-\\cos x$，直接相减。", "Write $\\sqrt{1+\\sin2x}=\\sin x+\\cos x$ and $\\sqrt{1-\\sin2x}=\\sin x-\\cos x$, then subtract."], ["开方要带绝对值。$x=0$ 时 $\\sin x-\\cos x=-1$，根式却是 1。", "Square roots need absolute values. At $x=0$, $\\sin x-\\cos x=-1$ but the root is 1."]],
+  [["三段一起平方，变成 $4\\cos^2x\\le(\\cdots)^2\\le2$ 再解。", "Square all three parts at once and solve $4\\cos^2x\\le(\\cdots)^2\\le2$."], ["$\\cos x<0$ 时平方不等价。$x=\\pi$ 满足原式，平方后却成了 $4\\le0$。", "Squaring is not reversible when $\\cos x<0$. $x=\\pi$ satisfies the original, but squaring gives $4\\le0$."]],
+  [["中间式的周期是 $\\dfrac\\pi2$，只在 $\\left[0,\\dfrac\\pi2\\right]$ 里解，再平移。", "The middle part has period $\\dfrac\\pi2$, so solve on $\\left[0,\\dfrac\\pi2\\right]$ and translate."], ["左边的 $\\cos x$ 没有这个周期。$x=\\dfrac\\pi6$ 不行，$x=\\dfrac\\pi6+\\pi$ 却行。", "The left side $\\cos x$ does not share that period. $x=\\dfrac\\pi6$ fails, yet $x=\\dfrac\\pi6+\\pi$ works."]]
+ ],
+ "steps": [
+  {"ask": ["设中间的式子为 $T$。$T^2$ 等于什么？", "Let $T$ be the middle expression. What is $T^2$?"],
+   "ok": "$2-2|\\cos2x|$", "why": ["$T^2=(1+\\sin2x)+(1-\\sin2x)-2\\sqrt{1-\\sin^22x}$，而 $\\sqrt{\\cos^22x}=|\\cos2x|$。", "$T^2=(1+\\sin2x)+(1-\\sin2x)-2\\sqrt{1-\\sin^22x}$, and $\\sqrt{\\cos^22x}=|\\cos2x|$."],
+   "no": [["$2-2\\cos2x$", ["$\\cos2x$ 可能是负数，开方要加绝对值。", "$\\cos2x$ may be negative, so the root needs an absolute value."]], ["$2+2|\\cos2x|$", ["$T$ 是两个根式的差，交叉项带负号。", "$T$ is a difference of roots, so the cross term is negative."]]]},
+  {"ask": ["右边的 $T\\le\\sqrt2$ 什么时候成立？", "When does the right inequality $T\\le\\sqrt2$ hold?"],
+   "ok": ["对所有 $x$ 都成立", "For every $x$"], "why": ["$T^2=2-2|\\cos2x|\\le2$。", "$T^2=2-2|\\cos2x|\\le2$."],
+   "no": [[["只在 $\\cos2x\\ge0$ 时成立", "Only when $\\cos2x\\ge0$"], ["式子里是 $|\\cos2x|$，它总不小于 0。", "The formula contains $|\\cos2x|$, which is never negative."]], [["只在 $|\\cos2x|\\ge\\dfrac12$ 时成立", "Only when $|\\cos2x|\\ge\\dfrac12$"], ["那是 $T\\le1$ 的条件。", "That is the condition for $T\\le1$."]]]},
+  {"ask": ["看左边的 $2\\cos x\\le T$。$\\cos x\\le0$ 时怎样？", "Now the left inequality $2\\cos x\\le T$. What happens when $\\cos x\\le0$?"],
+   "ok": ["一定成立，这一段全是解", "It always holds, so all these $x$ are solutions"], "why": ["左边不大于 0，$T\\ge0$。得到 $\\left[\\dfrac\\pi2,\\dfrac{3\\pi}2\\right]$。", "The left side is at most 0 and $T\\ge0$. This gives $\\left[\\dfrac\\pi2,\\dfrac{3\\pi}2\\right]$."],
+   "no": [[["还要看 $\\cos2x$ 的正负才知道", "It still depends on the sign of $\\cos2x$"], ["$T\\ge0\\ge2\\cos x$，不用再看别的。", "$T\\ge0\\ge2\\cos x$. Nothing else matters."]], [["两边平方，要 $4\\cos^2x\\le T^2$ 才成立", "Square both sides: it needs $4\\cos^2x\\le T^2$"], ["左边是负数，不能平方。$x=\\pi$ 时原式成立，平方后不成立。", "The left side is negative, so squaring is not allowed. At $x=\\pi$ the original holds but the squared form fails."]]]},
+  {"ask": ["$\\cos x>0$ 时两边平方，化简后得到什么条件？", "When $\\cos x>0$, square both sides. Which condition results?"],
+   "ok": "$\\cos2x\\le0$", "why": ["$4\\cos^2x=2+2\\cos2x\\le2-2|\\cos2x|$，即 $|\\cos2x|\\le-\\cos2x$。", "$4\\cos^2x=2+2\\cos2x\\le2-2|\\cos2x|$, that is $|\\cos2x|\\le-\\cos2x$."],
+   "no": [["$\\cos2x\\ge0$", ["$x$ 很小时 $2\\cos x$ 接近 2，$T$ 接近 0，明显不成立。", "For small $x$, $2\\cos x$ is near 2 and $T$ is near 0, so the inequality fails."]], ["$\\cos2x\\le-\\dfrac12$", ["条件是 $|\\cos2x|\\le-\\cos2x$，只要 $\\cos2x\\le0$ 就行。", "The condition is $|\\cos2x|\\le-\\cos2x$, and $\\cos2x\\le0$ is enough."]]]},
+  {"ask": ["合起来，所有解是什么？", "Put the cases together. What is the full solution?"],
+   "ok": "$\\left[\\dfrac\\pi4,\\dfrac{7\\pi}4\\right]$", "why": ["$\\cos x>0$ 且 $\\cos2x\\le0$ 给出 $\\left[\\dfrac\\pi4,\\dfrac\\pi2\\right)$ 和 $\\left(\\dfrac{3\\pi}2,\\dfrac{7\\pi}4\\right]$，和中间一段接上。", "$\\cos x>0$ with $\\cos2x\\le0$ gives $\\left[\\dfrac\\pi4,\\dfrac\\pi2\\right)$ and $\\left(\\dfrac{3\\pi}2,\\dfrac{7\\pi}4\\right]$, which join the middle interval."],
+   "no": [["$\\left[\\dfrac\\pi4,\\dfrac{3\\pi}4\\right]\\cup\\left[\\dfrac{5\\pi}4,\\dfrac{7\\pi}4\\right]$", ["这是全程只用 $\\cos2x\\le0$。$x=\\pi$ 也是解，被漏掉了。", "This uses $\\cos2x\\le0$ everywhere and loses solutions such as $x=\\pi$."]], ["$\\left[\\dfrac\\pi2,\\dfrac{3\\pi}2\\right]$", ["只算了 $\\cos x\\le0$ 的一段。$x=\\dfrac\\pi4$ 时取等号，也是解。", "This covers only $\\cos x\\le0$. At $x=\\dfrac\\pi4$ equality holds, so it is a solution too."]]]}
+ ]
+}

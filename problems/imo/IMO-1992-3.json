@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1992-3", "sub": "C", "kind": "p", "d": 4.02, "r": 0, "min": 11, "tags": ["GRAPH", "COMB"],
+ "source": {"series": "IMO", "year": 1992, "no": "3"},
+ "text": ["空间中有 9 个点，其中任意四点不共面。每两点之间连一条线段，每条线段染成蓝色或红色，或者不染色。求最小的 $n$，使得只要恰有 $n$ 条线段染了色，染色的线段中就必定有一个三边同色的三角形。", "Consider nine points in space, no four of which are coplanar. Each pair of points is joined by a line segment, and each segment is either coloured blue or red or left uncoloured. Find the smallest value of $n$ such that whenever exactly $n$ segments are coloured, the set of coloured segments necessarily contains a triangle all of whose sides have the same colour."],
+ "hint": ["6 个点之间全染两种颜色，必有同色三角形。怎样凑出这样的 6 个点？", "Six points with all segments in two colours always give a one-colour triangle. How can you find six such points?"],
+ "way": ["找 6 个彼此连线全染了色的点得到上界，再按五边形构造例子得到下界。", "Find six points with every segment coloured for the upper bound, then use a pentagon pattern for the lower bound."],
+ "traps": [
+  [["9 点共 36 条线段，不含三角形的图最多 20 条边，所以红蓝合计至多 40 条，没有限制。", "A triangle-free graph on 9 points has at most 20 edges, so red and blue allow 40 in all and give no restriction."], ["红和蓝不能同时都达到 20 条。真正的限制来自 6 个点那一部分。", "Red and blue cannot both reach 20. The real restriction comes from six of the points."]],
+  [["某点连出至少 6 条染色线段时，必有 3 条同色，所以马上有同色三角形。", "If a point has at least 6 coloured segments, 3 share a colour, so there is a one-colour triangle."], ["这 3 个端点之间的线段可能没有染色，不能马上得到三角形。", "The segments among those 3 endpoints may be uncoloured."]],
+  [["全部 36 条都染色时必有同色三角形，少一条就能避开，所以答案是 36。", "With all 36 coloured a one-colour triangle appears, and leaving out one avoids it, so the answer is 36."], ["少一条避不开。只要还有 6 个点之间全染了色，就有同色三角形。", "Leaving out one does not avoid it. Any six points with all segments coloured give such a triangle."]]
+ ],
+ "steps": [
+  {"ask": ["恰有 33 条染色时，只有 3 条没染色。怎样找出 6 个点，使它们之间的线段全染了色？", "With exactly 33 coloured, only 3 are uncoloured. How do you find 6 points with every segment between them coloured?"],
+   "ok": ["每条没染色的线段删去一个端点，至少剩 6 点", "Delete one end of each uncoloured segment, leaving at least 6 points"], "why": ["至多删 3 个点。没染色的线段都少了一个端点，剩下的全染了色。", "At most 3 points go. Every uncoloured segment loses an end, so all that remain are coloured."],
+   "no": [[["每条没染色的线段删去两个端点，至少剩 6 点", "Delete both ends of each uncoloured segment, leaving at least 6 points"], ["三条线段可能有 6 个不同的端点，那样只剩 3 点。", "Three segments may have 6 different ends, leaving only 3 points."]],
+    [["没染色的只有 3 条，任取 6 个点，它们之间都染了色", "Only 3 are uncoloured, so any 6 points have every segment coloured"], ["任取的 6 点里可能就有一条没染色的线段。", "The chosen 6 points may contain an uncoloured segment."]]]},
+  {"ask": ["在这 6 点中取点 $P$，它连出的 5 条里至少 3 条同色，设 $PA,PB,PC$ 是红的。接着怎么办？", "Take a point $P$ of these 6. At least 3 of its 5 segments share a colour, say $PA,PB,PC$ are red. What next?"],
+   "ok": ["$AB,BC,CA$ 中有红的就有红三角形，全不红就是蓝三角形", "If one of $AB,BC,CA$ is red there is a red triangle, and if none is, $ABC$ is blue"], "why": ["比如 $AB$ 红，则 $PAB$ 全红。所以 33 条时必有同色三角形。", "If $AB$ is red then $PAB$ is all red. So 33 coloured segments always give a one-colour triangle."],
+   "no": [[["$AB,BC,CA$ 中至少两条同色，所以 $ABC$ 就是同色三角形", "At least two of $AB,BC,CA$ share a colour, so $ABC$ is a one-colour triangle"], ["两条同色不够，第三条可能是另一种颜色。", "Two are not enough. The third may have the other colour."]],
+    [["$PA,PB,PC$ 已经是三条红线段，所以它们组成红三角形", "$PA,PB,PC$ are three red segments, so they form a red triangle"], ["三条有公共端点的线段不围成三角形。", "Three segments from one point do not enclose a triangle."]]]},
+  {"ask": ["再构造 32 条染色而没有同色三角形的例子。把 9 点分组，组内不染色，组与组之间全染色。怎样分？", "Now build an example with 32 coloured segments and no one-colour triangle. Split the 9 points into groups, leave segments inside groups uncoloured and colour all others. Which split works?"],
+   "ok": ["分成 5 组：2、2、2、2、1", "5 groups: 2, 2, 2, 2, 1"], "why": ["组内共 4 条，$36-4=32$。", "There are 4 segments inside groups, and $36-4=32$."],
+   "no": [[["分成 6 组：2、2、2、1、1、1", "6 groups: 2, 2, 2, 1, 1, 1"], ["这样染了 33 条。每组取一点，6 点之间全染色，必有同色三角形。", "That colours 33. One point from each group gives 6 fully joined points, which force a one-colour triangle."]],
+    [["分成 3 组：3、3、3", "3 groups: 3, 3, 3"], ["组内有 9 条，只染了 27 条，不够 32。", "There are 9 segments inside groups, so only 27 are coloured."]]]},
+  {"ask": ["5 组之间怎样染色，才没有同色三角形？", "How should the segments between the 5 groups be coloured to avoid a one-colour triangle?"],
+   "ok": ["把 5 组排成一圈，相邻组之间染红，不相邻组之间染蓝", "Put the groups in a circle: red between neighbours, blue between non-neighbours"], "why": ["红、蓝各成一个五环，都不含三角形。去掉几条颜色，就得到更少条数的例子。所以 $n=33$。", "Red and blue each form a 5-cycle, which has no triangle. Removing colours gives examples with fewer segments. So $n=33$."],
+   "no": [[["把 5 组编成 1 到 5 号，同奇偶的组之间染红，不同奇偶的染蓝", "Number the groups 1 to 5: red between equal parity, blue between different parity"], ["1、3、5 号组之间全是红的，有红三角形。", "Groups 1, 3, 5 are joined in red, which gives a red triangle."]],
+    [["第 1 组与其他四组之间全染红，其他四组彼此之间全染蓝", "Red between group 1 and the other four, blue among the other four"], ["后四组里任取三组各一点，就是蓝三角形。", "One point from each of three of those four groups gives a blue triangle."]]]}
+ ]
+}

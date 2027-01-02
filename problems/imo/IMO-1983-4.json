@@ -1,0 +1,49 @@
+{
+ "key": "IMO-1983-4", "sub": "C", "kind": "p", "d": 4.75, "r": 0, "min": 11, "tags": ["COMB", "EUCLID"],
+ "source": {"series": "IMO", "year": 1983, "no": "4"},
+ "text": ["$\\triangle ABC$ 是等边三角形，$E$ 是三条线段 $AB,BC,CA$ 上所有点的集合，包括 $A,B,C$。把 $E$ 任意分成两个不相交的子集。是否一定有一个子集，包含某个直角三角形的三个顶点？说明理由。", "Let $ABC$ be an equilateral triangle and $E$ the set of all points contained in the three segments $AB,BC$ and $CA$ (including $A,B$ and $C$). Determine whether, for every partition of $E$ into two disjoint subsets, at least one of the two subsets contains the vertices of a right-angled triangle. Justify your answer."],
+ "hint": ["在三边上各取一点，让它们的连线垂直于边。", "Pick one point on each side so that the joins are perpendicular to the sides."],
+ "way": ["反设没有同色直角三角形。取三边的三等分点，由抽屉原理推出一串颜色。", "Suppose no one-coloured right triangle exists. Take trisection points and let the pigeonhole principle force colours."],
+ "traps": [
+  [["$A,B,C$ 三点必有两点同色，再随便找第三个同色点就行。", "Two of $A,B,C$ share a colour. Then pick any third point of that colour."], ["第三点要正好给出直角。随便一个同色点做不到。", "The third point must create a right angle. An arbitrary point of that colour does not."]],
+  [["同色的点有无穷多个，所以其中一定有三个组成直角三角形。", "One colour has infinitely many points, so three of them form a right triangle."], ["点多不够。整条边 $BC$ 上有无穷多点，没有一个三角形。", "Many points are not enough. Side $BC$ has infinitely many points but no triangle at all."]],
+  [["取三边中点，它们和顶点之间有直角，用六个点就能推出矛盾。", "Take the three midpoints. They form right angles with the vertices, so these six points suffice."], ["六个点不够：$A,B$ 和它们的中点染红，其余三点染蓝，就没有同色直角三角形。", "Six points are not enough. Colour $A,B$ and their midpoint red and the other three blue: no right triangle has one colour."]]
+ ],
+ "steps": [
+  {"ask": ["在 $BC,CA,AB$ 上取 $X,Y,Z$，使 $BX,CY,AZ$ 都等于边长的 $\\frac23$。这三点有什么用？", "On $BC,CA,AB$ take $X,Y,Z$ with $BX,CY,AZ$ all equal to $\\frac23$ of the side. What is special about them?"],
+   "ok": "$XY\\perp BC,\\ YZ\\perp CA,\\ ZX\\perp AB$",
+   "why": ["$CX=\\frac12CY$，$\\angle C=60^\\circ$，所以 $\\angle CXY=90^\\circ$。另两个同理。", "$CX=\\frac12CY$ and $\\angle C=60^\\circ$, so $\\angle CXY=90^\\circ$. The others are the same."],
+   "no": [
+    ["$XY\\parallel AB,\\ YZ\\parallel BC,\\ ZX\\parallel CA$", ["平行要 $CX=CY$，这里 $CX$ 只有 $CY$ 的一半。", "Parallel would need $CX=CY$, but $CX$ is half of $CY$."]],
+    ["$XY\\perp CA,\\ YZ\\perp AB,\\ ZX\\perp BC$", ["直角在 $X$，$\\angle CYX=30^\\circ$。", "The right angle is at $X$, and $\\angle CYX=30^\\circ$."]]
+   ]},
+  {"ask": ["$X,Y,Z$ 中有两点同色，不妨设 $X,Y$ 是红色。反设没有同色直角三角形，能推出什么？", "Two of $X,Y,Z$ share a colour, say $X,Y$ are red. If no right triangle has one colour, what follows?"],
+   "ok": ["$BC$ 上除 $X$ 以外全是蓝色", "All of $BC$ except $X$ is blue"],
+   "why": ["$T$ 在 $BC$ 上，$T\\ne X$ 时，$\\angle YXT=90^\\circ$，$T$ 不能是红色。", "For $T$ on $BC$ with $T\\ne X$ we have $\\angle YXT=90^\\circ$, so $T$ cannot be red."],
+   "no": [
+    [["$CA$ 上除 $Y$ 以外全是蓝色", "All of $CA$ except $Y$ is blue"], ["$XY$ 不垂直于 $CA$，在 $Y$ 处没有直角。", "$XY$ is not perpendicular to $CA$, so there is no right angle at $Y$."]],
+    [["$BC$ 上除 $X$ 以外全是红色", "All of $BC$ except $X$ is red"], ["那样 $X,Y,T$ 就是红色直角三角形。", "Then $X,Y,T$ would be a red right triangle."]]
+   ]},
+  {"ask": ["为什么 $A$ 一定是红色？", "Why must $A$ be red?"],
+   "ok": ["否则 $A,B$ 和 $BC$ 的中点组成蓝色直角三角形", "Otherwise $A,B$ and the midpoint of $BC$ form a blue right triangle"],
+   "why": ["中点不是 $X$，所以是蓝色，$B$ 也是蓝色。直角在中点处。", "The midpoint is not $X$, so it is blue, and so is $B$. The right angle is at the midpoint."],
+   "no": [
+    [["否则 $A,B,C$ 组成蓝色直角三角形", "Otherwise $A,B,C$ form a blue right triangle"], ["$\\triangle ABC$ 是等边的，没有直角。", "$\\triangle ABC$ is equilateral, with no right angle."]],
+    [["否则 $A,B,X$ 组成蓝色直角三角形", "Otherwise $A,B,X$ form a blue right triangle"], ["$X$ 是红色，而且 $AX$ 不垂直于 $BC$。", "$X$ is red, and $AX$ is not perpendicular to $BC$."]]
+   ]},
+  {"ask": ["$Z$ 是什么颜色？", "What colour is $Z$?"],
+   "ok": ["红色，否则它、$B$ 和它在 $BC$ 上的垂足全是蓝色", "Red, or else $Z$, $B$ and the foot from $Z$ to $BC$ are all blue"],
+   "why": ["垂足到 $B$ 的距离是边长的 $\\frac16$，不是 $X$ 也不是 $B$，所以是蓝色。", "The foot is $\\frac16$ of the side from $B$. It is neither $X$ nor $B$, so it is blue."],
+   "no": [
+    [["蓝色，否则 $X,Y,Z$ 全是红色，组成直角三角形", "Blue, or else $X,Y,Z$ are all red and form a right triangle"], ["$\\triangle XYZ$ 是等边三角形，没有直角。", "$\\triangle XYZ$ is equilateral, with no right angle."]],
+    [["都可以，$Z$ 不在 $BC$ 上，颜色不受限制", "Either, since $Z$ is not on $BC$ and is not restricted"], ["过 $Z$ 作 $BC$ 的垂线，垂足和 $B$ 都是蓝色，$Z$ 就受限制了。", "Drop a perpendicular from $Z$ to $BC$. The foot and $B$ are blue, and that restricts $Z$."]]
+   ]},
+  {"ask": ["现在 $A,X,Y,Z$ 都是红色。矛盾在哪？", "Now $A,X,Y,Z$ are all red. Where is the contradiction?"],
+   "ok": "$\\angle AZX=90^\\circ$",
+   "why": ["$ZX\\perp AB$，$A$ 在 $AB$ 上。$A,Z,X$ 是红色直角三角形。所以答案是一定有。", "$ZX\\perp AB$ and $A$ is on $AB$, so $A,Z,X$ is a red right triangle. Hence the answer is yes."],
+   "no": [
+    ["$\\angle XYZ=90^\\circ$", ["$\\triangle XYZ$ 是等边三角形，$\\angle XYZ=60^\\circ$。", "$\\triangle XYZ$ is equilateral, so $\\angle XYZ=60^\\circ$."]],
+    ["$\\angle AXZ=90^\\circ$", ["直角在 $Z$，$\\angle AXZ$ 是锐角。", "The right angle is at $Z$, so $\\angle AXZ$ is acute."]]
+   ]}
+ ]
+}

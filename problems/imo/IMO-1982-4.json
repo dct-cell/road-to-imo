@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1982-4", "sub": "N", "kind": "p", "d": 2.7, "r": 0, "min": 10, "tags": ["DIO", "MOD"],
+ "source": {"series": "IMO", "year": 1982, "no": "4"},
+ "text": ["设 $n$ 是正整数。\n(a) 证明：如果方程 $x^3-3xy^2+y^3=n$ 有一组整数解 $(x,y)$，那么它至少有三组整数解。\n(b) 证明：$n=2891$ 时方程没有整数解。", "Let $n$ be a positive integer.\n(a) Prove that if the equation $x^3-3xy^2+y^3=n$ has a solution in integers $(x,y)$, then it has at least three such solutions.\n(b) Show that the equation has no solutions in integers when $n=2891$."],
+ "hint": ["找一个整系数的换元，让左边的式子不变。", "Look for an integer substitution that leaves the left side unchanged."],
+ "way": ["找一个使左边不变的换元，连用两次得三组解；无解部分先模 3 再模 9。", "Find a substitution that keeps the left side and use it twice. For the second part work modulo 3, then 9."],
+ "traps": [
+  [["把 $x,y$ 互换，或者同时变号，就得到新的解。", "Swap $x$ and $y$, or change both signs, to get new solutions."], ["$x^3-3xy^2+y^3$ 不对称，互换后变了；同时变号得到的是 $-n$。", "The form is not symmetric, so swapping changes it. Changing both signs gives $-n$."]],
+  [["固定 $y$，三次方程有三个根，所以一组解带出三组解。", "Fix $y$. A cubic in $x$ has three roots, so one solution gives three."], ["另外两个根不一定是整数，甚至不一定是有理数。", "The other two roots need not be integers, or even rational."]],
+  [["第二问只用模 2 或模 5，试出 2891 取不到的余数。", "For the second part, use only modulo 2 or modulo 5 to find a residue that is never reached."], ["模 2 和模 5 时，左边能取遍所有余数，得不到矛盾。", "Modulo 2 and modulo 5 the left side takes every residue, so there is no contradiction."]]
+ ],
+ "steps": [
+  {"ask": ["记 $F(x,y)=x^3-3xy^2+y^3$。哪个换元使 $F$ 不变？", "Let $F(x,y)=x^3-3xy^2+y^3$. Which substitution leaves $F$ unchanged?"],
+   "ok": "$(x,y)\\to(-y,\\ x-y)$", "why": ["$F(-y,x-y)=-y^3+3y(x-y)^2+(x-y)^3$，展开就是 $F(x,y)$。", "$F(-y,x-y)=-y^3+3y(x-y)^2+(x-y)^3$, which expands to $F(x,y)$."],
+   "no": [["$(x,y)\\to(-y,\\ x+y)$", ["取 $(1,1)$，变成 $(-1,2)$，值是 19，可 $F(1,1)=-1$。", "Try $(1,1)$: it goes to $(-1,2)$ with value 19, but $F(1,1)=-1$."]],
+    ["$(x,y)\\to(y,\\ x-y)$", ["取 $(1,1)$，变成 $(1,0)$，值是 1，可 $F(1,1)=-1$。", "Try $(1,1)$: it goes to $(1,0)$ with value 1, but $F(1,1)=-1$."]]]},
+  {"ask": ["连用两次，得到三组解 $(x,y)$、$(-y,x-y)$、$(y-x,-x)$。它们为什么互不相同？", "Using it twice gives the solutions $(x,y)$, $(-y,x-y)$, $(y-x,-x)$. Why are they all different?"],
+   "ok": ["任两组相等都推出 $x=y=0$，可那时 $n=0$", "If any two agree then $x=y=0$, but that gives $n=0$"], "why": ["例如 $x=-y$ 且 $y=x-y$，得 $3y=0$。另外两种同样。", "For instance $x=-y$ and $y=x-y$ give $3y=0$. The other two cases are the same."],
+   "no": [[["$x\\ne y$ 总成立，所以三组解的第一个数不同", "$x\\ne y$ always holds, so the first entries differ"], ["$x=y$ 可以发生：$F(-1,-1)=1$。", "$x=y$ can happen: $F(-1,-1)=1$."]],
+    [["三次方程恰有三个不同的根，三组解正好对应它们", "A cubic has exactly three different roots, one for each solution"], ["这里有两个未知数，解的个数和根的个数没有这种对应。", "There are two unknowns here, so solutions do not match roots this way."]]]},
+  {"ask": ["设 $F(x,y)=2891$。模 3 看，$x+y\\equiv2$。$(x,y)$ 模 3 有哪些可能？", "Let $F(x,y)=2891$. Modulo 3 this says $x+y\\equiv2$. What can $(x,y)$ be modulo 3?"],
+   "ok": "$(0,2),\\ (2,0),\\ (1,1)$", "why": ["$x^3\\equiv x$，$y^3\\equiv y$，$3xy^2\\equiv0$，而 $2891\\equiv2$。", "$x^3\\equiv x$, $y^3\\equiv y$, $3xy^2\\equiv0$, and $2891\\equiv2$."],
+   "no": [["$(0,2),\\ (2,0)$", ["漏了 $1+1=2$。", "This misses $1+1=2$."]],
+    ["$(0,1),\\ (1,0),\\ (2,2)$", ["这三组的和模 3 余 1。", "These have sum $1$ modulo 3."]]]},
+  {"ask": ["$F$ 模 9 的值只由 $x,y$ 模 3 决定。上面三种情形下，$F$ 模 9 余几？", "$F$ modulo 9 depends only on $x,y$ modulo 3. What is $F$ modulo 9 in these three cases?"],
+   "ok": ["都余 8", "Always 8"], "why": ["$F(0,-1)=F(-1,0)=F(1,1)=-1$。而 $2891=9\\cdot321+2$ 余 2，所以无解。", "$F(0,-1)=F(-1,0)=F(1,1)=-1$. But $2891=9\\cdot321+2$ leaves 2, so there is no solution."],
+   "no": [[["都余 2", "Always 2"], ["$F(0,2)=8$，不是 2。模 3 余 2 的数，模 9 可以余 2、5、8。", "$F(0,2)=8$, not 2. A number that is 2 modulo 3 may be 2, 5 or 8 modulo 9."]],
+    [["前两种余 8，第三种余 2", "8 in the first two cases, 2 in the third"], ["$F(1,1)=1-3+1=-1$，也余 8。", "$F(1,1)=1-3+1=-1$, which is also 8."]]]}
+ ]
+}

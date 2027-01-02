@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1975-6", "sub": "A", "kind": "p", "d": 3.2, "r": 0, "min": 10, "tags": ["POLY", "FE"],
+ "source": {"series": "IMO", "year": 1975, "no": "6"},
+ "text": ["求所有满足下列条件的二元多项式 $P$：\n(i) 存在正整数 $n$，使得对所有实数 $t,x,y$，$P(tx,ty)=t^nP(x,y)$（即 $P$ 是 $n$ 次齐次的）；\n(ii) 对所有实数 $a,b,c$，$P(b+c,a)+P(c+a,b)+P(a+b,c)=0$；\n(iii) $P(1,0)=1$。", "Find all polynomials $P$ in two variables with the following properties:\n(i) for a positive integer $n$ and all real $t,x,y$, $P(tx,ty)=t^nP(x,y)$ (that is, $P$ is homogeneous of degree $n$);\n(ii) for all real $a,b,c$, $P(b+c,a)+P(c+a,b)+P(a+b,c)=0$;\n(iii) $P(1,0)=1$."],
+ "hint": ["齐次多项式只要知道它在 $x+y=1$ 上的值。", "A homogeneous polynomial is known once you know it on the line $x+y=1$."],
+ "way": ["限制在 $x+y=1$ 上变成一元多项式，再用条件 (ii) 证明它是一次的。", "Restrict to $x+y=1$ to get a polynomial in one variable, then use (ii) to show it is linear."],
+ "traps": [
+  [["令 $a=b=c$ 得 $P(2a,a)=0$，再用 $P(1,0)=1$ 就把 $P$ 定下来。", "Put $a=b=c$ to get $P(2a,a)=0$. With $P(1,0)=1$ this determines $P$."], ["这只给出一个因式 $x-2y$，剩下的 $n-1$ 次因式还不知道。", "This only gives the factor $x-2y$. The remaining factor of degree $n-1$ is unknown."]],
+  [["令 $c=0$，得到 $P(a,b)=-P(b,a)$，从反对称入手。", "Put $c=0$ to get $P(a,b)=-P(b,a)$ and use antisymmetry."], ["还有一项 $P(a+b,0)=(a+b)^n$，不是 0。$P$ 不是反对称的。", "There is a third term $P(a+b,0)=(a+b)^n$, which is not 0. So $P$ is not antisymmetric."]],
+  [["试出 $P=x-2y$ 满足三个条件，说明它就是唯一的解。", "Check that $P=x-2y$ satisfies all three conditions and call it the only solution."], ["它是 $n=1$ 的解。$n\\ge2$ 时次数不对，还有别的解。", "That solves $n=1$. For $n\\ge2$ the degree is wrong and there are other solutions."]]
+ ],
+ "steps": [
+  {"ask": ["令 $q(z)=P(1-z,z)$。$x+y\\ne0$ 时，怎样用 $q$ 表示 $P(x,y)$？", "Let $q(z)=P(1-z,z)$. For $x+y\\ne0$, how do we express $P(x,y)$ by $q$?"],
+   "ok": "$(x+y)^n\\,q\\!\\left(\\dfrac{y}{x+y}\\right)$", "why": ["提出 $x+y$：$P(x,y)=(x+y)^nP\\!\\left(\\dfrac x{x+y},\\dfrac y{x+y}\\right)$，两个自变量的和是 1。", "Take out $x+y$: $P(x,y)=(x+y)^nP\\!\\left(\\dfrac x{x+y},\\dfrac y{x+y}\\right)$, and the two arguments add to 1."],
+   "no": [["$(x+y)\\,q\\!\\left(\\dfrac{y}{x+y}\\right)$", ["$P$ 是 $n$ 次齐次的，提出来的是 $n$ 次方。", "$P$ has degree $n$, so the factor comes out to the power $n$."]], ["$(x+y)^n\\,q\\!\\left(\\dfrac{x}{x+y}\\right)$", ["$q(z)$ 里的 $z$ 是第二个自变量，对应 $y$。", "In $q(z)$, $z$ is the second argument, which corresponds to $y$."]]]},
+  {"ask": ["取 $a+b+c=1$，条件 (ii) 变成什么？", "Take $a+b+c=1$. What does condition (ii) become?"],
+   "ok": "$q(a)+q(b)+q(c)=0$", "why": ["$b+c=1-a$，所以 $P(b+c,a)=q(a)$，另外两项类似。", "$b+c=1-a$, so $P(b+c,a)=q(a)$, and likewise for the others."],
+   "no": [["$q(1-a)+q(1-b)+q(1-c)=0$", ["$q(1-a)=P(a,1-a)$，两个自变量的次序反了。", "$q(1-a)=P(a,1-a)$ has the two arguments in the wrong order."]], ["$q(a)+q(b)+q(c)=1$", ["右边来自 (ii)，是 0。1 是 (iii) 里的值。", "The right side comes from (ii) and is 0. The 1 belongs to (iii)."]]]},
+  {"ask": ["令 $f(u)=q\\!\\left(u+\\dfrac13\\right)$，则 $u+v+w=0$ 时 $f(u)+f(v)+f(w)=0$。$f$ 是什么多项式？", "Put $f(u)=q\\!\\left(u+\\dfrac13\\right)$. Then $f(u)+f(v)+f(w)=0$ whenever $u+v+w=0$. What kind of polynomial is $f$?"],
+   "ok": ["$f(u+v)=f(u)+f(v)$，所以 $f(u)=ku$", "$f(u+v)=f(u)+f(v)$, so $f(u)=ku$"], "why": ["取全 0 得 $f(0)=0$，取 $w=0$ 得 $f$ 是奇函数，于是可加。可加的多项式只有 $ku$。", "All zeros give $f(0)=0$, and $w=0$ makes $f$ odd, so $f$ is additive. The only additive polynomials are $ku$."],
+   "no": [[["$f(-u)=-f(u)$，所以 $f$ 可以是任何奇函数", "$f(-u)=-f(u)$, so $f$ may be any odd polynomial"], ["$f(u)=u^3$ 就不行：$1+1+(-2)^3=-6$。", "$f(u)=u^3$ fails: $1+1+(-2)^3=-6$."]], [["$f(0)=0$ 对所有 $u$ 成立，所以 $f(u)=0$", "$f(0)=0$ holds for all $u$, so $f(u)=0$"], ["$f(0)=0$ 只说一个点。$f(u)=ku$ 都满足条件。", "$f(0)=0$ is about one point. Every $f(u)=ku$ satisfies the relation."]]]},
+  {"ask": ["$P(1,0)=1$ 就是 $q(0)=1$。$q(z)$ 是什么？", "$P(1,0)=1$ means $q(0)=1$. What is $q(z)$?"],
+   "ok": "$q(z)=1-3z$", "why": ["$f\\!\\left(-\\dfrac13\\right)=q(0)=1$，所以 $k=-3$，$q(z)=-3\\!\\left(z-\\dfrac13\\right)$。", "$f\\!\\left(-\\dfrac13\\right)=q(0)=1$, so $k=-3$ and $q(z)=-3\\!\\left(z-\\dfrac13\\right)$."],
+   "no": [["$q(z)=1+3z$", ["$q\\!\\left(\\dfrac13\\right)=f(0)$ 应当是 0，它却是 2。", "$q\\!\\left(\\dfrac13\\right)=f(0)$ should be 0, but this gives 2."]], ["$q(z)=3z-1$", ["这样 $q(0)=-1$，和 $P(1,0)=1$ 不符。", "This gives $q(0)=-1$, against $P(1,0)=1$."]]]},
+  {"ask": ["于是 $P(x,y)$ 是什么？", "So what is $P(x,y)$?"],
+   "ok": "$(x+y)^{n-1}(x-2y)$", "why": ["$(x+y)^n\\!\\left(1-\\dfrac{3y}{x+y}\\right)$。$x+y=0$ 时由连续性也成立。代回 (ii)：设 $s=a+b+c$，三项和是 $s^{n-1}(3s-3s)=0$。", "It is $(x+y)^n\\!\\left(1-\\dfrac{3y}{x+y}\\right)$, and continuity covers $x+y=0$. Check (ii): with $s=a+b+c$ the sum is $s^{n-1}(3s-3s)=0$."],
+   "no": [["$(x+y)^{n}(x-2y)$", ["它是 $n+1$ 次的，次数多了 1。", "This has degree $n+1$, one too many."]], ["$(x+y)^{n-1}(x-3y)$", ["通分时 $(x+y)-3y=x-2y$。", "Over the common denominator, $(x+y)-3y=x-2y$."]]]}
+ ]
+}

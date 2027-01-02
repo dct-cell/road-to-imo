@@ -1,0 +1,38 @@
+{
+ "key": "IMO-1973-4", "sub": "G", "kind": "p", "d": 4.14, "r": 0, "min": 11, "tags": ["EUCLID", "TRANS"],
+ "source": {"series": "IMO", "year": 1973, "no": "4"},
+ "text": ["一片等边三角形区域里可能有地雷，士兵要把整片区域（包括边界）都探测一遍。探测器的作用半径等于三角形高的一半，士兵从一个顶点出发。他走哪条路线，能走最短的路完成任务？\n设三角形为 $ABC$，边长 $a$，从 $A$ 出发，$BM$ 是高，作用半径 $r=\\frac12BM$。图中的圆是士兵在 $A$ 时的探测范围。", "A soldier must check a region shaped like an equilateral triangle, boundary included, for mines. The radius of action of his detector is half the altitude of the triangle, and he starts from one vertex. Which path should he follow to travel the least possible distance and still check the whole region?\nLet the triangle be $ABC$ with side $a$, the start be $A$, $BM$ be an altitude and $r=\\frac12BM$ be the radius of action. The circle in the figure is what he can check from $A$."],
+ "hint": ["只看顶点 $B$ 和 $C$：要探测到它们，路线必须走多近？", "Look only at the corners $B$ and $C$. How close must the path come to each?"],
+ "way": ["路线要先后碰到 $B,C$ 周围的圆盘，用反射求这样的最短折线。", "The path must meet discs around $B$ and $C$. Find the shortest such path by reflection."],
+ "traps": [
+  [["直奔三角形的中心，那里到三个顶点一样近，站着就能探测完。", "Go straight to the centre. It is equally near all corners, so everything is in range."], ["中心到顶点的距离是高的 $\\frac23$，超过了作用半径 $\\frac12$ 高。", "The centre is $\\frac23$ of the altitude from each corner, beyond the range of $\\frac12$."]],
+  [["先走到 $B$ 的圆盘上离 $A$ 最近的点，再直奔 $C$ 的圆盘。", "Go to the point of the disc around $B$ nearest to $A$, then head straight for the disc around $C$."], ["只让前一段最短，后一段就长了。要让两段之和最短。", "This makes only the first part shortest and the second part long. The total is what counts."]],
+  [["沿着边 $AB$、$BC$ 走，快到 $C$ 时提前停下。", "Walk along the sides $AB$ and $BC$ and stop early near $C$."], ["不用走到 $B$，离它 $r$ 就够了，可以提前转弯。", "You need not reach $B$. Being within $r$ is enough, so you can turn earlier."]]
+ ],
+ "steps": [
+  {"ask": ["路线必须碰到以 $B$、$C$ 为圆心、半径 $r$ 的两个圆盘。由对称，设先到 $B$ 盘上的 $T$，再到 $C$ 盘上的 $S$。路程至少是多少？", "The path must meet the two discs of radius $r$ around $B$ and $C$. By symmetry, let it first reach $T$ in the disc of $B$ and later $S$ in the disc of $C$. What is a lower bound for its length?"],
+   "ok": "$AT+TC-r$", "why": ["$TS\\ge TC-SC\\ge TC-r$，所以 $AT+TS\\ge AT+TC-r$。", "$TS\\ge TC-SC\\ge TC-r$, so $AT+TS\\ge AT+TC-r$."],
+   "no": [["$AT+TC$", ["不用走到 $C$，离 $C$ 还有 $r$ 就能停。", "There is no need to reach $C$. He can stop at distance $r$."]], ["$AB+BC-2r$", ["在 $B$ 附近两头都能省：$AT\\ge AB-r$，$TS\\ge BC-2r$，一共可能省 $3r$。", "You save on both sides of $B$: $AT\\ge AB-r$ and $TS\\ge BC-2r$, so up to $3r$ in all."]]]},
+  {"ask": ["$T$ 在 $B$ 的圆盘里移动，$AT+TC$ 在哪里最小？", "As $T$ moves in the disc around $B$, where is $AT+TC$ least?"],
+   "ok": ["高 $BM$ 的中点 $P$", "At the midpoint $P$ of the altitude $BM$"], "why": ["$BP=r$，$P$ 在圆盘边上，是圆盘离 $AC$ 最近的点。理由在下一步。", "$BP=r$, so $P$ is on the edge of the disc, at its point nearest to $AC$. The reason comes next."],
+   "no": [[["边 $AB$ 与圆周的交点", "Where the side $AB$ meets the circle"], ["这点离 $A$ 最近，可是离 $C$ 远，两段之和更大。", "That point is nearest to $A$ but far from $C$, and the sum is larger."]], [["边 $BC$ 与圆周的交点", "Where the side $BC$ meets the circle"], ["这点离 $C$ 最近，可是离 $A$ 远，两段之和更大。", "That point is nearest to $C$ but far from $A$, and the sum is larger."]]]},
+  {"ask": ["怎样证明 $T=P$ 时 $AT+TC$ 最小？", "How do you prove that $AT+TC$ is least at $T=P$?"],
+   "ok": ["过 $P$ 作 $\\ell\\parallel AC$，把 $A$ 关于 $\\ell$ 反射成 $A'$，则 $AT\\ge A'T$", "Draw $\\ell\\parallel AC$ through $P$ and reflect $A$ in $\\ell$ to $A'$. Then $AT\\ge A'T$"], "why": ["圆盘与 $\\ell$ 切于 $P$，全在 $A'$ 一侧。于是 $AT+TC\\ge A'C$，而 $P$ 是 $A'C$ 的中点，$T=P$ 时取等。", "The disc touches $\\ell$ at $P$ and lies on the side of $A'$. So $AT+TC\\ge A'C$, and $P$ is the midpoint of $A'C$, which gives equality."],
+   "no": [[["$P$ 是圆盘上离 $A$ 最近的点，由对称也离 $C$ 最近，两段同时最短", "$P$ is the point of the disc nearest to $A$ and, by symmetry, to $C$, so both parts are least"], ["离 $A$ 最近的点在 $AB$ 上，离 $C$ 最近的点在 $BC$ 上，都不是 $P$。", "The nearest point to $A$ is on $AB$ and the nearest to $C$ is on $BC$. Neither is $P$."]], [["图形关于 $BM$ 对称，$A,C$ 互相对应，所以最小值只能在 $BM$ 上取到", "The figure is symmetric in $BM$, which swaps $A$ and $C$, so the minimum must lie on $BM$"], ["对称只说明最小点会成对出现，不说明它在对称轴上。", "Symmetry only says that minimum points come in mirror pairs, not that they lie on the axis."]]]},
+  {"ask": ["所以路程至少是 $AP+PC-r$。哪条路线正好这么长，又能探测到 $C$？", "So the length is at least $AP+PC-r$. Which path has exactly this length and still reaches $C$ with the detector?"],
+   "ok": ["$A\\to P\\to Q$，$Q$ 在 $PC$ 上，$CQ=r$", "$A\\to P\\to Q$, with $Q$ on $PC$ and $CQ=r$"], "why": ["$PQ=PC-r$。总长 $AP+PQ=\\left(\\frac{\\sqrt7}{2}-\\frac{\\sqrt3}{4}\\right)a$。", "$PQ=PC-r$. The total is $AP+PQ=\\left(\\frac{\\sqrt7}{2}-\\frac{\\sqrt3}{4}\\right)a$."],
+   "no": [[["$A\\to P\\to C$，一直走到顶点 $C$", "$A\\to P\\to C$, all the way to the corner $C$"], ["多走了 $r$。离 $C$ 还有 $r$ 时就够了。", "This is $r$ too long. Distance $r$ from $C$ is enough."]], [["$A\\to P\\to Q$，$Q$ 是 $PC$ 的中点", "$A\\to P\\to Q$, with $Q$ the midpoint of $PC$"], ["$\\frac12PC=\\frac{\\sqrt7}{8}a<\\frac{\\sqrt3}{4}a=r$，走过头了。", "$\\frac12PC=\\frac{\\sqrt7}{8}a<\\frac{\\sqrt3}{4}a=r$, so this goes too far."]]]},
+  {"ask": ["还要说明这条路线能探测到整个三角形。哪个理由成立？", "It remains to show that this path checks the whole triangle. Which argument works?"],
+   "ok": ["$AP$ 的探测范围含 $A,B,M$，$PQ$ 的含 $B,C,M$，两个范围都是凸的", "The range of $AP$ contains $A,B,M$, the range of $PQ$ contains $B,C,M$, and both are convex"], "why": ["$PB=PM=r$，$QC=r$。凸的范围含三个顶点，就含整个小三角形，两个小三角形拼成 $ABC$。", "$PB=PM=r$ and $QC=r$. A convex range holding three corners holds the small triangle, and the two small triangles make up $ABC$."],
+   "no": [[["整条路线的探测范围含 $A,B,C$，所以含整个三角形 $ABC$", "The range of the whole path contains $A,B,C$, so it contains the whole triangle $ABC$"], ["折线周围的范围不一定是凸的，只看三个顶点不够。", "The range of a bent path need not be convex, so three corners are not enough."]], [["路线上每一点到某条边的距离都不超过 $r$，所以没有漏掉的地方", "Every point of the path is within $r$ of some side, so nothing is missed"], ["该反过来看：三角形里每一点到路线的距离不超过 $r$。", "It is the other way round: every point of the triangle must be within $r$ of the path."]]]}
+ ],
+ "fig": {
+  "pts": {"A": [0, 0], "B": [2, 3.464102], "C": [4, 0], "M": [2, 0]},
+  "seg": ["AB", "BC", "CA"],
+  "dash": ["BM"],
+  "circ": [["A", 1.732051]],
+  "fill": ["ABC"],
+  "right": [["B", "M", "C"]],
+  "facts": [["eq", "AB", "BC"], ["eq", "BC", "CA"], ["perp", "BM", "AC"], ["mid", "M", "AC"], ["len", "BM", 3.464102]]
+ }
+}

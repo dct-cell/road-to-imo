@@ -100,3 +100,19 @@
  .v4.latin .nextUp strong{font-size:16px}
  .v4.latin .nextUp>button{padding-inline:18px}
 }
+
+/* 课程和活动 */
+.v4 .subjects+.tabs{margin:12px 0}
+.v4 .courses{display:grid;gap:10px}
+.v4 .course{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--v-line);border-radius:var(--v-r)}
+.v4 .course>div{flex:1;min-width:0;display:grid;gap:4px}
+.v4 .course strong{font-size:17px;line-height:1.4}
+.v4 .course .by,.v4 .course summary{color:var(--v-soft);font-size:15px;font-weight:400}
+.v4 .course details{border:0;padding:0}
+.v4 .course summary{min-height:0;padding:0}
+.v4 .course .sideAct{flex:none;flex-direction:column;gap:0}
+.v4 .course .cost{display:flex;gap:6px;font-size:15px;font-weight:400;color:var(--v-soft)}
+.v4 .course .cost em{display:inline-flex;align-items:center;font-style:normal}
+.v4 .course .cost .ic{width:15px;height:15px}
+.v4 .course.shut strong{color:var(--v-soft)}
+.v4 .chapters .skillRow{padding:8px 0}

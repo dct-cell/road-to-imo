@@ -1,0 +1,155 @@
+{
+ "key": "QUEST-8-2",
+ "sub": "A",
+ "kind": "q",
+ "d": 0,
+ "r": 900,
+ "min": 3,
+ "tags": [
+  "ARITH",
+  "WORD"
+ ],
+ "source": {
+  "series": [
+   "捷克数学奥林匹克",
+   "Czech Mathematical Olympiad"
+  ],
+  "year": 2009
+ },
+ "text": [
+  "一只猫星期一捉走全部老鼠的一半，星期二捉走剩下的三分之一，星期三捉走再剩下的四分之一，星期四捉走再剩下的五分之一。星期五，剩下的老鼠搬走了，搬走的比星期二捉到的多 2 只。原来有多少只老鼠？",
+  "On Monday a cat catches half of all the mice. On Tuesday it catches a third of the rest, on Wednesday a quarter of what is left, and on Thursday a fifth of what is left. On Friday the remaining mice move out. There are 2 more of them than were caught on Tuesday. How many mice were there at first?"
+ ],
+ "hint": [
+  "每天晚上剩下的，是全部的几分之几？",
+  "What fraction of all the mice is left each evening?"
+ ],
+ "way": [
+  "把每天剩下的都写成全部老鼠的几分之几。",
+  "Write what is left each day as a fraction of all the mice."
+ ],
+ "traps": [
+  [
+   [
+    "$\\frac12$、$\\frac13$、$\\frac14$、$\\frac15$ 加起来，就是捉走的部分。",
+    "Add $\\frac12$, $\\frac13$, $\\frac14$ and $\\frac15$ to get the part caught."
+   ],
+   [
+    "后三天是剩下的几分之几，不是全部的。加起来还超过 1。",
+    "The later fractions are of what is left, not of all. The sum even passes 1."
+   ]
+  ],
+  [
+   [
+    "搬走的就是 2 只，从星期五倒着推。",
+    "Exactly 2 mice moved out, so work back from Friday."
+   ],
+   [
+    "2 只是多出来的，不是搬走的总数。",
+    "The 2 is the difference, not the number that moved out."
+   ]
+  ],
+  [
+   [
+    "每天捉到的一样多，用除法平均分。",
+    "The cat catches the same number each day, so share equally."
+   ],
+   [
+    "每天剩的不同，捉到的也不同。",
+    "The amounts left differ, so the catches differ."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "星期一后剩 $\\frac12$。星期二捉走剩下的 $\\frac13$，是全部的几分之几？",
+    "After Monday $\\frac12$ is left. On Tuesday $\\frac13$ of that is caught. What fraction of all the mice is it?"
+   ],
+   "ok": "$\\frac16$",
+   "why": [
+    "$\\frac12\\times\\frac13=\\frac16$，还剩 $\\frac13$。",
+    "$\\frac12\\times\\frac13=\\frac16$, which leaves $\\frac13$."
+   ],
+   "no": [
+    [
+     "$\\frac13$",
+     [
+      "是剩下一半的三分之一，不是全部的。",
+      "It is a third of the half that was left."
+     ]
+    ],
+    [
+     "$\\frac15$",
+     [
+      "分母要相乘，不是相加。",
+      "Multiply the denominators instead of adding them."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "星期二后剩 $\\frac13$，星期三后剩 $\\frac14$。星期四后剩几分之几？",
+    "After Tuesday $\\frac13$ is left, after Wednesday $\\frac14$. What is left after Thursday?"
+   ],
+   "ok": "$\\frac15$",
+   "why": [
+    "捉走 $\\frac14$ 的五分之一，剩 $\\frac14\\times\\frac45=\\frac15$。",
+    "A fifth of the $\\frac14$ is caught, leaving $\\frac14\\times\\frac45=\\frac15$."
+   ],
+   "no": [
+    [
+     "$\\frac1{20}$",
+     [
+      "这是星期四捉走的，不是剩下的。",
+      "That is what was caught on Thursday, not what is left."
+     ]
+    ],
+    [
+     "$\\frac16$",
+     [
+      "$\\frac14-\\frac1{20}=\\frac15$。",
+      "$\\frac14-\\frac1{20}=\\frac15$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "搬走的 $\\frac15$ 比星期二的 $\\frac16$ 多 2 只。原来有多少只？",
+    "The $\\frac15$ that moved out is 2 more than Tuesday’s $\\frac16$. How many mice were there?"
+   ],
+   "ok": [
+    "60 只",
+    "60"
+   ],
+   "why": [
+    "$\\frac15-\\frac16=\\frac1{30}$ 就是 2 只，所以一共 60 只。",
+    "$\\frac15-\\frac16=\\frac1{30}$ is 2 mice, so there were 60."
+   ],
+   "no": [
+    [
+     [
+      "30 只",
+      "30"
+     ],
+     [
+      "$\\frac1{30}$ 对应 2 只，要再乘 2。",
+      "$\\frac1{30}$ stands for 2 mice, so double it."
+     ]
+    ],
+    [
+     [
+      "120 只",
+      "120"
+     ],
+     [
+      "这样搬走 24 只，星期二捉 20 只，差 4 只。",
+      "Then 24 move out and 20 were caught on Tuesday, a gap of 4."
+     ]
+    ]
+   ]
+  }
+ ]
+}

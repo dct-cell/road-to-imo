@@ -1,0 +1,35 @@
+{
+ "key": "IMO-1985-1", "sub": "G", "kind": "p", "d": 1.9, "r": 0, "min": 9, "tags": ["EUCLID"],
+ "source": {"series": "IMO", "year": 1985, "no": "1"},
+ "text": ["四边形 $ABCD$ 内接于圆。另有一个圆，圆心在边 $AB$ 上，并且与其余三边都相切。证明 $AD+BC=AB$。", "A circle has its centre on the side $AB$ of the cyclic quadrilateral $ABCD$. The other three sides are tangent to the circle. Prove that $AD+BC=AB$."],
+ "hint": ["设圆心是 $O$，试着分别算 $AO$ 和 $OB$。", "Let $O$ be the centre. Try to find $AO$ and $OB$ separately."],
+ "way": ["把 $AO$、$OB$ 各换成两段切线长的和。", "Write $AO$ and $OB$ each as a sum of two tangent lengths."],
+ "traps": [
+  [["用外切四边形的性质：对边之和相等。", "Use the property of tangential quadrilaterals: opposite sides have equal sums."], ["$AB$ 经过圆心，不是切线。那条性质要求四边都与圆相切。", "$AB$ passes through the centre, so it is not a tangent. That property needs all four sides to touch the circle."]],
+  [["证明 $AO=AD$，$BO=BC$，再相加。", "Show that $AO=AD$ and $BO=BC$, then add."], ["单独看一般都不成立，只有总和相等。$CD$ 不平行于 $AB$ 时 $AO\\ne AD$。", "Neither holds in general, only the totals agree. If $CD$ is not parallel to $AB$, then $AO\\ne AD$."]],
+  [["证明圆心 $O$ 是 $AB$ 的中点，再利用对称。", "Show that the centre $O$ is the midpoint of $AB$ and use symmetry."], ["$AO=\\frac r{\\sin A}$，$BO=\\frac r{\\sin B}$，$\\angle A\\ne\\angle B$ 时两段不等。", "$AO=\\frac r{\\sin A}$ and $BO=\\frac r{\\sin B}$, which differ when $\\angle A\\ne\\angle B$."]]
+ ],
+ "fig": {
+  "pts": {"A": [0.0, 0.0], "B": [6.74507, 0.0], "C": [5.46928, 2.20973], "D": [3.01654, 2.91304], "O": [3.74285, 0.0]},
+  "seg": ["AB", "BC", "CD", "DA"],
+  "circ": [["A", "B", "C"], ["O", 2.6]],
+  "facts": [["cyc", "A", "B", "C", "D"], ["col", "A", "O", "B"], ["tan", "AD", ["O", 2.6]], ["tan", "CD", ["O", 2.6]], ["tan", "BC", ["O", 2.6]], ["sum", "AD", "BC", "AB"]]
+ },
+ "steps": [
+  {"ask": ["设圆心为 $O$，圆与 $AD,DC,CB$ 切于 $L,M,N$。$\\angle OCM$ 等于什么？", "Let the circle have centre $O$ and touch $AD,DC,CB$ at $L,M,N$. What is $\\angle OCM$?"],
+   "ok": "$\\frac12\\angle BCD$", "why": ["$O$ 到 $CB,CD$ 的距离都是半径，所以 $CO$ 平分 $\\angle BCD$。", "$O$ is one radius away from both $CB$ and $CD$, so $CO$ bisects $\\angle BCD$."],
+   "no": [["$\\frac12\\angle ADC$", ["$DO$ 平分的才是 $\\angle ADC$，$\\angle OCM$ 的顶点在 $C$。", "It is $DO$ that bisects $\\angle ADC$. The angle $\\angle OCM$ is at $C$."]], ["$90^\\circ-\\frac12\\angle BCD$", ["这是 $\\angle COM$，与 $\\angle OCM$ 互余。", "That is $\\angle COM$, the complement of $\\angle OCM$."]]]},
+  {"ask": ["在射线 $AD$ 上取 $X$，使 $AX=AO$。$\\angle AXO$ 和 $\\angle OCM$ 有什么关系？", "On ray $AD$ take $X$ with $AX=AO$. How are $\\angle AXO$ and $\\angle OCM$ related?"],
+   "ok": ["相等", "They are equal"], "why": ["等腰三角形给出 $\\angle AXO=\\frac{180^\\circ-\\angle DAB}2$。四点共圆，$180^\\circ-\\angle DAB=\\angle BCD$。", "The isosceles triangle gives $\\angle AXO=\\frac{180^\\circ-\\angle DAB}2$, and since $ABCD$ is cyclic, $180^\\circ-\\angle DAB=\\angle BCD$."],
+   "no": [[["互余", "They add to $90^\\circ$"], ["$\\frac12\\angle DAB$ 和 $\\frac12\\angle BCD$ 才互余，而 $\\angle AXO$ 是底角。", "It is $\\frac12\\angle DAB$ and $\\frac12\\angle BCD$ that add to $90^\\circ$, but $\\angle AXO$ is a base angle."]], [["互补", "They add to $180^\\circ$"], ["互补的是对角 $\\angle DAB$ 和 $\\angle BCD$，这里各取了一半。", "The opposite angles $\\angle DAB$ and $\\angle BCD$ add to $180^\\circ$, but here we have halves."]]]},
+  {"ask": ["$OL\\perp AD$，$OM\\perp CD$，$OL=OM$。$\\triangle OLX$ 和哪个三角形全等？", "$OL\\perp AD$, $OM\\perp CD$ and $OL=OM$. Which triangle is congruent to $\\triangle OLX$?"],
+   "ok": "$\\triangle OMC$", "why": ["$\\angle OXL=\\angle OCM$，又有直角和相等的半径，所以全等，$LX=MC$。", "$\\angle OXL=\\angle OCM$, together with a right angle and equal radii. So they are congruent and $LX=MC$."],
+   "no": [["$\\triangle OMD$", ["$\\angle ODM=\\frac12\\angle ADC$，一般不等于 $\\angle OXL=\\frac12\\angle BCD$。", "$\\angle ODM=\\frac12\\angle ADC$, usually different from $\\angle OXL=\\frac12\\angle BCD$."]], ["$\\triangle OLA$", ["$\\angle OAL=\\angle DAB$，一般不等于 $\\angle OXL$。", "$\\angle OAL=\\angle DAB$, usually different from $\\angle OXL$."]]]},
+  {"ask": ["所以 $AO$ 等于哪两段的和？", "So $AO$ is the sum of which two lengths?"],
+   "ok": "$AL+CM$", "why": ["$AO=AX=AL+LX$，而 $LX=CM$。因为 $AO>AL$，$L$ 在 $A,X$ 之间。", "$AO=AX=AL+LX$ and $LX=CM$. Since $AO>AL$, the point $L$ is between $A$ and $X$."],
+   "no": [["$AL+LD$", ["那是 $AD$。$X$ 一般不是 $D$。", "That is $AD$. In general $X$ is not $D$."]], ["$AL+OL$", ["直角三角形 $OAL$ 中两条直角边的和大于斜边 $AO$。", "In the right-angled triangle $OAL$ the legs add to more than the hypotenuse $AO$."]]]},
+  {"ask": ["同理 $BO=BN+DM$，相加得 $AB=AL+CM+BN+DM$。怎样变成 $AD+BC$？", "Likewise $BO=BN+DM$, so $AB=AL+CM+BN+DM$. How does this become $AD+BC$?"],
+   "ok": ["用 $DM=DL$，$CM=CN$", "Use $DM=DL$ and $CM=CN$"], "why": ["同一点引的切线长相等。于是 $AB=(AL+LD)+(BN+NC)=AD+BC$。", "Tangents from one point are equal. So $AB=(AL+LD)+(BN+NC)=AD+BC$."],
+   "no": [[["用 $DM=CM$，$DL=CN$", "Use $DM=CM$ and $DL=CN$"], ["$M$ 一般不是 $CD$ 的中点。", "$M$ is not the midpoint of $CD$ in general."]], [["用 $AL=DL$，$BN=CN$", "Use $AL=DL$ and $BN=CN$"], ["$L,N$ 一般不是 $AD,BC$ 的中点，$A,B$ 处也没有第二条切线。", "$L$ and $N$ are not midpoints in general, and there is no second tangent side at $A$ or $B$."]]]}
+ ]
+}

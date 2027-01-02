@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1981-6", "sub": "A", "kind": "p", "d": 3.3529, "r": 0, "min": 10, "tags": ["FE", "SEQ"],
+ "source": {"series": "IMO", "year": 1981, "no": "6"},
+ "text": ["函数 $f(x,y)$ 对所有非负整数 $x,y$ 满足\n(1) $f(0,y)=y+1$；\n(2) $f(x+1,0)=f(x,1)$；\n(3) $f(x+1,y+1)=f(x,f(x+1,y))$。\n求 $f(4,1981)$。", "The function $f(x,y)$ satisfies, for all non-negative integers $x,y$,\n(1) $f(0,y)=y+1$;\n(2) $f(x+1,0)=f(x,1)$;\n(3) $f(x+1,y+1)=f(x,f(x+1,y))$.\nDetermine $f(4,1981)$."],
+ "hint": ["一层一层来：先求出 $f(1,y)$ 的公式，再用它求 $f(2,y)$。", "Go level by level: find a formula for $f(1,y)$, then use it to get $f(2,y)$."],
+ "way": ["固定 $x$，逐层求 $f(1,y),f(2,y),f(3,y)$ 的公式，再到 $f(4,y)$。", "Fix $x$ and find formulas for $f(1,y),f(2,y),f(3,y)$ in turn, then $f(4,y)$."],
+ "traps": [
+  [["按 $y+1,\\ y+2,\\ 2y+3$ 的样子，猜 $f(3,y)=3y+4$，$f(4,y)=4y+5$。", "Follow the pattern $y+1,\\ y+2,\\ 2y+3$ and guess $f(3,y)=3y+4$, $f(4,y)=4y+5$."], ["$f(3,0)=f(2,1)=5$，不是 $4$。从第三层起就不是一次式。", "$f(3,0)=f(2,1)=5$, not $4$. From level three on it is no longer linear."]],
+  [["从 $f(4,0)$ 开始，用 (3) 一个一个算到 $f(4,1981)$。", "Start from $f(4,0)$ and use (3) to compute all the way to $f(4,1981)$."], ["$f(4,1)=65533$，$f(4,2)$ 就有近两万位，算不下去。要找公式。", "$f(4,1)=65533$ and $f(4,2)$ already has nearly twenty thousand digits. A formula is needed."]],
+  [["设 $f(x,y)$ 是 $x,y$ 的多项式，用小的值定系数。", "Assume $f(x,y)$ is a polynomial in $x,y$ and fit the coefficients."], ["$f(3,y)$ 随 $y$ 指数增长，不是多项式。", "$f(3,y)$ grows exponentially in $y$, so it is not a polynomial."]]
+ ],
+ "steps": [
+  {"ask": ["取 $x=0$，由 (1)(2)(3) 得到 $f(1,y)$ 是什么？", "Take $x=0$. What do (1), (2), (3) give for $f(1,y)$?"],
+   "ok": "$y+2$", "why": ["$f(1,0)=f(0,1)=2$，$f(1,y+1)=f(1,y)+1$，每次加 1。", "$f(1,0)=f(0,1)=2$ and $f(1,y+1)=f(1,y)+1$, so it grows by 1 each time."],
+   "no": [["$y+1$", ["这是 $f(0,y)$。$f(1,0)=f(0,1)=2$，不是 $1$。", "That is $f(0,y)$. Here $f(1,0)=f(0,1)=2$, not $1$."]], ["$2y+2$", ["$y$ 每加 1，$f(1,y)$ 只加 1，不是加 2。", "$f(1,y)$ grows by 1 at each step, not by 2."]]]},
+  {"ask": ["再取 $x=1$，$f(2,y)$ 是什么？", "Next take $x=1$. What is $f(2,y)$?"],
+   "ok": "$2y+3$", "why": ["$f(2,0)=f(1,1)=3$，$f(2,y+1)=f(2,y)+2$。", "$f(2,0)=f(1,1)=3$ and $f(2,y+1)=f(2,y)+2$."],
+   "no": [["$y+3$", ["$f(2,y+1)=f(1,f(2,y))=f(2,y)+2$，每次加 2。", "$f(2,y+1)=f(1,f(2,y))=f(2,y)+2$, so it grows by 2."]], ["$2y+2$", ["$f(2,0)=f(1,1)=3$，不是 $2$。", "$f(2,0)=f(1,1)=3$, not $2$."]]]},
+  {"ask": ["再取 $x=2$，$f(3,y)$ 是什么？", "Now take $x=2$. What is $f(3,y)$?"],
+   "ok": "$2^{y+3}-3$", "why": ["$f(3,0)=5$，$f(3,y+1)=2f(3,y)+3$，即 $f(3,y)+3$ 每次翻倍，从 $8$ 开始。", "$f(3,0)=5$ and $f(3,y+1)=2f(3,y)+3$, so $f(3,y)+3$ doubles each time, starting at $8$."],
+   "no": [["$8y+5$", ["$f(3,2)=2\\cdot13+3=29$，这个式子给出 $21$。", "$f(3,2)=2\\cdot13+3=29$, but this gives $21$."]], ["$2^{y+2}+1$", ["$f(3,1)=2\\cdot5+3=13$，这个式子给出 $9$。", "$f(3,1)=2\\cdot5+3=13$, but this gives $9$."]]]},
+  {"ask": ["令 $h_y=f(4,y)+3$。$h_y$ 满足什么？", "Let $h_y=f(4,y)+3$. What does $h_y$ satisfy?"],
+   "ok": "$h_0=16,\\ h_{y+1}=2^{h_y}$", "why": ["$f(4,0)=f(3,1)=13$，$f(4,y+1)=f(3,f(4,y))=2^{f(4,y)+3}-3$。", "$f(4,0)=f(3,1)=13$ and $f(4,y+1)=f(3,f(4,y))=2^{f(4,y)+3}-3$."],
+   "no": [["$h_0=16,\\ h_{y+1}=2h_y$", ["翻倍是第三层的规律。第四层是把 $f(4,y)$ 放进指数。", "Doubling belongs to level three. At level four, $f(4,y)$ goes into the exponent."]], ["$h_0=8,\\ h_{y+1}=2^{h_y}$", ["$f(4,0)=f(3,1)=13$，所以 $h_0=16$。$8$ 来自 $f(3,0)$。", "$f(4,0)=f(3,1)=13$, so $h_0=16$. The $8$ comes from $f(3,0)$."]]]},
+  {"ask": ["$16=2^{2^2}$，是 $3$ 个 $2$ 的幂塔。$f(4,1981)$ 是什么？", "$16=2^{2^2}$ is a power tower of $3$ twos. What is $f(4,1981)$?"],
+   "ok": ["$1984$ 个 $2$ 的幂塔减 $3$", "A tower of $1984$ twos, minus $3$"], "why": ["$h_y$ 是 $y+3$ 个 $2$ 的幂塔，取 $y=1981$，再减 $3$。", "$h_y$ is a tower of $y+3$ twos. Put $y=1981$ and subtract $3$."],
+   "no": [[["$1981$ 个 $2$ 的幂塔减 $3$", "A tower of $1981$ twos, minus $3$"], ["$h_0$ 已经有 $3$ 个 $2$，每步再加一个，共 $1984$ 个。", "$h_0$ already has $3$ twos and each step adds one, which makes $1984$."]], [["$1984$ 个 $2$ 的幂塔加 $3$", "A tower of $1984$ twos, plus $3$"], ["$h_y=f(4,y)+3$，所以 $f(4,y)=h_y-3$。", "$h_y=f(4,y)+3$, so $f(4,y)=h_y-3$."]]]}
+ ]
+}

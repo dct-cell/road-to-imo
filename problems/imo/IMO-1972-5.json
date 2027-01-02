@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1972-5", "sub": "A", "kind": "p", "d": 2.8889, "r": 0, "min": 10, "tags": ["FE", "INEQ"],
+ "source": {"series": "IMO", "year": 1972, "no": "5"},
+ "text": ["$f,g$ 是定义在全体实数上的实值函数，对所有实数 $x,y$ 满足\n$$f(x+y)+f(x-y)=2f(x)g(y).$$\n证明：如果 $f(x)$ 不恒等于 0，并且对所有 $x$ 有 $|f(x)|\\le1$，那么对所有 $y$ 有 $|g(y)|\\le1$。", "Let $f$ and $g$ be real-valued functions defined for all real numbers, satisfying\n$$f(x+y)+f(x-y)=2f(x)g(y)$$\nfor all real $x,y$. Prove that if $f(x)$ is not identically zero and $|f(x)|\\le1$ for all $x$, then $|g(y)|\\le1$ for all $y$."],
+ "hint": ["左边最多有多大？把 $|f|$ 的最小上界设出来。", "How large can the left side be? Give the least upper bound of $|f|$ a name."],
+ "way": ["设 $M$ 是 $|f|$ 的上确界，用它估计方程两边。", "Let $M$ be the supremum of $|f|$ and use it to bound both sides."],
+ "traps": [
+  [["令 $x=0$，由 $2f(0)g(y)=f(y)+f(-y)$ 直接估计 $g$。", "Put $x=0$ and bound $g$ from $2f(0)g(y)=f(y)+f(-y)$."], ["$f(0)$ 可能是 0，比如 $f=\\sin x$，$g=\\cos y$。这时什么也得不到。", "$f(0)$ may be 0, as with $f=\\sin x$, $g=\\cos y$. Then you learn nothing."]],
+  [["取 $|f|$ 达到最大值的点 $x_0$，代入方程。", "Take a point $x_0$ where $|f|$ reaches its maximum and substitute it."], ["$f$ 没说连续，也不在有限区间上，最大值不一定取得到。", "$f$ is not assumed continuous and its domain is unbounded, so a maximum may not exist."]],
+  [["看出 $f=\\sin x$，$g=\\cos y$ 是解，再验证 $|g|\\le1$。", "Spot the solution $f=\\sin x$, $g=\\cos y$ and check $|g|\\le1$."], ["这只是一组解。题目要对所有满足条件的 $f,g$ 证明。", "That is one solution. The claim is about all pairs $f,g$."]]
+ ],
+ "steps": [
+  {"ask": ["令 $M=\\sup|f(x)|$。哪句话一定对？", "Let $M=\\sup|f(x)|$. Which statement must be true?"],
+   "ok": ["对所有 $x$ 有 $|f(x)|\\le M$，且 $M\\le1$", "$|f(x)|\\le M$ for all $x$, and $M\\le1$"], "why": ["$M$ 是最小的上界，而 $1$ 是一个上界。", "$M$ is the least upper bound, and $1$ is an upper bound."],
+   "no": [[["存在某个 $x_0$，使 $|f(x_0)|=M$", "There is some $x_0$ with $|f(x_0)|=M$"], ["上确界不一定取得到，$f$ 也没说连续。", "A supremum need not be attained, and $f$ is not assumed continuous."]], [["$M=1$，因为 $|f(x)|\\le1$", "$M=1$, because $|f(x)|\\le1$"], ["$1$ 只是一个上界。$f=\\frac12\\cos x$ 时 $M=\\frac12$。", "$1$ is just one upper bound. For $f=\\frac12\\cos x$ we get $M=\\frac12$."]]]},
+  {"ask": ["方程两边取绝对值，对任意 $x,y$ 能得到什么？", "Take absolute values in the equation. What holds for all $x,y$?"],
+   "ok": "$2|f(x)||g(y)|\\le2M$", "why": ["右边的绝对值不超过 $|f(x+y)|+|f(x-y)|$，每个都不超过 $M$。", "It is at most $|f(x+y)|+|f(x-y)|$, and each of these is at most $M$."],
+   "no": [["$2|f(x)||g(y)|\\le M$", ["左边有两项，每项不超过 $M$，合起来是 $2M$。", "There are two terms, each at most $M$, so the bound is $2M$."]], ["$2|f(x)||g(y)|\\ge2M$", ["三角不等式和 $M$ 给的都是上界，方向反了。", "The triangle inequality and $M$ both give upper bounds. The direction is reversed."]]]},
+  {"ask": ["于是 $|f(x)||g(y)|\\le M$。怎样得到 $M|g(y)|\\le M$？", "So $|f(x)||g(y)|\\le M$. How do you reach $M|g(y)|\\le M$?"],
+   "ok": ["固定 $y$，左边对所有 $x$ 取上确界", "Fix $y$ and take the supremum of the left side over all $x$"], "why": ["右边与 $x$ 无关，所以左边的上确界 $M|g(y)|$ 也不超过 $M$。", "The right side does not depend on $x$, so the supremum $M|g(y)|$ is also at most $M$."],
+   "no": [[["取 $x$ 使 $|f(x)|=M$，直接代入", "Choose $x$ with $|f(x)|=M$ and substitute it"], ["这样的 $x$ 不一定存在。", "Such an $x$ need not exist."]], [["固定 $x$，左边对所有 $y$ 取上确界", "Fix $x$ and take the supremum of the left side over all $y$"], ["得到的是 $|f(x)|\\cdot\\sup|g|\\le M$，左边没有 $M$。", "That gives $|f(x)|\\cdot\\sup|g|\\le M$, with no $M$ on the left."]]]},
+  {"ask": ["最后要两边除以 $M$。为什么可以？", "Finally divide by $M$. Why is this allowed?"],
+   "ok": ["$f$ 在某一点不为 0，所以 $M>0$", "$f$ is nonzero at some point, so $M>0$"], "why": ["$M\\ge|f(x_1)|>0$。除以 $M$ 就得 $|g(y)|\\le1$。", "$M\\ge|f(x_1)|>0$. Dividing by $M$ gives $|g(y)|\\le1$."],
+   "no": [[["$f$ 在每一点都不为 0，所以 $M>0$", "$f$ is nonzero at every point, so $M>0$"], ["不恒为 0 只说明有一点不为 0。$\\sin x$ 就有很多零点。", "Not identically zero means nonzero somewhere. $\\sin x$ has many zeros."]], [["$|f|\\le1$，所以 $M>0$", "$|f|\\le1$, so $M>0$"], ["$f$ 恒为 0 时也有 $|f|\\le1$，而 $M=0$。", "The zero function also has $|f|\\le1$, yet $M=0$."]]]}
+ ]
+}

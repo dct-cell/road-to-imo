@@ -1,0 +1,207 @@
+{
+ "key": "IMO-1970-6",
+ "sub": "C",
+ "kind": "p",
+ "d": 4.0,
+ "r": 0,
+ "min": 11,
+ "tags": [
+  "COMB",
+  "COUNT"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1970,
+  "no": "6"
+ },
+ "text": [
+  "平面上有 100 个点，其中任意三点不共线。考虑以这些点为顶点的所有三角形。证明：其中锐角三角形不超过 $70\\%$。",
+  "There are 100 points in the plane, no three of them collinear. Consider all triangles with vertices at these points. Prove that at most $70\\%$ of these triangles are acute-angled."
+ ],
+ "hint": [
+  "$70\\%$ 就是十个里面最多七个。几个点正好有十个三角形？",
+  "$70\\%$ means at most seven out of ten. How many points give exactly ten triangles?"
+ ],
+ "way": [
+  "证明每五点至少有三个非锐角三角形，再对所有五点组算两次。",
+  "Show that any five points give at least three non-acute triangles, then double count over all five-point sets."
+ ],
+ "traps": [
+  [
+   [
+    "证明每四点至少有一个非锐角三角形，对所有四点组求平均。",
+    "Show that any four points give a non-acute triangle and average over all four-point sets."
+   ],
+   [
+    "这样只得到锐角三角形不超过 $75\\%$，还差一点。",
+    "That only gives at most $75\\%$ acute triangles, which is not enough."
+   ]
+  ],
+  [
+   [
+    "把 100 个点放在一个圆上计算，当作锐角三角形最多的情形。",
+    "Put the 100 points on a circle and treat that as the case with most acute triangles."
+   ],
+   [
+    "圆上均匀放置时，锐角三角形只占大约四分之一，不是最多的摆法。",
+    "Evenly spaced on a circle, only about a quarter of the triangles are acute. That is not the extreme case."
+   ]
+  ],
+  [
+   [
+    "数所有三角形的内角，证明其中至少三成不是锐角。",
+    "Count the angles of all triangles and show that at least three tenths are not acute."
+   ],
+   [
+    "每个三角形至少有两个锐角，不是锐角的角最多占三分之一。数角和数三角形是两回事。",
+    "Every triangle has at least two acute angles. Counting angles is not the same as counting triangles."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "直角和钝角三角形都叫非锐角三角形。四点组成凸四边形时，为什么其中有一个？",
+    "Call right and obtuse triangles non-acute. If four points form a convex quadrilateral, why is there one among them?"
+   ],
+   "ok": [
+    "四个内角的和是 $360^\\circ$，有一个不小于 $90^\\circ$，取它和两个邻点",
+    "The four angles add to $360^\\circ$, so one is at least $90^\\circ$. Take it with its two neighbours"
+   ],
+   "why": [
+    "四个角都小于 $90^\\circ$ 的话，和就小于 $360^\\circ$。",
+    "If all four were below $90^\\circ$, the sum would be below $360^\\circ$."
+   ],
+   "no": [
+    [
+     [
+      "两条对角线相交，交点处有一个角不小于 $90^\\circ$，取它所在的三角形",
+      "The diagonals cross and one angle there is at least $90^\\circ$. Take the triangle containing it"
+     ],
+     [
+      "对角线的交点不是给定的点，这个三角形不算。",
+      "The crossing point is not one of the given points, so that triangle does not count."
+     ]
+    ],
+    [
+     [
+      "四个内角的和是 $360^\\circ$，所以每个都不小于 $90^\\circ$，任取三点就行",
+      "The four angles add to $360^\\circ$, so each is at least $90^\\circ$. Any three points will do"
+     ],
+     [
+      "平均是 $90^\\circ$，不说明每个都不小于 $90^\\circ$。",
+      "An average of $90^\\circ$ does not make every angle at least $90^\\circ$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "四点中有一点 $P$ 在另外三点的三角形内部时呢？",
+    "What if one point $P$ lies inside the triangle formed by the other three?"
+   ],
+   "ok": [
+    "$P$ 处三个角的和是 $360^\\circ$，有一个不小于 $120^\\circ$",
+    "The three angles at $P$ add to $360^\\circ$, so one is at least $120^\\circ$"
+   ],
+   "why": [
+    "这个角和它两边上的顶点组成钝角三角形。所以任意四点都有非锐角三角形。",
+    "That angle and the two vertices on its arms form an obtuse triangle. So any four points give a non-acute triangle."
+   ],
+   "no": [
+    [
+     [
+      "$P$ 处三个角的和是 $180^\\circ$，有一个不小于 $60^\\circ$",
+      "The three angles at $P$ add to $180^\\circ$, so one is at least $60^\\circ$"
+     ],
+     [
+      "绕 $P$ 一圈是 $360^\\circ$。而且 $60^\\circ$ 还是锐角，没有用。",
+      "A full turn round $P$ is $360^\\circ$. Besides, $60^\\circ$ is still acute."
+     ]
+    ],
+    [
+     [
+      "$P$ 处三个角的和是 $360^\\circ$，三个都不小于 $90^\\circ$",
+      "The three angles at $P$ add to $360^\\circ$, and all three are at least $90^\\circ$"
+     ],
+     [
+      "可以是 $80^\\circ,130^\\circ,150^\\circ$。只能保证最大的那个。",
+      "They could be $80^\\circ,130^\\circ,150^\\circ$. Only the largest is guaranteed."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "任意五点有五个四点组，每组至少一个非锐角三角形。设五点中共有 $t$ 个，最多能保证几个？",
+    "Five points contain five four-point sets, each with a non-acute triangle. Let $t$ be their number among the five points. How many can we guarantee at best?"
+   ],
+   "ok": [
+    "$3$ 个：每个三角形在两个四点组里，所以 $2t\\ge5$",
+    "$3$: each triangle lies in two of the sets, so $2t\\ge5$"
+   ],
+   "why": [
+    "三角形再加剩下两点中的一点，得到两个四点组。$t$ 是整数，所以 $t\\ge3$。",
+    "Adding either of the other two points gives two sets. As $t$ is an integer, $t\\ge3$."
+   ],
+   "no": [
+    [
+     [
+      "$5$ 个：五个四点组各有一个，所以 $t\\ge5$",
+      "$5$: each of the five sets has one, so $t\\ge5$"
+     ],
+     [
+      "同一个三角形可以在两个四点组里，这样重复算了。",
+      "One triangle can lie in two of the sets, so this counts it twice."
+     ]
+    ],
+    [
+     [
+      "$2$ 个：$2t\\ge5$，$t\\ge2.5$，去掉小数得 $2$",
+      "$2$: from $2t\\ge5$, $t\\ge2.5$, and we drop the decimal"
+     ],
+     [
+      "$t\\ge2.5$ 且是整数，要往上取，得 3。",
+      "An integer with $t\\ge2.5$ must be rounded up, to 3."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "五点共有 10 个三角形，至少 3 个不是锐角三角形。设 100 个点中有 $T$ 个，怎样推过去？",
+    "Five points give 10 triangles, at least 3 of them non-acute. Let $T$ be the number for 100 points. How do we get there?"
+   ],
+   "ok": [
+    "看所有五点组：每个三角形都在 $\\binom{97}{2}$ 个组里，所以总比例也不低于 $\\frac3{10}$",
+    "Use all five-point sets: each triangle lies in $\\binom{97}{2}$ of them, so the overall share is also at least $\\frac3{10}$"
+   ],
+   "why": [
+    "$T\\binom{97}2\\ge3\\binom{100}5$，化简得 $T\\ge\\dfrac3{10}\\binom{100}3$。",
+    "$T\\binom{97}2\\ge3\\binom{100}5$, which simplifies to $T\\ge\\dfrac3{10}\\binom{100}3$."
+   ],
+   "no": [
+    [
+     [
+      "把点分成 20 个五点组：每组至少 3 个，所以总比例也不低于 $\\frac3{10}$",
+      "Split the points into 20 groups of five: each has at least 3, so the overall share is also at least $\\frac3{10}$"
+     ],
+     [
+      "这样只找到 60 个。顶点来自不同组的三角形都没有管。",
+      "This finds only 60 triangles. Those with vertices in different groups are ignored."
+     ]
+    ],
+    [
+     [
+      "看所有五点组：每组至少 3 个，所以 $T\\ge3\\binom{100}{5}$，远超过 $\\frac3{10}$",
+      "Use all five-point sets: each has at least 3, so $T\\ge3\\binom{100}{5}$, far above $\\frac3{10}$"
+     ],
+     [
+      "同一个三角形在很多五点组里，要除以重复的次数 $\\binom{97}2$。",
+      "Each triangle lies in many sets. We must divide by the repetition $\\binom{97}2$."
+     ]
+    ]
+   ]
+  }
+ ]
+}

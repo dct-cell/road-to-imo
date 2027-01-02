@@ -66,7 +66,7 @@ const Trophies=(()=>{
    }
    if(a.tried?.some(i=>r.routes[i]?.dead))s.awChange=1;
    if(a.trick?.kind==='spark')s.awSpark=1;
-   if(e.revisit===a.id&&e.drill)s.awReview=1;
+   if(e.revisit===a.id&&e.drill&&!Quests.is(e))s.awReview=1;
    const count=new Set(r.routes.map((route,i)=>!route.dead&&route.steps.length&&route.steps.every((step,j)=>{
     const values=a.answers[i]?.[j];
     return values?.length&&right(step,values)

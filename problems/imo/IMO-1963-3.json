@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1963-3", "sub": "A", "kind": "p", "d": 2.85, "r": 0, "min": 10, "tags": ["COMPLEX", "INEQ"],
+ "source": {"series": "IMO", "year": 1963, "no": "3"},
+ "text": ["一个 $n$ 边形的所有内角都相等，各边长依次满足 $a_1\\ge a_2\\ge\\cdots\\ge a_n$。证明 $a_1=a_2=\\cdots=a_n$。", "All interior angles of an $n$-gon are equal, and its consecutive sides satisfy $a_1\\ge a_2\\ge\\cdots\\ge a_n$. Prove that $a_1=a_2=\\cdots=a_n$."],
+ "hint": ["沿边界走一圈会回到起点。把每条边写成复数，再想办法用上相邻边长的差。", "Walking round the boundary brings you back. Write each side as a complex number and bring in the differences of neighbouring sides."],
+ "way": ["用复数写出闭合条件，乘 $1-\\zeta$ 变成边长差的和，再比较模。", "Write the closing condition in complex numbers, multiply by $1-\\zeta$ to get side differences, then compare moduli."],
+ "traps": [
+  [["证明内角都相等的多边形一定是正多边形。", "Show that a polygon with equal angles must be regular."], ["矩形的内角都是 $90^\\circ$，边长却可以不等。一定要用到 $a_1\\ge\\cdots\\ge a_n$。", "A rectangle has all angles $90^\\circ$ but unequal sides. The order $a_1\\ge\\cdots\\ge a_n$ must be used."]],
+  [["把所有边投影到第一条边的方向上，由总和为 0 推出各边相等。", "Project all sides onto the direction of the first side and use that the sum is 0."], ["一个方向不够。$n=4$ 时只得到 $a_1=a_3$，管不到 $a_4$。", "One direction is not enough. For $n=4$ it only gives $a_1=a_3$ and says nothing about $a_4$."]],
+  [["对 $n$ 归纳：去掉一条边，把它两边的边延长到相交。", "Use induction on $n$: remove one side and extend its neighbours until they meet."], ["新顶点的内角和别的内角不相等，归纳假设用不上。", "The angle at the new vertex differs from the others, so the hypothesis does not apply."]]
+ ],
+ "steps": [
+  {"ask": ["从第一条边出发沿边界走。每过一个顶点，前进方向转多少？", "Walk along the boundary from the first side. By how much does the direction turn at each vertex?"],
+   "ok": "$\\dfrac{2\\pi}{n}$", "why": ["转过的是外角。$n$ 个外角相等，加起来是 $2\\pi$。", "The turn is the exterior angle. The $n$ exterior angles are equal and add to $2\\pi$."],
+   "no": [["$\\dfrac{(n-2)\\pi}{n}$", ["这是内角。方向转过的是外角。", "That is the interior angle. The turn is the exterior angle."]], ["$\\dfrac{\\pi}{n}$", ["这样走完一圈只转了 $\\pi$，应当是 $2\\pi$。", "A full round would then turn only $\\pi$ instead of $2\\pi$."]]]},
+  {"ask": ["把边看成复数，第一条边朝正实轴。设 $\\zeta=e^{2\\pi i/n}$。多边形闭合说明什么？", "Treat the sides as complex numbers, the first along the positive real axis. Let $\\zeta=e^{2\\pi i/n}$. What does closing up mean?"],
+   "ok": "$a_1+a_2\\zeta+\\cdots+a_n\\zeta^{n-1}=0$", "why": ["第 $j$ 条边是 $a_j\\zeta^{j-1}$。走完 $n$ 条边回到起点，总位移是 0。", "The $j$-th side is $a_j\\zeta^{j-1}$. After $n$ sides we are back, so the total displacement is 0."],
+   "no": [["$a_1+a_2\\zeta+\\cdots+a_{n-1}\\zeta^{n-2}=0$", ["漏了最后一条边。走完 $n-1$ 条边还没有回到起点。", "The last side is missing. After $n-1$ sides we are not back yet."]], ["$a_1+a_2\\zeta+\\cdots+a_n\\zeta^{n-1}=a_1+a_2+\\cdots+a_n$", ["右边是周长。位移是向量和，回到起点时是 0。", "The right side is the perimeter. The displacement is a vector sum, and it is 0."]]]},
+  {"ask": ["两边乘 $1-\\zeta$，并用 $\\zeta^n=1$。移项后得到什么？", "Multiply by $1-\\zeta$ and use $\\zeta^n=1$. What do we get after rearranging?"],
+   "ok": "$a_1-a_n=(a_1-a_2)\\zeta+(a_2-a_3)\\zeta^2+\\cdots+(a_{n-1}-a_n)\\zeta^{n-1}$", "why": ["乘开后 $\\zeta^j$ 的系数是 $a_{j+1}-a_j$，末项是 $-a_n\\zeta^n=-a_n$。右边每个差都不小于 0。", "After expanding, $\\zeta^j$ has coefficient $a_{j+1}-a_j$, and the last term is $-a_n\\zeta^n=-a_n$. Every difference on the right is at least 0."],
+   "no": [["$a_1+a_n=(a_1-a_2)\\zeta+(a_2-a_3)\\zeta^2+\\cdots+(a_{n-1}-a_n)\\zeta^{n-1}$", ["末项是 $-a_n\\zeta^n$，所以左边是 $a_1-a_n$。", "The last term is $-a_n\\zeta^n$, so the left side is $a_1-a_n$."]], ["$a_1-a_n=(a_1+a_2)\\zeta+(a_2+a_3)\\zeta^2+\\cdots+(a_{n-1}+a_n)\\zeta^{n-1}$", ["乘的是 $1-\\zeta$，相邻两项相减，不是相加。", "We multiply by $1-\\zeta$, so neighbours are subtracted, not added."]]]},
+  {"ask": ["比较两边的模，能得到什么？", "Compare the moduli of both sides. What do we learn?"],
+   "ok": ["右边的模不超过各差之和 $a_1-a_n$，正好等于左边，所以三角不等式取等", "The right side has modulus at most the sum of differences $a_1-a_n$, which is the left side, so the triangle inequality is an equality"], "why": ["$|\\zeta^j|=1$，差都不小于 0，加起来逐项抵消成 $a_1-a_n$。", "$|\\zeta^j|=1$ and the differences are at least 0. Their sum telescopes to $a_1-a_n$."],
+   "no": [[["右边的模严格小于各差之和 $a_1-a_n$，和左边矛盾，所以这样的多边形不存在", "The right side has modulus strictly below the sum of differences $a_1-a_n$, a contradiction, so no such polygon exists"], ["正 $n$ 边形就存在。所有差都是 0 时，两边都是 0，没有矛盾。", "The regular $n$-gon exists. When all differences are 0, both sides are 0 and nothing breaks."]], [["右边的模不超过 $|\\zeta|+|\\zeta^2|+\\cdots+|\\zeta^{n-1}|=n-1$，所以 $a_1-a_n\\le n-1$", "The right side has modulus at most $|\\zeta|+|\\zeta^2|+\\cdots+|\\zeta^{n-1}|=n-1$, so $a_1-a_n\\le n-1$"], ["每一项前面还有系数 $a_j-a_{j+1}$，不能丢掉。", "Each term carries a factor $a_j-a_{j+1}$, which cannot be dropped."]]]},
+  {"ask": ["为什么取等就说明所有差都是 0？", "Why does equality force every difference to be 0?"],
+   "ok": ["不为 0 的项都要朝正实轴，而 $\\zeta,\\dots,\\zeta^{n-1}$ 都不是正实数", "Every non-zero term must point along the positive real axis, but $\\zeta^j$ is never a positive real for $1\\le j\\le n-1$"], "why": ["左边 $a_1-a_n$ 是非负实数，取等时各项都和它同向。所以差只能全是 0，各边相等。", "The left side $a_1-a_n$ is a non-negative real, and equality puts every term in its direction. So all differences are 0 and the sides are equal."],
+   "no": [[["取等时各项的模都相等，所以 $a_1,a_2,\\dots,a_n$ 是等差数列，公差只能是 0", "Equality makes all terms equal in modulus, so $a_1,a_2,\\dots,a_n$ is an arithmetic progression with difference 0"], ["三角不等式取等的条件是方向相同，不是模相等。", "Equality in the triangle inequality means equal directions, not equal moduli."]], [["取等时各项方向相同，所以最多一个差不为 0，这一个差可以是任意正数", "Equality makes all directions agree, so at most one difference is non-zero, and it may be any positive number"], ["还要和左边的正实数同向。$\\zeta^j$ 不是正实数，这一个差也只能是 0。", "The direction must also match the real left side. As $\\zeta^j$ is not a positive real, that difference is 0 too."]]]}
+ ]
+}

@@ -84,14 +84,8 @@ function localPracticeAdjustment(p,act,sub,effect){
  }
 }
 
-
 const courseLabels=()=>({
  faculty:t('名师专题','Guest sessions'),camp:t('训练营','Camp'),circle:t('校际活动','Math circle'),class:t('系统课程','Course'),archive:t('公开材料','Resources'),teacher:t('教师研修','Coach training')
-});
-const modeLabels=()=>({online:t('线上','Online'),onsite:t('线下','In person'),mixed:t('线上与线下','Hybrid')});
-const gateLabels=()=>({
- open:t('公开学习','Open'),register:t('报名或申请','Registration'),school:t('学校组织','School entry'),
- selection:t('经选拔','Selective'),elite:t('代表队或候选人','Team or squad'),teacher:t('面向教师','Teachers only')
 });
 function coachTarget(p,k){
  const level=Growth.skill(p,k,'p');
@@ -206,32 +200,11 @@ function schoolAction(id,mode){
   title=onBoth(()=>t('模拟训练 · ','Simulated training · ')+L(c.title));
   detail=onBoth(()=>t(`你${z.remote?'在线':'到场'}完成了一次${topicName(p.subject)}训练。${z.remote?'省下的路程用来重看笔记。':'散场前，你和新认识的队友交换了笔记。'}`,`You worked on ${topicName(p.subject).toLowerCase()} ${z.remote?'online':'in person'}. ${z.remote?'With no journey home, you had time to go over your notes.':'You exchanged notes with a new training partner.'}`))
  }
- cancelAI();p.aiMessage=null;
  trainMemory(p,skill);p.left--;
  p.showDelta=Growth.apply(p,effect);p.lastAction=skill;
  p.banner=onBoth(()=>L(title)+'　'+L(detail));logPair(p.banner,p.showDelta);refresh(false)
 }
 
-
-function mentorCard(p,config=false){
- let w=trainingConditions(p),k=p.subject||'A',off=localOffer(p,w);
- const keyName=p.coach?esc(L(p.coach)):t('预计校内指导','Coach profile');
- const left=Math.min(off.left,p.left??off.left),reviews=Math.max(0,w.feedback*3-eventData(p,termKey(p,'review')));
- const next=off.reason||(!left?t('本学段已无训练时段','No training slots left this term'):p.energy<-off.effect.energy?t('精力不足，请先休息','Rest before meeting the coach'):t('本学段还可预约 '+left+' 次面批',left+' coaching session'+(left===1?'':'s')+' left this term'));
- return panel(head(t('身边的训练条件','Your training group'),btn('resourcesMap',t('查看本地资源','Local resources')+' ↗','flat mini'))+
- `<div class="row mt">${tag(conditionLabel(w.atmosphere),'ok')}${tag(locationLabels()[w.travel],'gray')}${w.cohort?tag(t('同届强手','Strong cohort'),'warn'):''}${w.rare?tag(t('好老师','Mentor year'),'warn'):''}</div>
- <div class="schoolMetrics">
-  <div><small>${t('固定练题伙伴','Practice partners')}</small><strong>${w.peers}</strong></div>
-  <div><small>${t('高水平同伴','Advanced peers')}</small><strong>${w.strong}</strong></div>
-  <div><small>${t('错题月批改额度','Reviews per month')}</small><strong>${w.feedback}</strong></div>
- </div><div class="mentorLine"><b>${keyName}</b><span>${t('擅长','Specialty · ')}${topicName(w.special)}</span></div>
- <div class="coachBands">${FIELDS.map(f=>`<span class="${k===f?'em':''}">${topicName(f)}<br><b>${w.cap[f].toFixed(1)} ★</b></span>`).join('')}</div>`+
- hint(t('星级为本局教练各科能稳定讲到的难度。入学环境与同伴均为模拟。','The stars show how difficult a problem your coach can usually explain in each subject. Your coach and group are fictional.'))+
- (config?'':`<div class="mt">${btw(`<small>${esc(next)}</small>`,btn('schoolAction:mentor',t('约面批','Meet your coach'),'mini soft',!!p.pending||!p.left||!!off.reason||p.energy<-off.effect.energy))}</div>`+
-  hint((left?t('每次预约占 1 个训练时段。','Each meeting uses 1 training slot. '):'')+(reviews?t('本学段另有 '+reviews+' 次错题讲评。','You can still have '+reviews+' missed problem'+(reviews===1?'':'s')+' reviewed this term.'):t('本学段暂无错题讲评名额。','No reviews of missed problems are available this term.')))+
-  (left>0?showDelta(Growth.apply({...p},off.effect)):'')+
-  (!off.suited&&left>0?hint(t('当前专题已超出校内指导范围，面批以基础为主。可通过网课补足。','This topic goes beyond your coach’s usual range. Your session will cover the basics. Try an online lesson for more.')):'')),'mentorPanel')
-}
 function scheduleNote(p){
  const w=trainingConditions(p),people=w.peers;
  const line=people===0?t('暂时没有固定练题伙伴。选择同伴互评时，会多花一点精力联系异地同学。','There is no regular group yet. Peer sessions take extra energy to find a remote partner.'):w.cohort?t('这届有同学每周带一道新题，互评时你会多学到一种思路。','Your classmates bring new problems each week. Peer review gives you extra creativity.'):w.atmosphere>=2?t('身边能组成固定小组。互评时可以轮流讲题，练得更多。','You can take turns explaining solutions. Peer review gives you a little more practice.'):t('本届固定讨论不多。坚持参加互评，有机会把同学带进长期小组。','There’s no regular group yet. Keep comparing solutions to find more study partners.');
@@ -249,63 +222,6 @@ function sourceLine(title,url){
  const anchor=FULL?link(title,url):`<details><summary>${esc(title)}</summary><span>${esc(url)}</span></details>`;
  return `<div class="programSource">${anchor}</div>`
 }
-
-
-function coursePart(p,c,enabled){
- const min=trainingMinGrade(p,c),name=L(c.title);
- let modes=c.mode==='mixed'?['remote','visit']:['default'];
- let use=modes.map(m=>{
-  let off=accessTo(p,c,m);
-  let why=off.gate||(!enabled?'':p.pending?t('先回应校园事件','Resolve the story first'):!p.left?t('本学段没有可用时段','No training slots left'):'');
-  let action=off.remote?t('线上练习','Online session'):t('到场训练','In-person session');
-  const signup=+(c.access==='register'),trip=off.cost-signup;
-  const bill=t('交通 '+trip+' · 报名 '+signup,'Travel '+trip+' · Registration '+signup);
-  if(why)return `<div class="row mt">${tag(t('模拟','Game')+' · '+why,'gray')}${why===t('预算不够','Not enough credits')?tag(action+' · '+bill,'gray'):''}</div>`;
-  if(!enabled)return '';
-  return `<div class="trainingChoice"><div><small>${esc(bill)}</small>${showDelta(Growth.apply({...p},off.effect))}</div>${btn('schoolAction:'+c.ref+':'+m,action,'mini soft')}</div>`
- });
- let byline=[...new Set([modeLabels()[c.mode],c.year||'',L(c.city)].filter(Boolean))].join(' · ');
- return `<article class="resourceRow">${btw(`<strong>${esc(name)}</strong>`,tag(courseLabels()[c.kind],'ok'))}
- <div class="small faint mt">${esc(byline)}</div><p>${esc(L(c.fact))}</p>
- ${c.person?.zh?`<div class="teacherName">${t('公开师资记录','Educator named in the source')}　<b>${esc(L(c.person))}</b></div>`:''}
- ${sourceLine(t('查看项目出处','Source record'),c.url)}
- <div class="resourceRules">${tag(gateLabels()[c.access])}${(c.subjects||[]).map(k=>tag(topicName(k),"ok")).join("")}
- ${c.access==='teacher'?'':tag(t(`游戏年级 ${min}–${c.max}`,`Game grades ${min}–${c.max}`),'gray')+tag(c.term?t(`第 ${c.term} 学段`,`Term ${c.term}`):t('全年可选','Any term'),'gray')}</div>
- ${[...new Set(use)].join('')}</article>`
-}
-function viewResources(){
- let active=ui==='life'&&!game?.lab&&game?.phase==='plan',player=ui==='life'?game:ui==='lab'?lab:setup;
- let p=active||ui==='life'?player:{...player,...Growth.initial(player.talents,player.school,player.grade,player.prep,true),term:1,sid:player.sid||314159};
- const access=trainingConditions(p),source=readArea(p);
- const limits=t('以下是公开的项目和任教记录。点击训练会消耗一个游戏时段。排期、开放条件、名额、交通和费用均为模拟，不会报名或联系真实教师。','The projects and teaching records below are public. Practicing costs one game slot. Dates, eligibility, seats, travel and costs are game settings. No registration or contact occurs.');
- const intro=note(esc(scheduleNote(p)),'mint')+`
- <details><summary>${t('教练、同伴和网课怎样影响成长？','How the setting changes your progress')}</summary>
- <p>${t('同省内学校和届别仍有差异。教练专长和水平随学段变化，同届伙伴每学年调整。固定互评会提升表达，强同伴有助于发现新解法。前 12 次互评中，每做两次就有机会扩展小组。','Schools and cohorts vary within a region. Your coach’s strengths change between school stages and your peer group changes each year. Peer review can improve writing. Each pair of sessions in your first 12 can help the group grow. Strong peers can suggest new ideas.')}</p>
- <p>${t('学校面批取决于教练的精力和擅长的难度。公开讲义、跨区网课和自学可以补足薄弱科目。模拟竞赛营按既往晋级记录开放。教师研修只影响学校能得到的间接支持。','School feedback depends on your coach’s availability and subject range. Public notes, remote courses and independent study can cover gaps. Qualifying results unlock selective camps. Teacher training only provides indirect support.')}</p>
- <p>${t('基础教学、社团和集训项目各有受众。普通生无法自动加入队内课程。近距离、同城、跨城的模拟交通费分别为 0、1、2 点，七年级起校队最多减免 1 点。线上没有交通费，报名费另计。','Enrichment, math circles and team camps have different audiences. Selection is required for squad activities. A nearby, local or intercity trip costs 0, 1 or 2 credits respectively. From Grade 7, a school team covers up to 1 travel credit. Online sessions have no travel cost. Registration fees are separate.')}</p></details>`;
- const group=(title,items)=>items?.length?`<h3 class="mt">${title}</h3>`+items.map(c=>coursePart(p,c,active)).join(''):'';
- let options=group(t('当地教学资源','Programmes on this route'),source?.items)+
-  (p.id==='CHN'?group(t('跨省可了解的项目','National programs'),ACADEMY.local.CHN?.items):'');
- pop(t('教练和训练资源','Coaching and training'),
- (active?`<div class="row mt">${tag(t('训练科目 · ','Subject · ')+topicName(p.subject),'ok')}${tag(t(`剩余 ${p.left} 时段`,`${p.left} slot${p.left===1?'':'s'} left`))}${tag(t(`预算 ${p.cash}`,`${p.cash} credit${p.cash===1?'':'s'}`))}</div>`:'')+
-(active?`<div class="tabs mt">${FIELDS.map(k=>btn('resourceFocus:'+k,topicName(k),p.subject===k?'active':'')).join('')}</div>`:'')+(active&&p.id==='CHN'?`<div class="row mt">${btn('tutorAtlas',t('培训机构与营地','Courses & camps'),'inkBtn')}${PuzzleClub.menu(p)}</div>`:'')+environmentEvidence(p)+intro+note(limits,'cream')+options+`<div class="resourceRow"><strong>${esc(R(byId(p.id).online))}</strong><p>${esc(R(byId(p.id).env))}</p></div>`)
-}
-
-
-
-function localActionBar(p){
- const pool=programsFor(p);
- const open=p.pending||p.left<1?0:pool.filter(c=>!accessTo(p,c).gate).length;
- const nearby=readArea(p)?.items||[];
- return rule+head(t('走出教室','Beyond school'),tag(t(`${open} 项可练`,`${open} available`),open?'ok':'gray'))+
- `<p class="small mt">${esc(scheduleNote(p))}</p>`+
- hint(t(`本地收录 ${nearby.length} 项教学案例。按当前科目模拟参加，换学科前可先查看要求。`,`Explore ${nearby.length} programme${nearby.length===1?'':'s'} on this route. Availability depends on your subject and eligibility.`))+
- (open||p.pending||!p.left?'':hint(t('当前科目暂时没有可参加的项目。你可以换科目，或在“网课与辅导”里选公开录播。','No local course is open for this subject right now. Try another subject or a video lesson under Online & tutors.')))+
- (p.id==='CHN'?btn('tutorAtlas',ic('book')+t('培训机构与营地','Courses & camps'),'wide inkBtn mt'):'')+
- btn('resourcesMap',ic('pin')+t('找名师、社团和训练营','Find coaches, circles and camps'),'wide soft mt')
-}
-
-
 
 function mentorReviewState(a,p=game){
  const w=trainingConditions(p),meta=currentMeta(a),ref=termKey(p,'review');
@@ -337,8 +253,6 @@ function requestMentor(){
  logPair(()=>t(`${L(p.coach)}陪你复查了${topicName(currentMeta(a).sub)}题的第一个难点。`,`${L(p.coach)} helped you check the first difficult step in a ${topicName(currentMeta(a).sub).toLowerCase()} problem.`),delta);
  refresh(false)
 }
-
-
 
 function nextClub(p,school){
  if(![3,6,9].includes(p.grade)||school===p.school)return true;

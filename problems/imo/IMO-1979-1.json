@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1979-1", "sub": "N", "kind": "p", "d": 2.1, "r": 0, "min": 9, "tags": ["MOD", "DIV"],
+ "source": {"series": "IMO", "year": 1979, "no": "1"},
+ "text": ["$p,q$ 是自然数，满足\n$$\\frac pq=1-\\frac12+\\frac13-\\frac14+\\cdots-\\frac1{1318}+\\frac1{1319}.$$\n证明 $p$ 能被 $1979$ 整除。", "Let $p$ and $q$ be natural numbers such that\n$$\\frac pq=1-\\frac12+\\frac13-\\frac14+\\cdots-\\frac1{1318}+\\frac1{1319}.$$\nProve that $p$ is divisible by $1979$."],
+ "hint": ["先把减号都去掉。剩下的首尾两个分母相加是多少？", "Get rid of the minus signs first. What do the first and last denominators then add up to?"],
+ "way": ["化成后半段倒数和，首尾配对，让分子出现 $1979$。", "Turn it into a sum of later reciprocals and pair the ends to produce $1979$."],
+ "traps": [
+  [["直接配 $k$ 与 $1320-k$，原式里它们符号相同。", "Pair $k$ with $1320-k$ in the original sum, where the signs agree."], ["每对的分子是 $1320$，出不来 $1979$。", "Each pair has numerator $1320$, not $1979$."]],
+  [["写成 $(1-\\frac12)+(\\frac13-\\frac14)+\\cdots$，裂项相消。", "Write $(1-\\frac12)+(\\frac13-\\frac14)+\\cdots$ and telescope."], ["每个括号是 $\\frac1{k(k+1)}$，但 $k$ 只取奇数，前后接不上，消不掉。", "Each bracket is $\\frac1{k(k+1)}$ with $k$ odd only, so consecutive brackets share nothing to cancel."]],
+  [["算出小数近似值，再找分数 $\\frac pq$，看 $p$ 是多少。", "Find a decimal value, recover the fraction $\\frac pq$ and read off $p$."], ["近似值定不出分数，而且 $p,q$ 可以同时扩大，不唯一。", "A decimal does not determine the fraction, and $p,q$ are not unique since both can be scaled."]]
+ ],
+ "steps": [
+  {"ask": ["加上所有偶数项的两倍再减掉。原式等于哪个全是加号的和？", "Add and subtract twice the even terms. Which sum with only plus signs equals the original?"],
+   "ok": "$\\frac1{660}+\\frac1{661}+\\cdots+\\frac1{1319}$", "why": ["$2(\\frac12+\\frac14+\\cdots+\\frac1{1318})=1+\\frac12+\\cdots+\\frac1{659}$，从 $1+\\cdots+\\frac1{1319}$ 里减去它。", "$2(\\frac12+\\frac14+\\cdots+\\frac1{1318})=1+\\frac12+\\cdots+\\frac1{659}$. Subtract this from $1+\\cdots+\\frac1{1319}$."],
+   "no": [["$\\frac1{659}+\\frac1{660}+\\cdots+\\frac1{1319}$", ["$1318=2\\cdot659$，减到 $\\frac1{659}$ 为止，它也被减掉了。", "$1318=2\\cdot659$, so the subtraction goes up to $\\frac1{659}$ and removes it."]], ["$1+\\frac12+\\cdots+\\frac1{659}$", ["这是要减去的那部分，不是剩下的。", "That is the part removed, not what is left."]]]},
+  {"ask": ["怎样配对，通分后分子都是 $1979$？", "Which pairing makes every numerator $1979$?"],
+   "ok": ["$\\frac1k$ 与 $\\frac1{1979-k}$", "$\\frac1k$ with $\\frac1{1979-k}$"], "why": ["$\\frac1k+\\frac1{1979-k}=\\frac{1979}{k(1979-k)}$。$660+1319=1979$，共 $660$ 项，正好配成 $330$ 对。", "$\\frac1k+\\frac1{1979-k}=\\frac{1979}{k(1979-k)}$. Since $660+1319=1979$, the $660$ terms form $330$ pairs."],
+   "no": [[["$\\frac1k$ 与 $\\frac1{1980-k}$", "$\\frac1k$ with $\\frac1{1980-k}$"], ["分子是 $1980$，而且 $660$ 会配到 $1320$，不在和里。", "The numerator is $1980$, and $660$ would pair with $1320$, which is not in the sum."]], [["$\\frac1k$ 与 $\\frac1{k+1}$", "$\\frac1k$ with $\\frac1{k+1}$"], ["分子是 $2k+1$，每对都不一样。", "The numerator is $2k+1$, different for each pair."]]]},
+  {"ask": ["通分得 $\\frac pq=\\frac{1979M}{D}$，$M$ 是整数，$D=660\\cdot661\\cdots1319$。为什么 $1979\\nmid D$？", "A common denominator gives $\\frac pq=\\frac{1979M}{D}$ with $M$ an integer and $D=660\\cdot661\\cdots1319$. Why $1979\\nmid D$?"],
+   "ok": ["$1979$ 是质数，$D$ 的每个因子又都比它小", "$1979$ is prime and every factor of $D$ is smaller"], "why": ["质数整除乘积，就必须整除其中一个因子。这里没有。", "A prime dividing a product must divide one of the factors. Here it divides none."],
+   "no": [[["$D$ 的每个因子都比 $1979$ 小，只看这一点就够了", "Every factor of $D$ is smaller than $1979$, and that alone is enough"], ["不够。$2,3$ 都比 $6$ 小，可是 $6\\mid2\\cdot3$。还要用到质数。", "Not enough: $2,3$ are smaller than $6$, yet $6\\mid2\\cdot3$. Primality is needed."]], [["$1979$ 是质数，质数不会整除几个数的乘积", "$1979$ is prime, and a prime never divides a product"], ["质数可以整除乘积，比如 $5\\mid10\\cdot3$。关键是因子都比它小。", "Primes can divide products, such as $5\\mid10\\cdot3$. What matters is that the factors are smaller."]]]},
+  {"ask": ["$\\frac pq$ 不一定是既约分数。怎样推出 $1979\\mid p$？", "$\\frac pq$ need not be in lowest terms. How do you get $1979\\mid p$?"],
+   "ok": ["$pD=1979qM$，而 $1979\\nmid D$", "$pD=1979qM$, while $1979\\nmid D$"], "why": ["质数 $1979$ 整除 $pD$，不整除 $D$，只能整除 $p$。", "The prime $1979$ divides $pD$ but not $D$, so it divides $p$."],
+   "no": [[["比较分子，得 $p=1979M$", "Compare numerators to get $p=1979M$"], ["分数相等，分子不一定相等，比如 $\\frac12=\\frac24$。", "Equal fractions can have different numerators, as in $\\frac12=\\frac24$."]], [["$pD=1979qM$，而 $1979\\nmid q$", "$pD=1979qM$, while $1979\\nmid q$"], ["$q$ 可以是 $1979$ 的倍数，把 $p,q$ 同乘 $1979$ 就行。要看的是 $D$。", "$q$ may be a multiple of $1979$: scale $p,q$ by $1979$. It is $D$ that matters."]]]}
+ ]
+}

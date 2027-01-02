@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1961-3", "sub": "A", "kind": "p", "d": 1.9, "r": 0, "min": 9, "tags": ["TRIG", "EQ"],
+ "source": {"series": "IMO", "year": 1961, "no": "3"},
+ "text": ["解方程 $\\cos^n x-\\sin^n x=1$，其中 $n$ 是正整数。", "Solve the equation $\\cos^n x-\\sin^n x=1$, where $n$ is a positive integer."],
+ "hint": ["拿 $\\cos^2x+\\sin^2x=1$ 来比。次数变高，绝对值小于 1 的数会怎样？", "Compare with $\\cos^2x+\\sin^2x=1$. What happens to numbers below 1 in absolute value as the power grows?"],
+ "way": ["用 $\\cos^2x+\\sin^2x=1$ 估计左边，看等号何时成立，再按奇偶检验。", "Bound the left side by $\\cos^2x+\\sin^2x=1$, find when equality holds, then check by parity."],
+ "traps": [
+  [["左边两项都在 0 和 1 之间，所以只能 $\\cos^nx=1$、$\\sin^nx=0$。", "Both powers lie between 0 and 1, so $\\cos^nx=1$ and $\\sin^nx=0$."], ["$n$ 是奇数时 $\\sin^nx$ 可以是负数。$\\cos x=0$、$\\sin x=-1$ 也是解。", "For odd $n$, $\\sin^nx$ can be negative. Then $\\cos x=0$, $\\sin x=-1$ also works."]],
+  [["两边开 $n$ 次方，化成 $\\cos x-\\sin x=1$ 来解。", "Take $n$-th roots to reduce it to $\\cos x-\\sin x=1$."], ["$\\cos^nx-\\sin^nx$ 不等于 $(\\cos x-\\sin x)^n$。$n=2$ 时 $x=\\pi$ 是解，可那里 $\\cos x-\\sin x=-1$。", "$\\cos^nx-\\sin^nx$ is not $(\\cos x-\\sin x)^n$. For $n=2$, $x=\\pi$ is a solution, yet $\\cos x-\\sin x=-1$ there."]],
+  [["把左边分解成 $(\\cos x-\\sin x)(\\cdots)$，令每个因子都等于 1。", "Factor the left side as $(\\cos x-\\sin x)(\\cdots)$ and set each factor equal to 1."], ["乘积是 1，不说明每个因子是 1，它们可以互为倒数。", "A product equal to 1 does not force each factor to be 1. They could be reciprocals."]]
+ ],
+ "steps": [
+  {"ask": ["先看 $n=1$：$\\cos x-\\sin x=1$。解是什么？下面 $k$ 是整数。", "Start with $n=1$: $\\cos x-\\sin x=1$. What are the solutions? Here $k$ is an integer."],
+   "ok": "$x=2k\\pi,\\ x=2k\\pi-\\dfrac\\pi2$", "why": ["它就是 $\\cos\\left(x+\\dfrac\\pi4\\right)=\\dfrac{1}{\\sqrt2}$，所以 $x+\\dfrac\\pi4=2k\\pi\\pm\\dfrac\\pi4$。", "It says $\\cos\\left(x+\\dfrac\\pi4\\right)=\\dfrac{1}{\\sqrt2}$, so $x+\\dfrac\\pi4=2k\\pi\\pm\\dfrac\\pi4$."],
+   "no": [["$x=2k\\pi,\\ x=2k\\pi+\\dfrac\\pi2$", ["$x=\\dfrac\\pi2$ 时左边是 $0-1=-1$。", "At $x=\\dfrac\\pi2$ the left side is $0-1=-1$."]], ["$x=2k\\pi,\\ x=2k\\pi+\\pi$", ["$x=\\pi$ 时左边是 $-1-0=-1$。", "At $x=\\pi$ the left side is $-1-0=-1$."]]]},
+  {"ask": ["再看 $n\\ge3$。怎样估计左边最大是多少？", "Now let $n\\ge3$. How do we bound the left side from above?"],
+   "ok": "$\\cos^nx-\\sin^nx\\le|\\cos x|^n+|\\sin x|^n\\le\\cos^2x+\\sin^2x=1$", "why": ["$|\\cos x|,|\\sin x|\\le1$，次数从 2 变到 $n$ 只会变小。", "Since $|\\cos x|,|\\sin x|\\le1$, raising the power from 2 to $n$ only makes them smaller."],
+   "no": [["$\\cos^nx-\\sin^nx\\le\\cos^nx\\le|\\cos x|^n\\le1$", ["第一步要 $\\sin^nx\\ge0$。$n$ 是奇数、$\\sin x<0$ 时不成立。", "The first step needs $\\sin^nx\\ge0$. It fails for odd $n$ with $\\sin x<0$."]], ["$\\cos^nx-\\sin^nx\\le(\\cos x-\\sin x)^n\\le1$", ["$x=-\\dfrac\\pi4$ 时 $\\cos x-\\sin x=\\sqrt2$，它的 $n$ 次方大于 1。", "At $x=-\\dfrac\\pi4$, $\\cos x-\\sin x=\\sqrt2$, whose $n$-th power exceeds 1."]]]},
+  {"ask": ["方程要求处处取等。这说明什么？", "The equation forces equality throughout. What follows?"],
+   "ok": ["$|\\cos x|$ 和 $|\\sin x|$ 一个是 $1$，另一个是 $0$", "One of $|\\cos x|,|\\sin x|$ is $1$ and the other is $0$"], "why": ["$0<u<1$ 时 $u^n<u^2$，所以两个绝对值都只能是 0 或 1。", "If $0<u<1$ then $u^n<u^2$, so each absolute value must be 0 or 1."],
+   "no": [[["$|\\cos x|$ 和 $|\\sin x|$ 相等，都是 $\\dfrac{\\sqrt2}{2}$", "$|\\cos x|$ and $|\\sin x|$ are equal, both $\\dfrac{\\sqrt2}{2}$"], ["这时 $|\\cos x|^n+|\\sin x|^n=2^{1-n/2}<1$，取不到等号。", "Then $|\\cos x|^n+|\\sin x|^n=2^{1-n/2}<1$, so equality fails."]], [["$\\cos x$ 只能是 $1$，$\\sin x$ 只能是 $0$", "$\\cos x$ must be $1$ and $\\sin x$ must be $0$"], ["现在只知道绝对值。$\\cos x=0$、$\\sin x=-1$ 还没有排除。", "Only absolute values are known. The case $\\cos x=0$, $\\sin x=-1$ is still open."]]]},
+  {"ask": ["还剩 $(\\cos x,\\sin x)=(\\pm1,0),(0,\\pm1)$ 四个点。$n\\ge3$ 是奇数时，哪些满足原方程？", "Four points remain: $(\\cos x,\\sin x)=(\\pm1,0),(0,\\pm1)$. For odd $n\\ge3$, which satisfy the equation?"],
+   "ok": ["$(1,0)$ 和 $(0,-1)$", "$(1,0)$ and $(0,-1)$"], "why": ["$0-(-1)^n=1$。所以 $x=2k\\pi$ 或 $x=2k\\pi-\\dfrac\\pi2$，和 $n=1$ 一样。", "$0-(-1)^n=1$. So $x=2k\\pi$ or $x=2k\\pi-\\dfrac\\pi2$, just as for $n=1$."],
+   "no": [[["$(1,0)$ 和 $(-1,0)$", "$(1,0)$ and $(-1,0)$"], ["$n$ 是奇数，$(-1)^n-0=-1$。", "Since $n$ is odd, $(-1)^n-0=-1$."]], [["$(1,0)$ 和 $(0,1)$", "$(1,0)$ and $(0,1)$"], ["代入 $(0,1)$ 得 $0-1=-1$。", "At $(0,1)$ we get $0-1=-1$."]]]},
+  {"ask": ["$n$ 是偶数时，解是什么？$n=2$ 时方程就是 $\\cos2x=1$。", "What are the solutions for even $n$? For $n=2$ the equation is $\\cos2x=1$."],
+   "ok": "$x=k\\pi$", "why": ["偶次幂不看正负，$(\\pm1,0)$ 都行，$(0,\\pm1)$ 给出 $-1$。$n=2$ 时也是 $x=k\\pi$。", "Even powers ignore signs: $(\\pm1,0)$ both work and $(0,\\pm1)$ give $-1$. For $n=2$ we also get $x=k\\pi$."],
+   "no": [["$x=2k\\pi$", ["漏了 $\\cos x=-1$。$n$ 是偶数时它的 $n$ 次方也是 1。", "This misses $\\cos x=-1$, whose $n$-th power is also 1 for even $n$."]], ["$x=\\dfrac{k\\pi}{2}$", ["$x=\\dfrac\\pi2$ 时左边是 $0-1=-1$。", "At $x=\\dfrac\\pi2$ the left side is $0-1=-1$."]]]}
+ ]
+}

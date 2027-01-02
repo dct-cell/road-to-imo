@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1982-3", "sub": "A", "kind": "p", "d": 2.6, "r": 0, "min": 10, "tags": ["INEQ", "SEQ"],
+ "source": {"series": "IMO", "year": 1982, "no": "3"},
+ "text": ["考虑满足下列条件的无穷正实数列 $\\{x_n\\}$：$x_0=1$，并且对所有 $i\\ge0$，$x_{i+1}\\le x_i$。\n(a) 证明：对每个这样的数列，存在 $n\\ge1$，使得\n$$\\frac{x_0^2}{x_1}+\\frac{x_1^2}{x_2}+\\cdots+\\frac{x_{n-1}^2}{x_n}\\ge3.999.$$\n(b) 找出一个这样的数列，使得对所有 $n\\ge1$，\n$$\\frac{x_0^2}{x_1}+\\frac{x_1^2}{x_2}+\\cdots+\\frac{x_{n-1}^2}{x_n}<4.$$", "Consider infinite sequences $\\{x_n\\}$ of positive real numbers such that $x_0=1$ and $x_{i+1}\\le x_i$ for all $i\\ge0$.\n(a) Prove that for every such sequence there is an $n\\ge1$ such that\n$$\\frac{x_0^2}{x_1}+\\frac{x_1^2}{x_2}+\\cdots+\\frac{x_{n-1}^2}{x_n}\\ge3.999.$$\n(b) Find such a sequence for which, for all $n\\ge1$,\n$$\\frac{x_0^2}{x_1}+\\frac{x_1^2}{x_2}+\\cdots+\\frac{x_{n-1}^2}{x_n}<4.$$"],
+ "hint": ["给每一项找一个下界，加起来能首尾抵消，最好正好出现 4。", "Bound each term below by something that telescopes, ideally with a 4 in it."],
+ "way": ["用完全平方给每一项一个能抵消的下界，再看数列会不会变得很小。", "Use a perfect square to bound each term by a telescoping difference, then ask whether the sequence gets small."],
+ "traps": [
+  [["由 $x_i\\le x_{i-1}$，每一项不小于 $x_{i-1}$，再把这些数加起来。", "Since $x_i\\le x_{i-1}$, each term is at least $x_{i-1}$. Add these numbers."], ["$x_n=2^{-n}$ 时它们的和不到 2，离 3.999 还很远。", "For $x_n=2^{-n}$ they add to less than 2, far from 3.999."]],
+  [["对 $n$ 项用均值不等式，把它们变成乘积来估计。", "Apply AM–GM to the $n$ terms and estimate the product."], ["$x_n=2^{-n}$ 时，这个下界随 $n$ 增大趋于 0。", "For $x_n=2^{-n}$ this lower bound tends to 0 as $n$ grows."]],
+  [["用归纳法证明，项数够多以后，和总能达到 4。", "Prove by induction that the sum always reaches 4 with enough terms."], ["(b) 说有的数列永远小于 4，所以证不出来。", "Part (b) says that some sequences stay below 4 for ever."]]
+ ],
+ "steps": [
+  {"ask": ["设 $u=x_{i-1}$，$v=x_i$。$\\dfrac{u^2}v$ 有哪个能抵消的下界？", "Let $u=x_{i-1}$ and $v=x_i$. Which telescoping lower bound holds for $\\dfrac{u^2}v$?"],
+   "ok": "$\\dfrac{u^2}{v}\\ge4(u-v)$", "why": ["两边乘 $v$ 再移项，就是 $(u-2v)^2\\ge0$。", "Multiply by $v$ and rearrange: it says $(u-2v)^2\\ge0$."],
+   "no": [["$\\dfrac{u^2}{v}\\ge4(u+v)$", ["$u=v$ 时左边是 $u$，右边是 $8u$。", "At $u=v$ the left is $u$ and the right is $8u$."]], ["$\\dfrac{u^2}{v}\\ge4u-v$", ["$u=v$ 时左边是 $u$，右边是 $3u$。", "At $u=v$ the left is $u$ and the right is $3u$."]]]},
+  {"ask": ["记 (a) 中的和为 $S_n$。把上式对 $i=1,\\dots,n$ 相加，得到什么？", "Let $S_n$ be the sum in (a). Add the bound for $i=1,\\dots,n$. What do we get?"],
+   "ok": "$S_n\\ge4(1-x_n)$", "why": ["中间抵消，只剩 $x_0-x_n$，而 $x_0=1$。", "The middle cancels, leaving $x_0-x_n$ with $x_0=1$."],
+   "no": [["$S_n\\ge4(x_1-x_n)$", ["第一项是 $4(x_0-x_1)$，从 $x_0$ 开始。", "The first term is $4(x_0-x_1)$, so we start from $x_0$."]], ["$S_n\\ge4(1+x_n)$", ["最后剩下的是 $-x_n$。", "What remains at the end is $-x_n$."]]]},
+  {"ask": ["只要某个 $x_n\\le\\dfrac1{4000}$，就有 $S_n\\ge3.999$。这样的 $x_n$ 一定存在吗？", "If some $x_n\\le\\dfrac1{4000}$, then $S_n\\ge3.999$. Must such an $x_n$ exist?"],
+   "ok": ["不一定，比如每一项都等于 1 的数列", "No, for example when every term is 1"], "why": ["条件是 $x_{i+1}\\le x_i$，可以一直不变。这种情形要另外处理。", "The condition $x_{i+1}\\le x_i$ allows a constant sequence. This case needs its own argument."],
+   "no": [[["一定，正数数列越来越小，就会趋于 0", "Yes, a decreasing sequence of positive numbers tends to 0"], ["$\\dfrac12+\\dfrac1{2(n+1)}$ 也递减，却总大于 $\\dfrac12$。", "$\\dfrac12+\\dfrac1{2(n+1)}$ also decreases but stays above $\\dfrac12$."]], [["一定，由 $x_0=1$ 可以推出 $x_n\\le\\dfrac1{n+1}$", "Yes, $x_0=1$ implies $x_n\\le\\dfrac1{n+1}$"], ["题目没有这个条件。全是 1 的数列就不满足。", "Nothing gives this. The constant sequence 1 violates it."]]]},
+  {"ask": ["如果每个 $x_n$ 都大于 $\\dfrac1{4000}$，怎样证明 (a)？", "If every $x_n$ exceeds $\\dfrac1{4000}$, how do we prove (a)?"],
+   "ok": ["每项 $\\dfrac{x_{i-1}^2}{x_i}\\ge x_{i-1}>\\dfrac1{4000}$，取 $n=16000$", "Each term $\\dfrac{x_{i-1}^2}{x_i}\\ge x_{i-1}>\\dfrac1{4000}$, so take $n=16000$"], "why": ["$x_i\\le x_{i-1}$ 给出第一个不等号。16000 项加起来大于 4。", "The first step uses $x_i\\le x_{i-1}$. Then 16000 terms add to more than 4."],
+   "no": [[["仍用 $S_n\\ge4(1-x_n)$，只要把 $n$ 取得足够大", "Use $S_n\\ge4(1-x_n)$ again with $n$ large enough"], ["$x_n>\\dfrac1{4000}$ 时，右边总小于 3.999。", "With $x_n>\\dfrac1{4000}$ the right side always stays below 3.999."]], [["每项 $\\dfrac{x_{i-1}^2}{x_i}\\ge1$，取 $n=4$ 就够", "Each term $\\dfrac{x_{i-1}^2}{x_i}\\ge1$, so $n=4$ is enough"], ["$x_1=x_2=\\dfrac12$ 时，第二项只有 $\\dfrac12$。", "With $x_1=x_2=\\dfrac12$ the second term is only $\\dfrac12$."]]]},
+  {"ask": ["(b) 里取哪个数列？", "Which sequence works for (b)?"],
+   "ok": "$x_n=\\dfrac1{2^n}$", "why": ["$u=2v$ 时处处取等，所以 $S_n=4(1-2^{-n})<4$。", "With $u=2v$ every step is an equality, so $S_n=4(1-2^{-n})<4$."],
+   "no": [["$x_n=\\dfrac1{3^n}$", ["前三项是 $3,1,\\dfrac13$，和已经超过 4。", "The first three terms are $3,1,\\dfrac13$, already more than 4."]], ["$x_n=\\dfrac1{n+1}$", ["第 $i$ 项是 $\\dfrac{i+1}{i^2}>\\dfrac1i$，和没有上界。", "The $i$-th term is $\\dfrac{i+1}{i^2}>\\dfrac1i$, so the sum is unbounded."]]]}
+ ]
+}

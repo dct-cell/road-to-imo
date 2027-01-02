@@ -1,0 +1,23 @@
+{
+ "key": "QUEST-9-2", "sub": "C", "kind": "p", "d": 1.7, "r": 0, "min": 7, "tags": ["DIV", "LOGIC"],
+ "source": {"series": ["捷克数学奥林匹克", "Czech Mathematical Olympiad"], "year": 2024, "no": 1},
+ "text": ["把两个不同的正整数 $a,b$ 各写在 10 张卡片上，再把这 20 张卡片围成一圈。已知每张卡片上的数，都能整除它左右两张卡片上的数之和。证明：两种数一定交替排列。", "Two different positive integers $a$ and $b$ are each written on 10 cards, and the 20 cards are placed in a circle. The number on every card divides the sum of the numbers on the two cards next to it. Prove that the two numbers alternate around the circle."],
+ "hint": ["先看较大的那个数。两张大的能挨在一起吗？", "Look at the larger number first. Can two of those cards be neighbours?"],
+ "way": ["先证明两张较大的数不能相邻，再数它们之间的空位。", "Show that two cards with the larger number are never neighbours, then count the gaps."],
+ "traps": [
+  [["证明两张较小的数不能相邻。", "Show that two cards with the smaller number cannot be neighbours."], ["单看整除推不出来。较小的数是 1 时，它整除任何和。", "Divisibility alone does not give this. If the smaller number is 1, it divides every sum."]],
+  [["每张卡片两边都是另一种数，所以 $a\\mid2b$，$b\\mid2a$。", "Each card has the other number on both sides, so $a\\mid2b$ and $b\\mid2a$."], ["「两边都是另一种数」正是要证的，不能先用。", "Having the other number on both sides is exactly what we must prove."]],
+  [["10 张 $a$、10 张 $b$，张数一样多，所以一定交替。", "There are 10 of each, equally many, so they must alternate."], ["张数一样也可以 10 张 $a$ 连在一起。要用到整除。", "Equal numbers still allow all ten $a$ cards together. Divisibility is needed."]]
+ ],
+ "steps": [
+  {"ask": ["设 $a<b$。假如有两张 $b$ 相邻，那么在这串 $b$ 的一头，有一张 $b$ 左右是 $a$ 和 $b$。对它用条件，得到什么？", "Let $a<b$. If two $b$ cards are neighbours, then at the end of that run there is a $b$ with neighbours $a$ and $b$. What does the condition say for it?"],
+   "ok": "$b\\mid a+b$", "why": ["卡片上的数是 $b$，两边的和是 $a+b$。", "The card shows $b$ and its neighbours add to $a+b$."],
+   "no": [["$a\\mid a+b$", ["这是卡片 $a$ 的条件。现在看的是卡片 $b$。", "That would be the condition for a card $a$. This card shows $b$."]], ["$b\\mid 2a$", ["这要两边都是 $a$。这张 $b$ 有一边是 $b$。", "That needs $a$ on both sides. This $b$ has a $b$ on one side."]]]},
+  {"ask": ["为什么这不可能？", "Why is this impossible?"],
+   "ok": ["$b$ 就要整除 $a$，可是 $0<a<b$", "Then $b$ divides $a$, but $0<a<b$"], "why": ["$(a+b)-b=a$ 也是 $b$ 的倍数。比 $b$ 小的正数不是 $b$ 的倍数。", "$(a+b)-b=a$ would be a multiple of $b$. No positive number below $b$ is."],
+   "no": [[["$a+b$ 比 $b$ 大，大数不能被小数整除", "$a+b$ is larger than $b$, so $b$ cannot divide it"], ["大数可以被小数整除，比如 $3\\mid6$。", "A larger number can be divisible by a smaller one, as in $3\\mid6$."]], [["$a$ 就要整除 $b$，可是 $0<a<b$", "Then $a$ divides $b$, but $0<a<b$"], ["方向反了。而且小数整除大数并不矛盾。", "The direction is reversed, and a smaller number may well divide a larger one."]]]},
+  {"ask": ["所以 10 张 $b$ 两两不相邻，它们之间有 10 个空。怎样得到交替？", "So no two of the ten $b$ cards are neighbours, and there are 10 gaps between them. Why must the cards alternate?"],
+   "ok": ["每个空至少一张 $a$，$a$ 只有 10 张，所以每空正好一张", "Each gap has at least one $a$ and there are only 10, so each has exactly one"], "why": ["每两张 $b$ 之间正好一张 $a$，就是交替。", "Exactly one $a$ between consecutive $b$ cards means they alternate."],
+   "no": [[["每个空至少一张 $a$，有的空可以放两张，也算交替", "Each gap has at least one $a$, and some may hold two, which still alternates"], ["有一个空放两张，就要至少 11 张 $a$。", "One gap with two cards would need at least 11 of the $a$ cards."]], [["$a$ 也两两不相邻，理由和 $b$ 一样", "No two $a$ cards are neighbours, for the same reason as $b$"], ["理由不一样。$a\\mid a+b$ 是可能的，比如 $a=1$。", "The reason fails here: $a\\mid a+b$ is possible, for example with $a=1$."]]]}
+ ]
+}

@@ -1,0 +1,57 @@
+/* 历届 IMO：一面深蓝的墙，做完的那届牌子亮起来。 */
+:is(#app,.ghost)>.s-hall{background:#14213f;color:#eaf0fb}
+body:has(#app>.s-hall){background:#14213f}
+.s-hall .r-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;min-height:64px;padding:0 max(16px,calc(50vw - 560px));background:#14213f;border-bottom:1px solid #2b3c66}
+.s-hall .r-top h1{flex:1}
+.s-hall .r-top span{color:#b9c7e4}
+.s-hall .r-top .iconAct{border-color:transparent;background:none;color:#eaf0fb}
+.s-hall .r-wall{max-width:1152px;margin:0 auto;padding:12px 16px calc(48px + env(safe-area-inset-bottom))}
+.s-hall section{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:20px 0}
+.s-hall section+section{border-top:1px solid #2b3c66}
+.s-hall section h2{position:sticky;top:80px;align-self:start;font-size:30px;line-height:1;color:#a9bbe0}
+.v4.s-hall section h2 small{margin-left:4px;font:400 15px/1 var(--v-font);color:#a9bbe0}
+.s-hall section>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.v4 .plaque{position:relative;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;min-height:104px;padding:12px 14px;border:1px solid #33477a;border-radius:8px;background:#1d2d54;color:#eaf0fb;text-align:left;line-height:1.35;overflow:hidden;transition:transform .16s,background-color .16s}
+.v4 .plaque b{font-size:28px;line-height:1.1}
+.v4 .plaque>span{font-size:15px;font-weight:400;color:#b9c7e4;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.v4 .plaque .pips{display:flex;gap:5px;margin-top:auto}
+.v4 .plaque .pips u{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #5a70a6}
+.v4 .plaque .pips u.on{background:var(--v-chalk);box-shadow:none}
+.v4 .plaque:is(.lit,.bronze,.silver,.gold){border-color:transparent;color:#2a2008;background:linear-gradient(160deg,#fff3cd,#ffd15b)}
+.v4 .plaque.silver{background:linear-gradient(160deg,#fbfcfe,#c3cede);color:#1b2740}
+.v4 .plaque.bronze{background:linear-gradient(160deg,#f9dfc8,#d9935a);color:#331a08}
+.v4 .plaque:is(.lit,.bronze,.silver,.gold)>span{color:inherit}
+.v4 .plaque.lit .pips u.on{background:#8a6410}
+.v4 .plaque .medal{position:absolute;right:10px;bottom:0;width:38px;height:50px}
+@media (hover:hover){.v4 .plaque:hover{transform:translateY(-3px);background-color:#26396a}}
+.v4 .medal{width:32px;height:42px;flex:none}
+.medal .strap{fill:#1f5fd0}.medal circle{fill:#e2a919;stroke:#a87708}.medal .in{fill:#ffd970;stroke:none}
+.medal.silver circle{fill:#aebbd0;stroke:#76859f}.medal.silver .in{fill:#e9eef6}
+.medal.bronze circle{fill:#bd7136;stroke:#864a1c}.medal.bronze .in{fill:#e9ac79}
+
+.v4 .hallRows{display:grid;gap:8px;margin:14px 0}
+.v4 .hallRow{justify-content:flex-start;min-height:52px;text-align:left;font-weight:500}
+.v4 .hallRow b{width:28px;font-size:22px}
+.v4 .hallRow span{flex:1;min-width:0}
+.v4 .hallRow .ic{color:var(--v-ok)}
+.v4 .hallRow.std{border-color:var(--v-ok);background:var(--v-ok-bg)}
+.v4 .cuts{display:flex;justify-content:center;gap:28px}
+.v4 .cuts span{display:flex;align-items:center;gap:8px}
+.v4 .cuts b{font-size:26px}
+.s-report .score .medal{width:64px;height:84px;margin:4px auto}
+
+@media (max-width:820px){
+ .s-hall .r-top{min-height:56px;padding:0 12px}
+ .s-hall .r-top h1{font-size:20px}
+ .s-hall section{display:block;padding:16px 0}
+ .s-hall section h2{position:static;margin-bottom:12px;font-size:26px}
+ .s-hall section>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .v4 .plaque{min-height:100px;padding:10px}
+ .v4 .plaque b{font-size:25px}
+ .v4 .plaque>span{font-size:14px}
+ .v4 .plaque .pips{gap:4px}
+ .v4 .plaque .pips u{width:8px;height:8px}
+ .v4 .plaque .medal{width:32px;height:42px;right:6px}
+}
+@media (min-width:600px) and (max-width:820px){.s-hall section>div{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.v4 .plaque{transition:none}}

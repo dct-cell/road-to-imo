@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1960-2", "sub": "A", "kind": "p", "d": 1.2, "r": 0, "min": 9, "tags": ["INEQ"],
+ "source": {"series": "IMO", "year": 1960, "no": "2"},
+ "text": ["$x$ 取哪些实数时，下面的不等式成立？$$\\frac{4x^2}{\\left(1-\\sqrt{1+2x}\\right)^2}<2x+9$$", "For what real values of $x$ does the following inequality hold? $$\\frac{4x^2}{\\left(1-\\sqrt{1+2x}\\right)^2}<2x+9$$"],
+ "hint": ["分母乘上 $1+\\sqrt{1+2x}$ 会怎样？", "What happens when the denominator meets $1+\\sqrt{1+2x}$?"],
+ "way": ["把分母有理化，化成一个简单的根式不等式。", "Rationalise the denominator to reach a simple surd inequality."],
+ "traps": [
+  [["两边直接开方，解 $\\frac{2x}{1-\\sqrt{1+2x}}<\\sqrt{2x+9}$。", "Take square roots and solve $\\frac{2x}{1-\\sqrt{1+2x}}<\\sqrt{2x+9}$."], ["左边开方要加绝对值。$\\frac{2x}{1-\\sqrt{1+2x}}$ 总是负的，这样会把所有 $x$ 都放进来。", "The left root needs an absolute value. $\\frac{2x}{1-\\sqrt{1+2x}}$ is always negative, so this version would accept every $x$."]],
+  [["用 $\\sqrt{1+2x}\\approx1+x$ 近似，左边约等于 4，再解 $4<2x+9$。", "Use $\\sqrt{1+2x}\\approx1+x$, so the left side is about 4, and solve $4<2x+9$."], ["这个近似只在 $x$ 靠近 0 时准，定不出范围的边界。", "The approximation is only good near $x=0$. It cannot locate the ends of the range."]],
+  [["左边不是负数，所以只要 $2x+9>0$ 就成立。", "The left side is never negative, so $2x+9>0$ is enough."], ["右边是正数，不代表比左边大。$x=12$ 时左边 $36$，右边 $33$。", "A positive right side need not exceed the left. At $x=12$ the sides are $36$ and $33$."]]
+ ],
+ "steps": [
+  {"ask": ["左边有意义，要求 $x$ 满足什么？", "For which $x$ is the left side defined?"],
+   "ok": ["$x\\ge-\\frac12$ 且 $x\\ne0$", "$x\\ge-\\frac12$ and $x\\ne0$"], "why": ["根号里要 $1+2x\\ge0$，分母要 $\\sqrt{1+2x}\\ne1$。", "The root needs $1+2x\\ge0$ and the denominator needs $\\sqrt{1+2x}\\ne1$."],
+   "no": [[["$x\\ge-\\frac12$，没有别的限制", "$x\\ge-\\frac12$, nothing else"], ["$x=0$ 时分母是 0。", "At $x=0$ the denominator is 0."]], [["$x>-\\frac12$ 且 $x\\ne0$", "$x>-\\frac12$ and $x\\ne0$"], ["$x=-\\frac12$ 时根号是 0，左边等于 1，有意义。", "At $x=-\\frac12$ the root is 0 and the left side equals 1, so it is defined."]]]},
+  {"ask": ["分子分母同乘 $\\left(1+\\sqrt{1+2x}\\right)^2$，左边化成什么？", "Multiply top and bottom by $\\left(1+\\sqrt{1+2x}\\right)^2$. What does the left side become?"],
+   "ok": "$\\left(1+\\sqrt{1+2x}\\right)^2$", "why": ["分母变成 $\\left(1-(1+2x)\\right)^2=4x^2$，和分子约掉。", "The denominator becomes $\\left(1-(1+2x)\\right)^2=4x^2$, which cancels."],
+   "no": [["$4\\left(1+\\sqrt{1+2x}\\right)^2$", ["分母是 $(-2x)^2=4x^2$，系数 4 也约掉了。", "The denominator is $(-2x)^2=4x^2$, so the 4 cancels too."]], ["$\\left(1-\\sqrt{1+2x}\\right)^2$", ["留下的是乘上去的那个因式，中间是加号。", "What remains is the factor we multiplied by, with a plus sign."]]]},
+  {"ask": ["展开 $\\left(1+\\sqrt{1+2x}\\right)^2<2x+9$，化简后是哪个？", "Expand $\\left(1+\\sqrt{1+2x}\\right)^2<2x+9$. What does it simplify to?"],
+   "ok": "$\\sqrt{1+2x}<\\frac72$", "why": ["左边是 $2+2x+2\\sqrt{1+2x}$。消去 $2x$，剩 $2\\sqrt{1+2x}<7$。", "The left side is $2+2x+2\\sqrt{1+2x}$. Cancel $2x$ to leave $2\\sqrt{1+2x}<7$."],
+   "no": [["$\\sqrt{1+2x}<7$", ["展开有 $2\\sqrt{1+2x}$，还要除以 2。", "The expansion has $2\\sqrt{1+2x}$, so divide by 2."]], ["$\\sqrt{1+2x}<4$", ["常数有两个 1：一个来自 $1^2$，一个来自 $1+2x$。右边剩 $9-2=7$。", "There are two 1s, from $1^2$ and from $1+2x$. That leaves $9-2=7$ on the right."]]]},
+  {"ask": ["全部解是什么？", "What is the full solution?"],
+   "ok": ["$-\\frac12\\le x<\\frac{45}8$ 且 $x\\ne0$", "$-\\frac12\\le x<\\frac{45}8$ and $x\\ne0$"], "why": ["两边非负，平方得 $1+2x<\\frac{49}4$，即 $x<\\frac{45}8$。再和定义域合起来。", "Both sides are non-negative, so squaring gives $1+2x<\\frac{49}4$, that is $x<\\frac{45}8$. Then intersect with the domain."],
+   "no": [[["$-\\frac12\\le x\\le\\frac{45}8$ 且 $x\\ne0$", "$-\\frac12\\le x\\le\\frac{45}8$ and $x\\ne0$"], ["$x=\\frac{45}8$ 时两边都是 $\\frac{81}4$，严格不等式不成立。", "At $x=\\frac{45}8$ both sides equal $\\frac{81}4$, so the strict inequality fails."]], [["$-\\frac12\\le x<\\frac{45}8$，包括 $x=0$", "$-\\frac12\\le x<\\frac{45}8$, including $x=0$"], ["约分后看不出问题，但原式在 $x=0$ 没有意义。", "The cancelled form hides it, but the original has no value at $x=0$."]]]}
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "key": "QUEST-3-3", "sub": "G", "kind": "q", "d": 1.6, "r": 1700, "min": 7, "tags": ["EUCLID"],
+ "source": {"series": ["加拿大数学奥林匹克", "Canadian Mathematical Olympiad"], "year": 1989, "no": 2},
+ "text": ["直角三角形 $ABC$ 的面积是 1，$\\angle C=90^\\circ$。$A,B,C$ 关于各自对边的对称点是 $A',B',C'$。求 $\\triangle A'B'C'$ 的面积。", "The right-angled triangle $ABC$ has area 1, with $\\angle C=90^\\circ$. The points $A',B',C'$ are the reflections of $A,B,C$ in their opposite sides. Find the area of $\\triangle A'B'C'$."],
+ "hint": ["比较两个三角形的底和高。", "Compare the bases and the heights of the two triangles."],
+ "way": ["以 $A'B'$ 为底，和以 $AB$ 为底的原三角形比高。", "Take $A'B'$ as base and compare heights with the original triangle on base $AB$."],
+ "fig": {
+  "pts": {"A": [3.2, 0.0], "B": [0.0, 2.0], "C": [0.0, 0.0], "A'": [-3.2, 0.0], "B'": [0.0, -2.0], "C'": [1.79775, 2.8764]},
+  "seg": ["AB", "BC", "CA"],
+  "dash": ["A'B'", "B'C'", "C'A'"],
+  "fill": ["ABC"],
+  "right": [["A", "C", "B"]],
+  "facts": [["perp", "CA", "CB"], ["perp", "AA'", "BC"], ["eq", "BA", "BA'"], ["eq", "CA", "CA'"], ["perp", "BB'", "AC"], ["eq", "AB", "AB'"], ["eq", "CB", "CB'"], ["perp", "CC'", "AB"], ["eq", "AC", "AC'"], ["eq", "BC", "BC'"]]
+ },
+ "traps": [
+  [["对称不改变面积，所以 $\\triangle A'B'C'$ 的面积还是 1。", "Reflection keeps area, so $\\triangle A'B'C'$ still has area 1."], ["三个点是关于三条不同的边对称的，不是整个三角形一起翻过去。", "The three points are reflected in three different sides. The triangle is not reflected as a whole."]],
+  [["$\\triangle A'B'C'$ 是原三角形放大 2 倍，面积是 4。", "$\\triangle A'B'C'$ is the original enlarged by 2, so its area is 4."], ["$CA'=CA$，$CB'=CB$，这两条边没有放大。", "$CA'=CA$ and $CB'=CB$, so these lengths are not enlarged."]],
+  [["证明 $\\triangle A'B'C'$ 和 $\\triangle ABC$ 相似，再用相似比的平方。", "Show $\\triangle A'B'C'$ is similar to $\\triangle ABC$ and square the ratio."], ["不相似。$AC=BC$ 时，$\\triangle A'B'C'$ 的底是 $AB$、高是 $\\frac32AB$，没有直角。", "They are not similar. If $AC=BC$, then $\\triangle A'B'C'$ has base $AB$ and height $\\frac32AB$, with no right angle."]]
+ ],
+ "steps": [
+  {"ask": ["$A$ 关于 $BC$ 的对称点 $A'$ 在哪里？", "Where is $A'$, the reflection of $A$ in $BC$?"],
+   "ok": ["在 $AC$ 的延长线上，$CA'=CA$", "On $AC$ extended, with $CA'=CA$"],
+   "why": ["$AC\\perp BC$，垂足就是 $C$。同理 $B'$ 在 $BC$ 延长线上，$CB'=CB$。", "$AC\\perp BC$ with foot $C$. In the same way $B'$ is on $BC$ extended with $CB'=CB$."],
+   "no": [
+    [["在 $AB$ 的延长线上，$BA'=BA$", "On $AB$ extended, with $BA'=BA$"], ["$AB$ 不垂直于 $BC$，对称点要沿垂线找。", "$AB$ is not perpendicular to $BC$. A reflection moves along the perpendicular."]],
+    [["在 $AC$ 的延长线上，$CA'=2CA$", "On $AC$ extended, with $CA'=2CA$"], ["对称点到 $BC$ 的距离和 $A$ 一样。$2CA$ 是 $AA'$ 的长。", "$A'$ is as far from $BC$ as $A$ is. The length $2CA$ is $AA'$."]]
+   ]},
+  {"ask": ["$C$ 是 $AA'$ 和 $BB'$ 的中点。$A'B'$ 和 $AB$ 有什么关系？", "$C$ is the midpoint of $AA'$ and of $BB'$. How is $A'B'$ related to $AB$?"],
+   "ok": ["平行且相等", "Parallel and equal"],
+   "why": ["$ABA'B'$ 的对角线互相平分，是平行四边形。", "The diagonals of $ABA'B'$ bisect each other, so it is a parallelogram."],
+   "no": [
+    [["垂直且相等", "Perpendicular and equal"], ["绕 $C$ 转 $180^\\circ$，方向不变，还是平行。", "A $180^\\circ$ turn about $C$ keeps the direction, so they are parallel."]],
+    [["平行，长是 2 倍", "Parallel and twice as long"], ["$CA'=CA$，$CB'=CB$，长度没有变。", "$CA'=CA$ and $CB'=CB$, so the length is unchanged."]]
+   ]},
+  {"ask": ["设 $C$ 到 $AB$ 的距离是 $h$。$C'$ 到 $A'B'$ 的距离是多少？", "Let $h$ be the distance from $C$ to $AB$. How far is $C'$ from $A'B'$?"],
+   "ok": "$3h$",
+   "why": ["$C'$ 到 $AB$ 是 $h$，$AB$ 到 $C$ 是 $h$，$C$ 到 $A'B'$ 又是 $h$。", "From $C'$ to $AB$ is $h$, from $AB$ to $C$ is $h$, and from $C$ to $A'B'$ is $h$ again."],
+   "no": [
+    ["$2h$", ["这是 $C'$ 到 $C$ 的距离，还没到 $A'B'$。", "That is the distance from $C'$ to $C$. It does not reach $A'B'$ yet."]],
+    ["$4h$", ["一共只有三段 $h$。", "There are only three pieces of length $h$."]]
+   ]},
+  {"ask": ["$\\triangle A'B'C'$ 的面积是多少？", "What is the area of $\\triangle A'B'C'$?"],
+   "ok": "$3$",
+   "why": ["$\\frac12AB\\cdot h=1$。底一样长，高是 3 倍。", "$\\frac12AB\\cdot h=1$. The base is the same and the height is 3 times as large."],
+   "no": [
+    ["$9$", ["只有高变成 3 倍，底没有变，不用平方。", "Only the height is tripled. The base is unchanged, so do not square."]],
+    ["$\\dfrac32$", ["1 已经是 $\\frac12AB\\cdot h$，不用再乘 $\\frac12$。", "The area 1 already equals $\\frac12AB\\cdot h$. Do not halve again."]],
+    ["$6$", ["那是底乘高 $AB\\cdot3h$，还要乘 $\\frac12$。", "That is base times height, $AB\\cdot3h$. It must still be halved."]]
+   ]}
+ ]
+}

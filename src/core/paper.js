@@ -28,7 +28,7 @@ async function unpack(ix){
  })();
  inflight.set(ix,task);try{return await task}finally{inflight.delete(ix)}
 }
-async function lesson(id){let meta=registry.get(id);if(!meta)throw Error(t('本版本找不到这道题。','This question is not available in this version.'));await Files.hold([id]);const item=(await unpack(meta.b))[meta.j];if(item?.id!==id)throw Object.assign(Error(t('题目对不上，请刷新页面。','This problem does not match. Please refresh.')),{kind:'stale'});return prepareText(item,meta)}
+async function lesson(id){let meta=registry.get(id);if(!meta)throw Error(t('本版本找不到这道题。','This question is not available in this version.'));await Files.hold([id]);const item=(await unpack(meta.b))[meta.j];if(item?.id!==id)throw Object.assign(Error(t('题目对不上，请刷新页面。','This problem does not match. Please refresh.')),{kind:'stale'});return item}
 let activeCards=new Map(),paperDraft=[],renderWait=0;
 function clearPendingCards(a){
  if(a.pendingCards){
@@ -49,16 +49,6 @@ function restorePendingCards(){
  const kept=a.pendingCards?.[a.path];
  if(kept&&kept.step===written(a).length)paperDraft=[...kept.values];
 }
-function pendingCardsWarning(b){
- const items=[];
- for(const [j,q] of b.qs.entries())for(const [path,pick] of Object.entries(q.pendingCards||{})){
-  const label=currentText(q)?.routes?.[+path]?.move?letterFor(q,+path):String(+path+1);
-  items.push(t('第 '+(j+1)+' 题 · 路线 '+label+' · 第 '+(pick.step+1)+' 步','Problem '+(j+1)+' · Route '+label+' · Step '+(pick.step+1)));
- }
- if(!items.length)return '';
- return note(t('还有未确认的选择。交卷会丢弃这些选择，只按当前路线中已确认的步骤计分。','You have unconfirmed choices. Submitting discards them. Only confirmed steps on each selected route count.')+'<br>'+items.map(x=>esc(x)).join('<br>'),'cream');
-}
-
 const currentPaper=()=>game.ex.papers[game.ex.pi], currentQ=()=>currentPaper().qs[currentPaper().focus],
  currentRecord=a=>activeCards.get(a.id),currentText=a=>currentRecord(a)?.[lang()],currentMeta=a=>registry.get(a.id);
 async function hydrate(){
@@ -241,10 +231,12 @@ function fitCompactAime(e,plan,papers){
 function rollPaper(player,e,seed,history=[]){
  let c={...player,grade:e.openGrade||player.grade},rng=seedRand(seed),used=new Set(),past=new Set(history),series={};
  const plan=eventPlan(e,seed),joint=planAimeDiagrams(c,e,plan,past,used,rng);
+ let seats=0; // e.set 按全场的题序排，第二张卷接着数
  const papers=plan.map((spec,p)=>{
+  const from=seats;seats+=spec.items.length;
   let subjects={},league=leagueSubjects(c,e,p,rng),reserved=joint?.[p]??reserveDiagrams(c,e,p,spec,past,used,rng);
   const qs=spec.items.map(({kind,points,seat},i)=>{
-    const only=e.revisit||e.set?.[i];
+    const only=e.revisit||e.set?.[from+i];
     let pr=only?{quality:'school',code:'',kind,slot:1,target:0,n:0,years:0,subjects:[]}:seatProfile(c,e,p,seat);
     if(league)pr={...pr,sub:league[seat]};
     if(e.drill)pr.target=e.drillTarget??pr.target;
@@ -271,7 +263,7 @@ function rollPaper(player,e,seed,history=[]){
       lens.costFactor=Math.round(100*clamp(cost,.6,1.35))/100
     }
     const perk=DecisionCards.perk(player,e,seed,p,seat);
-    return {id:meta.id,kind,points,lens,flow:Study35.active?35:34,...(player.easy?{easy:true}:{}),...(perk?{perk}:{}),digits:digitsFor(pr),key:Math.floor(rng()*2000000000),roll:{target:pr.target,quality:pr.quality,years:pr.years,n:pr.n,slot:pr.slot,match,code:pr.code},path:-1,answers:{},explored:{},paid:0}
+    return {id:meta.id,kind,points,lens,flow:35,...(player.easy?{easy:true}:{}),...(perk?{perk}:{}),digits:digitsFor(pr),key:Math.floor(rng()*2000000000),roll:{target:pr.target,quality:pr.quality,years:pr.years,n:pr.n,slot:pr.slot,match,code:pr.code},path:-1,answers:{},explored:{},paid:0}
   });
   const totalWeight=sum(qs,a=>quickKind(a.kind)?1:2.6);
   for(let [slot,a] of qs.entries()){
@@ -351,15 +343,6 @@ function costToExplore(a,k=written(a).length){
 }
 // Entry time is already paid on a selected route. Replay and pace use
 // the same per-step charges as commitChoice, including zero-cost steps.
-function minutesToFinish(a){
- if(game.ex.train)return 0;
- if(a.easy)return a.path<0?a.cost:0;
- const route=currentRoute(a);
- if(!route)return a.cost;
- let due=0;
- for(let i=written(a).length;i<route.steps.length;i++)due+=costToExplore(a,i);
- return due
-}
 function scoreAnswer(a,ex=game.ex){
  const max=a.points;
  const r=currentRoute(a),xs=written(a);
@@ -469,10 +452,10 @@ function settle(){
   ex.result=p.lab||e.drill?{status:p.lab?'lab':'study',pct:rv,val:rv,pass:true}:outcome(ex,p);
   if(!p.lab&&!archive){
    const partialRetry=e.drill&&e.revisit&&ex.score<ex.max;
-   const sign=repeat?0:rv<50?-2:partialRetry?0:rv>=80?4:2;
+   const quest=Quests.settle(p,ex),sign=repeat||quest&&rv<100?0:rv<50?-2:partialRetry?0:rv>=80?4:2;
    const bonus=rv>=70&&optionalContest(p,e);
-   p.showDelta=Growth.apply(p,{confidence:sign,...(bonus?{cash:1}:{}),energy:e.drill?-3:e.practice?-2:-4, [currentMeta(b.qs[0]).sub]:rv>=70&&!partialRetry&&!repeat?1:0});
-   p.banner=onBoth(()=>`${titleOf(e)}　${ex.score}/${ex.max} · ${resultName(ex.result.status)}${WorldStage.isMain(e)?' · '+WorldStage.detail(e,ex):''}${ex.homeBonus!=null?' · '+HomeCourt.line(ex):''}`);
+   p.showDelta=Growth.apply(p,{confidence:sign,...(bonus?{cash:1}:{}),...(quest?{bond:3}:{energy:e.drill?-3:e.practice?-2:-4}), [currentMeta(b.qs[0]).sub]:rv>=70&&!partialRetry&&!repeat?1:0});
+   p.banner=quest?Quests.banner(p):onBoth(()=>`${titleOf(e)}　${ex.score}/${ex.max} · ${resultName(ex.result.status)}${WorldStage.isMain(e)?' · '+WorldStage.detail(e,ex):''}${ex.homeBonus!=null?' · '+HomeCourt.line(ex):''}`);
    if(!e.drill)Memories.saveResult(p,e,ex.result.status);
    if(!e.drill)p.record.unshift({grade:p.grade,name:pair(e.n,e.enName),pct:dec(rv),status:ex.result.status,score:ex.score,max:ex.max,when:e.when||0,...(ex.homeBonus!=null?{homeBonus:ex.homeBonus}:{})});
    logPair(p.banner,p.showDelta)
@@ -488,8 +471,8 @@ async function advancePaper(){
   ex.pi++;p.phase='exam';paperDraft=[];p.aid={};await hydrate();refresh();return
  }
  activeCards.clear();p.ex=null;
- if(p.lab){ui=ex.event.mixed||ex.event.daily?'start':'lab';game=null;lab.preview=null;refresh();return}
- if(ex.event.drill){p.phase=ex.returnPhase;refresh();return}
+ if(p.lab){if(ex.event.hall)return Hall.back();ui=ex.event.mixed||ex.event.daily?'start':'lab';game=null;lab.preview=null;refresh();return}
+ if(ex.event.drill){const reply=Quests.reply(ex);p.phase=ex.returnPhase;refresh();reply?.();return}
  nextEvent(ex.result.status)
 }
 
@@ -519,42 +502,7 @@ function formOK(meta,profile){
  return true
 }
 const digitSets={};
-const editedLessons=new WeakSet();
-function prepareText(source,meta=registry.get(source.id)){
- if(!source||!meta||editedLessons.has(source)||meta.direct||meta.curated||meta.restoreOnly||meta.syntheticPack)return source;
- if(meta.previousTags)meta={...meta,tags:meta.previousTags};
- source.zh.text=source.zh.text.replace(/^> 原文缺失。[^\n]{0,80}受评题面。\s*/, '');
- if(meta.group==='young'){
-   clarifyCardSteps(source,meta);
-   if(meta.grade<=2)improveEarlyEnglish(source,meta);
-   else if(meta.grade<=4)improveMiddleEnglish(source,meta);
-   else improveLaterEnglish(source,meta)
- }else if(meta.group==='proof'){
-   if(meta.sub==='A')improveAlgebraEnglish(source,meta);
-   else if(meta.sub==='G')improveGeoEnglish(source,meta);
-   else if(meta.sub==='C')improveComboEnglish(source,meta);
-   else if(meta.sub==='N')improveNTEnglish(source,meta);
- }else improveShortEnglish(source,meta);
- clarifyReviewedItems(source,meta);
- improveBank(source,meta);
- improveAmericas(source,meta);
- improveEuropeanOpenings(source,meta);
- improveAsianOpenings(source,meta);
- improveChina(source,meta);
- improveAsks(source,meta);
- reviseSample(source,meta);
- reviewEnglishRun(source,meta);
- improveYoungFinal(source,meta);
- improveSampledSMC(source);
- improveFinalBank(source);
- improveMatrixDraft(source);
- repairDisplayCards(source);
- // Language-only revisions preserve every index and the saved route layout.
- editedLessons.add(source);
- return source
-}
 function adaptLesson(source,a){
- source=DecisionCards.prepare(prepareText(source),a);
  if(a?.easy)return Easy.deal(source,a);
  if(!a?.digits)return dealOpenings(source,a);
  const d=a.digits;

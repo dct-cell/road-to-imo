@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1961-5", "sub": "G", "kind": "p", "d": 2.7, "r": 0, "min": 10, "tags": ["EUCLID", "TRIG"],
+ "source": {"series": "IMO", "year": 1961, "no": "5"},
+ "text": ["已知 $AC=b$，$AB=c$，$\\angle AMB=\\omega$，其中 $M$ 是 $BC$ 的中点，$\\omega<90^\\circ$。求作三角形 $ABC$。证明：有解当且仅当 $$b\\tan\\frac{\\omega}{2}\\le c<b.$$ 并问等号什么时候成立？", "Construct a triangle $ABC$ given $AC=b$, $AB=c$ and $\\angle AMB=\\omega$, where $M$ is the midpoint of $BC$ and $\\omega<90^\\circ$. Prove that a solution exists if and only if $$b\\tan\\frac{\\omega}{2}\\le c<b.$$ When does equality hold?"],
+ "hint": ["先把 $AB$ 固定下来。$M$ 要满足两个条件，每个条件给出一条曲线。", "Fix $AB$ first. Two conditions on $M$ give two curves."],
+ "way": ["固定 $AB$，取它的中点 $N$，让 $M$ 同时落在一段弧和一个以 $N$ 为心的圆上。", "Fix $AB$ with midpoint $N$, and place $M$ on an arc and on a circle centred at $N$."],
+ "traps": [
+  [["把 $\\omega$ 当作 $\\angle ABC$，在 $B$ 处画出角，再用长 $b$ 的线段截出 $C$。", "Treat $\\omega$ as $\\angle ABC$, draw it at $B$, then cut off $C$ with a segment of length $b$."], ["$\\omega$ 是中线 $AM$ 和 $BC$ 的夹角，顶点在 $M$，不在 $B$。", "$\\omega$ is the angle between the median $AM$ and $BC$. Its vertex is $M$, not $B$."]],
+  [["用角平分线定理，由 $BM:MC=c:b$ 定出 $M$ 的位置。", "Use the angle bisector theorem and locate $M$ from $BM:MC=c:b$."], ["$AM$ 是中线，$BM=MC$。只有 $b=c$ 时它才平分 $\\angle A$，而那时 $\\omega=90^\\circ$。", "$AM$ is a median, so $BM=MC$. It bisects $\\angle A$ only if $b=c$, and then $\\omega=90^\\circ$."]],
+  [["只用三角形不等式 $b-c<BC<b+c$ 判断有没有解。", "Decide existence from the triangle inequality $b-c<BC<b+c$ alone."], ["这里没有用到 $\\omega$。$b=10,c=1,\\omega=60^\\circ$ 满足它，却没有解。", "This never uses $\\omega$. It allows $b=10,c=1,\\omega=60^\\circ$, which has no solution."]]
+ ],
+ "fig": {"pts": {"A": [1.7, 3.2], "B": [0.0, 0.0], "C": [5.0, 0.0], "M": [2.5, 0.0]}, "seg": ["AB", "BC", "CA", "AM"], "facts": [["col", "B", "M", "C"], ["mid", "M", "BC"], ["ang", "AMB", 75.9638], ["less", "AB", "AC"]]},
+ "steps": [
+  {"ask": ["固定 $AB=c$，$N$ 是 $AB$ 的中点。$NM$ 有多长？", "Fix $AB=c$ and let $N$ be the midpoint of $AB$. How long is $NM$?"],
+   "ok": "$\\dfrac b2$", "why": ["$N,M$ 是 $AB,BC$ 的中点，$NM$ 是中位线，等于 $AC$ 的一半。", "$N,M$ are midpoints of $AB,BC$, so $NM$ is a midline, half of $AC$."],
+   "no": [["$\\dfrac c2$", ["那样 $M$ 在以 $AB$ 为直径的圆上，$\\omega$ 就是 $90^\\circ$ 了。", "Then $M$ lies on the circle with diameter $AB$, which forces $\\omega=90^\\circ$."]], ["$\\dfrac{b+c}4$", ["中位线只和第三边 $AC$ 有关，和 $AB$ 无关。", "A midline depends only on the third side $AC$, not on $AB$."]]]},
+  {"ask": ["$\\angle AMB=\\omega<90^\\circ$。在 $AB$ 的一侧，$M$ 的轨迹是什么？", "$\\angle AMB=\\omega<90^\\circ$. On one side of $AB$, what is the locus of $M$?"],
+   "ok": ["过 $A,B$ 的一段弧，比半圆大", "An arc through $A,B$, larger than a semicircle"], "why": ["同弧所对的圆周角相等。角是锐角，$M$ 就在优弧上。", "Equal inscribed angles give an arc. An acute angle means the major arc."],
+   "no": [[["过 $A,B$ 的一段弧，比半圆小", "An arc through $A,B$, smaller than a semicircle"], ["劣弧上的圆周角是钝角。", "Inscribed angles on the minor arc are obtuse."]], [["$AB$ 垂直平分线上的一条射线", "A ray on the perpendicular bisector of $AB$"], ["那要求 $MA=MB$，题目没给这个条件。", "That needs $MA=MB$, which is not given."]]]},
+  {"ask": ["$M$ 在这段弧上移动，不取端点 $A,B$。$NM$ 的范围是什么？", "$M$ moves on this arc, endpoints $A,B$ excluded. What is the range of $NM$?"],
+   "ok": "$\\dfrac c2<NM\\le\\dfrac c2\\cot\\dfrac\\omega2$", "why": ["越靠近弧的最高点，$NM$ 越长。在最高点 $MA=MB$，$NM=\\frac c2\\cot\\frac\\omega2$。", "$NM$ grows towards the top of the arc. At the top $MA=MB$ and $NM=\\frac c2\\cot\\frac\\omega2$."],
+   "no": [["$\\dfrac c2<NM\\le\\dfrac c2\\cot\\omega$", ["$\\frac c2\\cot\\omega$ 是 $N$ 到圆心的距离，还差一个半径。", "$\\frac c2\\cot\\omega$ is the distance from $N$ to the centre. A radius is missing."]], ["$\\dfrac c2\\tan\\dfrac\\omega2\\le NM<\\dfrac c2$", ["优弧上的点都在以 $AB$ 为直径的圆外，所以 $NM>\\frac c2$。", "Points of the major arc lie outside the circle on diameter $AB$, so $NM>\\frac c2$."]]]},
+  {"ask": ["弧已经画好。接下来怎样得到三角形 $ABC$？", "The arc is drawn. How do we finish the triangle $ABC$?"],
+   "ok": ["以 $N$ 为心、$\\frac b2$ 为半径画圆，交弧于 $M$，把 $BM$ 延长一倍到 $C$", "Draw the circle with centre $N$, radius $\\frac b2$, to meet the arc at $M$. Extend $BM$ to twice its length, ending at $C$"], "why": ["这时 $AC=2NM=b$。圆和弧相交，当且仅当 $\\frac c2<\\frac b2\\le\\frac c2\\cot\\frac\\omega2$，即 $b\\tan\\frac\\omega2\\le c<b$。", "Then $AC=2NM=b$. They meet if and only if $\\frac c2<\\frac b2\\le\\frac c2\\cot\\frac\\omega2$, that is $b\\tan\\frac\\omega2\\le c<b$."],
+   "no": [[["以 $N$ 为心、$b$ 为半径画圆，交弧于 $M$，把 $BM$ 延长一倍到 $C$", "Draw the circle with centre $N$, radius $b$, to meet the arc at $M$. Extend $BM$ to twice its length, ending at $C$"], ["那样 $AC=2NM=2b$，长了一倍。", "Then $AC=2NM=2b$, twice too long."]], [["以 $A$ 为心、$b$ 为半径画圆，交弧于 $C$，再取 $BC$ 的中点作为 $M$", "Draw the circle with centre $A$, radius $b$, to meet the arc at $C$. Take $M$ as the midpoint of $BC$"], ["弧上的点看 $AB$ 的角是 $\\omega$，应该放 $M$，不是 $C$。", "Points of the arc see $AB$ at angle $\\omega$. That is $M$, not $C$."]]]},
+  {"ask": ["$c=b\\tan\\frac\\omega2$ 时，三角形是什么样的？", "What does the triangle look like when $c=b\\tan\\frac\\omega2$?"],
+   "ok": ["$MA=MB=MC$，$\\angle A=90^\\circ$", "$MA=MB=MC$ and $\\angle A=90^\\circ$"], "why": ["$M$ 在弧的最高点，所以 $MA=MB$，又 $MB=MC$。反过来，$\\angle A=90^\\circ$ 时等号成立。", "$M$ is at the top of the arc, so $MA=MB$, and $MB=MC$. Conversely $\\angle A=90^\\circ$ gives equality."],
+   "no": [[["$AB=AC$，$AM\\perp BC$", "$AB=AC$ and $AM\\perp BC$"], ["那样 $\\omega=90^\\circ$，题设排除了。", "Then $\\omega=90^\\circ$, which is excluded."]], [["$BA=BC$，$\\angle A=\\angle C$", "$BA=BC$ and $\\angle A=\\angle C$"], ["最高点给出 $MA=MB$，即 $MA=\\frac{BC}2$，推不出 $BA=BC$。", "The top of the arc gives $MA=MB$, so $MA=\\frac{BC}2$, not $BA=BC$."]]]}
+ ]
+}

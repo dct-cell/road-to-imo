@@ -1,0 +1,32 @@
+{
+ "key": "IMO-1975-3", "sub": "G", "kind": "p", "d": 2.8, "r": 0, "min": 10, "tags": ["TRANS", "EUCLID"],
+ "source": {"series": "IMO", "year": 1975, "no": "3"},
+ "text": ["在任意三角形 $ABC$ 的三边上，向外作三角形 $ABR$、$BCP$、$CAQ$，使 $\\angle CBP=\\angle CAQ=45^\\circ$，$\\angle BCP=\\angle ACQ=30^\\circ$，$\\angle ABR=\\angle BAR=15^\\circ$。证明 $\\angle QRP=90^\\circ$ 且 $QR=RP$。", "On the sides of an arbitrary triangle $ABC$, triangles $ABR$, $BCP$, $CAQ$ are constructed externally with $\\angle CBP=\\angle CAQ=45^\\circ$, $\\angle BCP=\\angle ACQ=30^\\circ$, $\\angle ABR=\\angle BAR=15^\\circ$. Prove that $\\angle QRP=90^\\circ$ and $QR=RP$."],
+ "hint": ["$15^\\circ+45^\\circ=60^\\circ$，这个角让你想到什么三角形？", "$15^\\circ+45^\\circ=60^\\circ$. Which triangle does that suggest?"],
+ "way": ["在 $AB$ 外侧补一个等边三角形，用两次旋转相似。", "Add an equilateral triangle outside $AB$ and use two spiral similarities."],
+ "traps": [
+  [["证明 $\\triangle QAR\\cong\\triangle PBR$，直接得到 $QR=PR$。", "Show $\\triangle QAR\\cong\\triangle PBR$ and read off $QR=PR$."], ["$RA=RB$，但 $QA:PB=AC:BC$，一般不相等。", "$RA=RB$, but $QA:PB=AC:BC$, and these are not equal in general."]],
+  [["证明 $A,B,P,Q$ 共圆，$R$ 是圆心。", "Show that $A,B,P,Q$ lie on a circle with centre $R$."], ["$RA=RB$，$RP=RQ$，但 $RA$ 一般不等于 $RP$。$C$ 走远时 $RP$ 变长，$RA$ 不变。", "$RA=RB$ and $RP=RQ$, but in general $RA\\ne RP$. As $C$ moves away, $RP$ grows while $RA$ stays fixed."]],
+  [["只验证等边三角形，再用仿射变换推到任意三角形。", "Check the equilateral triangle only and pass to any triangle by an affine map."], ["仿射变换不保持角度，$45^\\circ,30^\\circ$ 和直角都会变。", "Affine maps do not preserve angles, so $45^\\circ$, $30^\\circ$ and the right angle all change."]]
+ ],
+ "fig": {
+  "pts": {"A": [0.0, 0.0], "B": [8.0, 0.0], "C": [2.8, 6.4], "R": [4.0, -1.0718], "P": [8.43923, 4.24589], "Q": [-1.31769, 3.36743]},
+  "seg": ["AB", "BC", "CA", "AR", "RB", "BP", "PC", "CQ", "QA"],
+  "dash": ["QR", "RP"],
+  "facts": [["ang", "CBP", 45], ["ang", "CAQ", 45], ["ang", "BCP", 30], ["ang", "ACQ", 30], ["ang", "ABR", 15], ["ang", "BAR", 15], ["ang", "QRP", 90], ["eq", "QR", "RP"]]
+ },
+ "steps": [
+  {"ask": ["比较 $\\frac{AR}{AB},\\frac{AQ}{AC},\\frac{BP}{BC}$。它们各是多少？", "Compare $\\frac{AR}{AB},\\frac{AQ}{AC},\\frac{BP}{BC}$. What are they?"],
+   "ok": ["三个都是 $2\\sin15^\\circ$", "All three are $2\\sin15^\\circ$"], "why": ["正弦定理：$\\frac{\\sin15^\\circ}{\\sin150^\\circ}=2\\sin15^\\circ$，$\\frac{\\sin30^\\circ}{\\sin105^\\circ}=\\frac1{2\\cos15^\\circ}$。因为 $4\\sin15^\\circ\\cos15^\\circ=1$，两者相等。", "By the sine rule they are $\\frac{\\sin15^\\circ}{\\sin150^\\circ}=2\\sin15^\\circ$ and $\\frac{\\sin30^\\circ}{\\sin105^\\circ}=\\frac1{2\\cos15^\\circ}$. These agree since $4\\sin15^\\circ\\cos15^\\circ=1$."],
+   "no": [[["三个都是 $\\frac12$", "All three are $\\frac12$"], ["$\\frac{\\sin30^\\circ}{\\sin105^\\circ}$ 的分母小于 1，比值比 $\\frac12$ 大一点。", "In $\\frac{\\sin30^\\circ}{\\sin105^\\circ}$ the denominator is below 1, so the ratio is a little over $\\frac12$."]], [["后两个相等，第一个更小", "The last two are equal and the first is smaller"], ["$\\frac{\\sin15^\\circ}{\\sin150^\\circ}$ 和 $\\frac{\\sin30^\\circ}{\\sin105^\\circ}$ 都约等于 $0.5176$。", "$\\frac{\\sin15^\\circ}{\\sin150^\\circ}$ and $\\frac{\\sin30^\\circ}{\\sin105^\\circ}$ are both about $0.5176$."]]]},
+  {"ask": ["在 $AB$ 外侧作等边 $\\triangle ABT$。$\\triangle ARQ$ 和哪个三角形相似？", "Draw the equilateral $\\triangle ABT$ outside $AB$. Which triangle is similar to $\\triangle ARQ$?"],
+   "ok": "$\\triangle ATC$", "why": ["$\\frac{AR}{AT}=\\frac{AQ}{AC}$，而且从 $AR$ 到 $AQ$、从 $AT$ 到 $AC$ 转过的角都是 $\\angle BAC+60^\\circ$。", "$\\frac{AR}{AT}=\\frac{AQ}{AC}$, and the turns from $AR$ to $AQ$ and from $AT$ to $AC$ are both $\\angle BAC+60^\\circ$."],
+   "no": [["$\\triangle ABC$", ["$\\angle RAQ=\\angle BAC+60^\\circ$，比 $\\angle BAC$ 大。", "$\\angle RAQ=\\angle BAC+60^\\circ$, which is larger than $\\angle BAC$."]], ["$\\triangle TBC$", ["$\\angle TBC=\\angle ABC+60^\\circ$，它配的是 $B$ 处的 $\\triangle RBP$。", "$\\angle TBC=\\angle ABC+60^\\circ$, which matches $\\triangle RBP$ at $B$."]]]},
+  {"ask": ["同理 $\\triangle BRP\\sim\\triangle BTC$。于是 $QR$ 和 $RP$ 各等于多少？", "Likewise $\\triangle BRP\\sim\\triangle BTC$. So what are $QR$ and $RP$?"],
+   "ok": "$QR=RP=2\\sin15^\\circ\\cdot TC$", "why": ["两组相似的比都是 $2\\sin15^\\circ$，$RQ$ 和 $RP$ 都对应 $TC$。", "Both similarities have ratio $2\\sin15^\\circ$, and both $RQ$ and $RP$ correspond to $TC$."],
+   "no": [["$QR=2\\sin15^\\circ\\cdot AC,\\ RP=2\\sin15^\\circ\\cdot BC$", ["$AC,BC$ 对应的是 $AQ,BP$。$RQ,RP$ 对应的是 $TC$。", "$AC$ and $BC$ correspond to $AQ$ and $BP$. It is $TC$ that corresponds to $RQ$ and $RP$."]], ["$QR=RP=2\\sin15^\\circ\\cdot AB$", ["$AB=AT=BT$ 对应的是 $AR,BR$，不是 $QR,RP$。", "$AB=AT=BT$ corresponds to $AR$ and $BR$, not to $QR$ and $RP$."]]]},
+  {"ask": ["绕 $A$ 的旋转相似把 $TC$ 变成 $RQ$，绕 $B$ 的把 $TC$ 变成 $RP$。两次各转多少度？", "The spiral similarity about $A$ takes $TC$ to $RQ$, and the one about $B$ takes $TC$ to $RP$. Through what angles do they turn?"],
+   "ok": ["都是 $45^\\circ$，方向相反", "Both $45^\\circ$, in opposite senses"], "why": ["$\\angle TAR=\\angle TBR=60^\\circ-15^\\circ$，一个逆时针，一个顺时针，所以 $RQ$ 与 $RP$ 夹 $90^\\circ$。$T,C$ 在 $AB$ 两侧，$TC\\ne0$。", "$\\angle TAR=\\angle TBR=60^\\circ-15^\\circ$, one anticlockwise and one clockwise, so $RQ$ and $RP$ are $90^\\circ$ apart. $T$ and $C$ are on opposite sides of $AB$, so $TC\\ne0$."],
+   "no": [[["都是 $45^\\circ$，方向相同", "Both $45^\\circ$, in the same sense"], ["从 $AT$ 到 $AR$ 和从 $BT$ 到 $BR$ 关于 $AB$ 的中垂线对称，方向相反。", "The turns from $AT$ to $AR$ and from $BT$ to $BR$ are mirror images in the perpendicular bisector of $AB$, so their senses are opposite."]], [["都是 $60^\\circ$，方向相反", "Both $60^\\circ$, in opposite senses"], ["$60^\\circ$ 是 $\\angle TAB$，要减去 $\\angle RAB=15^\\circ$。", "$60^\\circ$ is $\\angle TAB$. Subtract $\\angle RAB=15^\\circ$."]]]}
+ ]
+}

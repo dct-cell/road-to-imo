@@ -1,0 +1,48 @@
+{
+ "key": "IMO-1968-4", "sub": "G", "kind": "p", "d": 4.0, "r": 0, "min": 11, "tags": ["SOLID", "INEQ"],
+ "source": {"series": "IMO", "year": 1968, "no": "4"},
+ "text": ["证明：任意四面体都有一个顶点，从它出发的三条棱的长度可以作为一个三角形的三边长。", "Prove that in every tetrahedron there is a vertex such that the three edges meeting there have lengths which are the sides of a triangle."],
+ "hint": ["从最长的棱下手。", "Start from the longest edge."],
+ "way": ["取最长棱 $AB$，反设 $A,B$ 两端都不行，再用两个面的三角不等式。", "Take the longest edge $AB$, suppose both ends fail, and use the triangle inequality in two faces."],
+ "fig": {
+  "pts": {"A": [0, 0, 0], "B": [5, 0.6, 0], "C": [2.2, -3, 0], "D": [2, -0.8, 3.2]},
+  "seg": ["AC", "BC", "AD", "BD", "CD"],
+  "dash": ["AB"],
+  "facts": [["less", "AC", "AB"], ["less", "AD", "AB"], ["less", "BC", "AB"], ["less", "BD", "AB"], ["less", "CD", "AB"]]
+ },
+ "traps": [
+  [["取最短棱的一个端点，证明那里的三条棱能构成三角形。", "Take an endpoint of the shortest edge and show its three edges form a triangle."], ["最短棱很短时，要求另两条棱长度几乎相等，这不一定成立。", "If that edge is tiny, the other two must be almost equal in length, which may fail."]],
+  [["每个面都是三角形，所以每个顶点处的三条棱都满足三角不等式。", "Every face is a triangle, so the three edges at each vertex satisfy the triangle inequality."], ["同一顶点的三条棱不在同一个面里。$C,D$ 都靠近 $A$、远离 $B$ 时，$AC+AD<AB$。", "The three edges at a vertex do not form a face. If $C,D$ are close to $A$ and far from $B$, then $AC+AD<AB$."]],
+  [["反设四个顶点都不行，把四个不等式加起来，推出矛盾。", "Suppose all four vertices fail and add the four inequalities for a contradiction."], ["每个顶点处最长的棱是哪条并不清楚，相加后消不掉。先抓住最长棱才行。", "We do not know which edge is longest at each vertex, so the sum does not cancel. Fix the longest edge first."]]
+ ],
+ "steps": [
+  {"ask": ["$AB$ 是最长棱。$A$ 处三条棱不能构成三角形，说明什么？", "Let $AB$ be the longest edge. If the edges at $A$ cannot form a triangle, what follows?"],
+   "ok": "$AC+AD\\le AB$",
+   "why": ["$AB$ 最长，$AB+AC>AD$ 和 $AB+AD>AC$ 自动成立，只可能是这一条出问题。", "As $AB$ is longest, $AB+AC>AD$ and $AB+AD>AC$ hold anyway. Only this one can fail."],
+   "no": [
+    ["$AC+AD<AB$", ["漏了相等。$AC+AD=AB$ 时三条线段压成一条线，也不是三角形。", "Equality is missing. If $AC+AD=AB$ the segments flatten, which is no triangle either."]],
+    ["$|AC-AD|\\ge AB$", ["$AC\\le AB$ 而 $AD>0$，差一定小于 $AB$。", "Since $AC\\le AB$ and $AD>0$, the difference is always below $AB$."]]
+   ]},
+  {"ask": ["$B$ 处也不行。把 $A,B$ 两处的结论加起来，得到什么？", "Suppose $B$ fails too. Add the two conclusions. What do you get?"],
+   "ok": "$AC+AD+BC+BD\\le2AB$",
+   "why": ["$B$ 处同样有 $BC+BD\\le AB$。", "At $B$ we likewise have $BC+BD\\le AB$."],
+   "no": [
+    ["$AC+AD+BC+BD\\le AB+CD$", ["$B$ 处的三条棱是 $BA,BC,BD$，最长的还是 $AB$，没有 $CD$。", "The edges at $B$ are $BA,BC,BD$. The longest is still $AB$, and $CD$ is not among them."]],
+    ["$AC+AD+BC+BD\\ge2AB$", ["方向反了。两处都是短的两条加起来不够长。", "The direction is reversed. At both ends the two shorter edges are too short."]]
+   ]},
+  {"ask": ["用哪两个面的三角不等式，正好和上式矛盾？", "Which two faces give triangle inequalities that contradict this?"],
+   "ok": ["$\\triangle ABC$ 和 $\\triangle ABD$", "$\\triangle ABC$ and $\\triangle ABD$"],
+   "why": ["$AC+BC>AB$，$AD+BD>AB$，相加得四条棱之和大于 $2AB$。", "$AC+BC>AB$ and $AD+BD>AB$. Adding, the four edges total more than $2AB$."],
+   "no": [
+    [["$\\triangle ACD$ 和 $\\triangle BCD$", "$\\triangle ACD$ and $\\triangle BCD$"], ["只得到四条棱之和大于 $2CD$。$CD\\le AB$，没有矛盾。", "These only give a sum above $2CD$. Since $CD\\le AB$, there is no contradiction."]],
+    [["$\\triangle ABC$ 和 $\\triangle ACD$", "$\\triangle ABC$ and $\\triangle ACD$"], ["混进了 $CD$，还用不到 $BD$，凑不出那四条棱。", "This brings in $CD$ and never uses $BD$, so the four edges do not appear."]]
+   ]},
+  {"ask": ["由这个矛盾能断定什么？", "What does this contradiction prove?"],
+   "ok": ["最长棱的两个端点里，至少有一个符合要求", "At least one end of the longest edge works"],
+   "why": ["$A,B$ 不能同时不行。这就是要找的顶点。", "$A$ and $B$ cannot both fail, so one of them is the vertex we want."],
+   "no": [
+    [["最长棱的两个端点都符合要求", "Both ends of the longest edge work"], ["$C,D$ 都紧挨着 $A$ 时，$AC+AD<AB$，$A$ 就不行。", "If $C$ and $D$ are very close to $A$, then $AC+AD<AB$ and $A$ fails."]],
+    [["不在最长棱上的两个顶点都符合要求", "Both vertices off the longest edge work"], ["$C,D$ 都紧挨着 $A$ 时，$CA+CD<CB$，$C$ 就不行。", "If $C$ and $D$ are very close to $A$, then $CA+CD<CB$ and $C$ fails."]]
+   ]}
+ ]
+}

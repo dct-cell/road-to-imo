@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1973-2", "sub": "G", "kind": "p", "d": 3.67, "r": 0, "min": 11, "tags": ["SOLID", "VECTOR"],
+ "source": {"series": "IMO", "year": 1973, "no": "2"},
+ "text": ["空间中是否存在不全在同一平面上的有限点集 $M$，使得对 $M$ 中任意两点 $A,B$，都能在 $M$ 中另选两点 $C,D$，使直线 $AB$ 和 $CD$ 平行但不重合？", "Determine whether or not there exists a finite set $M$ of points in space not lying in the same plane such that, for any two points $A$ and $B$ of $M$, one can select two other points $C$ and $D$ of $M$ so that lines $AB$ and $CD$ are parallel and not coincident."],
+ "hint": ["找一个有对称中心的点集。过中心的直线要单独想办法。", "Look for a set with a centre of symmetry. Lines through the centre need separate care."],
+ "way": ["取正方体里均匀的 27 个格点，用中心对称和平移去找平行线。", "Take a $3\\times3\\times3$ grid of points in a cube, and find parallels by point symmetry and translation."],
+ "traps": [
+  [["取正方体的八个顶点，用对边平行和对面平行逐一验证。", "Take the eight vertices of a cube and check parallels using opposite edges and faces."], ["体对角线没有平行的伙伴。八个顶点连不出另一条同方向的直线。", "A space diagonal has no partner. No other line through two vertices has its direction."]],
+  [["证明不存在：取 $M$ 中距离最大的两点 $A,B$，说明找不到平行的 $CD$。", "Prove there is none: take $A,B$ in $M$ at the greatest distance and show no parallel $CD$ exists."], ["题目只要平行，不要求 $CD$ 一样长或更长，导不出矛盾。", "Only parallelism is required. $CD$ may be shorter, so no contradiction arises."]],
+  [["取一个平面里的正六边形，再在平面外加一个点。", "Take a regular hexagon in a plane and add one point outside the plane."], ["外面那个点和六边形顶点的连线，没有别的线和它平行。", "A line from the outside point to a vertex of the hexagon has no parallel."]]
+ ],
+ "steps": [
+  {"ask": ["下面哪个点集能满足要求？", "Which of these sets can work?"],
+   "ok": ["正方体的顶点、棱的中点、面的中心和体心，共 27 点", "Vertices, edge midpoints, face centres and centre of a cube: 27 points"], "why": ["放进坐标系就是 $x,y,z\\in\\{-1,0,1\\}$ 的全部格点。后面逐类验证。", "In coordinates these are all points with $x,y,z\\in\\{-1,0,1\\}$. We check each type of line next."],
+   "no": [[["正方体的八个顶点，加上每个面的中心，共 14 点", "Vertices and face centres of a cube: 14 points"], ["体对角线没有平行的伙伴。这 14 点连出的线里，方向 $(1,1,1)$ 的只有一条。", "A space diagonal has no partner: among these 14 points only one line has direction $(1,1,1)$."]], [["正八面体的六个顶点和它的中心，共 7 点", "Vertices and centre of a regular octahedron: 7 points"], ["过中心的对角线没有平行的伙伴。", "A diagonal through the centre has no parallel partner."]]]},
+  {"ask": ["设体心为 $O$。直线 $AB$ 不经过 $O$ 时，$C,D$ 怎么选？", "Let $O$ be the centre. If line $AB$ misses $O$, how do we choose $C,D$?"],
+   "ok": ["取 $A,B$ 关于 $O$ 的对称点", "Reflect $A$ and $B$ in $O$"], "why": ["点集关于 $O$ 对称，所以 $C,D$ 都在 $M$ 里，并且 $CD\\parallel AB$。", "The set is symmetric about $O$, so $C,D$ are in $M$, and $CD\\parallel AB$."],
+   "no": [[["把 $A,B$ 都向上平移 1", "Move $A$ and $B$ up by 1"], ["$A$ 在顶面时，平移后就跑出点集了。", "If $A$ is on the top face, the shifted point leaves the set."]], [["取 $A,B$ 关于底面中心的对称点", "Reflect $A$ and $B$ in the centre of the bottom face"], ["点集不关于底面中心对称，顶面的点会落到外面。", "The set is not symmetric about that point. Points of the top face land outside."]]]},
+  {"ask": ["为什么这时 $CD$ 和 $AB$ 不重合？", "Why are $CD$ and $AB$ different lines in this case?"],
+   "ok": ["重合的话，$AB$ 就要经过 $O$", "If they coincided, $AB$ would pass through $O$"], "why": ["$A$ 和它的对称点 $C$ 的中点是 $O$。两点都在直线 $AB$ 上，$O$ 就在上面。", "$O$ is the midpoint of $A$ and its image $C$. If both lie on line $AB$, so does $O$."],
+   "no": [[["$C$ 和 $A$ 是不同的点，直线就不同", "$C$ and $A$ are different points, so the lines differ"], ["同一条直线上也有不同的点。", "One line also contains different points."]], [["$CD$ 和 $AB$ 一样长，所以不会重合", "$CD$ and $AB$ have equal length, so they cannot coincide"], ["同一条直线上也能有两条等长的线段。", "Two equal segments can lie on one line."]]]},
+  {"ask": ["$AB$ 经过 $O$，方向是体对角线 $(1,1,1)$。选哪两点？", "Now $AB$ passes through $O$ in the direction $(1,1,1)$ of a space diagonal. Which two points do we choose?"],
+   "ok": "$C(-1,0,0),\\ D(0,1,1)$", "why": ["$D-C=(1,1,1)$，$C$ 不在直线 $AB$ 上。别的体对角线由对称同理。", "$D-C=(1,1,1)$ and $C$ is not on line $AB$. The other space diagonals follow by symmetry."],
+   "no": [["$C(-1,-1,-1),\\ D(1,1,1)$", ["这两点就在直线 $AB$ 上，两条线重合。", "Both lie on line $AB$ itself, so the lines coincide."]], ["$C(-1,0,0),\\ D(1,1,1)$", ["$D-C=(2,1,1)$，方向不平行。", "$D-C=(2,1,1)$, which is not parallel."]]]},
+  {"ask": ["剩下过 $O$ 的直线，方向和棱或面对角线平行，所以有一个坐标恒为 0。$C,D$ 怎么选？", "Other lines through $O$ are parallel to an edge or a face diagonal, so one coordinate is always 0. How do we choose $C,D$?"],
+   "ok": ["把 $A,B$ 沿这个坐标的方向平移 1", "Move $A$ and $B$ by 1 along that coordinate"], "why": ["这个坐标从 0 变成 1，还在点集里，直线也换了。所以这样的 $M$ 存在。", "That coordinate changes from 0 to 1, so the points stay in the set and the line is new. So such an $M$ exists."],
+   "no": [[["取 $A,B$ 关于 $O$ 的对称点", "Reflect $A$ and $B$ in $O$"], ["过 $O$ 的直线对称后还是它自己。", "A line through $O$ reflects to itself."]], [["把 $A,B$ 沿直线 $AB$ 的方向平移 1", "Move $A$ and $B$ by 1 along the line $AB$"], ["沿自己的方向平移，还在同一条直线上。", "Moving along its own direction keeps the same line."]]]}
+ ]
+}

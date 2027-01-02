@@ -7,7 +7,7 @@ function openShelf(){
 }
 function filterShelf(skip=null){
  const m=lab.search,any=(k,v)=>skip===k||m[k]==='any'||String(v)===m[k];
- return CATALOG.filter(a=>(any('source',a.series)&&any('year',a.year)||(EXTRA_SLOTS[a.id]||[]).some(([s,q,y])=>any('source',s)&&any('year',y)))&&any('group',a.group)&&any('grade',a.grade)&&any('area',a.sub)&&(m.entry==='synthetic'&&skip!=='entry'?GeoStudy.available(a):any('entry',a.shape||'regular'))&&
+ return CATALOG.filter(a=>a.hall!=='quests'&&(any('source',a.series)&&any('year',a.year)||(EXTRA_SLOTS[a.id]||[]).some(([s,q,y])=>any('source',s)&&any('year',y)))&&any('group',a.group)&&any('grade',a.grade)&&any('area',a.sub)&&(m.entry==='synthetic'&&skip!=='entry'?GeoStudy.available(a):any('entry',a.shape||'regular'))&&
    (m.topic==='any'||skip==='topic'||a.tags.includes(m.topic))&&(
      m.band==='any'||skip==='band'||(a.d>0&&m.band==='5+'&&a.d>=5)||(a.d>0&&String(Math.floor(a.d))===m.band)))
 }
@@ -22,6 +22,11 @@ function changeShelf(k,v){
  if(k==='area')lab.search.topic='any';
  if(k==='source')lab.search.year='any';
  lab.pg=0;refresh(false)
+}
+// 随便来一道：没做过的里面，先给精选题，再给逐题核对过的。
+function shelfFresh(list){
+ const left=list.filter(x=>!localDeck().has(x.id)),best=left.filter(x=>x.curated&&!x.hall);
+ return best.length?best:left.some(x=>x.checked&&!x.filler)?left.filter(x=>x.checked&&!x.filler):left
 }
 const shelfSize=8;
 function shelfSelect(k,label,arr,val=lab.search[k]){
@@ -114,14 +119,14 @@ const Practice={view(){
   filters:`<details class="filters"${window.innerWidth>820?' open':''}><summary>${t('筛选','Filters')}</summary><div>${filters}</div></details>`,body,foot}
 }};
 function shelf(){
- const all=filterShelf(),rank=x=>x.curated?0:x.checked&&!x.filler?1:x.filler?3:2,hits=[0,1,2,3].flatMap(k=>all.filter(x=>rank(x)===k)),n=hits.length,pages=Math.ceil(n/shelfSize),i=lab.pg;
+ const all=filterShelf(),rank=x=>x.curated&&!x.hall?0:x.checked&&!x.filler?1:x.filler?3:2,hits=[0,1,2,3].flatMap(k=>all.filter(x=>rank(x)===k)),n=hits.length,pages=Math.ceil(n/shelfSize),i=lab.pg;
  const items=hits.slice(i*shelfSize,(i+1)*shelfSize).map(a=>{
   const label=a.kind==='p'&&a.d?t('证明题 ','Proof ')+Kit.num(a.d.toFixed(1)+'★'):a.form==='choice'?t('选择题','Multiple choice'):typeName(a.kind);
-  return btn('single:'+a.id,`<span><strong>${esc(questionListTitle(a))}</strong><small>${[a.curated?t('精选','Curated'):a.checked?t('逐题核对','Checked'):'',lab.search.entry==='synthetic'?t('纯几何','Synthetic'):'',label,...a.tags.slice(0,2).map(k=>esc(tagTitle(k)))].filter(Boolean).join('　')}</small></span>${ic('next')}`,'taskRow')
+  return btn('single:'+a.id,`<span><strong>${esc(questionListTitle(a))}</strong><small>${[a.curated&&!a.hall?t('精选','Curated'):a.checked?t('逐题核对','Checked'):'',lab.search.entry==='synthetic'?t('纯几何','Synthetic'):'',label,...a.tags.slice(0,2).map(k=>esc(tagTitle(k)))].filter(Boolean).join('　')}</small></span>${ic('next')}`,'taskRow')
  }).join('');
  return {filters:shelfControls(),
   body:n?`<div class="tasks">${items}</div><div class="pager">${btn('sheetPage:-1',ic('back'),'iconAct',!i,`aria-label="${t('上一页','Previous page')}"`)}<span>${Kit.num(`${i+1} / ${pages}`)}</span>${btn('sheetPage:1',ic('next'),'iconAct',i+1>=pages,`aria-label="${t('下一页','Next page')}"`)}</div>`:`<p>${t('没有符合的题，放宽一个条件试试。','Nothing matches. Loosen a filter.')}</p>`,
-  foot:Kit.side('errata:0',t('题目勘误','Errata'))+Kit.main('randomSingle',ic('die')+t('随机一道','Draw one'),!n)}
+  foot:Kit.side('errata:0',t('题目勘误','Errata'))+Kit.main('randomSingle',ic('die')+t('随便来一道','Surprise me'),!n)}
 }
 
 

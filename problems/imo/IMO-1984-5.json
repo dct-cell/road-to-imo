@@ -1,0 +1,31 @@
+{
+ "key": "IMO-1984-5", "sub": "G", "kind": "p", "d": 3.4, "r": 0, "min": 10, "tags": ["INEQ", "EUCLID"],
+ "source": {"series": "IMO", "year": 1984, "no": "5"},
+ "text": ["设平面凸 $n$ 边形（$n>3$）的所有对角线长度之和为 $d$，周长为 $p$。证明\n$$n-3<\\frac{2d}{p}<\\left[\\frac n2\\right]\\left[\\frac{n+1}2\\right]-2,$$\n其中 $[x]$ 表示不超过 $x$ 的最大整数。", "Let $d$ be the sum of the lengths of all the diagonals of a plane convex polygon with $n$ vertices ($n>3$), and let $p$ be its perimeter. Prove that\n$$n-3<\\frac{2d}{p}<\\left[\\frac n2\\right]\\left[\\frac{n+1}2\\right]-2,$$\nwhere $[x]$ denotes the greatest integer not exceeding $x$."],
+ "hint": ["把对角线按跨过几条边分组，每组和周长比较。", "Group the diagonals by how many sides they span, then compare each group with the perimeter."],
+ "way": ["把跨 $k$ 条边的对角线归为一组，用三角不等式把每组的和与 $p$ 比较。", "Group the diagonals spanning $k$ sides and compare each group's sum with $p$ by the triangle inequality."],
+ "traps": [
+  [["每条对角线都比任何一条边长，数一数条数就得到左边的不等式。", "Every diagonal is longer than every side, so counting them gives the left inequality."], ["对角线可以比某条边短，比如很扁的菱形。", "A diagonal can be shorter than a side, as in a very flat rhombus."]],
+  [["先对正 $n$ 边形算出 $\\frac{2d}{p}$，再说明其他凸多边形都一样。", "Compute $\\frac{2d}{p}$ for the regular $n$-gon and say all convex polygons behave the same."], ["这个比值随形状变。上下界要对所有凸多边形成立。", "The ratio depends on the shape. The bounds must hold for every convex polygon."]],
+  [["每条对角线小于 $\\frac p2$，共 $\\frac{n(n-3)}2$ 条，加起来就是右边的上界。", "Each diagonal is below $\\frac p2$ and there are $\\frac{n(n-3)}2$ of them. Adding gives the upper bound."], ["这样得到 $\\frac{2d}p<\\frac{n(n-3)}2$。$n=6$ 时是 9，比要证的 7 大。", "This gives $\\frac{2d}p<\\frac{n(n-3)}2$. For $n=6$ that is 9, but we need 7."]]
+ ],
+ "steps": [
+  {"ask": ["顶点依次为 $A_1,\\dots,A_n$，下标按模 $n$ 看。记 $C_k=\\sum_{i=1}^nA_iA_{i+k}$，则 $C_1=p$。$2d$ 等于？", "Let the vertices be $A_1,\\dots,A_n$ with indices modulo $n$, and $C_k=\\sum_{i=1}^nA_iA_{i+k}$, so $C_1=p$. What is $2d$?"],
+   "ok": "$C_2+C_3+\\cdots+C_{n-2}$", "why": ["每条对角线从两个端点各数一次，共两次。$k=1$ 和 $k=n-1$ 是边。", "Each diagonal is counted once from each end. The values $k=1$ and $k=n-1$ give sides."],
+   "no": [["$C_1+C_2+\\cdots+C_{n-1}$", ["这里多算了 $C_1$ 和 $C_{n-1}$，它们都是边。", "This includes $C_1$ and $C_{n-1}$, which are sides."]],
+    ["$2(C_2+C_3+\\cdots+C_{n-2})$", ["从两端各数一次已经是两倍，再乘 2 就成了 $4d$。", "Counting from both ends already doubles. Another 2 would give $4d$."]]]},
+  {"ask": ["设 $2\\le k\\le n-2$。对角线 $A_iA_{i+k}$ 与 $A_{i+1}A_{i+k+1}$ 相交。哪个不等式能推出 $C_k>p$？", "Let $2\\le k\\le n-2$. The diagonals $A_iA_{i+k}$ and $A_{i+1}A_{i+k+1}$ cross. Which inequality leads to $C_k>p$?"],
+   "ok": ["两条对角线之和大于 $A_iA_{i+1}+A_{i+k}A_{i+k+1}$", "The two diagonals together exceed $A_iA_{i+1}+A_{i+k}A_{i+k+1}$"], "why": ["在交点处用两次三角不等式。对 $i$ 求和得 $2C_k>2p$。共 $n-3$ 个 $k$，所以 $2d>(n-3)p$。", "Use the triangle inequality twice at the crossing point. Summing over $i$ gives $2C_k>2p$. There are $n-3$ values of $k$, so $2d>(n-3)p$."],
+   "no": [[["两条对角线之和大于这个四边形的四条边之和", "The two diagonals together exceed the sum of all four sides of the quadrilateral"], ["反了。每条对角线都小于半周长，所以两条之和小于四边之和。", "It is the other way round. Each diagonal is less than half the perimeter of the quadrilateral."]],
+    [["每条对角线 $A_iA_{i+k}$ 都大于边 $A_iA_{i+1}$", "Each diagonal $A_iA_{i+k}$ exceeds the side $A_iA_{i+1}$"], ["单独一条不一定，扁的菱形里就有短对角线。", "Not for a single diagonal. A flat rhombus has a short one."]]]},
+  {"ask": ["再求上界。设 $2\\le k\\le\\frac n2$，怎样估计 $C_k$？", "Now the upper bound. For $2\\le k\\le\\frac n2$, how do you estimate $C_k$?"],
+   "ok": "$C_k<kp$", "why": ["$A_iA_{i+k}$ 小于它跨过的 $k$ 条边之和。对 $i$ 求和，每条边恰好算 $k$ 次。", "$A_iA_{i+k}$ is less than the $k$ sides it spans. Summing over $i$ counts each side $k$ times."],
+   "no": [["$C_k<(k-1)p$", ["$k=2$ 时会得到 $C_2<p$，和上一步的 $C_2>p$ 矛盾。", "For $k=2$ this says $C_2<p$, against the previous step."]],
+    ["$C_k<2p$", ["只对 $k=2$ 成立。边数很多的正多边形里，$C_3$ 接近 $3p$。", "This holds for $k=2$ only. In a regular polygon with many sides $C_3$ is close to $3p$."]]]},
+  {"ask": ["$n=2m+1$ 时，$2d=2(C_2+\\cdots+C_m)<(m^2+m-2)p$，正是右边。$n=2m$ 时怎么算？", "If $n=2m+1$ then $2d=2(C_2+\\cdots+C_m)<(m^2+m-2)p$, as required. What about $n=2m$?"],
+   "ok": "$2d=2(C_2+\\cdots+C_{m-1})+C_m<(m^2-2)p$", "why": ["$C_k=C_{n-k}$，中间的 $C_m$ 只出现一次。$m(m-1)-2+m=m^2-2$，也就是 $\\left[\\frac n2\\right]\\left[\\frac{n+1}2\\right]-2$。", "$C_k=C_{n-k}$, and the middle term $C_m$ appears once. $m(m-1)-2+m=m^2-2$, which is $\\left[\\frac n2\\right]\\left[\\frac{n+1}2\\right]-2$."],
+   "no": [["$2d=2(C_2+\\cdots+C_m)<(m^2+m-2)p$", ["$C_2,\\dots,C_{2m-2}$ 里 $C_m$ 只有一个，不能乘 2。得到的界也太大。", "Among $C_2,\\dots,C_{2m-2}$ the term $C_m$ occurs once, not twice. The bound is also too large."]],
+    ["$2d=2(C_2+\\cdots+C_{m-1})<(m^2-m-2)p$", ["漏了跨 $m$ 条边的那些对角线。", "This forgets the diagonals that span $m$ sides."]]]}
+ ],
+ "fig": {"pts": {"A_1": [0.0, 0.0], "A_2": [3.1, -0.9], "A_3": [5.4, 1.1], "A_4": [4.3, 3.6], "A_5": [1.0, 3.2], "G": [2.7, 1.4]}, "seg": [["A_1", "A_2"], ["A_2", "A_3"], ["A_3", "A_4"], ["A_4", "A_5"], ["A_5", "A_1"]], "dash": [["A_1", "A_3"], ["A_1", "A_4"], ["A_2", "A_4"], ["A_2", "A_5"], ["A_3", "A_5"]], "hide": ["G"], "facts": [["inside", "G", "A_1", "A_2", "A_3", "A_4", "A_5"]]}
+}

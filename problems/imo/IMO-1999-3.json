@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1999-3", "sub": "C", "kind": "p", "d": 4.5, "r": 0, "min": 11, "tags": ["COMB", "COUNT"],
+ "source": {"series": "IMO", "year": 1999, "no": "3"},
+ "text": ["设 $n$ 是给定的正偶数。$n\\times n$ 的方格棋盘分成 $n^2$ 个单位方格，有公共边的两个不同方格称为相邻。在棋盘上标记 $N$ 个方格，使得每个方格（不论是否标记）都和至少一个标记的方格相邻。求 $N$ 的最小值。", "Consider an $n\\times n$ square board, where $n$ is a fixed even positive integer. The board is divided into $n^2$ unit squares. Two different squares on the board are adjacent if they have a common side. $N$ unit squares on the board are marked in such a way that every square (marked or unmarked) is adjacent to at least one marked square. Determine the smallest possible value of $N$."],
+ "hint": ["黑白染色。标记一个白格，能照顾到什么颜色的格？", "Colour the board like a chessboard. Which colour does a marked white square take care of?"],
+ "way": ["黑白染色分成两个独立问题，再找一组白格，让每个黑格恰好挨着其中一个。", "Split by colour into two independent problems, then find white squares such that each black square touches exactly one."],
+ "traps": [
+  [["一个标记格最多照顾 4 格，所以 $N\\ge\\dfrac{n^2}4$，再构造达到它。", "A marked square serves at most 4 squares, so $N\\ge\\dfrac{n^2}4$. Then build an example that attains it."], ["边上的格照顾不满 4 格，这个下界达不到。$n=2$ 时最少要 2 个，不是 1 个。", "Squares on the border serve fewer than 4, so the bound is not reached. For $n=2$ you need 2, not 1."]],
+  [["把棋盘分成 $2\\times2$ 的小块，证明每块至少标 2 格。", "Cut the board into $2\\times2$ blocks and show that each needs at least 2 marked squares."], ["邻块的标记也能帮忙。$n=4$ 时 6 格就够，而这样算要 8 格。", "Marks in neighbouring blocks help too. For $n=4$, 6 squares suffice, while this would claim 8."]],
+  [["每三行标记中间一整行，再证明这样最省。", "Mark the whole middle row of every three rows and show this is the cheapest."], ["这样大约要 $\\dfrac{n^2}3$ 格。$n$ 大时，只用约 $\\dfrac{n^2}4$ 格就能做到。", "This needs about $\\dfrac{n^2}3$ squares, but for large $n$ about $\\dfrac{n^2}4$ are enough."]]
+ ],
+ "steps": [
+  {"ask": ["棋盘黑白相间染色，$n$ 是偶数。设至少要标 $M$ 个白格，才能让每个黑格都挨着标记格。$N$ 的最小值是多少？", "Colour the board like a chessboard, $n$ even. Suppose at least $M$ white squares must be marked so that every black square touches a marked one. What is the minimum of $N$?"],
+   "ok": "$2M$", "why": ["白格只挨着黑格，黑格只挨着白格，两边各管各的。左右翻折棋盘，黑白互换，所以标黑格也至少要 $M$ 个。", "White squares touch only black ones and vice versa, so the two tasks are separate. Reflecting the board swaps the colours, so at least $M$ black squares are needed too."],
+   "no": [["$M$", ["标白格只照顾了黑格，白格自己还没有人管。", "Marked white squares serve only black ones. The white squares still need marked neighbours."]], ["$2M-1$", ["一个格不可能既白又黑，两边的标记没有重叠。", "No square is both white and black, so the two sets of marks never overlap."]]]},
+  {"ask": ["假如找到一组白格 $W$，每个黑格恰好挨着 $W$ 中的一个格。这能得到什么？", "Suppose we find a set $W$ of white squares such that every black square touches exactly one square of $W$. What follows?"],
+   "ok": "$M=|W|$", "why": ["$W$ 照顾了所有黑格，所以 $M\\le|W|$。反过来 $W$ 的每格都要挨着标记黑格，一个黑格只能管其中一个，要 $|W|$ 个黑格，所以 $M\\ge|W|$。", "$W$ serves all black squares, so $M\\le|W|$. Conversely each square of $W$ needs a marked black neighbour, and a black square serves only one of them, so $M\\ge|W|$."],
+   "no": [[["只知道 $M\\le|W|$", "Only $M\\le|W|$"], ["「恰好一个」还给出下界：照顾 $W$ 就要 $|W|$ 个黑格，翻折后就是 $M\\ge|W|$。", "“Exactly one” also gives a lower bound: serving $W$ takes $|W|$ black squares, and by reflection $M\\ge|W|$."]], [["只知道 $M\\ge|W|$", "Only $M\\ge|W|$"], ["$W$ 本身就照顾了所有黑格，所以也有 $M\\le|W|$。", "$W$ itself serves every black square, so $M\\le|W|$ as well."]]]},
+  {"ask": ["用 $(i,j)$ 表示第 $i$ 行第 $j$ 列的格。取白格组成的斜线 $i-j=\\dots,-3,1,5,\\dots$，即 $i-j\\equiv1\\pmod4$。每条斜线上怎样取 $W$？", "Let $(i,j)$ be the square in row $i$, column $j$. Take the white diagonals $i-j=\\dots,-3,1,5,\\dots$, that is $i-j\\equiv1\\pmod4$. Which squares on each go into $W$?"],
+   "ok": ["从端点开始，隔一个取一个", "Every other square, starting from an end"], "why": ["每个黑格只贴着一条这样的斜线，挨着其中相邻的两格，在棋盘边上则只挨着端点。斜线长是奇数，两端都取到，所以恰好一个。", "Each black square lies beside one such diagonal and touches two consecutive squares of it, or only the end square at the border. Lengths are odd, so both ends are taken: exactly one."],
+   "no": [[["从端点旁边那格开始，隔一个取一个", "Every other square, starting next to an end"], ["棋盘边上有的黑格只挨着端点，就没有人管了。", "Some border black squares touch only the end square and would be left out."]], [["斜线上的每一格都取", "Every square on the diagonal"], ["内部的黑格会同时挨着斜线上的两格，不是恰好一个。", "Inner black squares would touch two squares of the diagonal, not exactly one."]]]},
+  {"ask": ["设 $n=2k$。这些斜线的长度正好是 $1,3,5,\\dots,2k-1$ 各一条。$|W|$ 是多少？", "Let $n=2k$. These diagonals have lengths $1,3,5,\\dots,2k-1$, once each. What is $|W|$?"],
+   "ok": "$\\dfrac{k(k+1)}2$", "why": ["长 $2t-1$ 的斜线取 $t$ 格，共 $1+2+\\cdots+k$。所以 $N$ 最小是 $2|W|=k(k+1)=\\dfrac{n(n+2)}4$。", "A diagonal of length $2t-1$ gives $t$ squares, in total $1+2+\\cdots+k$. So the minimum of $N$ is $2|W|=k(k+1)=\\dfrac{n(n+2)}4$."],
+   "no": [["$\\dfrac{k(k-1)}2$", ["两端都取，长 $2t-1$ 的斜线取 $t$ 格，不是 $t-1$ 格。", "Both ends are taken, so length $2t-1$ gives $t$ squares, not $t-1$."]], ["$k^2$", ["这是斜线上的总格数，只取了其中一部分。", "That is the number of all squares on these diagonals, and only some are taken."]]]}
+ ]
+}

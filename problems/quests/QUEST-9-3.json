@@ -1,0 +1,26 @@
+{
+ "key": "QUEST-9-3", "sub": "N", "kind": "p", "d": 2.0, "r": 0, "min": 7, "tags": ["DIV", "LOGIC"],
+ "source": {"series": ["Crux 数学杂志", "Crux Mathematicorum"], "year": 2008},
+ "text": ["有三堆石子，分别是 5、49、51 颗。每次可以做一件事：把任意两堆合成一堆，或者把一堆偶数颗的石子平分成两堆。能不能最后变成 105 堆，每堆 1 颗？", "There are three piles of 5, 49 and 51 stones. At each move you may combine any two piles into one, or split a pile with an even number of stones into two equal piles. Can you end up with 105 piles of one stone each?"],
+ "hint": ["第一步能做什么？做完以后，看看两堆的公因数。", "What can the first move be? After it, look at the common factors of the two piles."],
+ "way": ["第一步只有三种走法，每种都留下一个甩不掉的公因数。", "There are only three first moves, and each leaves a common factor you can never lose."],
+ "traps": [
+  [["总数 $5+49+51=105$，正好够 105 堆，所以能。", "The total is $5+49+51=105$, just enough for 105 piles, so it works."], ["总数对只是必要的，还要看操作做不做得到。", "The right total is necessary, but the moves must also allow it."]],
+  [["先全部合成 105 颗，再一直平分到每堆 1 颗。", "Combine everything into 105 and keep halving down to single stones."], ["105 是奇数，合成以后就不能再分了。", "105 is odd, so the combined pile cannot be split at all."]],
+  [["合出偶数堆，一直平分下去，总会分到 1 颗。", "Make an even pile and keep halving. You will reach 1 stone."], ["平分到奇数就停了。$54$ 分一次是 $27$，不能再分。", "Halving stops at an odd number. $54$ becomes $27$, which cannot be split."]]
+ ],
+ "steps": [
+  {"ask": ["第一步可以做什么？", "What can the first move be?"],
+   "ok": ["合并两堆，得到 $54,51$，或 $56,49$，或 $5,100$", "Combine two piles, giving $54,51$ or $56,49$ or $5,100$"], "why": ["三堆都是奇数，不能平分，只能合并。", "All three piles are odd, so none can be split. You must combine."],
+   "no": [[["平分一堆，比如把 $49$ 分成两堆", "Split a pile, for instance the $49$"], ["$49$ 是奇数，不能平分。$5$ 和 $51$ 也一样。", "$49$ is odd and cannot be split. Neither can $5$ or $51$."]], [["合并两堆，得到 $54,49$，或 $56,51$，或 $5,100$", "Combine two piles, giving $54,49$ or $56,51$ or $5,100$"], ["$5+49=54$，剩下的是 $51$。$5+51=56$，剩下的是 $49$。", "$5+49=54$ leaves $51$, and $5+51=56$ leaves $49$."]]]},
+  {"ask": ["这三种情况里，两堆各有什么大于 1 的公因数？", "In these three cases, which common factor above 1 do the two piles share?"],
+   "ok": ["依次是 $3$、$7$、$5$", "$3$, $7$ and $5$ in turn"], "why": ["$54,51$ 都是 3 的倍数，$56,49$ 都是 7 的倍数，$5,100$ 都是 5 的倍数。", "$54,51$ are multiples of 3, $56,49$ of 7, and $5,100$ of 5."],
+   "no": [[["依次是 $2$、$7$、$5$", "$2$, $7$ and $5$ in turn"], ["$51$ 是奇数，不是 2 的倍数。$54$ 和 $51$ 的公因数是 3。", "$51$ is odd. The common factor of $54$ and $51$ is 3."]], [["依次是 $3$、$7$、$10$", "$3$, $7$ and $10$ in turn"], ["$5$ 不是 10 的倍数。", "$5$ is not a multiple of 10."]]]},
+  {"ask": ["设这个公因数是 $d$。以后再合并、平分，每堆还都是 $d$ 的倍数吗？", "Call this common factor $d$. After more combining and splitting, is every pile still a multiple of $d$?"],
+   "ok": ["是，因为 $d$ 是奇数，平分时不受影响", "Yes, because $d$ is odd and halving does not affect it"], "why": ["两个 $d$ 的倍数相加还是 $d$ 的倍数。平分只去掉一个因数 2。", "Multiples of $d$ add to a multiple of $d$, and halving only removes a factor 2."],
+   "no": [[["是，不管 $d$ 是奇数还是偶数都一样", "Yes, and it would hold for even $d$ as well"], ["$d$ 是偶数就不行：$2$ 是 2 的倍数，平分后是 $1$。", "It fails for even $d$: $2$ is a multiple of 2, but half of it is $1$."]], [["不一定，平分以后公因数也会减半", "Not always, as halving also halves the common factor"], ["$3,5,7$ 都是奇数，里面没有 2 可以去掉。", "$3,5,7$ are odd and contain no factor 2 to lose."]]]},
+  {"ask": ["所以答案是什么？", "So what is the answer?"],
+   "ok": ["不能，$1$ 不是 $3$、$5$、$7$ 的倍数", "No. $1$ is not a multiple of $3$, $5$ or $7$"], "why": ["每堆都是 $d$ 的倍数，所以连一堆 1 颗的都不会出现。", "Every pile is a multiple of $d$, so not even one pile of a single stone can appear."],
+   "no": [[["能，只要多合并几次再平分", "Yes, with enough combining before splitting"], ["合并和平分都甩不掉公因数 $d$。", "Neither move can remove the common factor $d$."]], [["不能，因为每堆都一直是奇数颗", "No, because every pile always stays odd"], ["合并后就有偶数堆了，比如 $54$。", "Combining already creates even piles, such as $54$."]]]}
+ ]
+}

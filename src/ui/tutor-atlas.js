@@ -1,6 +1,5 @@
 // Career training only. The contest calendar and its qualifications stay separate.
 const TutorAtlas=(()=>{
- const views=new WeakMap();
  const province=(p,c)=>c.prov===p.prov?0:!c.prov?1:2;
  const hasVisit=c=>!!c.prov&&c.mode!=='online';
  const hasRemote=c=>c.mode!=='onsite';
@@ -44,81 +43,8 @@ const TutorAtlas=(()=>{
   else if(!gate&&p.energy+z.effect.energy<0)gate=t('精力不足，请先休息','Rest before training');
   return {...z,gate,remote,cost,travel,fee,away}
  }
- function modes(p,c,f){
-  if(f==='local')return hasVisit(c)&&c.prov===p.prov?['visit']:[];
-  if(f==='away')return hasVisit(c)&&c.prov!==p.prov?['visit']:[];
-  if(f==='remote')return hasRemote(c)?['remote']:[];
-  return [...(hasVisit(c)?['visit']:[]),...(hasRemote(c)?['remote']:[])]
- }
- function choice(p,c,z){
-  const action=z.remote?t('上网课','Join online'):z.away?t('跨省到场','Travel'):t('到场训练','Attend');
-  const spend=t(`预算 ${z.cost} · 精力 ${-z.effect.energy}`,`${z.cost} ${z.cost===1?'credit':'credits'} · ${-z.effect.energy} energy`);
-  const bill=t(`报名 ${z.fee} + 交通 ${z.travel}`,`Fee ${z.fee} + travel ${z.travel}`);
-  const gains=Growth.apply({...p},z.effect);
-  const benefit=Object.entries(gains).filter(([,n])=>n>0).map(([k,n])=>skillName(k)+' +'+n).join(' · ');
-  const title=z.remote?t('网课','Online'):z.away?t('跨省','Travel'):t('本地','Local');
-  return `<div class="taOffer${z.gate?' taLocked':''}">
-   <div><strong>${esc(spend)}</strong><small>${esc(bill)}</small></div>
-   ${btn('campTake:'+c.id+':'+(z.remote?'remote':'visit'),esc(z.gate?title:action),'taEnroll',!!z.gate,`aria-label="${esc(L(c.title)+' · '+action+' · '+topicName(p.subject)+' · '+spend)}"`)}
-   <p>${esc(z.gate||benefit||t('相关能力已满','Skills at maximum'))}</p>
-  </div>`
- }
- function card(p,{c,offers,ready}){
-  const type=({camp:t('训练营','Camp'),club:t('社团','Club'),class:t('课程','Course')})[c.kind];
-  const where=c.prov?L(c.city):t('全国网课','Nationwide online');
-  const grade=c.min===c.max?gradeName(c.min):t(gradeName(c.min)+'至'+gradeName(c.max),`Grades ${c.min}–${c.max}`);
-  const terms=season(c),when=terms.length===4?t('全学年','All terms'):t(`第 ${terms.join('、')} 学段`,`${terms.length===1?'Term':'Terms'} ${terms.join(', ')}`);
-  const range=topics(c).length===4?t('四科任选','Any subject'):topics(c).map(topicName).join(' / ');
-  const citation=c.year?t(`${c.year} 年资料`,`${c.year} record`):t('资料出处','Source');
-  const reference=c.source?sourceLine(citation,c.source):c.year?`<small>${esc(citation)}</small>`:'';
-  return `<article class="taCard${ready?' taReady':''}">
-   <div class="taRow"><b>${esc(where)} · ${esc(type)}</b><span>${esc(gateLabels()[c.access])}</span></div>
-   <h4>${esc(L(c.title))}</h4>
-   <div class="taRange">${esc([grade,when,range].join(' · '))}</div>
-   <p class="taDetail">${esc(L(c.detail))}</p>
-   <div class="taBottom"><div class="taModes">${offers.map(z=>choice(p,c,z)).join('')}</div>${reference}</div>
-  </article>`
- }
- function open(filter='all',subject='all'){
-  const p=game;
-  if(p?.id!=='CHN'||p.lab)return false;
-  const f=filter==='local'?'local':['remote','online'].includes(filter)?'remote':
-   ['away','travel','visit','cross'].includes(filter)?'away':'all';
-  const s=FIELDS.includes(subject)?subject:'all',target=s==='all'?p.subject:s;
-  views.set(p,{target,term:p.term,grade:p.grade,left:p.left,original:p.subject});
-  const view={...p,subject:target};
-  const rows=list(p).flatMap(c=>{
-   if(s!=='all'&&!topics(c).includes(s))return [];
-   const offers=modes(p,c,f).map(method=>offer(view,c,method));
-   return offers.length?[{c,offers,ready:offers.some(z=>!z.gate)}]:[]
-  });
-  rows.sort((a,b)=>Number(b.ready)-Number(a.ready)||province(p,a.c)-province(p,b.c));
-  const tab=(k,label,group)=>{
-   const active=group?k===s:k===f;
-   return btn('tutorAtlas:'+(group?f:k)+':'+(group?k:s),esc(label),'taTab',false,`aria-pressed="${active}"`)
-  };
-  const filters=[['local',t('本地','Local')],['away',t('跨省','Travel')],['remote',t('网课','Online')],['all',t('全部','All')]];
-  const summary=[R(p.prov),gradeName(p.grade),t(`第 ${p.term} 学段`,`Term ${p.term}`)].filter(Boolean).join(' · ');
-  const ready=rows.filter(x=>x.ready).length;
-  const label=t(`本次练${topicName(target)}，报名即占用 1 个时段。每门课每学年限一次，线上线下共用名额。`,
-   `Train in ${topicName(target).toLowerCase()}. Enrolling uses one slot. Each course is available once per school year across both formats.`);
-  const empty=t('当前范围没有这门课。换个地区或科目再看。','No courses match. Try another location or subject.');
-  pop(t('竞赛课程与训练营','Courses & camps'),`<section class="taBoard">
-   <div class="taNav">
-    <div class="taSummary"><strong>${esc(summary)}</strong>${PuzzleClub.menu(p,'mini')}
-     <span>${t('时段','Slots')} <b>${p.left}</b></span><span>${t('预算','Credits')} <b>${p.cash}</b></span><span>${t('精力','Energy')} <b>${p.energy}</b></span>
-    </div>
-    <div class="taFilters">
-     <div role="group" aria-label="${t('地区与形式','Location and format')}">${filters.map(([k,n])=>tab(k,n,false)).join('')}</div>
-     <div role="group" aria-label="${t('科目','Subject')}">${tab('all',t('全科','All subjects'),true)}${FIELDS.map(k=>tab(k,topicName(k),true)).join('')}</div>
-    </div>
-   </div>
-   <div class="taCaption"><strong>${t(`可参加 ${ready} 项`,`${ready} available`)}</strong><span>${esc(label)}</span></div>
-   <p class="taNote">${t('课程安排、门槛与费用为游戏设定。训练不授予参赛或晋级资格。','Schedules, entry rules and costs are simulated. Training does not grant contest entry or qualification.')}</p>
-   ${rows.length?`<div class="taCards">${rows.map(x=>card(view,x)).join('')}</div>`:`<div class="taEmpty">${empty}</div>`}
-  </section>`);
-  return true
- }
+ // 每门课到场、上网各算一条。
+ const offers=p=>list(p).flatMap(c=>[...(hasVisit(c)?['visit']:[]),...(hasRemote(c)?['remote']:[])].map(m=>({c,...offer(p,c,m)})));
  function journal(c,p,z){
   const special=CampLines.get(c.id,p);
   const notes={
@@ -138,14 +64,10 @@ const TutorAtlas=(()=>{
   if(ui!=='life'||!slot(p)||!['visit','remote'].includes(method))return false;
   const c=list(p).find(x=>x.id===id);
   if(!c)return false;
-  const v=views.get(p);
-  const target=v&&v.term===p.term&&v.grade===p.grade&&v.left===p.left&&v.original===p.subject?v.target:p.subject;
-  const preview={...p,subject:target},z=offer(preview,c,method);
+  const z=offer(p,c,method);
   if(z.gate)return false;
-  const message=journal(c,preview,z);
-  views.delete(p);
+  const message=journal(c,p,z);
   invalidateTrainingPlan(p);
-  p.subject=target;
   countEvent(p,z.key);
   trainMemory(p,c.skill);p.left--;
   p.showDelta=Growth.apply(p,z.effect);
@@ -154,5 +76,5 @@ const TutorAtlas=(()=>{
   logPair(p.banner,p.showDelta);refresh(false);
   return true
  }
- return {list,offer,open,take}
+ return {list,offer,offers,take}
 })();

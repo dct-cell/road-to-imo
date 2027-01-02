@@ -1,0 +1,191 @@
+{
+ "key": "QUEST-11-3",
+ "sub": "C",
+ "kind": "p",
+ "d": 2.3,
+ "r": 0,
+ "min": 10,
+ "tags": [
+  "COUNT",
+  "SEQ"
+ ],
+ "source": {
+  "series": [
+   "Crux 数学杂志",
+   "Crux Mathematicorum"
+  ],
+  "year": 2011
+ },
+ "text": [
+  "$n$ 张卡片上写着 $1,2,\\ldots,n$。从中选出至少一张，要求选出的每个数都不小于选出的张数。证明选法恰好有 $F_{n+2}-1$ 种，其中 $F_1=F_2=1$，$F_j=F_{j-1}+F_{j-2}$。",
+  "There are $n$ cards numbered $1,2,\\ldots,n$. Choose at least one card so that every chosen number is at least the number of cards chosen. Prove that there are exactly $F_{n+2}-1$ ways, where $F_1=F_2=1$ and $F_j=F_{j-1}+F_{j-2}$."
+ ],
+ "hint": [
+  "看最大的那张 $n$，选还是不选？",
+  "Look at the largest card $n$. Is it chosen or not?"
+ ],
+ "way": [
+  "看 $n$ 这张选不选，分两类，找出和斐波那契一样的递推。",
+  "Split by whether card $n$ is chosen and find a Fibonacci recursion."
+ ],
+ "traps": [
+  [
+   [
+    "每多一张卡片，选法就翻一倍，再和斐波那契数列比较。",
+    "Each new card doubles the number of ways. Compare that with the Fibonacci numbers."
+   ],
+   [
+    "没有翻倍。$n=1,2,3,4$ 时依次是 1、2、4、7 种。",
+    "It does not double. For $n=1,2,3,4$ there are 1, 2, 4 and 7 ways."
+   ]
+  ],
+  [
+   [
+    "写出斐波那契数列的通项公式，代进去验证。",
+    "Write the closed formula for $F_n$ and substitute it."
+   ],
+   [
+    "通项公式只是换了写法，没有数出选法有多少种。",
+    "A formula for $F_n$ says nothing about how many choices there are."
+   ]
+  ],
+  [
+   [
+    "只看选出的最小的数 $m$，后面的随便选，有 $2^{n-m}$ 种。",
+    "Fix the smallest chosen number $m$. The rest are free, giving $2^{n-m}$ ways."
+   ],
+   [
+    "张数不能超过 $m$，后面的不能随便选。",
+    "At most $m$ cards may be chosen, so the rest are not free."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "把“一张也不选”也算上，总数记作 $g(n)$。不选卡片 $n$ 的有多少种？",
+    "Count the empty choice as well and call the total $g(n)$. How many choices leave out card $n$?"
+   ],
+   "ok": "$g(n-1)$",
+   "why": [
+    "剩下 $1$ 到 $n-1$，要求一点没变。",
+    "Cards $1$ to $n-1$ are left and the rule is the same."
+   ],
+   "no": [
+    [
+     "$g(n)-1$",
+     [
+      "减 1 去掉的是空的选法，不是含 $n$ 的。",
+      "Taking off 1 removes the empty choice, not those with $n$."
+     ]
+    ],
+    [
+     "$g(n-1)-1$",
+     [
+      "空的选法也不含 $n$，要算进去。",
+      "The empty choice also leaves out $n$, so keep it."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "选了 $n$，一共选 $k$ 张。拿走 $n$，剩下 $k-1$ 张，每个数都至少是 $k$。怎样变回同样的问题？",
+    "Suppose $n$ is chosen among $k$ cards. Remove it. The other $k-1$ numbers are all at least $k$. How do we get the same problem again?"
+   ],
+   "ok": [
+    "把剩下的每个数都减 1",
+    "Subtract 1 from each of them"
+   ],
+   "why": [
+    "减完至少是 $k-1$，正好不小于剩下的张数。",
+    "They become at least $k-1$, which is the number of cards left."
+   ],
+   "no": [
+    [
+     [
+      "不用改，直接就是同样的问题",
+      "Change nothing. It is the same problem already"
+     ],
+     [
+      "现在要求每个数至少是 $k$，比张数 $k-1$ 多 1，条件更严。",
+      "Each number must be at least $k$, one more than the $k-1$ cards. The rule is stricter."
+     ]
+    ],
+    [
+     [
+      "把剩下的每个数都减 2",
+      "Subtract 2 from each of them"
+     ],
+     [
+      "减完只保证至少是 $k-2$，可能比张数小。",
+      "That only gives at least $k-2$, which may be below the number of cards."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "减 1 以后，剩下的数能取哪些？这一类有多少种？",
+    "After subtracting 1, which numbers are possible? How many choices is that?"
+   ],
+   "ok": [
+    "$1$ 到 $n-2$，有 $g(n-2)$ 种",
+    "$1$ to $n-2$, so $g(n-2)$"
+   ],
+   "why": [
+    "原来最大是 $n-1$，减 1 是 $n-2$。每个数加回 1，再放回 $n$，就能还原。",
+    "The largest was $n-1$, now $n-2$. Add 1 back and return $n$ to reverse it."
+   ],
+   "no": [
+    [
+     [
+      "$1$ 到 $n-1$，有 $g(n-1)$ 种",
+      "$1$ to $n-1$, so $g(n-1)$"
+     ],
+     [
+      "$n$ 已经拿走，最大的 $n-1$ 还要减 1。",
+      "Card $n$ is gone, and $n-1$ also drops by 1."
+     ]
+    ],
+    [
+     [
+      "$2$ 到 $n-1$，有 $g(n-2)$ 种",
+      "$2$ to $n-1$, so $g(n-2)$"
+     ],
+     [
+      "个数碰巧一样，可是减 1 以后最大只到 $n-2$。",
+      "The count happens to match, but after subtracting 1 the largest is $n-2$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "所以 $g(n)=g(n-1)+g(n-2)$，又 $g(1)=2$，$g(2)=3$。$g(n)$ 是什么？",
+    "So $g(n)=g(n-1)+g(n-2)$, with $g(1)=2$ and $g(2)=3$. What is $g(n)$?"
+   ],
+   "ok": "$F_{n+2}$",
+   "why": [
+    "$F_3=2$，$F_4=3$，递推也一样。去掉空的选法，就是 $F_{n+2}-1$。",
+    "$F_3=2$, $F_4=3$ and the recursion agrees. Drop the empty choice to get $F_{n+2}-1$."
+   ],
+   "no": [
+    [
+     "$F_{n+1}$",
+     [
+      "$n=1$ 时 $F_2=1$，可是 $g(1)=2$。",
+      "For $n=1$, $F_2=1$ but $g(1)=2$."
+     ]
+    ],
+    [
+     "$F_{n+2}-1$",
+     [
+      "这是去掉空选法以后的。$g$ 还包括空的。",
+      "That is the count without the empty choice. $g$ includes it."
+     ]
+    ]
+   ]
+  }
+ ]
+}

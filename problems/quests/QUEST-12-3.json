@@ -1,0 +1,32 @@
+{
+ "key": "QUEST-12-3", "sub": "G", "kind": "p", "d": 2.6, "r": 0, "min": 10, "tags": ["EUCLID"],
+ "source": {"series": ["原创题", "Original problem"]},
+ "text": ["$A,B,C,D$ 是圆上顺次四点，$AC$ 交 $BD$ 于 $E$。过 $A,E,B$ 的圆交直线 $BC$ 于另一点 $F$。设 $\\triangle BFD$ 的外心为 $O$，且 $O\\ne A$。证明：$OA\\perp AC$。", "Points $A,B,C,D$ lie on a circle in this order, and $AC$ meets $BD$ at $E$. The circle through $A,E,B$ meets the line $BC$ again at $F$. Let $O$ be the circumcentre of triangle $BFD$, with $O\\ne A$. Prove that $OA\\perp AC$."],
+ "hint": ["不用追角。$C$ 和 $E$ 到圆 $BFD$ 的幂都能换成 $AC$ 上的线段。", "No angle chase is needed. The powers of $C$ and $E$ in circle $BFD$ turn into lengths on $AC$."],
+ "way": ["用圆幂算出 $CO^2-EO^2$，再和 $CA^2-EA^2$ 比。", "Compute $CO^2-EO^2$ by power of a point and compare it with $CA^2-EA^2$."],
+ "traps": [
+  [["证明直线 $AC$ 和圆 $BFD$ 切于 $A$，半径就垂直于切线。", "Show that the line $AC$ touches circle $BFD$ at $A$, so the radius is perpendicular to it."], ["$E$ 在弦 $BD$ 上，也就在圆内，直线 $AC$ 和这个圆有两个交点。", "$E$ lies on the chord $BD$, inside the circle, so the line $AC$ cuts the circle twice."]],
+  [["证明 $O$ 在圆 $ABCD$ 上，并且 $OC$ 是直径。", "Show that $O$ lies on circle $ABCD$ and that $OC$ is a diameter."], ["$O$ 一般不在圆 $ABCD$ 上，量一量图就能看出来。", "In general $O$ is not on circle $ABCD$, as the figure already shows."]],
+  [["证明 $AB=AF$，再由 $OB=OF$ 得到 $OA$ 是中垂线。", "Show $AB=AF$; with $OB=OF$ this makes $OA$ a perpendicular bisector."], ["这最多得到 $OA\\perp BC$，不是 $OA\\perp AC$，而且 $AB=AF$ 一般不成立。", "At best this gives $OA\\perp BC$, not $OA\\perp AC$, and $AB=AF$ is false in general."]]
+ ],
+ "steps": [
+  {"ask": ["设圆 $BFD$ 的半径为 $r$，则 $CO^2-r^2=CF\\cdot CB$。它还等于什么？", "Let circle $BFD$ have radius $r$, so $CO^2-r^2=CF\\cdot CB$. What else is this equal to?"],
+   "ok": "$CE\\cdot CA$", "why": ["$A,E,B,F$ 共圆，从 $C$ 引出的两条割线是 $CEA$ 和 $CFB$。", "$A,E,B,F$ are concyclic, and $CEA$ and $CFB$ are two secants from $C$."],
+   "no": [["$CE\\cdot EA$", ["割线要从 $C$ 量到两个交点，是 $CE$ 和 $CA$。", "Both lengths are measured from $C$: $CE$ and $CA$."]], ["$CA^2$", ["$CA$ 不是圆 $AEB$ 的切线，它和圆还交于 $E$。", "$CA$ is not a tangent of circle $AEB$; it also meets the circle at $E$."]]]},
+  {"ask": ["$E$ 在弦 $BD$ 上，所以 $r^2-EO^2=EB\\cdot ED$。它还等于什么？", "$E$ is on the chord $BD$, so $r^2-EO^2=EB\\cdot ED$. What else is this equal to?"],
+   "ok": "$EA\\cdot EC$", "why": ["$A,B,C,D$ 共圆，$AC$ 和 $BD$ 是交于 $E$ 的两条弦。", "$A,B,C,D$ are concyclic, and $AC$ and $BD$ are chords meeting at $E$."],
+   "no": [["$CE\\cdot CA$", ["那是 $C$ 对圆 $AEB$ 的幂。这里要从 $E$ 量起。", "That is the power of $C$ in circle $AEB$. Here lengths start at $E$."]], ["$EA^2$", ["弦 $AC$ 的两段是 $EA$ 和 $EC$，一般不相等。", "The chord $AC$ is split into $EA$ and $EC$, which usually differ."]]]},
+  {"ask": ["两式相加，并注意 $CE=CA-EA$。$CO^2-EO^2$ 等于什么？", "Add the two relations and use $CE=CA-EA$. What is $CO^2-EO^2$?"],
+   "ok": "$CA^2-EA^2$", "why": ["$CE\\cdot CA+EA\\cdot EC=CE(CA+EA)=(CA-EA)(CA+EA)$。", "$CE\\cdot CA+EA\\cdot EC=CE(CA+EA)=(CA-EA)(CA+EA)$."],
+   "no": [["$CA^2+EA^2$", ["提出的 $CE$ 是 $CA-EA$，乘出来是平方差。", "The common factor $CE$ is $CA-EA$, so the product is a difference of squares."]], ["$CE^2$", ["$CE$ 乘的是 $CA+EA$，不是 $CA-EA$。", "$CE$ is multiplied by $CA+EA$, not by $CA-EA$."]]]},
+  {"ask": ["$CO^2-EO^2=CA^2-EA^2$ 说明 $O$ 在哪里？", "What does $CO^2-EO^2=CA^2-EA^2$ say about $O$?"],
+   "ok": ["在过 $A$ 且垂直于 $AC$ 的直线上", "On the line through $A$ perpendicular to $AC$"], "why": ["设 $O$ 在直线 $AC$ 上的垂足是 $H$，则 $CH^2-EH^2=CA^2-EA^2$。$H$ 沿直线移动时，左边一直在增或一直在减，所以只能 $H=A$。", "Let $H$ be the foot from $O$ to line $AC$. Then $CH^2-EH^2=CA^2-EA^2$. As $H$ moves along the line the left side changes steadily in one direction, so $H=A$."],
+   "no": [[["在线段 $CE$ 的中垂线上", "On the perpendicular bisector of $CE$"], ["那要 $CO=EO$。这里 $CA>EA$，差不是 0。", "That needs $CO=EO$. Here $CA>EA$, so the difference is not 0."]], [["在以 $CE$ 为直径的圆上", "On the circle with diameter $CE$"], ["那是 $CO^2+EO^2=CE^2$，是和，不是差。", "That is $CO^2+EO^2=CE^2$, a sum and not a difference."]]]}
+ ],
+ "fig": {
+  "pts": {"A": [-2.48711, 1.67758], "B": [-2.96307, -0.4693], "C": [2.91089, -0.72577], "D": [1.45443, 2.62386], "E": [-0.90377, 0.97263], "F": [-1.28159, -0.54272], "O": [-1.97696, 2.82339]},
+  "circ": [["A", "B", "C"], ["A", "E", "B"], ["B", "F", "D"]],
+  "seg": ["AC", "BD", "BC", "OA"],
+  "facts": [["cyc", "A", "B", "C", "D"], ["col", "A", "E", "C"], ["col", "B", "E", "D"], ["cyc", "A", "E", "B", "F"], ["col", "B", "F", "C"], ["eq", "OB", "OF"], ["eq", "OB", "OD"], ["perp", "OA", "AC"]]
+ }
+}

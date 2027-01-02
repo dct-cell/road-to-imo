@@ -1,0 +1,33 @@
+{
+ "key": "IMO-1964-6", "sub": "G", "kind": "p", "d": 2.34, "r": 0, "min": 9, "tags": ["SOLID", "VECTOR"],
+ "source": {"series": "IMO", "year": 1964, "no": "6"},
+ "text": ["四面体 $ABCD$ 中，$D_0$ 是 $\\triangle ABC$ 的重心，连接 $DD_0$。过 $A,B,C$ 分别作 $DD_0$ 的平行线，依次交平面 $BCD,CAD,ABD$ 于 $A_1,B_1,C_1$。证明：$ABCD$ 的体积是 $A_1B_1C_1D_0$ 体积的三分之一。如果 $D_0$ 是 $\\triangle ABC$ 内部任意一点，结论还成立吗？", "In the tetrahedron $ABCD$, the vertex $D$ is joined to $D_0$, the centroid of $\\triangle ABC$. Lines parallel to $DD_0$ are drawn through $A,B$ and $C$. They meet the planes $BCD,CAD$ and $ABD$ at $A_1,B_1$ and $C_1$ respectively. Prove that the volume of $ABCD$ is one third of the volume of $A_1B_1C_1D_0$. Is the result still true if $D_0$ is any point inside $\\triangle ABC$?"],
+ "hint": ["把 $D_0$ 当原点，一般的点和重心可以一起算。", "Put the origin at $D_0$. The general point is then no harder than the centroid."],
+ "way": ["以 $D_0$ 为原点用向量，写出 $A_1,B_1,C_1$，再用混合积比较体积。", "Use vectors from $D_0$, write down $A_1,B_1,C_1$, and compare volumes by triple products."],
+ "traps": [
+  [["用仿射变换化成正四面体，只算 $D_0$ 是中心的情形，两问一起解决。", "Map to a regular tetrahedron by an affine map, compute with $D_0$ the centre, and settle both questions."], ["仿射变换把重心变成重心。$D_0$ 是别的点时，变不成中心。", "Affine maps send centroids to centroids. Any other $D_0$ cannot be moved to the centre."]],
+  [["证明 $A_1B_1C_1$ 是 $ABC$ 平移来的，再比较高，两问一起解决。", "Show that $A_1B_1C_1$ is a translate of $ABC$, then compare heights to settle both questions."], ["只有重心时 $AA_1,BB_1,CC_1$ 才等长。一般的点得不到平移。", "$AA_1,BB_1,CC_1$ are equal only for the centroid. For a general point there is no translation."]],
+  [["证明 $ABCD$ 整个在 $A_1B_1C_1D_0$ 里面，再把剩下的部分切成两块等体积的。", "Show $ABCD$ lies inside $A_1B_1C_1D_0$, then cut the rest into two pieces of the same volume."], ["$A_1B_1C_1D_0$ 和平面 $ABC$ 只有公共点 $D_0$，所以 $A,B,C$ 都在它外面。", "$A_1B_1C_1D_0$ meets the plane $ABC$ only at $D_0$, so $A,B,C$ are all outside it."]]
+ ],
+ "steps": [
+  {"ask": ["以 $D_0$ 为原点，向量用小写字母。$\\alpha a+\\beta b+\\gamma c=0$，系数为正，和为 1（重心时都是 $\\dfrac13$）。$A_1=a+td$ 在平面 $BCD$ 上，$t$ 是多少？", "Take $D_0$ as origin and let $a,b,c,d$ be the vectors of $A,B,C,D$. Then $\\alpha a+\\beta b+\\gamma c=0$ with $\\alpha,\\beta,\\gamma>0$ and sum 1 (all $\\dfrac13$ for the centroid). If $A_1=a+td$ lies in the plane $BCD$, what is $t$?"],
+   "ok": "$t=\\dfrac1\\alpha$", "why": ["$a+td=-\\dfrac\\beta\\alpha b-\\dfrac\\gamma\\alpha c+td$。点在平面 $BCD$ 上，系数和要等于 1，得 $t=1+\\dfrac{\\beta+\\gamma}\\alpha=\\dfrac1\\alpha$。", "$a+td=-\\dfrac\\beta\\alpha b-\\dfrac\\gamma\\alpha c+td$. In the plane $BCD$ the coefficients add to 1, so $t=1+\\dfrac{\\beta+\\gamma}\\alpha=\\dfrac1\\alpha$."],
+   "no": [["$t=\\dfrac{1-\\alpha}\\alpha$", ["这是让系数和等于 0。点在平面上，系数和要等于 1。", "This makes the coefficients add to 0. For a point in the plane they must add to 1."]], ["$t=\\alpha$", ["重心时会得到 $t=\\dfrac13$，系数和是 $-2+\\dfrac13$，不是 1。", "For the centroid this gives $t=\\dfrac13$, and the coefficients add to $-2+\\dfrac13$, not 1."]]]},
+  {"ask": ["同理 $B_1=b+\\dfrac d\\beta$，$C_1=c+\\dfrac d\\gamma$。记混合积 $[x,y,z]=x\\cdot(y\\times z)$，把 $[A_1,B_1,C_1]$ 展开。哪些项一定是 0？", "Likewise $B_1=b+\\dfrac d\\beta$ and $C_1=c+\\dfrac d\\gamma$. Write $[x,y,z]=x\\cdot(y\\times z)$ and expand $[A_1,B_1,C_1]$. Which terms must vanish?"],
+   "ok": ["$[a,b,c]$，以及含两个或三个 $d$ 的项", "$[a,b,c]$ and every term with two or three $d$'s"], "why": ["$a,b,c$ 在过原点的平面 $ABC$ 里，混合积为 0。有两个相同向量的混合积也是 0。", "$a,b,c$ lie in the plane $ABC$ through the origin, so their product is 0. A product with a repeated vector is also 0."],
+   "no": [[["只有含两个或三个 $d$ 的项", "Only the terms with two or three $d$'s"], ["原点 $D_0$ 在平面 $ABC$ 上，$a,b,c$ 共面，所以 $[a,b,c]=0$。", "The origin $D_0$ is in the plane $ABC$, so $a,b,c$ are coplanar and $[a,b,c]=0$."]], [["$[a,b,c]$，以及恰好含一个 $d$ 的项", "$[a,b,c]$ and every term with exactly one $d$"], ["$[d,b,c]$ 是四面体 $DD_0BC$ 体积的 6 倍（带符号），不是 0。", "$[d,b,c]$ is six times the signed volume of $DD_0BC$, which is not 0."]]]},
+  {"ask": ["剩下三项，第一项是 $\\dfrac{[d,b,c]}\\alpha$。设 $S=[d,b,c]+[a,d,c]+[a,b,d]$，$|S|$ 是 $ABCD$ 体积的 6 倍。$[d,b,c]$ 是 $S$ 的几倍？", "Three terms remain, the first being $\\dfrac{[d,b,c]}\\alpha$. Let $S=[d,b,c]+[a,d,c]+[a,b,d]$, so $|S|$ is six times the volume of $ABCD$. What fraction of $S$ is $[d,b,c]$?"],
+   "ok": "$\\alpha$", "why": ["同以 $D$ 为顶点，体积比等于底面积比，$\\triangle D_0BC$ 的面积是 $\\triangle ABC$ 的 $\\alpha$ 倍。", "With common apex $D$, volumes are in the ratio of the bases, and $\\triangle D_0BC$ has $\\alpha$ times the area of $\\triangle ABC$."],
+   "no": [["$1-\\alpha$", ["这是 $\\triangle D_0CA$ 和 $\\triangle D_0AB$ 合起来的比例。", "That is the share of $\\triangle D_0CA$ and $\\triangle D_0AB$ together."]], ["$\\dfrac13$", ["只有 $D_0$ 是重心时，三块才一样大。", "The three pieces are equal only when $D_0$ is the centroid."]]]},
+  {"ask": ["$D_0A_1B_1C_1$ 和 $ABCD$ 的体积比是多少？", "What is the ratio of the volume of $D_0A_1B_1C_1$ to that of $ABCD$?"],
+   "ok": ["总是 3，$D_0$ 在内部哪里都一样", "Always 3, wherever $D_0$ is inside"], "why": ["$\\dfrac{\\alpha S}\\alpha+\\dfrac{\\beta S}\\beta+\\dfrac{\\gamma S}\\gamma=3S$。重心的情形得证，推广也成立。", "$\\dfrac{\\alpha S}\\alpha+\\dfrac{\\beta S}\\beta+\\dfrac{\\gamma S}\\gamma=3S$. This proves the centroid case and the general one."],
+   "no": [[["重心时是 3，别的点会变成 $\\dfrac1{9\\alpha\\beta\\gamma}$", "3 for the centroid, but $\\dfrac1{9\\alpha\\beta\\gamma}$ elsewhere"], ["三项各自约掉 $\\alpha,\\beta,\\gamma$，结果和位置无关。", "$\\alpha,\\beta,\\gamma$ cancel term by term, so the position does not matter."]], [["总是 $\\dfrac13$，$D_0$ 在内部哪里都一样", "Always $\\dfrac13$, wherever $D_0$ is inside"], ["比反了。$[A_1,B_1,C_1]=3S$，新四面体更大。", "That is upside down. $[A_1,B_1,C_1]=3S$, so the new tetrahedron is larger."]]]}
+ ],
+ "fig": {
+  "pts": {"A": [-2.2, -1.1, 0.0], "B": [2.0, -1.5, 0.0], "C": [0.2, 2.6, 0.0], "D": [0.3, 0.0, 1.2], "D_0": [0, 0, 0], "A_1": [-1.3, -1.1, 3.6], "B_1": [2.9, -1.5, 3.6], "C_1": [1.1, 2.6, 3.6], "K": [1.1, 0.55, 0.0], "L": [-1.0, 0.75, 0.0], "N": [-0.1, -1.3, 0.0]},
+  "hide": ["K", "L", "N"],
+  "seg": ["AB", "AD", "BD", ["A", "A_1"], ["B", "B_1"], ["A_1", "B_1"], ["B_1", "C_1"], ["C_1", "A_1"], ["D_0", "A_1"], ["D_0", "B_1"]],
+  "dash": ["BC", "CA", "CD", ["D", "D_0"], ["C", "C_1"], ["D_0", "C_1"]],
+  "facts": [["mid", "K", "BC"], ["mid", "L", "CA"], ["mid", "N", "AB"], ["col", "A", "D_0", "K"], ["col", "B", "D_0", "L"], ["col", "C", "D_0", "N"], ["para", ["A", "A_1"], ["D", "D_0"]], ["para", ["B", "B_1"], ["D", "D_0"]], ["para", ["C", "C_1"], ["D", "D_0"]], ["col", "A_1", "D", "K"], ["col", "B_1", "D", "L"], ["col", "C_1", "D", "N"]]
+ }
+}

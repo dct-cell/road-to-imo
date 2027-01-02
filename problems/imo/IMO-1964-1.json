@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1964-1", "sub": "N", "kind": "p", "d": 1.1, "r": 0, "min": 9, "tags": ["MOD", "DIV"],
+ "source": {"series": "IMO", "year": 1964, "no": "1"},
+ "text": ["(1) 求所有正整数 $n$，使 $2^n-1$ 能被 $7$ 整除。\n(2) 证明：没有正整数 $n$ 使 $2^n+1$ 能被 $7$ 整除。", "(a) Find all positive integers $n$ for which $2^n-1$ is divisible by $7$.\n(b) Prove that there is no positive integer $n$ for which $2^n+1$ is divisible by $7$."],
+ "hint": ["把 $2,4,8,16,\\dots$ 除以 7 的余数写几个看看。", "Write down the remainders of $2,4,8,16,\\dots$ on division by 7."],
+ "way": ["$2^3$ 除以 7 余 1，所以余数每三个一循环，两问都看余数表。", "$2^3$ leaves remainder 1 on division by 7, so remainders repeat every three steps. Read both parts off the list."],
+ "traps": [
+  [["由费马小定理 $2^6\\equiv1\\pmod7$，得出第一问的答案是 6 的倍数。", "By Fermat $2^6\\equiv1\\pmod7$, so the answer to (a) is the multiples of 6."], ["费马小定理只保证 6 的倍数可以，没说别的不行。$n=3$ 就给出 7。", "Fermat shows multiples of 6 work, not that others fail. $n=3$ already gives 7."]],
+  [["按 $n$ 的奇偶分两类，看 $2^n$ 除以 7 的余数。", "Split into $n$ odd and $n$ even and look at $2^n$ modulo 7."], ["$n=1$ 和 $n=3$ 都是奇数，余数却是 2 和 1。奇偶分不开。", "$n=1$ and $n=3$ are both odd, yet the remainders are 2 and 1. Parity does not separate them."]],
+  [["$n$ 为奇数时 $2^n+1$ 有因子 3，由此说明它没有因子 7。", "For odd $n$, $2^n+1$ has the factor 3, so it cannot have the factor 7."], ["有因子 3 不妨碍有因子 7，比如 21。", "A factor 3 does not exclude a factor 7. Take 21."]]
+ ],
+ "steps": [
+  {"ask": ["$2,2^2,2^3,2^4,\\dots$ 除以 7 的余数怎样循环？", "How do the remainders of $2,2^2,2^3,2^4,\\dots$ on division by 7 repeat?"],
+   "ok": "$2,4,1,\\ 2,4,1,\\dots$", "why": ["$2^3=8\\equiv1\\pmod7$，所以每过三项就回到开头。", "$2^3=8\\equiv1\\pmod7$, so the list restarts after every three terms."],
+   "no": [["$2,4,6,\\ 2,4,6,\\dots$", ["第三项是 $8$，除以 7 余 1，不是 6。", "The third term is $8$, which leaves 1, not 6."]], ["$2,4,1,6,\\ 2,4,1,6,\\dots$", ["第四项是 $16=14+2$，余 2，已经回到开头了。", "The fourth term is $16=14+2$, which leaves 2. The list has already restarted."]]]},
+  {"ask": ["哪些 $n$ 使 $7\\mid2^n-1$？", "For which $n$ does $7\\mid2^n-1$ hold?"],
+   "ok": ["$n$ 是 3 的倍数", "$n$ is a multiple of 3"], "why": ["就是要余数为 1。表里只有第 3、6、9、… 项是 1。", "We need remainder 1. In the list only terms 3, 6, 9, … equal 1."],
+   "no": [[["$n$ 是 6 的倍数", "$n$ is a multiple of 6"], ["漏了一半：$n=3$ 时 $2^3-1=7$。", "That misses half of them: $n=3$ gives $2^3-1=7$."]], [["$n$ 除以 3 余 1", "$n$ leaves remainder 1 on division by 3"], ["$n=1$ 时 $2^1-1=1$，不能被 7 整除。", "$n=1$ gives $2^1-1=1$, which is not divisible by 7."]]]},
+  {"ask": ["第二问，假设 $7\\mid2^n+1$，$2^n$ 除以 7 应该余几？", "For (b), suppose $7\\mid2^n+1$. What remainder must $2^n$ leave?"],
+   "ok": "$6$", "why": ["$2^n\\equiv-1\\equiv6\\pmod7$。", "$2^n\\equiv-1\\equiv6\\pmod7$."],
+   "no": [["$1$", ["余 1 时 $2^n+1$ 余 2。", "Remainder 1 makes $2^n+1$ leave 2."]], ["$0$", ["那样 $2^n+1$ 余 1。", "Then $2^n+1$ leaves 1."]]]},
+  {"ask": ["为什么这不可能？", "Why is that impossible?"],
+   "ok": ["余数只会是 1、2、4", "The only remainders are 1, 2 and 4"], "why": ["余数表里没有 6，所以第二问得证。", "The number 6 never appears in the list, which proves (b)."],
+   "no": [[["$2^n+1$ 是奇数，奇数不是 7 的倍数", "$2^n+1$ is odd, and odd numbers are not multiples of 7"], ["奇数可以是 7 的倍数，比如 21。", "An odd number can be a multiple of 7, such as 21."]], [["$2^n-1$ 已是 7 的倍数，$2^n+1$ 就不是", "$2^n-1$ is a multiple of 7, so $2^n+1$ is not"], ["只有 $3\\mid n$ 时 $2^n-1$ 才是 7 的倍数，别的 $n$ 还没管。", "$2^n-1$ is a multiple of 7 only when $3\\mid n$. Other $n$ are not covered."]]]}
+ ]
+}

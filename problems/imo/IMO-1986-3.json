@@ -1,0 +1,188 @@
+{
+ "key": "IMO-1986-3",
+ "sub": "C",
+ "kind": "p",
+ "d": 5.05,
+ "r": 0,
+ "min": 11,
+ "tags": [
+  "INV"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1986,
+  "no": "3"
+ },
+ "text": [
+  "在正五边形的每个顶点上放一个整数，五个数的和是正数。如果三个相邻顶点上的数依次是 $x,y,z$，并且 $y<0$，就可以做一次操作：把 $x,y,z$ 分别换成 $x+y,-y,z+y$。只要五个数中至少有一个负数，就继续操作。这个过程是否一定在有限步之后停止？",
+  "An integer is assigned to each vertex of a regular pentagon so that the sum of all five numbers is positive. If three consecutive vertices are assigned the numbers $x,y,z$ respectively and $y<0$, then the following operation is allowed: $x,y,z$ are replaced by $x+y,-y,z+y$ respectively. Such an operation is performed repeatedly as long as at least one of the five numbers is negative. Determine whether this procedure necessarily comes to an end after a finite number of steps."
+ ],
+ "hint": [
+  "找一个由五个数算出来的量，让每次操作都把它变小。只用各数的平方还不够。",
+  "Look for a quantity that drops at every operation. The squares of the numbers alone are not enough."
+ ],
+ "way": [
+  "造一个非负整数，让它在每次操作时都至少减少一个固定的量。",
+  "Build a non-negative integer that drops by at least a fixed amount at each operation."
+ ],
+ "traps": [
+  [
+   [
+    "数负数的个数，证明每次操作都会少一个负数。",
+    "Count the negative numbers and show that each operation removes one."
+   ],
+   [
+    "$0,-1,0$ 变成 $-1,1,-1$，负数从一个变成两个。",
+    "$0,-1,0$ becomes $-1,1,-1$: one negative number turns into two."
+   ]
+  ],
+  [
+   [
+    "盯住五个数中最小的一个，证明它每次操作都变大。",
+    "Watch the smallest of the five numbers and show that it grows at each operation."
+   ],
+   [
+    "相邻的 $-3,-2$ 中对 $-2$ 操作，$-3$ 变成 $-5$，最小的数更小了。",
+    "With neighbours $-3,-2$, operating on $-2$ turns $-3$ into $-5$. The smallest gets smaller."
+   ]
+  ],
+  [
+   [
+    "找一组数，让它操作几次以后回到原样，说明可以不停。",
+    "Find numbers that return to the start after some operations, so the process can run for ever."
+   ],
+   [
+    "找不到。有一个量每次操作都严格变小，所以不会回到原样。",
+    "There are none. Some quantity strictly decreases at each operation, so no position returns."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "操作前后，五个数的和 $S$ 怎样变化？",
+    "How does the sum $S$ of the five numbers change under an operation?"
+   ],
+   "ok": [
+    "不变，一直是正整数",
+    "It stays the same, a positive integer"
+   ],
+   "why": [
+    "$(x+y)+(-y)+(z+y)=x+y+z$。所以始终有 $S\\ge1$。",
+    "$(x+y)+(-y)+(z+y)=x+y+z$. So $S\\ge1$ throughout."
+   ],
+   "no": [
+    [
+     [
+      "每次增加 $|y|$，越来越大",
+      "It grows by $|y|$ each time"
+     ],
+     [
+      "$y$ 变成 $-y$ 多了 $2|y|$，两边的数各少了 $|y|$，正好抵消。",
+      "Turning $y$ into $-y$ adds $2|y|$, and each neighbour loses $|y|$. They cancel."
+     ]
+    ],
+    [
+     [
+      "每次减少 $|y|$，越来越小",
+      "It falls by $|y|$ each time"
+     ],
+     [
+      "两边的数一共少了 $2|y|$，中间的数多了 $2|y|$，正好抵消。",
+      "The neighbours lose $2|y|$ in all and the middle gains $2|y|$. They cancel."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "五个数依次记为 $a_1,\\dots,a_5$，下标循环。下面哪个量每次操作都严格变小？",
+    "Let the numbers be $a_1,\\dots,a_5$ with cyclic indices. Which quantity strictly decreases at every operation?"
+   ],
+   "ok": "$\\sum a_i^2+\\sum(a_i+a_{i+1})^2$",
+   "why": [
+    "它把每个数和每个相邻两数之和都算进去。下一步算它的变化，正好出现 $S$。",
+    "It uses every number and every neighbouring sum. The next step computes its change, and $S$ appears."
+   ],
+   "no": [
+    [
+     "$\\sum a_i^2$",
+     [
+      "$5,0,-1,0,5$ 变成 $5,-1,1,-1,5$，平方和从 51 变成 53。",
+      "$5,0,-1,0,5$ becomes $5,-1,1,-1,5$, and the sum of squares rises from 51 to 53."
+     ]
+    ],
+    [
+     "$\\sum|a_i|$",
+     [
+      "$5,0,-1,0,5$ 变成 $5,-1,1,-1,5$，它从 11 变成 13。",
+      "$5,0,-1,0,5$ becomes $5,-1,1,-1,5$, and it rises from 11 to 13."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "设这个量是 $F$，五个数依次是 $w,x,y,z,v$，对 $y$ 操作。新的 $F$ 减去旧的 $F$ 是多少？",
+    "Call this quantity $F$. The numbers are $w,x,y,z,v$ in order and we operate on $y$. What is the new $F$ minus the old $F$?"
+   ],
+   "ok": "$2yS$",
+   "why": [
+    "单个平方共变 $2y(x+y+z)$，相邻和的平方共变 $2y(w+v)$，加起来是 $2y(w+x+y+z+v)$。",
+    "The single squares change by $2y(x+y+z)$ and the squares of neighbouring sums by $2y(w+v)$. Together this is $2y(w+x+y+z+v)$."
+   ],
+   "no": [
+    [
+     "$2y(x+y+z)$",
+     [
+      "这只是 $\\sum a_i^2$ 的变化。相邻和的平方还贡献 $2y(w+v)$。",
+      "That is only the change of $\\sum a_i^2$. The neighbouring sums add $2y(w+v)$."
+     ]
+    ],
+    [
+     "$-2yS$",
+     [
+      "$(x+y)^2-x^2=2xy+y^2$，$y$ 前面是正号。",
+      "$(x+y)^2-x^2=2xy+y^2$, so $y$ enters with a plus sign."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "为什么过程一定停止？",
+    "Why must the process stop?"
+   ],
+   "ok": [
+    "$y\\le-1$，$S\\ge1$，每次至少减少 2，而 $F\\ge0$，所以次数有限",
+    "$y\\le-1$ and $S\\ge1$, so $F$ drops by at least 2 each time while $F\\ge0$. Only finitely many steps fit"
+   ],
+   "why": [
+    "最多操作 $F/2$ 次。停下来时已经没有负数。",
+    "At most $F/2$ operations are possible. When it stops, no number is negative."
+   ],
+   "no": [
+    [
+     [
+      "$y<0$，$S>0$，$F$ 每次都严格变小，变小的数列总会停，所以次数有限",
+      "$y<0$ and $S>0$, so $F$ strictly decreases each time, and every decreasing sequence must stop"
+     ],
+     [
+      "严格变小不够，$1,\\frac12,\\frac14,\\dots$ 就不会停。要用到它们是整数。",
+      "Strict decrease is not enough: $1,\\frac12,\\frac14,\\dots$ never stops. We need integers."
+     ]
+    ],
+    [
+     [
+      "$y\\le-1$，$S\\ge1$，每次恰好减少 $2S$，所以一定操作 $F/(2S)$ 次后停止",
+      "$y\\le-1$ and $S\\ge1$, so $F$ drops by exactly $2S$ and we stop after exactly $F/(2S)$ steps"
+     ],
+     [
+      "减少的是 $2|y|S$，随 $y$ 变化，只能说至少 $2S$。",
+      "The drop is $2|y|S$, which depends on $y$. We only know it is at least $2S$."
+     ]
+    ]
+   ]
+  }
+ ]
+}

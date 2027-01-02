@@ -1,0 +1,172 @@
+{
+ "key": "QUEST-8-1",
+ "sub": "C",
+ "kind": "q",
+ "d": 0,
+ "r": 700,
+ "min": 2,
+ "tags": [
+  "LOGIC"
+ ],
+ "source": {
+  "series": [
+   "斯洛伐克数学奥林匹克",
+   "Slovak Mathematical Olympiad"
+  ],
+  "year": 2010
+ },
+ "text": [
+  "三姐妹莉莉、安安、小雅，爱好是网球、钢琴、外语，每人一种。养的动物也各不相同。\n莉莉打网球。最小的妹妹弹钢琴。安安不学外语。小雅不是老二。弹钢琴的养猫，老二养鹦鹉，还有一位养狗。\n大姐是谁，养什么？",
+  "Three sisters, Lily, Anna and Maya, each have one hobby: tennis, piano or languages, all different. Their pets are different too.\nLily plays tennis. The youngest plays the piano. Anna does not study languages. Maya is not the middle sister. The pianist has a cat, the middle sister has a parrot, and the other sister has a dog.\nWho is the eldest, and what is her pet?"
+ ],
+ "hint": [
+  "先看安安，她的爱好能定下来。",
+  "Start with Anna. Her hobby can be settled."
+ ],
+ "way": [
+  "三个爱好是网球、钢琴、外语，先定安安的。",
+  "The hobbies are tennis, piano and languages. Settle Anna first."
+ ],
+ "traps": [
+  [
+   [
+    "先定谁养狗，再倒着推大姐。",
+    "First decide who has the dog, then work back to the eldest."
+   ],
+   [
+    "没有一句话直接说狗，要最后才知道。",
+    "No clue mentions the dog directly. It comes out last."
+   ]
+  ],
+  [
+   [
+    "小雅不是老二，所以她一定最小。",
+    "Maya is not the middle one, so she must be the youngest."
+   ],
+   [
+    "她也可能是大姐。",
+    "She could also be the eldest."
+   ]
+  ],
+  [
+   [
+    "莉莉打网球，所以她是大姐。",
+    "Lily plays tennis, so she is the eldest."
+   ],
+   [
+    "题里没说打网球的排第几。",
+    "Nothing links tennis with age."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "安安的爱好是什么？",
+    "What is Anna’s hobby?"
+   ],
+   "ok": [
+    "钢琴",
+    "Piano"
+   ],
+   "why": [
+    "网球是莉莉的，外语又不是她，只剩钢琴。",
+    "Tennis is Lily’s and languages are ruled out. Piano is left."
+   ],
+   "no": [
+    [
+     [
+      "网球",
+      "Tennis"
+     ],
+     [
+      "打网球的是莉莉。",
+      "Lily plays tennis."
+     ]
+    ],
+    [
+     [
+      "外语",
+      "Languages"
+     ],
+     [
+      "题里说安安不学外语。",
+      "The clue says Anna does not study languages."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "安安弹钢琴，所以她最小，养猫。那么小雅排第几？",
+    "Anna plays the piano, so she is the youngest and has the cat. Where does Maya come?"
+   ],
+   "ok": [
+    "老大",
+    "Eldest"
+   ],
+   "why": [
+    "最小的是安安，小雅又不是老二。",
+    "Anna is the youngest and Maya is not in the middle."
+   ],
+   "no": [
+    [
+     [
+      "老二",
+      "Middle"
+     ],
+     [
+      "题里说小雅不是老二。",
+      "The clue rules this out."
+     ]
+    ],
+    [
+     [
+      "最小",
+      "Youngest"
+     ],
+     [
+      "最小的是安安。",
+      "That is Anna."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "大姐是谁，养什么？",
+    "Who is the eldest, and what is her pet?"
+   ],
+   "ok": [
+    "小雅，养狗",
+    "Maya, a dog"
+   ],
+   "why": [
+    "猫是安安的，鹦鹉是老二莉莉的，狗就是小雅的。",
+    "The cat is Anna’s and the parrot belongs to Lily in the middle, so Maya has the dog."
+   ],
+   "no": [
+    [
+     [
+      "小雅，养鹦鹉",
+      "Maya, a parrot"
+     ],
+     [
+      "鹦鹉是老二养的。",
+      "The parrot belongs to the middle sister."
+     ]
+    ],
+    [
+     [
+      "莉莉，养狗",
+      "Lily, a dog"
+     ],
+     [
+      "莉莉是老二。",
+      "Lily is the middle sister."
+     ]
+    ]
+   ]
+  }
+ ]
+}

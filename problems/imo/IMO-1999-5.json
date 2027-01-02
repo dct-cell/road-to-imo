@@ -1,0 +1,445 @@
+{
+ "key": "IMO-1999-5",
+ "sub": "G",
+ "kind": "p",
+ "d": 3.65,
+ "r": 0,
+ "min": 11,
+ "tags": [
+  "EUCLID"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1999,
+  "no": "5"
+ },
+ "text": [
+  "圆 $G_1,G_2$ 都在圆 $G$ 内部，分别与 $G$ 相切于不同的两点 $M,N$。$G_1$ 经过 $G_2$ 的圆心 $O_2$。过 $G_1,G_2$ 两个交点的直线交 $G$ 于 $A,B$。直线 $MA,MB$ 分别再交 $G_1$ 于 $C,D$。证明 $CD$ 与 $G_2$ 相切。",
+  "Two circles $G_1$ and $G_2$ are contained inside the circle $G$, and are tangent to $G$ at the distinct points $M$ and $N$ respectively. $G_1$ passes through the centre $O_2$ of $G_2$. The line passing through the two points of intersection of $G_1$ and $G_2$ meets $G$ at $A$ and $B$. The lines $MA$ and $MB$ meet $G_1$ again at $C$ and $D$ respectively. Prove that $CD$ is tangent to $G_2$."
+ ],
+ "hint": [
+  "连 $NA$，再交 $G_2$ 于 $E$。看直线 $CE$。",
+  "Join $NA$, meeting $G_2$ again at $E$. Look at the line $CE$."
+ ],
+ "way": [
+  "用 $A$ 在根轴上，证 $CE$ 是 $G_1,G_2$ 的公切线，再证 $CO_2$ 平分 $\\angle ECD$。",
+  "Use that $A$ is on the radical axis to show $CE$ is a common tangent, then that $CO_2$ bisects $\\angle ECD$."
+ ],
+ "fig": {
+  "pts": {
+   "O": [
+    0,
+    0
+   ],
+   "M": [
+    -3.71572,
+    -3.34565
+   ],
+   "N": [
+    1.63884,
+    -4.72379
+   ],
+   "A": [
+    -1.27731,
+    -4.83409
+   ],
+   "B": [
+    0.90196,
+    4.91797
+   ],
+   "C": [
+    -2.44775,
+    -4.11964
+   ],
+   "D": [
+    -1.31453,
+    0.95143
+   ],
+   "O_1": [
+    -1.78355,
+    -1.60591
+   ],
+   "O_2": [
+    0.75387,
+    -2.17294
+   ],
+   "X": [
+    -0.11107,
+    0.38477
+   ],
+   "Y": [
+    -1.11755,
+    -4.11917
+   ]
+  },
+  "seg": [
+   "AB",
+   "MA",
+   "MB",
+   "CD"
+  ],
+  "circ": [
+   [
+    "O",
+    5
+   ],
+   [
+    "O_1",
+    "C"
+   ],
+   [
+    "O_2",
+    2.7
+   ]
+  ],
+  "hide": [
+   "O",
+   "O_1",
+   "X",
+   "Y"
+  ],
+  "facts": [
+   [
+    "touch",
+    [
+     "O",
+     5
+    ],
+    [
+     "O_1",
+     "C"
+    ]
+   ],
+   [
+    "touch",
+    [
+     "O",
+     5
+    ],
+    [
+     "O_2",
+     2.7
+    ]
+   ],
+   [
+    "on",
+    "M",
+    [
+     "O",
+     5
+    ]
+   ],
+   [
+    "on",
+    "M",
+    [
+     "O_1",
+     "C"
+    ]
+   ],
+   [
+    "on",
+    "N",
+    [
+     "O",
+     5
+    ]
+   ],
+   [
+    "on",
+    "N",
+    [
+     "O_2",
+     2.7
+    ]
+   ],
+   [
+    "on",
+    "O_2",
+    [
+     "O_1",
+     "C"
+    ]
+   ],
+   [
+    "on",
+    "X",
+    [
+     "O_1",
+     "C"
+    ]
+   ],
+   [
+    "on",
+    "X",
+    [
+     "O_2",
+     2.7
+    ]
+   ],
+   [
+    "on",
+    "Y",
+    [
+     "O_1",
+     "C"
+    ]
+   ],
+   [
+    "on",
+    "Y",
+    [
+     "O_2",
+     2.7
+    ]
+   ],
+   [
+    "col",
+    "A",
+    "X",
+    "Y",
+    "B"
+   ],
+   [
+    "on",
+    "A",
+    [
+     "O",
+     5
+    ]
+   ],
+   [
+    "on",
+    "B",
+    [
+     "O",
+     5
+    ]
+   ],
+   [
+    "col",
+    "M",
+    "C",
+    "A"
+   ],
+   [
+    "col",
+    "M",
+    "D",
+    "B"
+   ],
+   [
+    "on",
+    "D",
+    [
+     "O_1",
+     "C"
+    ]
+   ],
+   [
+    "tan",
+    "CD",
+    [
+     "O_2",
+     2.7
+    ]
+   ]
+  ]
+ },
+ "traps": [
+  [
+   [
+    "证明 $CD$ 是 $G_1,G_2$ 的公切线，这样它就和 $G_2$ 相切。",
+    "Show that $CD$ is a common tangent of $G_1$ and $G_2$, so it touches $G_2$."
+   ],
+   [
+    "$C,D$ 是 $G_1$ 上两个不同的点，$CD$ 是 $G_1$ 的弦，不可能和 $G_1$ 相切。",
+    "$C$ and $D$ are two points of $G_1$, so $CD$ is a chord of $G_1$, not a tangent."
+   ]
+  ],
+  [
+   [
+    "证明 $D$ 在 $G_2$ 上，而且 $O_2D\\perp CD$，$D$ 就是切点。",
+    "Show that $D$ is on $G_2$ with $O_2D\\perp CD$, so $D$ is the point of contact."
+   ],
+   [
+    "$O_2C=O_2D$，所以 $O_2D$ 不会垂直于 $CD$。切点在 $CD$ 中间。",
+    "$O_2C=O_2D$, so $O_2D$ cannot be perpendicular to $CD$. The contact point is in the middle of $CD$."
+   ]
+  ],
+  [
+   [
+    "$G_1$ 过 $O_2$，所以 $G_2$ 也过 $G_1$ 的圆心，两圆对称。",
+    "$G_1$ passes through $O_2$, so $G_2$ passes through the centre of $G_1$ and the two are symmetric."
+   ],
+   [
+    "那要两圆半径相等，题目没有这个条件。",
+    "That needs equal radii, which is not given."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "直线 $NA$ 再交 $G_2$ 于 $E$。$A$ 在 $G_1,G_2$ 的公共弦所在直线上，由此得到什么？",
+    "Line $NA$ meets $G_2$ again at $E$. $A$ is on the line of the common chord of $G_1,G_2$. What does this give?"
+   ],
+   "ok": "$AC\\cdot AM=AE\\cdot AN$",
+   "why": [
+    "$A$ 对两个圆的幂相等。",
+    "$A$ has the same power with respect to both circles."
+   ],
+   "no": [
+    [
+     "$AC\\cdot CM=AE\\cdot EN$",
+     [
+      "圆幂用的是从 $A$ 到两个交点的距离，$CM$ 不从 $A$ 出发。",
+      "The power uses distances from $A$ to both intersections. $CM$ does not start at $A$."
+     ]
+    ],
+    [
+     "$AC\\cdot AN=AE\\cdot AM$",
+     [
+      "$C,M$ 在 $G_1$ 上，$E,N$ 在 $G_2$ 上，要各自配对。",
+      "$C,M$ are on $G_1$ and $E,N$ are on $G_2$. They must be paired that way."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "所以 $\\triangle ACE\\sim\\triangle ANM$，$\\angle ACE=\\angle ANM$。它又等于 $MA$ 与过 $M$ 的公切线的夹角。由此得到什么？",
+    "So $\\triangle ACE\\sim\\triangle ANM$ and $\\angle ACE=\\angle ANM$. This is also the angle between $MA$ and the common tangent at $M$. What follows?"
+   ],
+   "ok": [
+    "$CE$ 与 $G_1$ 相切于 $C$",
+    "$CE$ is tangent to $G_1$ at $C$"
+   ],
+   "why": [
+    "$G_1$ 在弦 $CM$ 两端的切线与 $CM$ 成等角。同理 $CE$ 与 $G_2$ 相切于 $E$。",
+    "The tangents of $G_1$ at both ends of the chord $CM$ make equal angles with it. Likewise $CE$ is tangent to $G_2$ at $E$."
+   ],
+   "no": [
+    [
+     [
+      "$CE$ 平行于过 $M$ 的公切线",
+      "$CE$ is parallel to the common tangent at $M$"
+     ],
+     [
+      "两个夹角分别在 $MA$ 的两侧，方向相反，不是同位角。",
+      "The two angles open on opposite sides of $MA$, so these are not corresponding angles."
+     ]
+    ],
+    [
+     [
+      "$CE$ 平行于 $MN$",
+      "$CE$ is parallel to $MN$"
+     ],
+     [
+      "那要 $\\angle ACE=\\angle AMN$，这里等于的是 $\\angle ANM$。",
+      "That needs $\\angle ACE=\\angle AMN$, but here it equals $\\angle ANM$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$O_2$ 在 $G_1$ 上，$CE$ 切 $G_1$ 于 $C$。$\\angle ECO_2$ 等于哪个角？",
+    "$O_2$ is on $G_1$ and $CE$ touches $G_1$ at $C$. Which angle equals $\\angle ECO_2$?"
+   ],
+   "ok": "$\\angle CDO_2$",
+   "why": [
+    "弦切角等于它所夹的弧 $CO_2$ 上的圆周角。",
+    "The angle between tangent and chord equals the inscribed angle on the arc $CO_2$."
+   ],
+   "no": [
+    [
+     "$\\angle CO_2D$",
+     [
+      "$\\angle CO_2D$ 对的是弦 $CD$，不是弦 $CO_2$。",
+      "$\\angle CO_2D$ stands on the chord $CD$, not on $CO_2$."
+     ]
+    ],
+    [
+     "$\\angle CEO_2$",
+     [
+      "$\\angle CEO_2=90^\\circ$，因为 $CE$ 切 $G_2$ 于 $E$。",
+      "$\\angle CEO_2=90^\\circ$, because $CE$ touches $G_2$ at $E$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "为什么 $O_2C=O_2D$？",
+    "Why is $O_2C=O_2D$?"
+   ],
+   "ok": [
+    "$CD\\parallel AB$，而 $AB$ 垂直于连心线 $O_1O_2$",
+    "$CD\\parallel AB$, and $AB$ is perpendicular to the line of centres $O_1O_2$"
+   ],
+   "why": [
+    "以 $M$ 为中心的位似把 $G_1$ 变成 $G$，$C,D$ 变成 $A,B$，所以平行。于是 $O_1O_2$ 垂直平分弦 $CD$。",
+    "The homothety at $M$ takes $G_1$ to $G$ and $C,D$ to $A,B$, so the lines are parallel. Hence $O_1O_2$ bisects the chord $CD$ at right angles."
+   ],
+   "no": [
+    [
+     [
+      "$C,D$ 都在 $G_2$ 上，到圆心 $O_2$ 的距离相等",
+      "$C,D$ both lie on $G_2$, equally far from its centre $O_2$"
+     ],
+     [
+      "$C,D$ 在 $G_1$ 上，不在 $G_2$ 上。",
+      "$C,D$ are on $G_1$, not on $G_2$."
+     ]
+    ],
+    [
+     [
+      "$MC=MD$，所以 $MO_2$ 垂直平分 $CD$",
+      "$MC=MD$, so $MO_2$ is the perpendicular bisector of $CD$"
+     ],
+     [
+      "$MC$ 和 $MD$ 一般不相等，$MA$ 和 $MB$ 也不相等。",
+      "$MC$ and $MD$ differ in general, as do $MA$ and $MB$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "于是 $\\angle ECO_2=\\angle CDO_2=\\angle DCO_2$。$CE$ 也和 $G_2$ 切于 $E$。怎样得出结论？",
+    "Therefore $\\angle ECO_2=\\angle CDO_2=\\angle DCO_2$. Line $CE$ also touches $G_2$, at $E$. How do we conclude?"
+   ],
+   "ok": [
+    "$O_2$ 到 $CD$ 和 $CE$ 的距离相等",
+    "$O_2$ is equally far from $CD$ and $CE$"
+   ],
+   "why": [
+    "$CO_2$ 平分 $\\angle ECD$。$O_2$ 到 $CE$ 的距离是 $G_2$ 的半径，到 $CD$ 也是，所以相切。",
+    "$CO_2$ bisects $\\angle ECD$. The distance from $O_2$ to $CE$ is the radius of $G_2$, so the distance to $CD$ is too, and $CD$ is tangent."
+   ],
+   "no": [
+    [
+     [
+      "$O_2$ 到 $C$ 和 $E$ 的距离相等",
+      "$O_2$ is equally far from $C$ and $E$"
+     ],
+     [
+      "$O_2E\\perp CE$，所以 $O_2C>O_2E$。",
+      "$O_2E\\perp CE$, so $O_2C>O_2E$."
+     ]
+    ],
+    [
+     [
+      "$CE=CD$，所以 $D$ 是另一个切点",
+      "$CE=CD$, so $D$ is the other point of contact"
+     ],
+     [
+      "角相等推不出 $CE=CD$，而且 $D$ 不在 $G_2$ 上。",
+      "Equal angles do not give $CE=CD$, and $D$ is not on $G_2$."
+     ]
+    ]
+   ]
+  }
+ ]
+}

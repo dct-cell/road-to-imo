@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1998-1", "sub": "G", "kind": "p", "d": 2.61, "r": 0, "min": 10, "tags": ["COORD", "EUCLID"],
+ "source": {"series": "IMO", "year": 1998, "no": "1"},
+ "text": ["凸四边形 $ABCD$ 的对角线 $AC$ 与 $BD$ 垂直，对边 $AB$ 与 $DC$ 不平行。$AB$ 和 $DC$ 的垂直平分线交于点 $P$，$P$ 在四边形 $ABCD$ 内部。证明：$ABCD$ 是圆内接四边形，当且仅当 $\\triangle ABP$ 与 $\\triangle CDP$ 的面积相等。", "In the convex quadrilateral $ABCD$, the diagonals $AC$ and $BD$ are perpendicular and the opposite sides $AB$ and $DC$ are not parallel. Suppose that the point $P$, where the perpendicular bisectors of $AB$ and $DC$ meet, is inside $ABCD$. Prove that $ABCD$ is a cyclic quadrilateral if and only if the triangles $ABP$ and $CDP$ have equal areas."],
+ "hint": ["两条对角线垂直，适合当坐标轴的方向。把 $P$ 放在原点。", "The perpendicular diagonals suggest axis directions. Put $P$ at the origin."],
+ "way": ["以 $P$ 为原点，坐标轴平行于对角线，把两个面积写出来比较。", "Take $P$ as origin with axes parallel to the diagonals, and compare the two areas."],
+ "traps": [
+  [["由 $AC\\perp BD$ 直接得到四点共圆，面积条件用不上。", "Since $AC\\perp BD$, the four points are concyclic at once."], ["对角线垂直不能推出共圆，比如两条对角线长度不同的菱形。", "Perpendicular diagonals do not give a cyclic quadrilateral. Take a rhombus with unequal diagonals."]],
+  [["面积相等且 $PA=PB,PC=PD$，所以 $\\triangle ABP\\cong\\triangle CDP$。", "Equal areas with $PA=PB$ and $PC=PD$ make triangles $ABP$ and $CDP$ congruent."], ["两个等腰三角形面积相等，不一定全等，比如腰长和顶角都不同。", "Isosceles triangles with equal areas need not be congruent: legs and apex angles may both differ."]],
+  [["共圆时 $P$ 是圆心，也就是对角线的交点，所以面积相等。", "If cyclic, $P$ is the centre, which is where the diagonals meet, so the areas agree."], ["圆心一般不是对角线的交点。弦互相垂直，不一定是直径。", "The centre is not usually the intersection of the diagonals. Perpendicular chords need not be diameters."]]
+ ],
+ "fig": {"pts": {"A": [-0.77138, 0.63638], "C": [0.99597, 0.08968], "B": [-0.09848, -0.99514], "D": [0.48062, 0.87693], "P": [0.0, 0.0]}, "seg": ["AB", "BC", "CD", "DA", "AC", "BD"], "dash": ["PA", "PB", "PC", "PD"], "facts": [["perp", "AC", "BD"], ["eq", "PA", "PB"], ["eq", "PC", "PD"], ["inside", "P", "A", "B", "C", "D"], ["cyc", "A", "B", "C", "D"]]},
+ "steps": [
+  {"ask": ["以 $P$ 为原点，设 $A(-u,s),C(v,s),B(t,-w),D(t,z)$，$P$ 在形内，所以 $u,v,w,z>0$。$\\triangle ABP$ 面积的 2 倍是多少？", "With $P$ as origin let $A(-u,s),C(v,s),B(t,-w),D(t,z)$. Since $P$ is inside, $u,v,w,z>0$. What is twice the area of triangle $ABP$?"],
+   "ok": "$uw-st$", "why": ["$(-u)(-w)-s\\cdot t$。$P$ 在形内，$A,B$ 逆时针排列，这个值是正的。", "It is $(-u)(-w)-s\\cdot t$. $P$ is inside and $A,B$ go anticlockwise, so this is positive."],
+   "no": [["$uw+st$", ["行列式 $x_Ay_B-x_By_A$ 的第二项前面是减号。", "The second term of $x_Ay_B-x_By_A$ has a minus sign."]], ["$(u+t)(w+s)$", ["这是 $A,B$ 和对角线交点组成的三角形面积的 2 倍。", "That is twice the area of the triangle formed by $A,B$ and the intersection of the diagonals."]]]},
+  {"ask": ["同样算 $\\triangle CDP$。两个面积相等，等价于什么？", "Do the same for triangle $CDP$. When are the two areas equal?"],
+   "ok": "$uw=vz$", "why": ["$\\triangle CDP$ 的 2 倍面积是 $vz-st$，$st$ 消掉了。", "Twice the area of $CDP$ is $vz-st$, and $st$ cancels."],
+   "no": [["$uz=vw$", ["$C$ 对应 $v$，$D$ 对应 $z$，配对弄错了。", "$C$ goes with $v$ and $D$ with $z$. The pairing is wrong."]], ["$uw+vz=2st$", ["那是 $uw-st=-(vz-st)$。两个面积都是正的，不会差一个负号。", "That says $uw-st=-(vz-st)$. Both areas are positive, so there is no sign change."]]]},
+  {"ask": ["$P$ 在两条中垂线上，所以 $PA=PB$，$PC=PD$。如果 $PA>PC$，能得到什么？", "$P$ is on both bisectors, so $PA=PB$ and $PC=PD$. If $PA>PC$, what follows?"],
+   "ok": ["$u>v$ 且 $w>z$", "$u>v$ and $w>z$"], "why": ["$u^2+s^2>v^2+s^2$。又 $PB>PD$，即 $t^2+w^2>t^2+z^2$。", "$u^2+s^2>v^2+s^2$. Also $PB>PD$, that is, $t^2+w^2>t^2+z^2$."],
+   "no": [[["$u>v$ 且 $w<z$", "$u>v$ and $w<z$"], ["$PB=PA>PC=PD$，所以 $w$ 也比 $z$ 大。", "$PB=PA>PC=PD$, so $w$ is larger than $z$ as well."]], [["$u>v$，$w$ 和 $z$ 的大小不定", "$u>v$, with $w$ and $z$ undecided"], ["由 $PB=PA>PC=PD$ 可以比较 $w$ 和 $z$。", "$PB=PA>PC=PD$ settles the comparison of $w$ and $z$."]]]},
+  {"ask": ["设两个面积相等，即 $uw=vz$。为什么四点共圆？", "Suppose the areas are equal, so $uw=vz$. Why are the four points concyclic?"],
+   "ok": ["$PA>PC$ 或 $PA<PC$ 都使 $uw\\ne vz$，所以 $PA=PC$", "$PA>PC$ and $PA<PC$ both make $uw\\ne vz$, so $PA=PC$"], "why": ["$PA>PC$ 给出 $uw>vz$，反过来给出 $uw<vz$。于是 $PA=PB=PC=PD$。", "$PA>PC$ gives $uw>vz$ and the reverse gives $uw<vz$. So $PA=PB=PC=PD$."],
+   "no": [[["$uw=vz$ 直接给出 $u=v$ 和 $w=z$，所以 $PA=PC$", "$uw=vz$ gives $u=v$ and $w=z$ directly, so $PA=PC$"], ["乘积相等推不出因数相等，比如 $2\\times3=1\\times6$。", "Equal products do not give equal factors: $2\\times3=1\\times6$."]], [["$uw=vz$ 就是相交弦定理，所以四点共圆", "$uw=vz$ is the intersecting chords theorem, so they are concyclic"], ["$u,v,w,z$ 是从 $P$ 的垂足量起的，不是从对角线交点量起的。", "$u,v,w,z$ are measured from the feet of perpendiculars from $P$, not from where the diagonals meet."]]]},
+  {"ask": ["反过来，设 $ABCD$ 共圆。为什么面积相等？", "Conversely let $ABCD$ be cyclic. Why are the areas equal?"],
+   "ok": ["圆心就是 $P$，所以 $u=v$，$w=z$", "The centre is $P$, so $u=v$ and $w=z$"], "why": ["圆心在 $AB$ 和 $DC$ 的中垂线上，两边不平行，交点只有 $P$。圆心到弦的垂足是弦的中点。", "The centre lies on the bisectors of $AB$ and $DC$, which meet only at $P$ as the sides are not parallel. The foot from the centre bisects a chord."],
+   "no": [[["圆心就是 $P$，所以 $u=w$，$v=z$", "The centre is $P$, so $u=w$ and $v=z$"], ["$u,w$ 在两条不同的弦上，两条弦不一定等长。", "$u$ and $w$ lie on different chords, which need not be equal."]], [["圆心是对角线的交点，所以四段都相等", "The centre is where the diagonals meet, so all four parts are equal"], ["那只有两条对角线都是直径时才对。", "That holds only if both diagonals are diameters."]]]}
+ ]
+}

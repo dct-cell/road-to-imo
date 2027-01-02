@@ -1,0 +1,27 @@
+{
+ "key": "IMO-1985-5", "sub": "G", "kind": "p", "d": 3.3, "r": 0, "min": 10, "tags": ["EUCLID"],
+ "source": {"series": "IMO", "year": 1985, "no": "5"},
+ "text": ["圆 $O$ 经过三角形 $ABC$ 的顶点 $A$ 和 $C$，又与线段 $AB,BC$ 分别交于另外两个不同的点 $K,N$。三角形 $ABC$ 的外接圆与三角形 $KBN$ 的外接圆恰好交于两个不同的点 $B$ 和 $M$。证明：$\\angle OMB$ 是直角。", "A circle with centre $O$ passes through the vertices $A$ and $C$ of triangle $ABC$ and meets the segments $AB$ and $BC$ again at distinct points $K$ and $N$ respectively. The circumcircles of triangles $ABC$ and $KBN$ meet at exactly two distinct points $B$ and $M$. Prove that $\\angle OMB$ is a right angle."],
+ "hint": ["两个圆都过 $M$，从圆周角找一对相似三角形。弦的中点和 $O$ 有什么关系？", "Two circles pass through $M$. Find similar triangles from equal angles. How are midpoints of chords related to $O$?"],
+ "way": ["由相似三角形把 $M$ 和两条弦的中点连起来，找到以 $BO$ 为直径的圆。", "Use similar triangles to tie $M$ to the midpoints of two chords, and find the circle on diameter $BO$."],
+ "traps": [
+  [["证明 $O$ 在三角形 $KBN$ 的外接圆上，而且 $BO$ 是它的直径。", "Show that $O$ lies on the circumcircle of $KBN$ with $BO$ as a diameter."], ["$O$ 一般不在这个圆上。以 $BO$ 为直径的是另一个圆。", "In general $O$ is not on that circle. The circle on diameter $BO$ is a different one."]],
+  [["$BM$ 垂直于两个外接圆的连心线，所以证明 $O$ 在连心线上就行。", "$BM$ is perpendicular to the line of centres of the two circumcircles, so show that $O$ lies on that line."], ["连心线平分 $BM$。$O$ 在上面就有 $OB=OM$，$\\angle OMB$ 不可能是直角。", "That line bisects $BM$. If $O$ were on it then $OB=OM$, and $\\angle OMB$ could not be right."]],
+  [["只看 $K,N$ 是 $AB,BC$ 中点的特殊情形，再推广。", "Treat the special case where $K,N$ are the midpoints of $AB,BC$, then generalise."], ["这时两个外接圆在 $B$ 处相切，没有第二个交点 $M$。", "Then the two circumcircles are tangent at $B$, and there is no second point $M$."]]
+ ],
+ "fig": {"pts": {"A": [0, 0], "B": [1.7, 5.6], "C": [6, 0], "O": [3, 1.1], "K": [1.117781, 3.682102], "N": [2.711815, 4.282287], "M": [0.82385, 5.126476]}, "seg": ["AB", "BC", "CA"], "dash": ["OM", "MB"], "circ": [["O", "A"], ["A", "B", "C"], ["K", "B", "N"]], "facts": [["cyc", "A", "C", "N", "K"], ["eq", "OA", "OC"], ["eq", "OK", "ON"], ["eq", "OA", "OK"], ["col", "A", "K", "B"], ["col", "C", "N", "B"], ["less", "AK", "AB"], ["less", "BK", "AB"], ["less", "CN", "CB"], ["less", "BN", "CB"], ["cyc", "A", "B", "C", "M"], ["cyc", "K", "B", "N", "M"], ["perp", "OM", "MB"]]},
+ "steps": [
+  {"ask": ["$M$ 在圆 $ABC$ 和圆 $KBN$ 上。哪两个三角形相似？", "$M$ lies on the circles $ABC$ and $KBN$. Which two triangles are similar?"],
+   "ok": "$\\triangle MAK\\sim\\triangle MCN$", "why": ["$\\angle MAB=\\angle MCB$；$\\angle MKB=\\angle MNB$，补角 $\\angle MKA=\\angle MNC$。", "$\\angle MAB=\\angle MCB$. Also $\\angle MKB=\\angle MNB$, so the supplements agree: $\\angle MKA=\\angle MNC$."],
+   "no": [["$\\triangle MAK\\sim\\triangle MNC$", ["对应顶点错了。$\\angle MAK$ 等于 $\\angle MCN$，不是 $\\angle MNC$。", "The vertices are matched wrongly. $\\angle MAK$ equals $\\angle MCN$, not $\\angle MNC$."]], ["$\\triangle MBK\\sim\\triangle MBN$", ["只有 $\\angle MKB=\\angle MNB$，$\\angle MBK$ 和 $\\angle MBN$ 一般不等。", "Only $\\angle MKB=\\angle MNB$ holds. In general $\\angle MBK\\ne\\angle MBN$."]]]},
+  {"ask": ["设 $E,F$ 是弦 $AK,CN$ 的中点。由相似得到什么？", "Let $E,F$ be the midpoints of the chords $AK,CN$. What does the similarity give?"],
+   "ok": "$\\angle MEA=\\angle MFC$", "why": ["$ME,MF$ 是两个相似三角形的对应中线，它们和对应边的夹角相等。", "$ME$ and $MF$ are corresponding medians, so they make equal angles with the corresponding sides."],
+   "no": [["$ME=MF$", ["对应中线的比等于 $AK:CN$，两条弦一般不一样长。", "Corresponding medians are in the ratio $AK:CN$, and the chords usually differ."]], ["$\\angle MEA+\\angle MFC=180^\\circ$", ["相似三角形的对应角相等，不是互补。", "Corresponding angles in similar triangles are equal, not supplementary."]]]},
+  {"ask": ["$E$ 在 $AB$ 上，$F$ 在 $BC$ 上。这说明什么？", "$E$ lies on $AB$ and $F$ on $BC$. What follows?"],
+   "ok": ["$M,B,E,F$ 四点共圆", "$M,B,E,F$ lie on a circle"], "why": ["取补角得 $\\angle MEB=\\angle MFB$，都对着线段 $MB$。", "Taking supplements, $\\angle MEB=\\angle MFB$, and both angles stand on $MB$."],
+   "no": [[["$M,A,E,F$ 四点共圆", "$M,A,E,F$ lie on a circle"], ["$\\angle MEB$ 和 $\\angle MFB$ 对着的是 $MB$，所以圆过 $B$，不过 $A$。", "$\\angle MEB$ and $\\angle MFB$ stand on $MB$, so the circle passes through $B$, not $A$."]], [["$M,E,F$ 三点共线", "$M,E,F$ are collinear"], ["$M,B,E,F$ 在一个圆上，圆上三个不同的点不共线。", "$M,B,E,F$ lie on one circle, and three distinct points of a circle are never collinear."]]]},
+  {"ask": ["$O$ 是弦 $AK,CN$ 所在圆的圆心。它和圆 $MBEF$ 有什么关系？", "$O$ is the centre of the circle with chords $AK,CN$. How is it related to the circle $MBEF$?"],
+   "ok": ["$OE\\perp AB$，$OF\\perp BC$，所以 $BO$ 是它的直径", "$OE\\perp AB$ and $OF\\perp BC$, so $BO$ is a diameter"], "why": ["$\\angle OEB=\\angle OFB=90^\\circ$。$M$ 也在这个圆上，所以 $\\angle OMB=90^\\circ$。", "$\\angle OEB=\\angle OFB=90^\\circ$. Since $M$ is also on this circle, $\\angle OMB=90^\\circ$."],
+   "no": [[["$OE\\perp AB$，$OF\\perp BC$，所以 $EF$ 是它的直径", "$OE\\perp AB$ and $OF\\perp BC$, so $EF$ is a diameter"], ["直角顶点是 $E$ 和 $F$，它们对着的是 $BO$，不是 $EF$。", "The right angles are at $E$ and $F$. They stand on $BO$, not on $EF$."]], [["$OE=OF$，所以 $O$ 是它的圆心", "$OE=OF$, so $O$ is its centre"], ["弦 $AK$ 和 $CN$ 一般不一样长，$OE$ 和 $OF$ 也就不等。", "The chords $AK$ and $CN$ usually differ, so $OE$ and $OF$ differ too."]]]}
+ ]
+}

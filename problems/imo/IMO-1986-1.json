@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1986-1", "sub": "N", "kind": "p", "d": 3.53, "r": 0, "min": 11, "tags": ["MOD", "DIO"],
+ "source": {"series": "IMO", "year": 1986, "no": "1"},
+ "text": ["设 $d$ 是不等于 2、5、13 的正整数。证明：在集合 $\\{2,5,13,d\\}$ 中可以找到两个不同的数 $a,b$，使 $ab-1$ 不是完全平方数。", "Let $d$ be any positive integer not equal to 2, 5 or 13. Show that one can find distinct $a,b$ in the set $\\{2,5,13,d\\}$ such that $ab-1$ is not a perfect square."],
+ "hint": ["假设都是平方数。先由 $2d-1$ 看 $d$ 的余数，再看另外两个的奇偶。", "Suppose they are all squares. Use $2d-1$ to find a residue of $d$, then check parities."],
+ "way": ["假设 $2d-1,5d-1,13d-1$ 都是平方数，用奇偶和模 4 推出矛盾。", "Suppose $2d-1,5d-1,13d-1$ are all squares and use parity and modulo 4."],
+ "traps": [
+  [["只在 2、5、13 中找，总有一对的乘积减 1 不是平方数。", "Search among 2, 5 and 13 only. Some product minus 1 is not a square."], ["三对分别给出 9、25、64，全是平方数，必须用到 $d$。", "The three pairs give 9, 25 and 64, all squares. You must use $d$."]],
+  [["只要证明 $2d-1$ 和 $5d-1$ 不能同时是平方数，就够了。", "It is enough to show that $2d-1$ and $5d-1$ are never both squares."], ["可以同时是：$d=1$ 时是 1 和 4，$d=925$ 时是 $43^2$ 和 $68^2$。", "They can be: $d=1$ gives 1 and 4, and $d=925$ gives $43^2$ and $68^2$."]],
+  [["三个数都除以 3 看余数，总有一个余 2，就不是平方数。", "Look at all three modulo 3. One of them leaves 2, so it is not a square."], ["$d$ 除以 3 余 1 时，三个数余 1、1、0，看不出矛盾。", "If $d$ leaves 1 modulo 3, the three leave 1, 1, 0. There is no contradiction."]]
+ ],
+ "steps": [
+  {"ask": ["反设 $2d-1=x^2$，$5d-1=y^2$，$13d-1=z^2$。由第一式得 $d$ 除以 4 的余数是？", "Suppose $2d-1=x^2$, $5d-1=y^2$, $13d-1=z^2$. What does the first say about $d$ modulo 4?"],
+   "ok": "$d\\equiv1\\pmod4$", "why": ["$x$ 是奇数，$x^2$ 除以 8 余 1，所以 $2d$ 除以 8 余 2。", "$x$ is odd, so $x^2$ leaves 1 modulo 8 and $2d$ leaves 2 modulo 8."],
+   "no": [["$d\\equiv3\\pmod4$", ["这时 $2d-1$ 除以 8 余 5，奇数的平方除以 8 只余 1。", "Then $2d-1$ leaves 5 modulo 8, but odd squares leave 1."]],
+    ["$d\\equiv2\\pmod4$", ["这时 $2d-1$ 除以 8 余 3，奇数的平方除以 8 只余 1。", "Then $2d-1$ leaves 3 modulo 8, but odd squares leave 1."]]]},
+  {"ask": ["于是 $y,z$ 的奇偶是？", "So what are the parities of $y$ and $z$?"],
+   "ok": ["$y,z$ 都是偶数", "$y$ and $z$ are both even"], "why": ["$d$ 是奇数，$5d-1$ 和 $13d-1$ 都是偶数。", "$d$ is odd, so $5d-1$ and $13d-1$ are both even."],
+   "no": [[["$y,z$ 都是奇数", "$y$ and $z$ are both odd"], ["$5d$ 是奇数，减 1 后是偶数。", "$5d$ is odd, and subtracting 1 makes it even."]],
+    [["$y$ 是偶数，$z$ 是奇数", "$y$ is even and $z$ is odd"], ["$13d$ 也是奇数，$z^2=13d-1$ 是偶数。", "$13d$ is odd too, so $z^2=13d-1$ is even."]]]},
+  {"ask": ["设 $y=2u,z=2v$。把后两个式子相减，得到？", "Let $y=2u$ and $z=2v$. Subtract the last two equations. What do you get?"],
+   "ok": "$(v-u)(v+u)=2d$", "why": ["$z^2-y^2=8d$，也就是 $4v^2-4u^2=8d$。", "$z^2-y^2=8d$, that is $4v^2-4u^2=8d$."],
+   "no": [["$(v-u)(v+u)=8d$", ["左边的 $z^2-y^2$ 含因子 4，还要约去。", "The left side $z^2-y^2$ has a factor 4 that must be cancelled."]],
+    ["$(v-u)^2=2d$", ["$v^2-u^2$ 是平方差，不是差的平方。", "$v^2-u^2$ is a difference of squares, not the square of a difference."]]]},
+  {"ask": ["矛盾在哪里？", "Where is the contradiction?"],
+   "ok": ["$v-u$ 与 $v+u$ 同奇偶，积是奇数或 4 的倍数，而 $2d$ 除以 4 余 2", "$v-u$ and $v+u$ have equal parity, so the product is odd or a multiple of 4, but $2d$ leaves 2 modulo 4"], "why": ["两数相差 $2u$，所以同奇偶。$d$ 是奇数，$2d$ 是偶数但不是 4 的倍数。", "They differ by $2u$, so the parity is the same. As $d$ is odd, $2d$ is even but not a multiple of 4."],
+   "no": [[["$v-u$ 与 $v+u$ 一奇一偶，积是偶数但没有因子 4，所以不可能等于 $2d$", "$v-u$ and $v+u$ have different parity, so the product has no factor 4 and cannot equal $2d$"], ["它们相差 $2u$，奇偶相同，不会一奇一偶。", "They differ by $2u$, so they have the same parity."]],
+    [["$2d$ 是偶数，而两个平方数的差 $v^2-u^2$ 只能是奇数", "$2d$ is even, but a difference of two squares $v^2-u^2$ must be odd"], ["$9-1=8$ 就是偶数。", "$9-1=8$ is even."]]]}
+ ]
+}

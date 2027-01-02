@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1979-4", "sub": "G", "kind": "p", "d": 2.6, "r": 0, "min": 10, "tags": ["SOLID", "TRIG"],
+ "source": {"series": "IMO", "year": 1979, "no": "4"},
+ "text": ["给定平面 $\\pi$，$\\pi$ 内一点 $P$ 和 $\\pi$ 外一点 $Q$。求 $\\pi$ 内所有的点 $R$，使比值 $\\dfrac{QP+PR}{QR}$ 最大。", "Given a plane $\\pi$, a point $P$ in this plane and a point $Q$ not in $\\pi$, find all points $R$ in $\\pi$ such that the ratio $\\dfrac{QP+PR}{QR}$ is a maximum."],
+ "hint": ["比值只和三角形 $QPR$ 的形状有关，用角来写它。", "The ratio depends only on the shape of triangle $QPR$. Write it with angles."],
+ "way": ["用正弦定理把比值写成角的式子，先定长度，再定方向。", "Use the sine rule to write the ratio with angles. Fix the length first, then the direction."],
+ "traps": [
+  [["让分母 $QR$ 最短，取 $R$ 为 $Q$ 到平面的垂足。", "Make the denominator $QR$ shortest by taking $R$ as the foot of the perpendicular from $Q$."], ["这时 $PR$ 也短了。$P$ 就是垂足时，比值只有 1。", "Then $PR$ is short as well. If $P$ itself is the foot, the ratio is only 1."]],
+  [["让分子最大，把 $R$ 取到离 $P$ 很远的地方。", "Make the numerator large by taking $R$ very far from $P$."], ["$QR$ 也跟着变大，比值趋于 1。", "$QR$ grows too, and the ratio tends to 1."]],
+  [["让 $\\angle QPR$ 取最大，$R$ 放在 $Q$ 的投影的反方向。", "Make $\\angle QPR$ as large as possible, with $R$ opposite to the projection of $Q$."], ["$PR$ 相同时，角越大 $QR$ 越长，比值越小。", "For a given $PR$, a larger angle makes $QR$ longer and the ratio smaller."]]
+ ],
+ "fig": {"pts": {"E": [-1.4, -1.6, 0], "F": [4.6, -1.6, 0], "J": [4.6, 2.2, 0], "K": [-1.4, 2.2, 0], "P": [0, 0, 0], "Q": [1.5, 0.8, 2.6], "R": [3.2, -0.5, 0]}, "seg": ["EF", "FJ", "JK", "KE", "QP", "PR", "QR"], "fill": ["EFJK"], "hide": ["E", "F", "J", "K"], "facts": [["inside", "P", "E", "F", "J", "K"], ["inside", "R", "E", "F", "J", "K"], ["len", "PQ", 3.1064449134018135]]},
+ "steps": [
+  {"ask": ["在三角形 $QPR$ 中，设 $\\angle P=\\theta$，$\\angle Q=\\beta$，$\\angle R=\\gamma$。比值等于什么？", "In triangle $QPR$ let $\\angle P=\\theta$, $\\angle Q=\\beta$, $\\angle R=\\gamma$. What is the ratio?"],
+   "ok": "$\\dfrac{\\cos\\frac{\\beta-\\gamma}{2}}{\\sin\\frac{\\theta}{2}}$", "why": ["由正弦定理它是 $\\dfrac{\\sin\\gamma+\\sin\\beta}{\\sin\\theta}$，和差化积后约去 $2\\cos\\dfrac\\theta2$。", "The sine rule gives $\\dfrac{\\sin\\gamma+\\sin\\beta}{\\sin\\theta}$. Use sum-to-product and cancel $2\\cos\\dfrac\\theta2$."],
+   "no": [["$\\dfrac{\\cos\\frac{\\beta-\\gamma}{2}}{\\cos\\frac{\\theta}{2}}$", ["$\\sin\\dfrac{\\beta+\\gamma}2=\\cos\\dfrac\\theta2$ 被约掉了，分母留下 $\\sin\\dfrac\\theta2$。", "$\\sin\\dfrac{\\beta+\\gamma}2=\\cos\\dfrac\\theta2$ cancels, and $\\sin\\dfrac\\theta2$ stays below."]], ["$\\dfrac{\\sin\\frac{\\beta-\\gamma}{2}}{\\sin\\frac{\\theta}{2}}$", ["正弦相加得到 $\\cos\\dfrac{\\beta-\\gamma}2$。$\\beta=\\gamma$ 时比值不会是 0。", "Adding sines gives $\\cos\\dfrac{\\beta-\\gamma}2$. At $\\beta=\\gamma$ the ratio is not 0."]]]},
+  {"ask": ["$\\theta$ 固定时，比值什么时候最大？", "For fixed $\\theta$, when is the ratio largest?"],
+   "ok": ["$PR=PQ$ 时，最大值是 $\\dfrac{1}{\\sin\\frac\\theta2}$", "When $PR=PQ$, with value $\\dfrac{1}{\\sin\\frac\\theta2}$"], "why": ["$\\cos\\dfrac{\\beta-\\gamma}2\\le1$，$\\beta=\\gamma$ 时取等。", "$\\cos\\dfrac{\\beta-\\gamma}2\\le1$, with equality for $\\beta=\\gamma$."],
+   "no": [[["$QR\\perp PR$ 时，因为这时分母 $QR$ 最短", "When $QR\\perp PR$, because then $QR$ is shortest"], ["$\\theta$ 是锐角时这样得到 $\\cot\\dfrac\\theta2$，比 $\\dfrac1{\\sin\\frac\\theta2}$ 小。", "For acute $\\theta$ this gives $\\cot\\dfrac\\theta2$, less than $\\dfrac1{\\sin\\frac\\theta2}$."]], [["$PR$ 越长越大，所以没有最大值", "It keeps growing with $PR$, so there is no maximum"], ["$PR$ 很长时 $QR$ 也差不多长，比值趋于 1。", "When $PR$ is long, $QR$ is nearly as long and the ratio tends to 1."]]]},
+  {"ask": ["还要让 $\\theta=\\angle QPR$ 尽量小。设 $H$ 是 $Q$ 在 $\\pi$ 上的垂足，$H\\ne P$。$R$ 应当在哪里？", "Now make $\\theta=\\angle QPR$ as small as possible. Let $H$ be the foot of the perpendicular from $Q$ to $\\pi$, with $H\\ne P$. Where should $R$ be?"],
+   "ok": ["在射线 $PH$ 上", "On the ray $PH$"], "why": ["斜线和平面内各条射线的夹角，以它和自己投影的夹角为最小。", "Among rays in the plane, a slanting line makes the smallest angle with its own projection."],
+   "no": [[["在射线 $HP$ 过 $P$ 的延长线上", "On the ray $HP$ extended beyond $P$"], ["这是相反的方向，$\\theta$ 是钝角，反而最大。", "That is the opposite direction. There $\\theta$ is obtuse and largest."]], [["在过 $P$ 垂直于 $PH$ 的直线上", "On the line through $P$ perpendicular to $PH$"], ["由三垂线定理，这时 $\\theta=90^\\circ$，不是最小。", "By the theorem of three perpendiculars $\\theta=90^\\circ$ there, which is not the least."]]]},
+  {"ask": ["$P\\ne H$ 时，答案是什么？", "What is the answer when $P\\ne H$?"],
+   "ok": ["只有一点：射线 $PH$ 上使 $PR=PQ$ 的点", "One point: the point of ray $PH$ with $PR=PQ$"], "why": ["两个条件互不影响，可以同时取到。$R=P$ 时比值是 1，更小。", "The two conditions are independent and hold together. At $R=P$ the ratio is 1, which is smaller."],
+   "no": [[["一整圈：以 $P$ 为圆心、$PQ$ 为半径的圆上每一点", "A whole circle: every point at distance $PQ$ from $P$"], ["圆上各点的 $\\theta$ 不同，只有射线 $PH$ 上那一点的 $\\theta$ 最小。", "$\\theta$ varies along the circle. It is least only on ray $PH$."]], [["只有一点：$Q$ 的垂足 $H$ 本身", "One point: the foot $H$ itself"], ["$PH<PQ$，不满足 $PR=PQ$。", "$PH<PQ$, so $PR=PQ$ fails."]]]},
+  {"ask": ["$P=H$ 时呢？", "And when $P=H$?"],
+   "ok": ["以 $P$ 为圆心、$PQ$ 为半径的圆上每一点", "Every point of the circle with centre $P$ and radius $PQ$"], "why": ["这时 $\\theta$ 总是 $90^\\circ$，只剩 $PR=PQ$ 一个条件，最大值是 $\\sqrt2$。", "Now $\\theta$ is always $90^\\circ$. Only $PR=PQ$ remains, and the maximum is $\\sqrt2$."],
+   "no": [[["平面 $\\pi$ 内每一点，因为 $\\theta$ 总是 $90^\\circ$", "Every point of $\\pi$, because $\\theta$ is always $90^\\circ$"], ["还要 $PR=PQ$，否则 $\\cos\\dfrac{\\beta-\\gamma}2<1$。", "We also need $PR=PQ$, otherwise $\\cos\\dfrac{\\beta-\\gamma}2<1$."]], [["没有这样的点，因为各个方向分不出大小", "No point, because all directions are alike"], ["各方向一样，说明每个方向上都取到同一个最大值。", "If all directions are alike, each of them attains the same maximum."]]]}
+ ]
+}

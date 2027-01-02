@@ -1,0 +1,216 @@
+{
+ "key": "IMO-1968-6",
+ "sub": "A",
+ "kind": "p",
+ "d": 2.1,
+ "r": 0,
+ "min": 9,
+ "tags": [
+  "SEQ",
+  "FUNC"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1968,
+  "no": "6"
+ },
+ "text": [
+  "对每个正整数 $n$，求和\n$$\\sum_{k=0}^{\\infty}\\left[\\frac{n+2^k}{2^{k+1}}\\right]=\\left[\\frac{n+1}{2}\\right]+\\left[\\frac{n+2}{4}\\right]+\\cdots+\\left[\\frac{n+2^k}{2^{k+1}}\\right]+\\cdots$$\n其中 $[x]$ 表示不超过 $x$ 的最大整数。",
+  "For every positive integer $n$, evaluate the sum\n$$\\sum_{k=0}^{\\infty}\\left[\\frac{n+2^k}{2^{k+1}}\\right]=\\left[\\frac{n+1}{2}\\right]+\\left[\\frac{n+2}{4}\\right]+\\cdots+\\left[\\frac{n+2^k}{2^{k+1}}\\right]+\\cdots$$\nwhere $[x]$ denotes the greatest integer not exceeding $x$."
+ ],
+ "hint": [
+  "每一项都是 $\\left[x+\\dfrac12\\right]$ 的样子。它能写成两个取整的差吗？",
+  "Each term looks like $\\left[x+\\dfrac12\\right]$. Can it be a difference of two floors?"
+ ],
+ "way": [
+  "用 $\\left[x+\\dfrac12\\right]=[2x]-[x]$ 把每一项拆成差，逐项抵消。",
+  "Use $\\left[x+\\dfrac12\\right]=[2x]-[x]$ to split every term so that the sum telescopes."
+ ],
+ "traps": [
+  [
+   [
+    "去掉取整号，用等比数列求和，最后再取整。",
+    "Drop the floors, sum the geometric series, and take the floor at the end."
+   ],
+   [
+    "去掉后每项都含一个 $\\dfrac12$，无穷多个加起来是无穷大。",
+    "Without floors each term contains $\\dfrac12$, and infinitely many of them add up to infinity."
+   ]
+  ],
+  [
+   [
+    "用 $[x+y]=[x]+[y]$，把每一项拆成两个取整的和。",
+    "Use $[x+y]=[x]+[y]$ to split each term into two floors."
+   ],
+   [
+    "这个等式不对：$\\left[\\dfrac12+\\dfrac12\\right]=1$，分开取整得 0。",
+    "That rule is false: $\\left[\\dfrac12+\\dfrac12\\right]=1$, but separate floors give 0."
+   ]
+  ],
+  [
+   [
+    "只算 $n=2^m$，中间的 $n$ 只用“和不减”夹出来。",
+    "Compute only $n=2^m$ and squeeze the values in between, using only that the sum never decreases."
+   ],
+   [
+    "夹出来只知道和在 $2^m$ 与 $2^{m+1}$ 之间，定不出具体的值。",
+    "That only places the sum between $2^m$ and $2^{m+1}$. It does not give the value."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "一般项 $\\left[\\dfrac{n+2^k}{2^{k+1}}\\right]$ 可以写成什么？",
+    "How can we rewrite the general term $\\left[\\dfrac{n+2^k}{2^{k+1}}\\right]$?"
+   ],
+   "ok": "$\\left[\\dfrac{n}{2^{k+1}}+\\dfrac12\\right]$",
+   "why": [
+    "$\\dfrac{2^k}{2^{k+1}}=\\dfrac12$。",
+    "$\\dfrac{2^k}{2^{k+1}}=\\dfrac12$."
+   ],
+   "no": [
+    [
+     "$\\left[\\dfrac{n}{2^{k}}+\\dfrac12\\right]$",
+     [
+      "$n$ 的分母仍是 $2^{k+1}$，没有变。",
+      "The denominator under $n$ is still $2^{k+1}$."
+     ]
+    ],
+    [
+     "$\\left[\\dfrac{n}{2^{k+1}}+1\\right]$",
+     [
+      "$2^k$ 除以 $2^{k+1}$ 是 $\\dfrac12$，不是 1。",
+      "$2^k$ divided by $2^{k+1}$ is $\\dfrac12$, not 1."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "对任意实数 $x$，$\\left[x+\\dfrac12\\right]$ 等于哪个式子？",
+    "For every real $x$, which expression equals $\\left[x+\\dfrac12\\right]$?"
+   ],
+   "ok": "$[2x]-[x]$",
+   "why": [
+    "比如 $x=1.5$：左边 2，右边 $3-1=2$。下一步来证明。",
+    "For example $x=1.5$: the left is 2 and the right is $3-1=2$. The proof comes next."
+   ],
+   "no": [
+    [
+     "$[2x]-2[x]$",
+     [
+      "$x=1$ 时左边是 1，它是 0。",
+      "At $x=1$ the left side is 1, but this is 0."
+     ]
+    ],
+    [
+     "$[x]+\\left[\\dfrac12\\right]$",
+     [
+      "$x=\\dfrac12$ 时左边是 1，它是 0。",
+      "At $x=\\dfrac12$ the left side is 1, but this is 0."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "怎样证明 $\\left[x+\\dfrac12\\right]=[2x]-[x]$？",
+    "How do we prove $\\left[x+\\dfrac12\\right]=[2x]-[x]$?"
+   ],
+   "ok": [
+    "看 $x$ 的小数部分：小于 $\\dfrac12$ 时两边都是 $[x]$，否则都是 $[x]+1$",
+    "Look at the fractional part of $x$: below $\\dfrac12$ both sides are $[x]$, otherwise both are $[x]+1$"
+   ],
+   "why": [
+    "设小数部分是 $r$。$[2x]=2[x]+[2r]$，$[2r]$ 是 0 或 1，正好以 $r=\\dfrac12$ 为界。",
+    "Let $r$ be the fractional part. $[2x]=2[x]+[2r]$, and $[2r]$ is 0 or 1 with the change at $r=\\dfrac12$."
+   ],
+   "no": [
+    [
+     [
+      "看两边与 $x$ 的距离：它们都是和 $x$ 相差不到 1 的整数，所以相等",
+      "Look at the distance from $x$: both sides are integers less than 1 away from $x$, so they are equal"
+     ],
+     [
+      "和 1.3 相差不到 1 的整数有 1 和 2 两个，不能断定相等。",
+      "Both 1 and 2 are less than 1 away from 1.3, so equality does not follow."
+     ]
+    ],
+    [
+     [
+      "看两边的增减：它们都随 $x$ 不减，又都在整数处等于 $x$，所以相等",
+      "Look at monotonicity: both sides never decrease and both equal $x$ at integers, so they are equal"
+     ],
+     [
+      "$[x]$ 也不减，在整数处也等于 $x$，但它不等于 $\\left[x+\\dfrac12\\right]$。",
+      "$[x]$ also never decreases and equals $x$ at integers, yet it is not $\\left[x+\\dfrac12\\right]$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "取 $x=\\dfrac{n}{2^{k+1}}$，把 $k=0,1,\\dots,K$ 的项加起来，得到什么？",
+    "Put $x=\\dfrac{n}{2^{k+1}}$ and add the terms for $k=0,1,\\dots,K$. What do we get?"
+   ],
+   "ok": "$n-\\left[\\dfrac{n}{2^{K+1}}\\right]$",
+   "why": [
+    "第 $k$ 项是 $\\left[\\dfrac n{2^k}\\right]-\\left[\\dfrac n{2^{k+1}}\\right]$，中间全部抵消。",
+    "The $k$-th term is $\\left[\\dfrac n{2^k}\\right]-\\left[\\dfrac n{2^{k+1}}\\right]$, so the middle cancels."
+   ],
+   "no": [
+    [
+     "$n-\\left[\\dfrac{n}{2^{K}}\\right]$",
+     [
+      "$k=K$ 那一项减去的是 $\\left[\\dfrac n{2^{K+1}}\\right]$。",
+      "The term with $k=K$ subtracts $\\left[\\dfrac n{2^{K+1}}\\right]$."
+     ]
+    ],
+    [
+     "$\\left[\\dfrac n2\\right]-\\left[\\dfrac{n}{2^{K+1}}\\right]$",
+     [
+      "$k=0$ 那一项从 $[n]=n$ 开始。",
+      "The term with $k=0$ starts from $[n]=n$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "让 $K$ 越来越大，整个和是多少？",
+    "Let $K$ grow. What is the whole sum?"
+   ],
+   "ok": [
+    "等于 $n$，因为 $2^{K+1}>n$ 以后 $\\left[\\dfrac n{2^{K+1}}\\right]=0$",
+    "It is $n$, because $\\left[\\dfrac n{2^{K+1}}\\right]=0$ once $2^{K+1}>n$"
+   ],
+   "why": [
+    "$2^k>n$ 以后每一项都是 0，所以这其实是有限和。",
+    "Every term with $2^k>n$ is 0, so the sum is really finite."
+   ],
+   "no": [
+    [
+     [
+      "等于 $n-1$，因为 $\\left[\\dfrac n{2^{K+1}}\\right]$ 最后总停在 1",
+      "It is $n-1$, because $\\left[\\dfrac n{2^{K+1}}\\right]$ settles at 1 in the end"
+     ],
+     [
+      "$n<2^{K+1}$ 时商小于 1，取整得 0。",
+      "When $n<2^{K+1}$ the quotient is below 1, so its floor is 0."
+     ]
+    ],
+    [
+     [
+      "总比 $n$ 小一点，因为 $\\dfrac n{2^{K+1}}$ 永远不等于 0",
+      "It stays slightly below $n$, because $\\dfrac n{2^{K+1}}$ is never 0"
+     ],
+     [
+      "减去的是取整后的值，小于 1 就已经是 0。",
+      "We subtract the floor, which is already 0 when the quotient is below 1."
+     ]
+    ]
+   ]
+  }
+ ]
+}

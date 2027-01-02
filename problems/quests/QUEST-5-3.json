@@ -1,0 +1,173 @@
+{
+ "key": "QUEST-5-3",
+ "sub": "C",
+ "kind": "p",
+ "d": 2.4,
+ "r": 0,
+ "min": 10,
+ "tags": [
+  "COMB",
+  "INEQ"
+ ],
+ "source": {
+  "series": [
+   "俄罗斯数学奥林匹克",
+   "All-Russian Mathematical Olympiad"
+  ],
+  "year": 2005
+ },
+ "text": [
+  "100 个箱子里装着苹果和橙子。证明：能选出 34 个箱子，使其中的苹果不少于全部苹果的三分之一，橙子也不少于全部橙子的三分之一。",
+  "One hundred boxes contain apples and oranges. Prove that thirty-four boxes can be chosen so that they contain at least one third of all the apples and at least one third of all the oranges."
+ ],
+ "hint": [
+  "$34=1+33$，$99=3\\cdot33$。怎样分组，能让苹果自动够？",
+  "$34=1+33$ and $99=3\\cdot33$. Which grouping makes the apples take care of themselves?"
+ ],
+ "way": [
+  "按苹果从多到少排好，先选第一箱，其余三箱一组，每组选一箱。",
+  "Sort by apples, choose the first box, group the rest in threes and take one box from each group."
+ ],
+ "traps": [
+  [
+   [
+    "选苹果最多的 17 箱，再选橙子最多的 17 箱。",
+    "Take the 17 boxes with most apples and the 17 with most oranges."
+   ],
+   [
+    "70 箱各有 1 个苹果，另外 30 箱各有 1 个橙子，这样只拿到 17 个苹果。",
+    "If 70 boxes hold one apple each and the other 30 one orange each, you get only 17 apples."
+   ]
+  ],
+  [
+   [
+    "$34$ 箱超过了箱数的三分之一，任选 34 箱都行。",
+    "$34$ is more than a third of the boxes, so any 34 will do."
+   ],
+   [
+    "水果不一定平均放。选到的可能全是空箱。",
+    "The fruit need not be spread evenly. The chosen boxes may all be empty."
+   ]
+  ],
+  [
+   [
+    "选苹果最多的 34 箱，橙子自然也够三分之一。",
+    "Take the 34 boxes with most apples. The oranges then reach a third too."
+   ],
+   [
+    "苹果多的箱子里可能一个橙子也没有。",
+    "The boxes with most apples may contain no oranges at all."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "按苹果从多到少，给箱子编号 1 到 100。怎样选 34 箱，既留出挑橙子的余地，又不管怎么挑，苹果都够三分之一？",
+    "Number the boxes 1 to 100 from most apples to fewest. How can you choose 34 so that there is room to pick for oranges, yet the apples reach a third whatever you pick?"
+   ],
+   "ok": [
+    "先选第 1 箱，再把 $(2,3,4),\\dots,(98,99,100)$ 每组选一箱",
+    "Choose box 1, then take one from each of $(2,3,4),\\dots,(98,99,100)$"
+   ],
+   "why": [
+    "$1+33=34$ 箱。苹果为什么够，看下一步。",
+    "That is $1+33=34$ boxes. The next step shows why the apples suffice."
+   ],
+   "no": [
+    [
+     [
+      "$(1,2,3),\\dots,(97,98,99)$ 每组选一箱，再加第 100 箱",
+      "Take one from each of $(1,2,3),\\dots,(97,98,99)$, then add box 100"
+     ],
+     [
+      "苹果全在第 1 箱时，第一组选了 3 号就一个也没有。",
+      "If all the apples are in box 1 and you take box 3, you get none."
+     ]
+    ],
+    [
+     [
+      "直接选第 1 到第 34 箱，不用分组",
+      "Take boxes 1 to 34 directly, with no groups"
+     ],
+     [
+      "苹果够了，可是没得挑，橙子可能全在后面。",
+      "The apples suffice, but there is no choice left and all the oranges may come later."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "最差时每组都选到苹果最少的，共 $s=a_1+a_4+a_7+\\dots+a_{100}$。为什么全部苹果不超过 $3s$？",
+    "At worst you take the fewest apples in each group: $s=a_1+a_4+a_7+\\dots+a_{100}$. Why are there at most $3s$ apples in all?"
+   ],
+   "ok": [
+    "$a_1\\ge a_2\\ge a_3$，$a_4\\ge a_5\\ge a_6$，……，$a_{97}\\ge a_{98}\\ge a_{99}$",
+    "$a_1\\ge a_2\\ge a_3$, $a_4\\ge a_5\\ge a_6$, and so on to $a_{97}\\ge a_{98}\\ge a_{99}$"
+   ],
+   "why": [
+    "没选的都跟前面最近的选中箱比：$a_2+a_3\\le2a_1$，$a_5+a_6\\le2a_4$，这样一直到最后。",
+    "Compare each unchosen box with the last chosen one before it: $a_2+a_3\\le2a_1$, $a_5+a_6\\le2a_4$, and so on."
+   ],
+   "no": [
+    [
+     [
+      "$a_4\\ge a_2$，$a_4\\ge a_3$，$a_7\\ge a_5$，……，$a_{100}\\ge a_{99}$",
+      "$a_4\\ge a_2$, $a_4\\ge a_3$, $a_7\\ge a_5$, and so on to $a_{100}\\ge a_{99}$"
+     ],
+     [
+      "编号是从多到少，$a_4$ 是这组里最少的。",
+      "The boxes run from most to fewest, so $a_4$ is the smallest in its group."
+     ]
+    ],
+    [
+     [
+      "$s$ 里有 34 箱的苹果，超过 100 箱的三分之一",
+      "$s$ counts 34 boxes, more than a third of the 100 boxes"
+     ],
+     [
+      "箱数过了三分之一，苹果数不一定过。",
+      "A third of the boxes need not hold a third of the apples."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "苹果已经够了。每组里选哪一箱，橙子也够三分之一？",
+    "The apples are settled. Which box of each group gives at least a third of the oranges too?"
+   ],
+   "ok": [
+    "橙子最多的那箱",
+    "The one with most oranges"
+   ],
+   "why": [
+    "三箱里最多的不少于这组的三分之一。第 1 箱的橙子全拿到，合起来不少于三分之一。",
+    "The largest of three is at least a third of the group. With all the oranges of box 1, the total is at least a third."
+   ],
+   "no": [
+    [
+     [
+      "苹果最多的那箱",
+      "The one with most apples"
+     ],
+     [
+      "苹果本来就够了。这样选，橙子可能一个也没有。",
+      "The apples were already enough. This choice may give no oranges at all."
+     ]
+    ],
+    [
+     [
+      "橙子数居中的那箱",
+      "The one with the middle number of oranges"
+     ],
+     [
+      "三箱橙子是 $0,0,3$ 时，居中的是 $0$，不够三分之一。",
+      "If the three boxes hold $0,0,3$ oranges, the middle one is $0$, less than a third."
+     ]
+    ]
+   ]
+  }
+ ]
+}

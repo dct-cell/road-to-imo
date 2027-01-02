@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1971-2", "sub": "C", "kind": "p", "d": 4.7879, "r": 0, "min": 11, "tags": ["SOLID", "COUNT"],
+ "source": {"series": "IMO", "year": 1971, "no": "2"},
+ "text": ["凸多面体 $P_1$ 有九个顶点 $A_1,A_2,\\dots,A_9$。把 $P_1$ 平移，使顶点 $A_1$ 移到 $A_i$，得到多面体 $P_i$（$i=2,3,\\dots,9$）。证明：$P_1,P_2,\\dots,P_9$ 中至少有两个有公共的内点。", "Let $P_1$ be a convex polyhedron with nine vertices $A_1,A_2,\\dots,A_9$, and let $P_i$ be the polyhedron obtained from $P_1$ by the translation that moves $A_1$ to $A_i$ ($i=2,3,\\dots,9$). Prove that at least two of the polyhedra $P_1,P_2,\\dots,P_9$ have an interior point in common."],
+ "hint": ["九个多面体体积相同。能不能把它们全装进一个不太大的区域？", "The nine polyhedra have equal volume. Can they all fit inside a region that is not too large?"],
+ "way": ["把 $P_1$ 以 $A_1$ 为中心放大，装下全部九个，再比较体积。", "Enlarge $P_1$ from $A_1$ until it contains all nine, then compare volumes."],
+ "traps": [
+  [["先证明 $P_1$ 和 $P_2$ 一定有公共内点，其他的不用管。", "Show that $P_1$ and $P_2$ must share an interior point and ignore the rest."], ["不一定。正方体顶上加个小尖，取底面相邻的两个顶点，这两个多面体只贴着一个面。", "Not always. Take a cube with a small cap on top and two adjacent bottom vertices: the two solids only share a face."]],
+  [["用 $P_1$ 的外接球，把九个多面体装进半径两倍的球，再比体积。", "Put all nine inside a ball of twice the radius of a ball around $P_1$, then compare volumes."], ["球比多面体大得多。多面体很扁时，大球的体积远超九个之和。", "The ball is far too big. If the polyhedron is flat, the ball's volume greatly exceeds the sum of the nine."]],
+  [["把九个多面体投影到一个平面，证明有两个投影重叠。", "Project the nine polyhedra to a plane and show that two projections overlap."], ["投影重叠推不出空间里重叠，它们可能一上一下。", "Overlapping shadows do not mean overlapping solids. One may lie above the other."]]
+ ],
+ "steps": [
+  {"ask": ["设 $P_1$ 的体积是 $V$。想用体积逼出重叠，要找一个什么样的区域？", "Let $V$ be the volume of $P_1$. To force an overlap by volume, what region do we need?"],
+   "ok": ["装得下全部九个，体积小于 $9V$", "One that contains all nine and has volume less than $9V$"], "why": ["九个体积共 $9V$。区域不够大，就不可能互不重叠。", "The nine volumes add to $9V$. In a smaller region they cannot all be disjoint."],
+   "no": [[["装得下全部九个，体积正好是 $9V$", "One that contains all nine and has volume exactly $9V$"], ["体积正好够的话，九个可以刚好铺满，没有矛盾。", "If the volume just suffices, the nine could fill it exactly and there is no contradiction."]], [["被九个都包含，体积大于 0", "One that lies inside all nine and has positive volume"], ["这要求九个有公共部分，太强了，而且不一定存在。", "That asks for a part common to all nine, which is too much and may not exist."]]]},
+  {"ask": ["以 $A_1$ 为原点。$P_i$ 中的点写成 $X=A_i+Y$，其中 $Y\\in P_1$。点 $\\dfrac X2$ 在哪里？", "Take $A_1$ as the origin. A point of $P_i$ is $X=A_i+Y$ with $Y\\in P_1$. Where is the point $\\dfrac X2$?"],
+   "ok": ["一定在 $P_1$ 里，因为 $P_1$ 是凸的", "Always in $P_1$, because $P_1$ is convex"], "why": ["$\\dfrac X2=\\dfrac{A_i+Y}2$ 是 $A_i$ 和 $Y$ 的中点，这两点都在 $P_1$ 里。", "$\\dfrac X2=\\dfrac{A_i+Y}2$ is the midpoint of $A_i$ and $Y$, and both lie in $P_1$."],
+   "no": [[["一定在 $P_i$ 里，因为 $P_i$ 是凸的", "Always in $P_i$, because $P_i$ is convex"], ["$\\dfrac X2$ 是 $X$ 和 $A_1$ 的中点，而 $A_1$ 不一定在 $P_i$ 里。", "$\\dfrac X2$ is the midpoint of $X$ and $A_1$, and $A_1$ need not lie in $P_i$."]], [["可能在 $P_1$ 外，因为 $X$ 可能在 $P_1$ 外", "Possibly outside $P_1$, because $X$ may be outside"], ["$X$ 在外面没关系，看的是 $A_i$ 和 $Y$ 的中点。", "$X$ may be outside, but $\\dfrac X2$ is the midpoint of $A_i$ and $Y$."]]]},
+  {"ask": ["所以九个多面体都在哪个区域里？", "So which region contains all nine polyhedra?"],
+   "ok": ["$P_1$ 以 $A_1$ 为中心放大 2 倍，体积 $8V$", "$P_1$ enlarged by 2 from $A_1$, with volume $8V$"], "why": ["$\\dfrac X2\\in P_1$，就是 $X$ 在放大 2 倍的 $P_1$ 里。长度乘 2，体积乘 $2^3$。", "$\\dfrac X2\\in P_1$ means $X$ lies in the doubled $P_1$. Lengths double, so volume is multiplied by $2^3$."],
+   "no": [[["$P_1$ 以 $A_1$ 为中心放大 2 倍，体积 $4V$", "$P_1$ enlarged by 2 from $A_1$, with volume $4V$"], ["$2^2$ 是面积的倍数，体积要乘 $2^3$。", "$2^2$ is the factor for areas. Volumes get $2^3$."]], [["$P_1$ 以重心为中心放大 2 倍，体积 $8V$", "$P_1$ enlarged by 2 from its centroid, with volume $8V$"], ["$\\dfrac X2$ 是以 $A_1$ 为原点算的，放大中心也必须是 $A_1$。", "$\\dfrac X2$ was computed with origin $A_1$, so the centre of enlargement must be $A_1$."]]]},
+  {"ask": ["怎样收尾？", "How do we finish?"],
+   "ok": ["若内部两两不交，体积和 $9V$ 不会超过 $8V$，矛盾", "If all interiors were disjoint, $9V$ would be at most $8V$"], "why": ["边界没有体积，所以不交时体积直接相加。于是至少有两个的内部相交。", "Boundaries have no volume, so disjoint interiors would let volumes add. Hence two interiors meet."],
+   "no": [[["$9V>8V$，所以其中任意两个都有公共内点", "$9V>8V$, so any two of them share an interior point"], ["体积只说明至少有一对重叠，不是每一对。", "Volume shows that at least one pair overlaps, not every pair."]], [["$9V>8V$，所以九个多面体有一个公共内点", "$9V>8V$, so all nine share a common interior point"], ["只知道有一点被盖了至少两次，不是九次。", "We only know some point is covered at least twice, not nine times."]]]}
+ ]
+}

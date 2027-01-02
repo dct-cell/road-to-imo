@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1985-3", "sub": "N", "kind": "p", "d": 4.7, "r": 0, "min": 11, "tags": ["POLY", "MOD"],
+ "source": {"series": "IMO", "year": 1985, "no": "3"},
+ "text": ["对整系数多项式 $P(x)=a_0+a_1x+\\cdots+a_kx^k$，用 $w(P)$ 表示它的奇系数的个数。对 $i=0,1,2,\\dots$，设 $Q_i(x)=(1+x)^i$。证明：如果整数 $i_1,i_2,\\dots,i_n$ 满足 $0\\le i_1<i_2<\\cdots<i_n$，那么 $$w(Q_{i_1}+Q_{i_2}+\\cdots+Q_{i_n})\\ge w(Q_{i_1}).$$", "For any polynomial $P(x)=a_0+a_1x+\\cdots+a_kx^k$ with integer coefficients, the number of odd coefficients is denoted by $w(P)$. For $i=0,1,2,\\dots$ let $Q_i(x)=(1+x)^i$. Prove that if $i_1,i_2,\\dots,i_n$ are integers with $0\\le i_1<i_2<\\cdots<i_n$, then $$w(Q_{i_1}+Q_{i_2}+\\cdots+Q_{i_n})\\ge w(Q_{i_1}).$$"],
+ "hint": ["系数只看奇偶。指数是 2 的幂时，$(1+x)^k$ 特别简单。", "Only parity matters. When $k$ is a power of 2, $(1+x)^k$ is very simple."],
+ "way": ["取不超过 $i_n$ 的最大的 2 的幂 $k$，按 $x^k$ 把和式切成两半，再归纳。", "Take the largest power of two $k\\le i_n$, split the sum at $x^k$ into two halves, and induct."],
+ "traps": [
+  [["按顺序把 $Q_{i_2},Q_{i_3},\\dots$ 一个个加上去，证明奇系数个数每次都不减少。", "Add $Q_{i_2},Q_{i_3},\\dots$ one at a time and show that the number of odd coefficients never drops."], ["会减少。$Q_0+Q_1+Q_2$ 有 3 个奇系数，加上 $Q_3$ 只剩 1 个。", "It can drop. $Q_0+Q_1+Q_2$ has 3 odd coefficients, and adding $Q_3$ leaves only 1."]],
+  [["算出每个 $w(Q_i)$ 是 2 的几次幂，再把它们加起来比较。", "Find each $w(Q_i)$ as a power of two, then add them up and compare."], ["相加时奇系数会两两抵消，和的 $w$ 不等于 $w$ 的和。", "Odd coefficients cancel in pairs, so $w$ of the sum is not the sum of the $w$'s."]],
+  [["代入 $x=1$，由 $P(1)$ 的大小估计奇系数的个数。", "Put $x=1$ and estimate the number of odd coefficients from $P(1)$."], ["$P(1)$ 只说明奇系数有奇数个还是偶数个，说不出至少有几个。", "$P(1)$ only tells whether the number of odd coefficients is odd or even, not how many there are."]]
+ ],
+ "steps": [
+  {"ask": ["$k=2^m$ 时，$(1+x)^k$ 的系数模 2 是什么样？", "For $k=2^m$, what is $(1+x)^k$ modulo 2?"],
+   "ok": "$1+x^k$", "why": ["$(1+x)^2\\equiv1+x^2$，反复平方就得到。中间的系数全是偶数。", "$(1+x)^2\\equiv1+x^2$, and repeated squaring gives the rest. All middle coefficients are even."],
+   "no": [["$1+x+x^2+\\cdots+x^k$", ["那是指数为 $2^m-1$ 时的样子，只是最高次是 $x^{k-1}$。", "That is the pattern for the exponent $2^m-1$, where the degree is $k-1$."]], ["$1+x+x^{k-1}+x^k$", ["$x$ 的系数是 $k$，$k\\ge2$ 时是偶数。", "The coefficient of $x$ is $k$, which is even for $k\\ge2$."]]]},
+  {"ask": ["设 $2^m=k\\le i_n<2k$。指标不小于 $k$ 的项提出 $(1+x)^k$，和式模 2 成为 $A+(1+x^k)B$，$A,B$ 的次数都小于 $k$。它的 $w$ 是多少？", "Let $2^m=k\\le i_n<2k$. Take $(1+x)^k$ out of the terms with index at least $k$: modulo 2 the sum is $A+(1+x^k)B$, with $\\deg A,\\deg B<k$. What is its $w$?"],
+   "ok": "$w(A+B)+w(B)$", "why": ["它等于 $(A+B)+x^kB$。两部分次数错开，互不干扰。", "It equals $(A+B)+x^kB$. The two parts occupy different degrees and do not interact."],
+   "no": [["$w(A)+2w(B)$", ["低次部分是 $A+B$，奇系数会抵消，不能分开数。", "The low part is $A+B$, where odd coefficients may cancel, so they cannot be counted separately."]], ["$w(A+B)$", ["漏了高次部分 $x^kB$。", "The high part $x^kB$ is missing."]]]},
+  {"ask": ["先看 $i_1<k$，这时 $A$ 是 $Q_{i_1}$ 开头的一个更短的和。怎样比较？", "First let $i_1<k$. Then $A$ is a shorter sum starting with $Q_{i_1}$. How do we compare?"],
+   "ok": "$w(A+B)+w(B)\\ge w(A)$", "why": ["$A\\equiv(A+B)+B$，而两个多项式相加，奇系数的个数不会超过各自个数之和。对 $A$ 归纳得 $w(A)\\ge w(Q_{i_1})$。", "$A\\equiv(A+B)+B$, and a sum has at most as many odd coefficients as its parts together. By induction $w(A)\\ge w(Q_{i_1})$."],
+   "no": [["$w(A+B)\\ge w(A)$", ["$B$ 可能把 $A$ 的奇系数抵消，比如 $B=A$ 时左边是 0。", "$B$ may cancel the odd coefficients of $A$. If $B=A$ the left side is 0."]], ["$w(A+B)=w(A)+w(B)$", ["只有奇系数不重叠时才相等。", "Equality holds only when no odd coefficients overlap."]]]},
+  {"ask": ["再看 $i_1\\ge k$，这时 $A=0$，和式的 $w$ 是 $2w(B)$。$w(Q_{i_1})$ 等于什么？", "Now let $i_1\\ge k$. Then $A=0$ and the sum has $w$ equal to $2w(B)$. What is $w(Q_{i_1})$?"],
+   "ok": "$2w(Q_{i_1-k})$", "why": ["$Q_{i_1}\\equiv(1+x^k)Q_{i_1-k}$，次数错开，正好两份。$B$ 以 $Q_{i_1-k}$ 开头，归纳就行。", "$Q_{i_1}\\equiv(1+x^k)Q_{i_1-k}$, two copies in different degrees. $B$ starts with $Q_{i_1-k}$, so induction applies."],
+   "no": [["$w(Q_{i_1-k})$", ["乘 $1+x^k$ 后有两份，不是一份。", "Multiplying by $1+x^k$ gives two copies, not one."]], ["$w(Q_{i_1-k})+2$", ["$1+x^k$ 有两个奇系数，相乘是翻倍，不是加 2。", "$1+x^k$ has two odd coefficients. Multiplying doubles the count; it does not add 2."]]]},
+  {"ask": ["两种情形都用了归纳。应该对哪个量归纳？", "Both cases use induction. On which quantity?"],
+   "ok": ["最大的指标 $i_n$", "The largest index $i_n$"], "why": ["$A$ 的指标都小于 $k\\le i_n$，$B$ 的最大指标是 $i_n-k$，都变小了。$i_n=0$ 时只有一项，显然成立。", "The indices in $A$ are below $k\\le i_n$, and the largest in $B$ is $i_n-k$. Both are smaller. For $i_n=0$ there is one term and nothing to prove."],
+   "no": [[["项数 $n$", "The number of terms $n$"], ["$i_1\\ge k$ 时 $B$ 仍有 $n$ 项，没有变少。", "When $i_1\\ge k$, $B$ still has $n$ terms."]], [["最小的指标 $i_1$", "The smallest index $i_1$"], ["$i_1<k$ 时 $A$ 的第一个指标还是 $i_1$，没有变小。", "When $i_1<k$, $A$ still starts at $i_1$."]]]}
+ ]
+}

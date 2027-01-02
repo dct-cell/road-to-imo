@@ -24,7 +24,7 @@ function makeProfile(c){
 
 function start(c){
  if(!Growth.valid(c.talents,Cast.index(c))||!Cast.safe(c)||!Number.isInteger(c.grade)||c.grade<1||c.grade>12)return;
- cancelAI();game=makeProfile(c);(game.stats??={}).stageEdition=32;if(game.easy)game.stats.methodOnly=1;Legacy.equip(game);ui='life';
+ game=makeProfile(c);(game.stats??={}).stageEdition=32;if(game.easy)game.stats.methodOnly=1;Legacy.equip(game);ui='life';
  if(game.grade>1)game.term=1;
  logPair(()=>game.grade===1?
    t(`${town(game)}，新的同桌叫${L(game.rival)}。今天是你上小学的第一天。`,`In ${town(game)}, ${L(game.rival)} takes the seat beside you on your first day of school.`):
@@ -73,14 +73,6 @@ function japanGirlsRule(p,e,c){
  const eligible=!!(p.girl&&grade>=7&&grade<=11&&q&&Number.isFinite(q.pct)&&q.pct+1e-7>=100/3);
  return {eligible,q};
 }
-function japanGirlsNote(p){
- if(p.grade<=9&&p.jr)return t(
-  'JJMO 与 JMO 同时开考。选少年组的学年不参加 JGMO。想争取 EGMO 席位，可改选 JMO。',
-  'JJMO and JMO run at the same time. The junior route skips JGMO that year. Choose JMO to try for EGMO.');
- return t(
-  '七至十一年级女生报 JMO 后自动报名 JGMO。两项本选分别划线。游戏按首届 JGMO 的 4/12 比例模拟邀请，EGMO 选拔按预选 12 份、本选 40 份合计。',
-  'Girls in Grades 7–11 who enter JMO also enter JGMO. The finals have separate cutoffs. The game uses the first JGMO qualifying mark of 4/12 and weights the preliminary and final 12 to 40 for EGMO selection.');
-}
 function japanGirlsDescription(e){
  if(e.side==='girls'&&/^JGMO\b/.test(e.n)){
   e.desc='一月本选四小时，五道证明题。游戏按首届 JGMO 的 4/12 得分比例模拟邀请。预选折合 12 分，本选 40 分，按模拟综合成绩选四人。';
@@ -117,8 +109,6 @@ function chooseScene(p){
  let a=SCENES.filter(s=>s.min<=p.grade&&s.max>=p.grade&&(!s.flag||p.flags.includes(s.flag))&&!p.storyIds.includes(s.id));
  const priority=TaleBook.pick(p,a);if(priority)return priority.id;
  a=a.filter(s=>!s.id.startsWith('cast-'));
- const original=a.filter(e=>!String(e.id).startsWith('late-'));
- if(original.length)a=original;
  const linked=a.filter(e=>e.flag),begins=a.filter(e=>e.choices.some(c=>c.set));
  let pool=linked.length&&p.term!==3?linked:begins.length&&p.term===1?begins:a;
  return pool.length?pick(pool).id:null
@@ -127,13 +117,13 @@ function chooseScene(p){
 // navigating within the same career, including a round trip through a drill.
 function invalidateTrainingPlan(p=game){
  if(p&&!p.lab)p.aiMessage=null;
- if(typeof cancelAI==='function')cancelAI()
 }
 function startTerm(i){
  let p=game;
  invalidateTrainingPlan(p);
  p.term=i;p.left=2;p.phase='plan';p.banner=null;p.lastAction=null;p.pending=chooseScene(p);p.showDelta=null;
  if(i>1)Growth.apply(p,{energy:16});
+ Quests.term(p);
  skipIneligible()
 }
 function decide(i){

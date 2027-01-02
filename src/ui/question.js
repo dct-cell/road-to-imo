@@ -106,14 +106,14 @@ const Sheet=(()=>{
  // ---------- 当前一步
  const note1=s=>s.method?t('热身，不计分','Warm-up, not scored'):s.multi?t('可以选多个','Select all that apply'):'';
  function ask(s){
-  return `${s.setup?`<div class="setup mat">${math(shownSetup(currentQ(),s.setup))}</div>`:''}<div class="ask mat">${math(s.ask)}</div>${note1(s)?`<p class="tip">${note1(s)}</p>`:''}`
+  return `${s.setup?`<div class="setup mat">${math(s.setup)}</div>`:''}<div class="ask mat">${math(s.ask)}</div>${note1(s)?`<p class="tip">${note1(s)}</p>`:''}`
  }
  function options(a,s,j,answer){
   const order=layoutStep(a,s,a.path,j),short=order.length>=4&&order.every(k=>String(s.options[k]).length<=40);
   return `<div class="options${short?' pairs':''}${answer?revealed?'':' judged':' deal'}">${order.map((k,i)=>{
    const mine=answer?answer.includes(k):paperDraft.includes(k),good=s.ok.includes(k);
    const state=!answer?mine?'on':'':mine?good?'ok':'no':revealed&&good||right(s,answer)&&s.multi&&good?'hintOk':'';
-   return btn('opt:'+i,`<span class="mat">${math(shownOption(a,s.options[k]))}</span>${state==='ok'||state==='hintOk'?ic('check'):state==='no'?ic('close'):''}`,'option '+state,!!answer,`data-pick style="--i:${i}" aria-pressed="${mine}"`)
+   return btn('opt:'+i,`<span class="mat">${math(s.options[k])}</span>${state==='ok'||state==='hintOk'?ic('check'):state==='no'?ic('close'):''}`,'option '+state,!!answer,`data-pick style="--i:${i}" aria-pressed="${mine}"`)
   }).join('')}</div>`
  }
  function keys(s,answer){
@@ -211,14 +211,14 @@ const Sheet=(()=>{
   const r=currentRoute(a),xs=r?written(a):[];
   Kit.sheet(t('草稿','Draft'),`${r?.move?`<div class="mat draftMove">${math(r.move)}</div>`:''}${xs.length?`<ol class="draft">${xs.map((x,j)=>{
    const s=r.steps[j],ok=right(s,x);
-   return `<li class="${train()?ok?'ok':'no':''}"><details><summary class="mat">${s.digits?Kit.num(String(x[0]).padStart(s.digits,'0')):x.map(k=>math(shownOption(a,s.options[k]))).join('<br>')}</summary><div class="mat">${math(s.ask)}</div>${train()?`<div class="mat why">${DecisionCards.feedback(s,x,true)}</div>`:''}</details>
+   return `<li class="${train()?ok?'ok':'no':''}"><details><summary class="mat">${s.digits?Kit.num(String(x[0]).padStart(s.digits,'0')):x.map(k=>math(s.options[k])).join('<br>')}</summary><div class="mat">${math(s.ask)}</div>${train()?`<div class="mat why">${DecisionCards.feedback(s,x,true)}</div>`:''}</details>
     ${Kit.side('stepback:'+j,t('从这里重做','Redo from here'))}${HalfCredit.button(a,j)}</li>`
   }).join('')}</ol>`:`<p>${t('还没写下任何一步。','Nothing written yet.')}</p>`}`)
  }
  function menu(a){
   const b=currentPaper(),rec=currentRecord(a),can=a.easy?{}:trickState(a),tr=a.trick,flag=a.easy?'':currentRoute(a)&&!picking(a)?HalfCredit.button(a,written(a).length)+HalfCredit.status(b):HalfCredit.status(b);
   const swap=!a.easy&&!picking(a)&&!(rec.direct&&!rec.open);
-  const tricks=tr?`${Kit.item(tr.kind==='recall'?'memory':'trickGuide','star',esc(trickName(tr.kind)),tr.kind==='recall'?t('看例题','Example'):t('已用过','Used'))}`:
+  const tricks=tr?`${Kit.item(tr.kind==='recall'?'memory':'guide:moves','star',esc(trickName(tr.kind)),tr.kind==='recall'?t('看例题','Example'):t('已用过','Used'))}`:
    ['spark','pace','recall'].filter(k=>can[k]).map(k=>Kit.item('consider:'+k,'star',esc(trickName(k)),t('1 点灵感','1 inspiration'))).join('');
   Kit.sheet(t('更多','More'),`<div class="rows">${swap?Kit.item('returnEntry','redo',t('换个思路','Change approach')):''}${tricks}
    ${train()&&!ready(b)&&!game.ex.event.rush?Kit.item('submit','flag',t('结束练习，看讲解','Finish and see the solution')):''}
@@ -236,7 +236,7 @@ const Sheet=(()=>{
    `<li>${t(`本卷 ${b.mins} 分钟。确认一步才扣时间，读题不扣，重做也不扣。`,`You have ${b.mins} minutes. Confirming a step costs time. Reading and redoing do not.`)}</li>
    <li>${t('交卷后才判对错，只看当前思路里已确认的步骤。','Marking happens after you submit and covers only the confirmed steps of your current approach.')}</li>`}
    <li>${t('填空和选择看最后答案。证明题从头数，连续对几步给几步的分。','Short answers are marked on the final result. Proofs earn marks for each correct step in a row from the start.')}</li></ul>
-   ${questionWeight(game.ex,b)}${Theatre.reportCutoff()}`,Kit.side('trickGuide',t('特技说明','About moves')))
+   ${questionWeight(game.ex,b)}${Theatre.reportCutoff()}`,Kit.side('guide:moves',t('特技说明','About moves')))
  }
  function readiness(a){
   const d=a.lens,m=currentMeta(a);

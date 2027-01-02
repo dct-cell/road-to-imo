@@ -1,0 +1,23 @@
+{
+ "key": "IMO-1959-1", "sub": "N", "kind": "p", "d": 1.1, "r": 0, "min": 9, "tags": ["DIV"],
+ "source": {"series": "IMO", "year": 1959, "no": "1"},
+ "text": ["证明：对每个自然数 $n$，分数 $\\dfrac{21n+4}{14n+3}$ 都是既约分数（不能再约分）。", "Prove that for every natural number $n$ the fraction $\\dfrac{21n+4}{14n+3}$ is irreducible."],
+ "hint": ["要证分子分母没有大于 1 的公因数。能不能把 $n$ 消掉？", "You need to show there is no common factor above 1. Can you make $n$ disappear?"],
+ "way": ["设 $d$ 是公因数，用分子分母的整系数组合消去 $n$。", "Let $d$ be a common factor and cancel $n$ with an integer combination."],
+ "traps": [
+  [["代入 $n=1,2,3,\\dots$ 逐个检查，都不能约分就下结论。", "Check $n=1,2,3,\\dots$ one by one and conclude from the pattern."], ["只能检查有限个 $n$，说明不了所有自然数。", "You can only check finitely many $n$. That does not cover them all."]],
+  [["说明分母 $14n+3$ 总是质数，所以约不动。", "Show that $14n+3$ is always prime, so nothing cancels."], ["$n=3$ 时分母是 $45$，不是质数。", "For $n=3$ the denominator is $45$, which is not prime."]],
+  [["说明分子分母总是一奇一偶，所以互质。", "Show that one of the two is odd and the other even, so they are coprime."], ["$n=1$ 时是 $25$ 和 $17$，都是奇数。而且一奇一偶也可能有公因数 3。", "For $n=1$ they are $25$ and $17$, both odd. Also, an odd and an even number can share a factor 3."]]
+ ],
+ "steps": [
+  {"ask": ["设正整数 $d$ 同时整除 $21n+4$ 和 $14n+3$。哪个组合里没有 $n$？", "Let a positive integer $d$ divide both $21n+4$ and $14n+3$. Which combination contains no $n$?"],
+   "ok": "$3(14n+3)-2(21n+4)$", "why": ["$3\\cdot14n=42n=2\\cdot21n$，含 $n$ 的项抵消。", "$3\\cdot14n=42n=2\\cdot21n$, so the $n$ terms cancel."],
+   "no": [["$2(14n+3)-3(21n+4)$", ["$28n-63n=-35n$，没有消掉。系数配反了。", "$28n-63n=-35n$ does not vanish. The multipliers are swapped."]], ["$(21n+4)-(14n+3)$", ["差是 $7n+1$，里面还有 $n$。", "The difference is $7n+1$, which still contains $n$."]]]},
+  {"ask": ["为什么 $d$ 也整除 $3(14n+3)-2(21n+4)$？", "Why does $d$ also divide $3(14n+3)-2(21n+4)$?"],
+   "ok": ["$d$ 整除两个数，就整除它们的任何整系数组合", "$d$ divides both numbers, so it divides every integer combination of them"], "why": ["$14n+3=ds$，$21n+4=dt$，组合就是 $d(3s-2t)$。", "With $14n+3=ds$ and $21n+4=dt$ the combination is $d(3s-2t)$."],
+   "no": [[["$d$ 整除两个数的乘积，所以也整除它们的差", "$d$ divides the product of the two numbers, so it divides their difference"], ["整除乘积推不出整除差。$6\\mid2\\cdot3$，但 $6\\nmid3-2$。", "Dividing a product says nothing about the difference: $6\\mid2\\cdot3$ but $6\\nmid3-2$."]], [["$d$ 整除系数 $3$ 和 $2$，所以整除每一项", "$d$ divides the coefficients $3$ and $2$, so it divides each term"], ["没有理由说 $d$ 整除系数。整除的是括号里的数。", "Nothing says $d$ divides the coefficients. It divides the brackets."]]]},
+  {"ask": ["算出这个组合，能得到什么？", "Work out the combination. What follows?"],
+   "ok": ["它等于 $1$，所以 $d=1$", "It equals $1$, so $d=1$"], "why": ["$42n+9-42n-8=1$。公因数只有 1，所以分数既约。", "$42n+9-42n-8=1$. The only common factor is 1, so the fraction is irreducible."],
+   "no": [[["它等于 $17$，所以 $d=1$ 或 $17$", "It equals $17$, so $d=1$ or $17$"], ["$-2\\cdot4=-8$，是 $9-8$，不是 $9+8$。", "$-2\\cdot4=-8$, so it is $9-8$, not $9+8$."]], [["它等于 $5$，所以 $d=1$ 或 $5$", "It equals $5$, so $d=1$ or $5$"], ["$4$ 也要乘 $2$：是 $9-8$，不是 $9-4$。", "The $4$ must be doubled too: it is $9-8$, not $9-4$."]]]}
+ ]
+}

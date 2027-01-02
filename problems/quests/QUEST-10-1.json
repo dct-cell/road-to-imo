@@ -1,0 +1,165 @@
+{
+ "key": "QUEST-10-1",
+ "sub": "N",
+ "kind": "q",
+ "d": 0,
+ "r": 950,
+ "min": 4,
+ "tags": [
+  "PATTERN",
+  "DIV"
+ ],
+ "source": {
+  "series": [
+   "捷克数学奥林匹克",
+   "Czech Mathematical Olympiad"
+  ],
+  "year": 2017,
+  "no": 1
+ },
+ "text": [
+  "一座钟楼每天从早上 8 点到晚上 10 点，每个整点奏一首曲子。18 首曲子按固定的顺序轮流奏。星期一下午 3 点奏了一首，同一周后来某天的正午，又奏到这一首。那天是星期几？",
+  "A clock tower plays one tune every hour on the hour, from 8 a.m. to 10 p.m. each day. It goes through 18 tunes in a fixed order, over and over. One tune is played at 3 p.m. on Monday and again at noon on a later day of the same week. Which day is it?"
+ ],
+ "hint": [
+  "同一首再出现，晚的首数是 18 的倍数。",
+  "The same tune returns after a multiple of 18 plays."
+ ],
+ "way": [
+  "数出后一次比前一次晚几首，它要是 18 的倍数。",
+  "Count how many plays later the second one is. It must be a multiple of 18."
+ ],
+ "traps": [
+  [
+   [
+    "两次之间的小时数要是 18 的倍数。",
+    "The number of hours between them must be a multiple of 18."
+   ],
+   [
+    "半夜不奏，要数奏了几首，不是过了几小时。",
+    "It is silent at night. Count tunes, not hours."
+   ]
+  ],
+  [
+   [
+    "18 首曲子，18 天后才会重复。",
+    "With 18 tunes, it repeats after 18 days."
+   ],
+   [
+    "一天就奏十几首，用不了那么久。",
+    "It plays over a dozen each day, so it comes round sooner."
+   ]
+  ],
+  [
+   [
+    "每天少 3 首到 18，所以 6 天后重复。",
+    "Each day falls 3 short of 18, so it repeats after 6 days."
+   ],
+   [
+    "那是同一个钟点的情形。这里一次是 3 点，一次是正午。",
+    "That works for the same hour. Here one is at 3 p.m. and the other at noon."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "一天奏几首？",
+    "How many tunes are played each day?"
+   ],
+   "ok": [
+    "15 首",
+    "15"
+   ],
+   "why": [
+    "8 点到 22 点，两头都算，$22-8+1=15$。",
+    "From 8 to 22, counting both ends: $22-8+1=15$."
+   ],
+   "no": [
+    [
+     [
+      "14 首",
+      "14"
+     ],
+     [
+      "8 点和 22 点都要奏，要加 1。",
+      "Both 8 and 22 count, so add 1."
+     ]
+    ],
+    [
+     [
+      "24 首",
+      "24"
+     ],
+     [
+      "夜里不奏。",
+      "It is silent at night."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "过了 $d$ 天的正午，比星期一下午 3 点晚几首？",
+    "Noon $d$ days later is how many tunes after Monday 3 p.m.?"
+   ],
+   "ok": "$15d-3$",
+   "why": [
+    "过 $d$ 天到下午 3 点是 $15d$ 首，正午早 3 首。",
+    "By 3 p.m. it would be $15d$. Noon is 3 earlier."
+   ],
+   "no": [
+    [
+     "$15d+3$",
+     [
+      "正午在 3 点前面，要减。",
+      "Noon comes before 3 p.m., so subtract."
+     ]
+    ],
+    [
+     "$24d-3$",
+     [
+      "一天奏 15 首，不是 24 首。",
+      "It plays 15 a day, not 24."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$d$ 从 1 到 6，依次是 12、27、42、57、72、87。是星期几？",
+    "For $d$ from 1 to 6 this gives 12, 27, 42, 57, 72, 87. Which day is it?"
+   ],
+   "ok": [
+    "星期六",
+    "Saturday"
+   ],
+   "why": [
+    "只有 $72=18\\times4$ 是 18 的倍数，$d=5$。",
+    "Only $72=18\\times4$ is a multiple of 18, so $d=5$."
+   ],
+   "no": [
+    [
+     [
+      "星期五",
+      "Friday"
+     ],
+     [
+      "$d=5$ 是从星期一往后数 5 天。",
+      "$d=5$ means five days after Monday."
+     ]
+    ],
+    [
+     [
+      "星期四",
+      "Thursday"
+     ],
+     [
+      "星期四是 42，不是 18 的倍数。",
+      "Thursday gives 42, which is not a multiple of 18."
+     ]
+    ]
+   ]
+  }
+ ]
+}

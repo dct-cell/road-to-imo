@@ -1,0 +1,164 @@
+{
+ "key": "QUEST-4-2",
+ "sub": "N",
+ "kind": "q",
+ "d": 0,
+ "r": 800,
+ "min": 2,
+ "tags": [
+  "DIV",
+  "ARITH"
+ ],
+ "source": {
+  "series": [
+   "捷克数学奥林匹克",
+   "Czech Mathematical Olympiad"
+  ],
+  "year": 2024
+ },
+ "text": [
+  "一张大纸先撕成 4 块。以后每次挑一块，把它撕成 4 块或者 10 块。能不能正好撕出 20000 块？",
+  "A large sheet is torn into 4 pieces. From then on, each move tears one piece into 4 or into 10. Can you end up with exactly 20000 pieces?"
+ ],
+ "hint": [
+  "撕一次，总数多了几块？",
+  "How many extra pieces does one move give?"
+ ],
+ "way": [
+  "看每撕一次总数多几块，再看总数除以 3 余几。",
+  "See how many pieces each move adds, then look at the remainder on division by 3."
+ ],
+ "traps": [
+  [
+   [
+    "一直撕成 4 块，看 4 的几次方能到 20000。",
+    "Keep tearing into 4 and find which power of 4 gives 20000."
+   ],
+   [
+    "每次只撕一块，不是每块都撕，总数不会翻 4 倍。",
+    "Only one piece is torn each time, so the total is not multiplied by 4."
+   ]
+  ],
+  [
+   [
+    "看奇偶：总数一直是偶数，20000 也是偶数，所以能。",
+    "Check parity: the total stays even and 20000 is even, so yes."
+   ],
+   [
+    "4 块撕一次变 7 块，就是奇数了。",
+    "After one move, 4 pieces become 7, which is odd."
+   ]
+  ],
+  [
+   [
+    "20000 能被 4 整除，也能被 10 整除，所以能。",
+    "20000 is divisible by both 4 and 10, so yes."
+   ],
+   [
+    "总数是一次次加上去的，和能不能整除 4、10 没关系。",
+    "The total grows by adding, so divisibility by 4 or 10 is beside the point."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "把一块撕成 4 块，总块数多几块？",
+    "One piece is torn into 4. How many more pieces are there?"
+   ],
+   "ok": "$3$",
+   "why": [
+    "少了原来那一块，多了 4 块，净多 3 块。",
+    "One piece goes and four appear, so 3 more."
+   ],
+   "no": [
+    [
+     "$4$",
+     [
+      "原来那一块没有了，要减掉。",
+      "The piece you tore is gone, so take it off."
+     ]
+    ],
+    [
+     "$5$",
+     [
+      "是 $4-1$，不是 $4+1$。",
+      "It is $4-1$, not $4+1$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "撕成 10 块会多 9 块。总块数除以 3，余数怎么变？",
+    "Tearing into 10 adds 9. What happens to the remainder when the total is divided by 3?"
+   ],
+   "ok": [
+    "一直是 1",
+    "It stays 1"
+   ],
+   "why": [
+    "开头 4 块，余 1。每次多 3 块或 9 块，余数不变。",
+    "It starts at 4, remainder 1. Adding 3 or 9 never changes it."
+   ],
+   "no": [
+    [
+     [
+      "一直是 0",
+      "It stays 0"
+     ],
+     [
+      "开头是 4 块，4 除以 3 余 1。",
+      "The start is 4 pieces, and 4 leaves 1."
+     ]
+    ],
+    [
+     [
+      "1 和 2 来回变",
+      "It switches between 1 and 2"
+     ],
+     [
+      "3 和 9 都是 3 的倍数，加上去余数不动。",
+      "Both 3 and 9 are multiples of 3, so the remainder does not move."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "能不能正好撕出 20000 块？",
+    "Can there be exactly 20000 pieces?"
+   ],
+   "ok": [
+    "不能，20000 除以 3 余 2",
+    "No, 20000 leaves remainder 2"
+   ],
+   "why": [
+    "总数除以 3 只能余 1。",
+    "The total always leaves remainder 1."
+   ],
+   "no": [
+    [
+     [
+      "能，20000 除以 3 余 1",
+      "Yes, 20000 leaves remainder 1"
+     ],
+     [
+      "$19998$ 是 3 的倍数，所以余 2。",
+      "$19998$ is a multiple of 3, so the remainder is 2."
+     ]
+    ],
+    [
+     [
+      "能，先多撕 10 块，再用 4 块凑",
+      "Yes, use tens first, then fill in with fours"
+     ],
+     [
+      "怎么搭配，余数都是 1，凑不出来。",
+      "However you mix them, the remainder stays 1."
+     ]
+    ]
+   ]
+  }
+ ]
+}

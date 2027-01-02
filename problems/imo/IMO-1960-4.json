@@ -1,0 +1,33 @@
+{
+ "key": "IMO-1960-4", "sub": "G", "kind": "p", "d": 4.25, "r": 0, "min": 11, "tags": ["EUCLID", "TRANS"],
+ "source": {"series": "IMO", "year": 1960, "no": "4"},
+ "text": ["已知三角形 $ABC$ 中从 $A,B$ 引出的高 $h_a,h_b$，以及从 $A$ 引出的中线 $m_a$。求作三角形 $ABC$。", "Construct a triangle $ABC$, given the altitudes $h_a$ and $h_b$ from $A$ and $B$, and the median $m_a$ from $A$."],
+ "hint": ["先画中线 $AM$。点到直线的距离已知，能说明那条直线和什么圆相切？", "Draw the median $AM$ first. If the distance from a point to a line is known, which circle does the line touch?"],
+ "way": ["先画 $AM$，再把两条高都翻译成「直线和某个圆相切」。", "Draw $AM$ first, then read each altitude as “a line touches a certain circle”."],
+ "traps": [
+  [["先画底边 $BC$，再在离它 $h_a$ 的平行线上找 $A$。", "Draw the base $BC$ first, then look for $A$ on a parallel line at distance $h_a$."], ["$BC$ 的长度没有给，第一步就画不出来。", "The length of $BC$ is not given, so the first step already fails."]],
+  [["作出直线 $BC$ 后，以 $A$ 为圆心、$h_b$ 为半径画弧，交 $BC$ 于 $C$。", "After drawing line $BC$, draw the arc with centre $A$ and radius $h_b$ to meet it at $C$."], ["$h_b$ 是 $B$ 到 $AC$ 的距离，不是 $AC$ 的长。", "$h_b$ is the distance from $B$ to $AC$, not the length of $AC$."]],
+  [["取重心 $G$，$AG=\\dfrac23m_a$，再用 $BG=\\dfrac23h_b$ 定出 $B$。", "Take the centroid $G$ with $AG=\\dfrac23m_a$, then use $BG=\\dfrac23h_b$ to locate $B$."], ["从 $B$ 引出的是高，不是中线，它一般不过重心。", "The line from $B$ is an altitude, not a median, and usually misses the centroid."]]
+ ],
+ "steps": [
+  {"ask": ["设 $M$ 是 $BC$ 的中点，$AM=m_a$ 可以先画出来。$M$ 到直线 $AC$ 的距离是多少？", "Let $M$ be the midpoint of $BC$; we can draw $AM=m_a$ at once. How far is $M$ from the line $AC$?"],
+   "ok": "$\\dfrac{h_b}2$", "why": ["$C$ 在 $AC$ 上，$CM=\\dfrac12CB$。距离按同样的比例减半。", "$C$ lies on $AC$ and $CM=\\dfrac12CB$, so the distance is halved as well."],
+   "no": [["$h_b$", ["$h_b$ 是 $B$ 到 $AC$ 的距离。$M$ 在 $B,C$ 的正中间，只有一半。", "$h_b$ is the distance from $B$ to $AC$. $M$ is halfway between $B$ and $C$, so it is half of that."]], ["$\\dfrac{h_a}2$", ["$h_a$ 是 $A$ 到 $BC$ 的距离，和 $AC$ 无关。", "$h_a$ is the distance from $A$ to $BC$; it says nothing about $AC$."]]]},
+  {"ask": ["线段 $AM$ 已经画好。直线 $BC$ 怎样作？（$(O,r)$ 表示圆心 $O$、半径 $r$ 的圆）", "The segment $AM$ is drawn. How do we draw the line $BC$? (Write $(O,r)$ for the circle with centre $O$ and radius $r$.)"],
+   "ok": ["过 $M$ 作圆 $(A,h_a)$ 的切线", "Draw a tangent from $M$ to the circle $(A,h_a)$"], "why": ["$BC$ 过 $M$，并且 $A$ 到它的距离是 $h_a$。", "$BC$ passes through $M$ and is at distance $h_a$ from $A$."],
+   "no": [[["过 $M$ 作圆 $\\left(A,\\dfrac{h_b}2\\right)$ 的切线", "Draw a tangent from $M$ to the circle $\\left(A,\\dfrac{h_b}2\\right)$"], ["$\\dfrac{h_b}2$ 是 $M$ 到 $AC$ 的距离，不是 $A$ 到 $BC$ 的距离。", "$\\dfrac{h_b}2$ is the distance from $M$ to $AC$, not from $A$ to $BC$."]], [["过 $M$ 作 $AM$ 的垂线", "Draw the perpendicular to $AM$ at $M$"], ["这样 $A$ 到 $BC$ 的距离是 $m_a$，只有 $m_a=h_a$ 时才对。", "Then $A$ is at distance $m_a$ from $BC$, which is right only if $m_a=h_a$."]]]},
+  {"ask": ["有了直线 $BC$ 和点 $M$，$C$ 和 $B$ 怎样定？", "With the line $BC$ and the point $M$ in place, how do we find $C$ and $B$?"],
+   "ok": ["过 $A$ 作圆 $\\left(M,\\dfrac{h_b}2\\right)$ 的切线，交 $BC$ 于 $C$，再取 $C$ 关于 $M$ 的对称点 $B$", "A tangent from $A$ to the circle $\\left(M,\\dfrac{h_b}2\\right)$ meets $BC$ at $C$; reflect $C$ in $M$ to get $B$"], "why": ["$M$ 到 $AC$ 的距离是 $\\dfrac{h_b}2$，$CB=2CM$，所以 $B$ 到 $AC$ 的距离正好是 $h_b$。", "$M$ is at distance $\\dfrac{h_b}2$ from $AC$ and $CB=2CM$, so $B$ is at distance exactly $h_b$ from $AC$."],
+   "no": [[["过 $A$ 作圆 $(M,h_b)$ 的切线，交 $BC$ 于 $C$，再取 $C$ 关于 $M$ 的对称点 $B$", "A tangent from $A$ to the circle $(M,h_b)$ meets $BC$ at $C$; reflect $C$ in $M$ to get $B$"], ["这样 $B$ 到 $AC$ 的距离成了 $2h_b$。", "Then $B$ is at distance $2h_b$ from $AC$."]], [["以 $A$ 为圆心、$m_a$ 为半径画弧，交 $BC$ 于 $C$，再取 $C$ 关于 $M$ 的对称点 $B$", "The arc with centre $A$ and radius $m_a$ meets $BC$ at $C$; reflect $C$ in $M$ to get $B$"], ["题目没有说 $AC=m_a$，而且 $h_b$ 完全没有用上。", "Nothing says $AC=m_a$, and $h_b$ has not been used at all."]]]},
+  {"ask": ["什么时候能作出来？", "When is the construction possible?"],
+   "ok": ["$m_a\\ge h_a$，$m_a\\ge\\dfrac{h_b}2$，两个等号不同时成立", "$m_a\\ge h_a$ and $m_a\\ge\\dfrac{h_b}2$, not both equalities"], "why": ["圆外或圆上的点才能引切线。两个等号都成立时，两条切线都垂直于 $AM$，没有交点。否则总能选到相交的两条。", "A tangent needs the point outside or on the circle. If both are equalities, both tangents are perpendicular to $AM$, hence parallel. Otherwise some choice of tangents does meet."],
+   "no": [[["$m_a\\ge h_a$，$m_a\\ge h_b$，没有别的限制", "$m_a\\ge h_a$ and $m_a\\ge h_b$, with no other restriction"], ["圆 $M$ 的半径是 $\\dfrac{h_b}2$。$h_b=1.5m_a$ 也能作出来。", "The circle at $M$ has radius $\\dfrac{h_b}2$. Even $h_b=1.5m_a$ can work."]], [["$m_a\\ge h_a$，$m_a\\ge\\dfrac{h_b}2$，没有别的限制", "$m_a\\ge h_a$ and $m_a\\ge\\dfrac{h_b}2$, with no other restriction"], ["$m_a=h_a=\\dfrac{h_b}2$ 时两条切线平行，作不出 $C$。", "If $m_a=h_a=\\dfrac{h_b}2$, the two tangents are parallel and $C$ does not exist."]]]}
+ ],
+ "fig": {
+  "pts": {"A": [1.3, 3.0], "B": [0.0, 0.0], "C": [4.4, 0.0], "M": [2.2, 0.0], "D": [1.3, 0.0], "E": [2.12789, 2.19882]},
+  "seg": ["AB", "BC", "CA", "AM"],
+  "dash": ["AD", "BE"],
+  "right": [["A", "D", "C"], ["B", "E", "A"]],
+  "facts": [["perp", "AD", "BC"], ["perp", "BE", "AC"], ["col", "B", "D", "M", "C"], ["col", "A", "E", "C"], ["mid", "M", "BC"]]
+ }
+}

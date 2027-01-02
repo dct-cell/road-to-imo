@@ -1,0 +1,167 @@
+{
+ "key": "QUEST-5-1",
+ "sub": "C",
+ "kind": "p",
+ "d": 2.2,
+ "r": 0,
+ "min": 10,
+ "tags": [
+  "COMB",
+  "INEQ"
+ ],
+ "source": {
+  "series": [
+   "俄罗斯数学奥林匹克",
+   "All-Russian Mathematical Olympiad"
+  ],
+  "year": 2005
+ },
+ "text": [
+  "99 个箱子里装着苹果和橙子。证明：能选出 50 个箱子，使其中的苹果不少于全部苹果的一半，橙子也不少于全部橙子的一半。",
+  "Ninety-nine boxes contain apples and oranges. Prove that fifty boxes can be chosen so that they contain at least half of all the apples and at least half of all the oranges."
+ ],
+ "hint": [
+  "先按苹果排队。能不能让苹果自动够，再专心挑橙子？",
+  "Line the boxes up by apples. Can the apples take care of themselves while you choose for oranges?"
+ ],
+ "way": [
+  "按苹果从多到少排好，先选第一箱，其余配对，每对选一箱。",
+  "Sort by apples, choose the first box, pair up the rest and take one box from each pair."
+ ],
+ "traps": [
+  [
+   [
+    "选苹果最多的 25 箱，再选橙子最多的 25 箱。",
+    "Take the 25 boxes with most apples and the 25 with most oranges."
+   ],
+   [
+    "60 箱各有 1 个苹果，另外 39 箱各有 1 个橙子，这样只拿到 25 个苹果。",
+    "If 60 boxes hold one apple each and the other 39 one orange each, you get only 25 apples."
+   ]
+  ],
+  [
+   [
+    "选两种水果总数最多的 50 箱。",
+    "Take the 50 boxes with the most fruit in total."
+   ],
+   [
+    "50 箱各有 3 个苹果，49 箱各有 1 个橙子，这样一个橙子也拿不到。",
+    "If 50 boxes hold 3 apples each and 49 hold one orange each, you get no oranges."
+   ]
+  ],
+  [
+   [
+    "有 50 箱苹果过半，也有 50 箱橙子过半，所以有 50 箱两样都过半。",
+    "Some 50 boxes have half the apples and some 50 have half the oranges, so some 50 have both."
+   ],
+   [
+    "这可能是两批不同的箱子，不能直接合起来。",
+    "These may be two different sets of boxes. You cannot merge them like that."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "按苹果从多到少，给箱子编号 1 到 99。怎样选 50 箱，既留出挑橙子的余地，又不管怎么挑，苹果都够一半？",
+    "Number the boxes 1 to 99 from most apples to fewest. How can you choose 50 so that there is room to pick for oranges, yet the apples reach half whatever you pick?"
+   ],
+   "ok": [
+    "先选第 1 箱，再把 $(2,3),(4,5),\\dots,(98,99)$ 每对选一箱",
+    "Choose box 1, then take one from each of $(2,3),(4,5),\\dots,(98,99)$"
+   ],
+   "why": [
+    "$1+49=50$ 箱。苹果为什么够，看下一步。",
+    "That is $1+49=50$ boxes. The next step shows why the apples suffice."
+   ],
+   "no": [
+    [
+     [
+      "$(1,2),(3,4),\\dots,(97,98)$ 每对选一箱，再加第 99 箱",
+      "Take one from each of $(1,2),(3,4),\\dots,(97,98)$, then add box 99"
+     ],
+     [
+      "苹果全在第 1 箱时，第一对选了 2 号就一个也没有。",
+      "If all the apples are in box 1 and you take box 2, you get none."
+     ]
+    ],
+    [
+     [
+      "直接选第 1 到第 50 箱，不用配对",
+      "Take boxes 1 to 50 directly, with no pairs"
+     ],
+     [
+      "苹果够了，可是没得挑，橙子可能全在后 49 箱。",
+      "The apples suffice, but there is no choice left and all the oranges may be in the last 49."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "第 $i$ 箱有 $a_i$ 个苹果。就算每对都选少的，也有 $a_1+a_3+\\dots+a_{99}$。为什么不少于没选的 $a_2+a_4+\\dots+a_{98}$？",
+    "Box $i$ holds $a_i$ apples. Even if you take the smaller of each pair, you have $a_1+a_3+\\dots+a_{99}$. Why is this at least the rest, $a_2+a_4+\\dots+a_{98}$?"
+   ],
+   "ok": "$a_1\\ge a_2,\\ a_3\\ge a_4,\\dots,a_{97}\\ge a_{98}$",
+   "why": [
+    "一个对一个比，选中的都不少，还多出 $a_{99}\\ge0$。",
+    "Compare one by one. The chosen ones are never smaller, and $a_{99}\\ge0$ is extra."
+   ],
+   "no": [
+    [
+     "$a_3\\ge a_2,\\ a_5\\ge a_4,\\dots,a_{99}\\ge a_{98}$",
+     [
+      "编号是从多到少，方向反了。",
+      "The boxes run from most to fewest, so the direction is reversed."
+     ]
+    ],
+    [
+     [
+      "选了 50 箱，没选的只有 49 箱，箱数多苹果就多",
+      "50 boxes are chosen and only 49 are not, and more boxes hold more apples"
+     ],
+     [
+      "箱数多不代表苹果多，要看每箱有几个。",
+      "More boxes need not mean more apples. It depends on what is in each."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "苹果已经够了。每对里选哪一箱，能让橙子也够一半？",
+    "The apples are settled. Which box of each pair gives at least half the oranges too?"
+   ],
+   "ok": [
+    "橙子多的那箱",
+    "The one with more oranges"
+   ],
+   "why": [
+    "每对都拿到至少一半橙子，第 1 箱的橙子全拿到，合起来不少于一半。",
+    "You get at least half the oranges of each pair and all those in box 1, so at least half in total."
+   ],
+   "no": [
+    [
+     [
+      "苹果多的那箱",
+      "The one with more apples"
+     ],
+     [
+      "苹果本来就够了。这样选，橙子可能一个也没有。",
+      "The apples were already enough. This choice may give no oranges at all."
+     ]
+    ],
+    [
+     [
+      "水果总数多的那箱",
+      "The one with more fruit in total"
+     ],
+     [
+      "总数多的箱子，橙子可能更少。",
+      "The box with more fruit may have fewer oranges."
+     ]
+    ]
+   ]
+  }
+ ]
+}

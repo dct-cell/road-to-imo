@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1994-6", "sub": "N", "kind": "p", "d": 4.1, "r": 0, "min": 11, "tags": ["NT", "COMB"],
+ "source": {"series": "IMO", "year": 1994, "no": "6"},
+ "text": ["证明存在一个由正整数组成的集合 $A$，具有下列性质：对任何由无穷多个素数组成的集合 $S$，都存在某个 $k\\ge2$ 和两个正整数 $m\\in A$、$n\\notin A$，使得 $m$ 和 $n$ 都是 $S$ 中 $k$ 个不同元素的乘积。", "Show that there exists a set $A$ of positive integers with the following property: for any infinite set $S$ of primes there exist two positive integers $m\\in A$ and $n\\notin A$, each of which is a product of $k$ distinct elements of $S$ for some $k\\ge2$ (the same $k$ for both)."],
+ "hint": ["$A$ 要先定好，不能看 $S$。能不能让一个数自己的素因子决定它在不在 $A$ 里？", "$A$ is fixed before $S$ is known. Can a number's own prime factors decide whether it is in $A$?"],
+ "way": ["拿一个数的最小素因子和它的素因子个数相比，用来定义 $A$。", "Define $A$ by comparing a number's least prime factor with its number of prime factors."],
+ "traps": [
+  [["拿到 $S$ 以后，把 $S$ 中前几个素数的乘积放进 $A$。", "Once $S$ is given, put products of its first few primes into $A$."], ["次序反了。$A$ 要先定好，再对所有的 $S$ 都成立。", "The order is wrong. $A$ is fixed first and must work for every $S$."]],
+  [["按素因子个数的奇偶，把 $m$ 和 $n$ 分到 $A$ 的里外。", "Use the parity of the number of prime factors to separate $m$ from $n$."], ["$m$ 和 $n$ 的素因子个数都是 $k$，奇偶一样，分不开。", "$m$ and $n$ both have $k$ prime factors, so the parity is the same."]],
+  [["把所有无穷素数集排成一列，逐个往 $A$ 里添数。", "List all infinite sets of primes and add numbers to $A$ for each in turn."], ["无穷素数集有不可数多个，排不成一列。", "There are uncountably many infinite sets of primes, so they cannot be listed."]]
+ ],
+ "steps": [
+  {"ask": ["下面哪个 $A$ 有希望对所有的 $S$ 都成立？只考虑互异素数的乘积。", "Which $A$ could work for every $S$? Consider only products of distinct primes."],
+   "ok": ["最小素因子不超过素因子个数的数", "Numbers whose least prime factor is at most the number of their prime factors"], "why": ["同样是 $k$ 个素数的积，最小的素数有大有小，于是能分开。", "Among products of $k$ primes the least prime can be small or large, so they can be told apart."],
+   "no": [[["含有素因子 2 或者 3 的数", "Numbers that have 2 or 3 as a prime factor"], ["$S$ 不含 2 和 3 时，它的元素的乘积都不在 $A$ 里，找不到 $m$。", "If $S$ contains neither 2 nor 3, no product of its elements is in $A$, and there is no $m$."]], [["每个素因子除以 4 都余 1 的数", "Numbers all of whose prime factors leave remainder 1 when divided by 4"], ["$S$ 的元素全是这种素数时，乘积都在 $A$ 里，找不到 $n$。", "If $S$ consists only of such primes, all products are in $A$, and there is no $n$."]]]},
+  {"ask": ["任给 $S$，设 $p$ 是其中最小的素数。怎样取 $m\\in A$？", "Given $S$, let $p$ be its least prime. How do we choose $m\\in A$?"],
+   "ok": ["$p$ 乘以 $S$ 中另外 $p-1$ 个素数", "$p$ times $p-1$ other primes of $S$"], "why": ["$m$ 有 $p$ 个素因子，最小的是 $p$，$p\\le p$，所以 $m\\in A$。这时 $k=p\\ge2$。", "$m$ has $p$ prime factors and the least is $p$. As $p\\le p$, $m\\in A$. Here $k=p\\ge2$."],
+   "no": [[["$p$ 乘以 $S$ 中另外 $p-2$ 个素数", "$p$ times $p-2$ other primes of $S$"], ["只有 $p-1$ 个素因子，比最小素因子 $p$ 少。", "That has only $p-1$ prime factors, fewer than the least prime $p$."]], [["$p$ 乘以 $S$ 中另外一个素数", "$p$ times one other prime of $S$"], ["只有两个素因子。$p\\ge3$ 时它不在 $A$ 里。", "That has just two prime factors. For $p\\ge3$ it is not in $A$."]]]},
+  {"ask": ["$n$ 也要是 $S$ 中 $p$ 个不同素数的乘积，但 $n\\notin A$。怎样取？", "$n$ must also be a product of $p$ distinct primes of $S$, but with $n\\notin A$. How?"],
+   "ok": ["取 $S$ 中大于 $p$ 的 $p$ 个素数相乘", "Multiply $p$ primes of $S$ that are all greater than $p$"], "why": ["$n$ 的最小素因子大于 $p$，素因子恰有 $p$ 个，所以 $n\\notin A$。", "The least prime factor of $n$ exceeds $p$, and it has exactly $p$ prime factors. So $n\\notin A$."],
+   "no": [[["取 $S$ 中大于 $p$ 的 $p-1$ 个素数相乘", "Multiply $p-1$ primes of $S$ that are all greater than $p$"], ["$m$ 是 $p$ 个素数的积，$n$ 的个数要相同。", "$m$ is a product of $p$ primes, and $n$ must use the same number."]], [["保留 $p$，把 $m$ 的其余素因子都换掉", "Keep $p$ and replace all the other prime factors of $m$"], ["最小素因子还是 $p$，个数还是 $p$，所以仍在 $A$ 里。", "The least prime is still $p$ and the number is still $p$, so it stays in $A$."]]]},
+  {"ask": ["证明里哪一步用到了 $S$ 是无穷集？", "Where does the proof use that $S$ is infinite?"],
+   "ok": ["$S$ 中大于 $p$ 的素数至少有 $p$ 个", "$S$ has at least $p$ primes greater than $p$"], "why": ["不超过 $p$ 的数只有有限个，无穷集里总有足够多更大的素数。取 $m$ 和 $n$ 都要用它。", "Only finitely many numbers are at most $p$, so enough larger primes remain. Both $m$ and $n$ need this."],
+   "no": [[["$S$ 中有一个最小的素数 $p$", "$S$ has a least prime $p$"], ["任何非空的正整数集合都有最小元，不用无穷。", "Every non-empty set of positive integers has a least element, infinite or not."]], [["素因子的个数 $k$ 不小于 2", "The number $k$ of prime factors is at least 2"], ["$k=p$，素数本来就不小于 2。", "$k=p$, and a prime is at least 2 anyway."]]]}
+ ]
+}

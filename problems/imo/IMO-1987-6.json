@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1987-6", "sub": "N", "kind": "p", "d": 3.6, "r": 0, "min": 11, "tags": ["NT", "DIV"],
+ "source": {"series": "IMO", "year": 1987, "no": "6"},
+ "text": ["设整数 $n\\ge2$。证明：如果对所有满足 $0\\le k\\le\\sqrt{\\dfrac n3}$ 的整数 $k$，$k^2+k+n$ 都是素数，那么对所有满足 $0\\le k\\le n-2$ 的整数 $k$，$k^2+k+n$ 也都是素数。", "Let $n$ be an integer greater than or equal to $2$. Prove that if $k^2+k+n$ is prime for all integers $k$ such that $0\\le k\\le\\sqrt{\\dfrac n3}$, then $k^2+k+n$ is prime for all integers $k$ such that $0\\le k\\le n-2$."],
+ "hint": ["看第一个让它变成合数的 $k$，再看那个合数的最小素因子。", "Look at the first $k$ that gives a composite number, and at its least prime factor."],
+ "way": ["取最小的反例 $m$ 和 $m^2+m+n$ 的最小素因子 $p$，比较 $p$ 和 $2m$。", "Take the least counterexample $m$ and the least prime factor $p$ of $m^2+m+n$. Compare $p$ with $2m$."],
+ "traps": [
+  [["对 $k$ 归纳：$f(k+1)=f(k)+2(k+1)$，素数加偶数还是素数。", "Induct on $k$: $f(k+1)=f(k)+2(k+1)$, and a prime plus an even number is prime."], ["不对，$7+2=9$。", "False: $7+2=9$."]],
+  [["$k\\le n-2$ 时 $k(k+1)$ 不被 $n$ 整除，所以 $k^2+k+n$ 是素数。", "For $k\\le n-2$, $k(k+1)$ is not divisible by $n$, so $k^2+k+n$ is prime."], ["这只排除了素因子 $n$，还可能有别的素因子。", "This only excludes the prime factor $n$. Other prime factors remain."]],
+  [["逐个检查小于 $\\sqrt n$ 的素数，说明都不整除 $k^2+k+n$。", "Check that no prime below $\\sqrt n$ divides $k^2+k+n$."], ["$k$ 接近 $n$ 时，$k^2+k+n$ 约为 $n^2$，素因子要查到约 $n$ 才够。", "For $k$ near $n$ the value is about $n^2$, so primes up to about $n$ must be checked."]]
+ ],
+ "steps": [
+  {"ask": ["记 $f(x)=x^2+x+n$。设 $m\\le n-2$ 是使 $f(m)$ 为合数的最小非负整数，$p$ 是 $f(m)$ 的最小素因子。$p$ 有多大？", "Let $f(x)=x^2+x+n$. Let $m\\le n-2$ be the least non-negative integer with $f(m)$ composite, and $p$ its least prime factor. How large is $p$?"],
+   "ok": "$p\\le\\sqrt{f(m)}<n$", "why": ["合数有不超过平方根的素因子，而 $f(m)\\le f(n-2)=n^2-2n+2<n^2$。", "A composite number has a prime factor up to its square root, and $f(m)\\le f(n-2)=n^2-2n+2<n^2$."],
+   "no": [["$\\sqrt{f(m)}<p<n$", ["$p$ 是最小的素因子，$p^2\\le f(m)$，方向反了。", "$p$ is the least prime factor, so $p^2\\le f(m)$. This is reversed."]], ["$p\\le\\sqrt n$", ["$f(m)$ 可以比 $n$ 大得多，它的平方根不受 $\\sqrt n$ 限制。", "$f(m)$ can be far larger than $n$, so its root is not bounded by $\\sqrt n$."]]]},
+  {"ask": ["$0\\le x<m$ 时，$f(m)-f(x)$ 怎样分解？", "For $0\\le x<m$, how does $f(m)-f(x)$ factor?"],
+   "ok": "$(m-x)(m+x+1)$", "why": ["$m^2-x^2+m-x=(m-x)(m+x+1)$。", "$m^2-x^2+m-x=(m-x)(m+x+1)$."],
+   "no": [["$(m-x)(m+x-1)$", ["展开得 $m^2-x^2-m+x$，一次项符号反了。", "This expands to $m^2-x^2-m+x$. The linear terms have the wrong sign."]], ["$(m-x)(m+x)$", ["漏了一次项的差 $m-x$。", "The difference $m-x$ of the linear terms is missing."]]]},
+  {"ask": ["假设 $p\\le2m$。为什么一定有某个 $x$，$0\\le x<m$，使 $p\\mid f(x)$？", "Suppose $p\\le2m$. Why must some $x$ with $0\\le x<m$ have $p\\mid f(x)$?"],
+   "ok": ["$m-x$ 和 $m+x+1$ 合起来取遍 $1$ 到 $2m$，$p$ 在其中", "$m-x$ and $m+x+1$ together run through $1$ to $2m$, and $p$ is among them"], "why": ["$m-x$ 取遍 $1,\\dots,m$，$m+x+1$ 取遍 $m+1,\\dots,2m$。选对 $x$，$p$ 就整除 $f(m)-f(x)$，也就整除 $f(x)$。", "$m-x$ takes $1,\\dots,m$ and $m+x+1$ takes $m+1,\\dots,2m$. For the right $x$, $p$ divides $f(m)-f(x)$, hence $f(x)$."],
+   "no": [[["$f(0),\\dots,f(m-1)$ 是 $m$ 个不同的数，由抽屉原理有一个被 $p$ 整除", "$f(0),\\dots,f(m-1)$ are $m$ different numbers, so by pigeonhole one is divisible by $p$"], ["抽屉原理只给出两个数同余，不保证余数是 $0$。", "Pigeonhole gives two equal remainders. It does not give remainder $0$."]], [["$p$ 整除 $f(m)$，所以也整除每个更小的 $f(x)$", "$p$ divides $f(m)$, so it divides every smaller $f(x)$"], ["只有 $p\\mid(m-x)(m+x+1)$ 的那些 $x$ 才行。", "Only those $x$ with $p\\mid(m-x)(m+x+1)$ work."]]]},
+  {"ask": ["这样的 $x$ 和什么矛盾？", "What does such an $x$ contradict?"],
+   "ok": ["$f(x)\\ge n>p$，所以 $f(x)$ 是合数，$m$ 不是最小的", "$f(x)\\ge n>p$, so $f(x)$ is composite and $m$ is not least"], "why": ["$p$ 是 $f(x)$ 的真因子。所以 $p\\le2m$ 不成立，即 $p\\ge2m+1$。", "$p$ is a proper divisor of $f(x)$. So $p\\le2m$ is impossible, and $p\\ge2m+1$."],
+   "no": [[["$f(x)<f(m)$，所以 $p$ 不是 $f(m)$ 的最小素因子", "$f(x)<f(m)$, so $p$ is not the least prime factor of $f(m)$"], ["$f(x)$ 较小，不影响 $f(m)$ 有哪些素因子。", "A smaller $f(x)$ does not affect the prime factors of $f(m)$."]], [["$f(x)=p$ 是素数，而题设说 $f(x)$ 是合数", "$f(x)=p$ is prime, while the hypothesis says $f(x)$ is composite"], ["$f(x)\\ge n>p$，不可能等于 $p$。题设也没有这样说。", "$f(x)\\ge n>p$, so it cannot equal $p$. The hypothesis does not say that either."]]]},
+  {"ask": ["由 $(2m+1)^2\\le p^2\\le m^2+m+n$，可以得到什么？", "What follows from $(2m+1)^2\\le p^2\\le m^2+m+n$?"],
+   "ok": "$n\\ge3m^2+3m+1>3m^2$", "why": ["于是 $m<\\sqrt{\\frac n3}$，题设说这时 $f(m)$ 是素数，矛盾。", "So $m<\\sqrt{\\frac n3}$, and then $f(m)$ is prime by hypothesis. Contradiction."],
+   "no": [["$n\\ge5m^2+5m+1>3m^2$", ["$m^2+m$ 移到左边要变号，是 $4m^2+4m+1-m^2-m$。", "Moving $m^2+m$ across changes its sign: $4m^2+4m+1-m^2-m$."]], ["$n\\le3m^2+3m+1$", ["不等号反了。$m^2+m+n$ 在较大的一边。", "The inequality is reversed. $m^2+m+n$ is on the larger side."]]]}
+ ]
+}

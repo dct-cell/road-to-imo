@@ -1,0 +1,232 @@
+{
+ "key": "QUEST-6-1",
+ "sub": "G",
+ "kind": "p",
+ "d": 1.5,
+ "r": 0,
+ "min": 7,
+ "tags": [
+  "EUCLID"
+ ],
+ "source": {
+  "series": [
+   "Crux 数学杂志",
+   "Crux Mathematicorum"
+  ],
+  "year": 2019
+ },
+ "text": [
+  "一张矩形纸 $ABCD$，$AB$ 是长边。把纸折起来，使 $A$ 和对角的顶点 $C$ 重合。折痕是 $XY$，$X$ 在 $AB$ 上，$Y$ 在 $CD$ 上。证明 $\\triangle CXY$ 是等腰三角形。",
+  "$ABCD$ is a rectangular sheet of paper with $AB$ a longer side. It is folded so that $A$ lands on the opposite vertex $C$. The fold line is $XY$, with $X$ on $AB$ and $Y$ on $CD$. Prove that $\\triangle CXY$ is isosceles."
+ ],
+ "hint": [
+  "折纸前后，哪些角没有变？",
+  "Which angles stay the same when the paper is folded?"
+ ],
+ "way": [
+  "用折叠得到一对等角，再用平行线换一次。",
+  "Get one pair of equal angles from the fold, then use the parallel sides."
+ ],
+ "fig": {
+  "pts": {
+   "A": [
+    0.0,
+    0.0
+   ],
+   "B": [
+    5.0,
+    0.0
+   ],
+   "C": [
+    5.0,
+    3.0
+   ],
+   "D": [
+    0.0,
+    3.0
+   ],
+   "X": [
+    3.4,
+    0.0
+   ],
+   "Y": [
+    1.6,
+    3.0
+   ]
+  },
+  "seg": [
+   "AB",
+   "BC",
+   "CD",
+   "DA",
+   "CX"
+  ],
+  "dash": [
+   "XY"
+  ],
+  "facts": [
+   [
+    "perp",
+    "AB",
+    "BC"
+   ],
+   [
+    "perp",
+    "BC",
+    "CD"
+   ],
+   [
+    "perp",
+    "CD",
+    "DA"
+   ],
+   [
+    "less",
+    "BC",
+    "AB"
+   ],
+   [
+    "col",
+    "A",
+    "X",
+    "B"
+   ],
+   [
+    "col",
+    "C",
+    "Y",
+    "D"
+   ],
+   [
+    "eq",
+    "XA",
+    "XC"
+   ],
+   [
+    "eq",
+    "YA",
+    "YC"
+   ],
+   [
+    "eq",
+    "CX",
+    "CY"
+   ]
+  ]
+ },
+ "traps": [
+  [
+   [
+    "四边形 $AXCY$ 的对角线互相垂直，所以它的四条边都相等。",
+    "The diagonals of $AXCY$ are perpendicular, so all four of its sides are equal."
+   ],
+   [
+    "光有垂直不够，筝形的对角线也垂直。",
+    "Perpendicular diagonals are not enough. A kite has them too."
+   ]
+  ],
+  [
+   [
+    "$\\triangle AXY$ 和 $\\triangle CXY$ 重合，所以它是等腰的。",
+    "$\\triangle AXY$ lands on $\\triangle CXY$, so it is isosceles."
+   ],
+   [
+    "重合只说明两个三角形全等。全等的三角形不一定等腰。",
+    "That only shows the triangles are congruent. Congruent triangles need not be isosceles."
+   ]
+  ],
+  [
+   [
+    "证明三边都相等，$\\triangle CXY$ 是等边三角形。",
+    "Show that all three sides are equal, so $\\triangle CXY$ is equilateral."
+   ],
+   [
+    "一般不是。纸特别长时，$CX$ 比 $XY$ 长得多。",
+    "Not in general. If the paper is very long, $CX$ is much longer than $XY$."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "沿 $XY$ 折，$A$ 落到 $C$。哪两个角相等？",
+    "Folding along $XY$ takes $A$ to $C$. Which two angles are equal?"
+   ],
+   "ok": "$\\angle AXY=\\angle CXY$",
+   "why": [
+    "折过去后，$XA$ 和 $XC$ 重合，$XY$ 不动。",
+    "After folding, $XA$ lies on $XC$ and $XY$ does not move."
+   ],
+   "no": [
+    [
+     "$\\angle AXY=\\angle CXB$",
+     [
+      "$XB$ 不在折痕上，折叠没有把 $XY$ 变成 $XB$。",
+      "$XB$ is not the fold line. Folding does not take $XY$ to $XB$."
+     ]
+    ],
+    [
+     "$\\angle CXY=\\angle XCY$",
+     [
+      "这两个角都在 $\\triangle CXY$ 里，折叠没有把一个变成另一个。",
+      "Both angles are inside $\\triangle CXY$. Folding does not take one to the other."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$AB\\parallel CD$。$\\angle AXY$ 还等于哪个角？",
+    "$AB\\parallel CD$. Which other angle equals $\\angle AXY$?"
+   ],
+   "ok": "$\\angle CYX$",
+   "why": [
+    "它们是 $XY$ 截两条平行线得到的内错角。",
+    "They are alternate angles where $XY$ cuts the two parallel lines."
+   ],
+   "no": [
+    [
+     "$\\angle DYX$",
+     [
+      "这是同旁内角，两个角加起来是 $180^\\circ$。",
+      "These are co-interior angles. They add up to $180^\\circ$."
+     ]
+    ],
+    [
+     "$\\angle YCX$",
+     [
+      "这个角在 $C$ 处，和 $\\angle AXY$ 不是内错角。",
+      "This angle is at $C$ and is not alternate to $\\angle AXY$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "所以 $\\angle CXY=\\angle CYX$。哪两条边相等？",
+    "So $\\angle CXY=\\angle CYX$. Which two sides are equal?"
+   ],
+   "ok": "$CY=CX$",
+   "why": [
+    "等角对等边，$\\triangle CXY$ 是等腰三角形。",
+    "Sides opposite equal angles are equal, so $\\triangle CXY$ is isosceles."
+   ],
+   "no": [
+    [
+     "$CX=XY$",
+     [
+      "$XY$ 对的是 $\\angle XCY$，不是这两个等角之一。",
+      "$XY$ is opposite $\\angle XCY$, which is not one of the equal angles."
+     ]
+    ],
+    [
+     "$CY=XY$",
+     [
+      "$XY$ 对的是 $\\angle XCY$，要用相等的两个角去对边。",
+      "$XY$ is opposite $\\angle XCY$. Use the sides opposite the two equal angles."
+     ]
+    ]
+   ]
+  }
+ ]
+}

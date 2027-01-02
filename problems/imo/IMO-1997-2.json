@@ -1,0 +1,27 @@
+{
+ "key": "IMO-1997-2", "sub": "G", "kind": "p", "d": 1.79, "r": 0, "min": 9, "tags": ["EUCLID", "TRANS"],
+ "source": {"series": "IMO", "year": 1997, "no": "2"},
+ "text": ["$\\angle A$ 是三角形 $ABC$ 中最小的角。点 $B$ 和 $C$ 把三角形的外接圆分成两段弧，$U$ 是不含 $A$ 的那段弧 $BC$ 内部的一点。$AB$ 和 $AC$ 的垂直平分线分别交直线 $AU$ 于 $V$ 和 $W$，直线 $BV$ 和 $CW$ 交于 $T$。证明 $$AU=TB+TC.$$", "The angle at $A$ is the smallest angle of triangle $ABC$. The points $B$ and $C$ divide the circumcircle of the triangle into two arcs. Let $U$ be an interior point of the arc between $B$ and $C$ which does not contain $A$. The perpendicular bisectors of $AB$ and $AC$ meet the line $AU$ at $V$ and $W$ respectively. The lines $BV$ and $CW$ meet at $T$. Show that $$AU=TB+TC.$$"],
+ "hint": ["$V$ 在 $AB$ 的对称轴上。把整条 $AU$ 翻过去看看。", "$V$ lies on the axis of symmetry of $AB$. Reflect the whole of $AU$ in it."],
+ "way": ["延长 $BV$ 交圆于 $X$，证明 $AU=BX$，再证明 $TX=TC$。", "Extend $BV$ to meet the circle at $X$. Show that $AU=BX$, then that $TX=TC$."],
+ "traps": [
+  [["在 $AU$ 上截 $AV=VB$，再证明余下的 $VU=TC$。", "Use $AV=VB$ on $AU$, then show that the rest satisfies $VU=TC$."], ["$T$ 和 $V$ 一般不是同一点，$VB\\ne TB$，$VU\\ne TC$。", "$T$ and $V$ are different in general, so $VB\\ne TB$ and $VU\\ne TC$."]],
+  [["对四边形 $ABUC$ 用托勒密定理，直接换出 $TB+TC$。", "Apply Ptolemy to $ABUC$ and read off $TB+TC$."], ["托勒密给出 $AU\\cdot BC=AB\\cdot UC+AC\\cdot BU$，里面没有 $T$。", "Ptolemy gives $AU\\cdot BC=AB\\cdot UC+AC\\cdot BU$, and $T$ does not appear."]],
+  [["证明 $T$ 是外心，于是 $TB+TC$ 等于直径。", "Show that $T$ is the circumcentre, so $TB+TC$ is a diameter."], ["$AU$ 随 $U$ 变化，一般不是直径，$T$ 也就不总是外心。", "$AU$ changes with $U$ and is not a diameter in general, so $T$ is not always the circumcentre."]]
+ ],
+ "fig": {"pts": {"A": [-0.173648, 0.984808], "B": [-0.809017, -0.587785], "C": [0.809017, -0.587785], "U": [-0.615661, -0.788011], "V": [-0.380826, 0.153864], "W": [-0.496549, -0.310279], "T": [-0.632157, -0.281454]}, "seg": ["AB", "BC", "CA", "AU", ["B", "V"], ["C", "T"]], "circ": [["A", "B", "C"]], "facts": [["cyc", "A", "B", "C", "U"], ["col", "A", "V", "W", "U"], ["eq", "VA", "VB"], ["eq", "WA", "WC"], ["col", "B", "V", "T"], ["col", "C", "W", "T"], ["ang", "BAC", 54], ["ang", "ABC", 68], ["ang", "ACB", 58], ["sum", "TB", "TC", "AU"]]},
+ "steps": [
+  {"ask": ["延长 $BV$，再交外接圆于 $X$。$AU$ 和哪条弦等长？", "Extend $BV$ to meet the circumcircle again at $X$. Which chord is as long as $AU$?"],
+   "ok": "$BX$", "why": ["关于 $AB$ 的垂直平分线对称：圆不变，$A$ 和 $B$ 互换，$V$ 不动，所以 $AU$ 变成 $BX$。", "Reflect in the perpendicular bisector of $AB$. The circle stays, $A$ and $B$ swap, $V$ is fixed, so $AU$ goes to $BX$."],
+   "no": [["$CX$", ["对称轴是 $AB$ 的，和 $C$ 无关。$A$ 的像是 $B$。", "The axis belongs to $AB$ and has nothing to do with $C$. The image of $A$ is $B$."]], ["$AX$", ["$A$ 的像是 $B$，所以 $AU$ 的像从 $B$ 出发。$AX$ 是 $BU$ 的像。", "The image of $A$ is $B$, so the image of $AU$ starts at $B$. $AX$ is the image of $BU$."]]]},
+  {"ask": ["记 $\\angle BAU=\\varphi$，$\\angle UAC=\\psi$，三个内角是 $\\alpha,\\beta,\\gamma$。$\\angle A$ 最小用来保证什么？", "Let $\\angle BAU=\\varphi$, $\\angle UAC=\\psi$, and let the angles of the triangle be $\\alpha,\\beta,\\gamma$. What does the minimality of $\\angle A$ guarantee?"],
+   "ok": ["$T$ 在三角形内，所以 $BX=BT+TX$", "$T$ is inside the triangle, so $BX=BT+TX$"], "why": ["$\\angle ABV=\\varphi<\\alpha\\le\\beta$，$\\angle ACW=\\psi<\\alpha\\le\\gamma$，两条射线都进入三角形内部。", "$\\angle ABV=\\varphi<\\alpha\\le\\beta$ and $\\angle ACW=\\psi<\\alpha\\le\\gamma$, so both rays go into the triangle."],
+   "no": [[["$V$ 和 $W$ 不重合，所以 $T$ 存在", "$V$ and $W$ are different, so $T$ exists"], ["$AU$ 过圆心时 $V,W$ 都是外心，会重合，$T$ 照样存在。", "If $AU$ passes through the centre, $V$ and $W$ are both the circumcentre. $T$ still exists."]], [["$\\angle BTC$ 是锐角，所以 $T$ 在圆外", "$\\angle BTC$ is acute, so $T$ is outside the circle"], ["$\\alpha=50^\\circ$ 时 $\\angle BTC=100^\\circ$，而且 $T$ 在圆内。", "For $\\alpha=50^\\circ$, $\\angle BTC=100^\\circ$, and $T$ is inside the circle."]]]},
+  {"ask": ["$\\angle TBC=\\beta-\\varphi$，$\\angle TCB=\\gamma-\\psi$，$\\varphi+\\psi=\\alpha$。$\\angle BTC$ 是多少？", "$\\angle TBC=\\beta-\\varphi$, $\\angle TCB=\\gamma-\\psi$ and $\\varphi+\\psi=\\alpha$. What is $\\angle BTC$?"],
+   "ok": "$2\\alpha$", "why": ["$180^\\circ-(\\beta+\\gamma)+(\\varphi+\\psi)=\\alpha+\\alpha$。", "$180^\\circ-(\\beta+\\gamma)+(\\varphi+\\psi)=\\alpha+\\alpha$."],
+   "no": [["$180^\\circ-\\alpha$", ["这是 $\\beta+\\gamma$，不是 $\\triangle TBC$ 的第三个角。", "That is $\\beta+\\gamma$, not the third angle of $\\triangle TBC$."]], ["$90^\\circ+\\dfrac\\alpha2$", ["这是内心的情形，要 $BT,CT$ 平分两个角。", "That is the incentre, where $BT,CT$ bisect the angles."]]]},
+  {"ask": ["在 $\\triangle TXC$ 中，$\\angle XTC=180^\\circ-2\\alpha$，$\\angle TXC=\\angle BXC=\\angle BAC=\\alpha$。可以得到什么？", "In $\\triangle TXC$, $\\angle XTC=180^\\circ-2\\alpha$ and $\\angle TXC=\\angle BXC=\\angle BAC=\\alpha$. What follows?"],
+   "ok": "$TX=TC$", "why": ["$\\angle TCX$ 也是 $\\alpha$。所以 $AU=BX=TB+TX=TB+TC$。", "$\\angle TCX$ is also $\\alpha$. So $AU=BX=TB+TX=TB+TC$."],
+   "no": [["$TX=XC$", ["相等的是 $X$ 和 $C$ 处的角，它们对的边是 $TC$ 和 $TX$。", "The equal angles are at $X$ and $C$. The sides opposite them are $TC$ and $TX$."]], ["$TC=XC$", ["那要 $\\angle X=\\angle T$，一般 $180^\\circ-2\\alpha\\ne\\alpha$。", "That needs $\\angle X=\\angle T$, but $180^\\circ-2\\alpha\\ne\\alpha$ in general."]]]}
+ ]
+}

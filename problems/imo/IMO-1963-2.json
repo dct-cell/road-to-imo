@@ -1,0 +1,305 @@
+{
+ "key": "IMO-1963-2",
+ "sub": "G",
+ "kind": "p",
+ "d": 4.0,
+ "r": 0,
+ "min": 11,
+ "tags": [
+  "SOLID"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1963,
+  "no": "2"
+ },
+ "text": [
+  "空间中给定点 $A$ 和线段 $BC$。求所有这样的点 $P$ 的轨迹：$P$ 是某个直角的顶点，这个直角的一条边经过 $A$，另一条边与线段 $BC$ 相交。（$P$ 取在点 $A$ 和线段 $BC$ 以外。）",
+  "A point $A$ and a segment $BC$ are given in space. Determine the locus of points $P$ which are vertices of right angles with one side passing through $A$ and the other side intersecting the segment $BC$. (Take $P$ different from $A$ and not on the segment $BC$.)"
+ ],
+ "hint": [
+  "先固定 $P$。和 $PA$ 垂直的所有方向合起来是什么图形？",
+  "Fix $P$ first. What figure do all directions perpendicular to $PA$ form?"
+ ],
+ "way": [
+  "过 $P$ 作垂直于 $PA$ 的平面，看它什么时候和线段 $BC$ 相交。",
+  "Take the plane through $P$ perpendicular to $PA$ and ask when it meets the segment $BC$."
+ ],
+ "traps": [
+  [
+   [
+    "只考虑平面 $ABC$，求出平面里的轨迹就行。",
+    "Work only in the plane $ABC$ and find the locus there."
+   ],
+   [
+    "题目问的是空间里的点，平面外也有很多 $P$。",
+    "The question asks for points in space, and many $P$ lie off that plane."
+   ]
+  ],
+  [
+   [
+    "$\\angle BPC$ 是直角，所以轨迹是以 $BC$ 为直径的球面。",
+    "Angle $BPC$ is right, so the locus is the sphere on diameter $BC$."
+   ],
+   [
+    "直角的一边要过 $A$，不是两边分别过 $B$ 和 $C$。",
+    "One side must pass through $A$. The sides do not go through $B$ and $C$."
+   ]
+  ],
+  [
+   [
+    "设另一边交 $BC$ 于 $Q$。$P$ 在以 $AQ$ 为直径的球面上，取 $Q=B$ 和 $Q=C$ 就够了。",
+    "Let the other side meet $BC$ at $Q$. Then $P$ lies on the sphere on diameter $AQ$; take $Q=B$ and $Q=C$."
+   ],
+   [
+    "$Q$ 会跑遍整条线段，只取两端会漏掉中间的点。",
+    "$Q$ runs over the whole segment. Using only the ends misses everything in between."
+   ]
+  ]
+ ],
+ "fig": {
+  "pts": {
+   "A": [
+    0,
+    0,
+    0
+   ],
+   "B": [
+    4,
+    0.5,
+    0.4
+   ],
+   "C": [
+    2.2,
+    4,
+    3.2
+   ],
+   "P": [
+    0.92113,
+    0.65243,
+    2.75534
+   ],
+   "Q": [
+    3.19,
+    2.075,
+    1.66
+   ]
+  },
+  "seg": [
+   "BC",
+   "PA",
+   "PQ"
+  ],
+  "right": [
+   [
+    "A",
+    "P",
+    "Q"
+   ]
+  ],
+  "hide": [
+   "Q"
+  ],
+  "facts": [
+   [
+    "perp",
+    "PA",
+    "PQ"
+   ],
+   [
+    "col",
+    "B",
+    "Q",
+    "C"
+   ],
+   [
+    "sum",
+    "BQ",
+    "QC",
+    "BC"
+   ]
+  ]
+ },
+ "steps": [
+  {
+   "ask": [
+    "固定 $P$。使 $PQ\\perp PA$ 的点 $Q$ 在什么图形上？",
+    "Fix $P$. Where do the points $Q$ with $PQ\\perp PA$ lie?"
+   ],
+   "ok": [
+    "过 $P$ 且垂直于 $PA$ 的平面",
+    "The plane through $P$ perpendicular to $PA$"
+   ],
+   "why": [
+    "空间里过 $P$ 垂直于 $PA$ 的直线有无数条，合起来是一个平面，记作 $\\pi$。",
+    "In space the perpendiculars to $PA$ at $P$ fill a whole plane. Call it $\\pi$."
+   ],
+   "no": [
+    [
+     [
+      "过 $P$ 且垂直于 $PA$ 的一条直线",
+      "One line through $P$ perpendicular to $PA$"
+     ],
+     [
+      "在平面里才只有一条，空间里有无数条。",
+      "That is true in a plane. In space there are infinitely many."
+     ]
+    ],
+    [
+     [
+      "以 $PA$ 为直径的球面",
+      "The sphere on diameter $PA$"
+     ],
+     [
+      "球面上的 $Q$ 满足 $\\angle PQA=90^\\circ$，直角顶点错了。",
+      "Points $Q$ there satisfy $\\angle PQA=90^\\circ$. The right angle is at the wrong vertex."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "设 $\\pi$ 是过 $P$ 且垂直于 $PA$ 的平面。$P$ 在轨迹上，等价于什么？",
+    "Let $\\pi$ be the plane through $P$ perpendicular to $PA$. When is $P$ on the locus?"
+   ],
+   "ok": [
+    "平面 $\\pi$ 和线段 $BC$ 有公共点",
+    "Exactly when $\\pi$ meets the segment $BC$"
+   ],
+   "why": [
+    "公共点就是 $Q$。$P$ 不在 $BC$ 上，所以 $Q\\ne P$，射线 $PQ$ 有意义。",
+    "The common point is $Q$. Since $P$ is not on $BC$, $Q\\ne P$ and the ray $PQ$ makes sense."
+   ],
+   "no": [
+    [
+     [
+      "平面 $\\pi$ 和直线 $BC$ 有公共点",
+      "Exactly when $\\pi$ meets the line $BC$"
+     ],
+     [
+      "交点可能在线段外面，那样不符合要求。",
+      "The common point may lie outside the segment, which is not allowed."
+     ]
+    ],
+    [
+     [
+      "平面 $\\pi$ 和线段 $BC$ 垂直",
+      "Exactly when $\\pi$ is perpendicular to $BC$"
+     ],
+     [
+      "只要相交就行，和交成什么角度无关。",
+      "Meeting is all that matters, not the angle between them."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "用 $B,C$ 的位置来说，$\\pi$ 什么时候和线段 $BC$ 没有公共点？",
+    "In terms of $B$ and $C$, when does $\\pi$ miss the segment $BC$?"
+   ],
+   "ok": [
+    "$B,C$ 都不在 $\\pi$ 上，且在 $\\pi$ 的同一侧",
+    "When neither is on $\\pi$ and both lie on the same side"
+   ],
+   "why": [
+    "同侧时整条线段都在这一侧。不同侧，或有一点在 $\\pi$ 上，就一定相交。",
+    "Then the whole segment stays on that side. Otherwise the segment must meet $\\pi$."
+   ],
+   "no": [
+    [
+     [
+      "$B,C$ 都不在 $\\pi$ 上，且在 $\\pi$ 的两侧",
+      "When neither is on $\\pi$ and they lie on opposite sides"
+     ],
+     [
+      "在两侧时，线段一定穿过平面。",
+      "With the ends on opposite sides the segment crosses the plane."
+     ]
+    ],
+    [
+     [
+      "只有当 $B,C$ 都和 $A$ 在同一侧时",
+      "Only when both lie on the same side as $A$"
+     ],
+     [
+      "$B,C$ 都在没有 $A$ 的那一侧时，线段也碰不到 $\\pi$。",
+      "If both lie on the side away from $A$, the segment also misses $\\pi$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$B$ 在 $\\pi$ 的没有 $A$ 的那一侧。换成 $P$ 的位置，怎么说？",
+    "$B$ lies on the side of $\\pi$ away from $A$. What does this say about $P$?"
+   ],
+   "ok": [
+    "$\\angle APB>90^\\circ$，$P$ 在以 $AB$ 为直径的球内",
+    "$\\angle APB>90^\\circ$, so $P$ is inside the sphere on diameter $AB$"
+   ],
+   "why": [
+    "$\\pi$ 上的方向和 $PA$ 成直角，再往外就是钝角。$P$ 在球面上时 $B$ 恰好在 $\\pi$ 上。",
+    "Directions in $\\pi$ make a right angle with $PA$, and beyond it the angle is obtuse. $P$ is on the sphere exactly when $B$ is on $\\pi$."
+   ],
+   "no": [
+    [
+     [
+      "$\\angle APB<90^\\circ$，$P$ 在以 $AB$ 为直径的球外",
+      "$\\angle APB<90^\\circ$, so $P$ is outside the sphere on diameter $AB$"
+     ],
+     [
+      "这是 $B$ 和 $A$ 在同一侧的情形。",
+      "That is the case where $B$ is on the same side as $A$."
+     ]
+    ],
+    [
+     [
+      "$\\angle APB>90^\\circ$，$P$ 在以 $AB$ 为直径的球外",
+      "$\\angle APB>90^\\circ$, so $P$ is outside the sphere on diameter $AB$"
+     ],
+     [
+      "钝角对应球内。离得越远，看 $AB$ 的角越小。",
+      "An obtuse angle means inside. From far away $AB$ looks small."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "设 $K_B,K_C$ 是以 $AB,AC$ 为直径的球（含球面）。轨迹是什么？",
+    "Let $K_B,K_C$ be the closed balls on diameters $AB$ and $AC$. What is the locus?"
+   ],
+   "ok": [
+    "至少在一个球里，但不同时在两个球内部的点",
+    "Points in at least one ball, but not inside both"
+   ],
+   "why": [
+    "要排除两种：$P$ 在两个球外面，$P$ 在两个球内部。再去掉 $A$ 和线段 $BC$ 上的点。",
+    "We exclude $P$ outside both balls and $P$ strictly inside both. Then drop $A$ and the points of $BC$."
+   ],
+   "no": [
+    [
+     [
+      "两个球的公共部分里的点",
+      "Points in the common part of the balls"
+     ],
+     [
+      "$P$ 在两个球内部时，$B,C$ 同侧，$\\pi$ 碰不到线段。",
+      "Strictly inside both, $B$ and $C$ are on one side and $\\pi$ misses the segment."
+     ]
+    ],
+    [
+     [
+      "在至少一个球里的所有点，包括两个球内部的公共点",
+      "All points in at least one ball, including those inside both"
+     ],
+     [
+      "两个球内部的公共点要去掉，那里 $B,C$ 同侧。",
+      "Points inside both must go: there $B$ and $C$ lie on the same side."
+     ]
+    ]
+   ]
+  }
+ ]
+}

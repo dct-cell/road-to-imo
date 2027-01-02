@@ -9,7 +9,7 @@ const Result=(()=>{
  };
  function title(ex){
   const rv=ex.result,e=ex.event;
-  if(!rv)return t('这一卷交了','Paper submitted');
+  if(!rv)return e.hall?t('第一天考完了','Day one is over'):t('这一卷交了','Paper submitted');
   if(e.daily)return currentPaper().score===currentPaper().total?/^0+$/.test(Daily.done(e.daily)||'0')?t('五题全对！','All five right!'):t('五题都做出来了','All five solved'):t('今天的五题做完了','Today’s five are done');
   if(e.mixed)return currentPaper().score===currentPaper().total?t('五题全对！','All five right!'):t('五题练完了','Five problems done');
   return rv.status==='direct'&&e.n==='全国高中数学联赛'?t('凭女奥成绩保留冬令营席位','CMO place secured through CGMO'):resultName(rv.status)
@@ -22,12 +22,12 @@ const Result=(()=>{
   return `${Theatre.bg(room)}<div class="actor">${Theatre.avatar(Theatre.portrait(p,line?.speaker||'hero',s,p.lab?currentPaper().score*2>currentPaper().total?'team':'rest':Memories.mood(p)))}</div>${Theatre.foreground(room,s)}${line?quote(Theatre.speaker(p,line.speaker||'hero'),phrase(line.line,p)):''}`
  }
  function panel(){
-  const ex=game.ex,b=currentPaper(),n=b.qs.length,rv=ex.result,e=ex.event;
+  const ex=game.ex,b=currentPaper(),n=b.qs.length,rv=ex.result,e=ex.event,h=e.hall?Hall.report(ex):null;
   const tiles=`<div class="marks${n>6?' dense':''}">${b.qs.map((q,i)=>btn('jump:'+i,`${Kit.ring(marks(q))}<span>${n>1?Kit.num(i+1):t('看讲解','Review')}</span><em>${Kit.num(q.mark+'/'+q.points)}</em>`,open&&i===b.focus?'on':'',false,`aria-label="${t(`第 ${i+1} 题，${q.mark} 分，满分 ${q.points}`,`Problem ${i+1}, ${q.mark} of ${q.points}`)}"`)).join('')}</div>`;
   const extra=rv&&(rv.rank||rv.weights?.length>1||e.line&&!game.lab||WorldStage.detail(e,ex)||ex.homeBonus!=null||ex.papers.length>1);
-  return `<div class="score"><h1>${esc(title(ex))}</h1>${e.daily?Daily.panel(ex):`<p class="bigScore"><b class="num" data-count="${b.score}">${b.score}</b><span>${Kit.num('/ '+b.total)}</span></p>`}</div>
+  return `<div class="score"><h1>${esc(h?.title||title(ex))}</h1>${e.daily?Daily.panel(ex):h?.won&&e.no?'':`<p class="bigScore"><b class="num" data-count="${h?.score??b.score}">${h?.score??b.score}</b><span>${Kit.num('/ '+(h?.max??b.total))}</span></p>`}${h?.line||''}</div>
    ${tiles}${open?review(currentQ()):''}
-   <div class="resultActs">${extra?Kit.side('resultInfo',t('详情','Details')):''}${Result.proud(ex)&&!game.lab?Kit.side('poster',t('战报','Poster')):''}${e.daily?Kit.side('nextPaper',t('完成','Done'))+Kit.main('shareDaily',t('分享成绩','Share')):game.lab&&e.mixed?Kit.side('nextPaper',t('不练了','Done'))+Kit.main('mix:'+game.grade,t('再来五题','Five more')):Kit.main('nextPaper',afterText())}</div>`
+   <div class="resultActs">${h?h.acts:`${extra&&!e.hall?Kit.side('resultInfo',t('详情','Details')):''}${Result.proud(ex)&&!game.lab?Kit.side('poster',t('战报','Poster')):''}${e.daily?Kit.side('nextPaper',t('完成','Done'))+Kit.main('shareDaily',t('分享成绩','Share')):game.lab&&e.mixed?Kit.side('nextPaper',t('不练了','Done'))+Kit.main('mix:'+game.grade,t('再来五题','Five more')):Kit.main('nextPaper',e.hall?t('考第二天','On to day two'):afterText())}`}</div>`
  }
  // 完整过程。有纯几何证明时，把两种证法都给出来。
  function reading(a,q){
@@ -37,8 +37,8 @@ const Result=(()=>{
  }
  function steps(a,r,xs){
   return `<ol class="draft">${r.steps.map((s,j)=>{
-   const x=xs?.[j],ok=x&&right(s,x),show=k=>s.digits?Kit.num(String(k).padStart(s.digits,'0')):math(shownOption(a,s.options[k]));
-   return `<li class="${x?ok?'ok':'no':''}">${s.reviewSetup||a.easy&&s.setup?`<div class="mat given">${math(shownSetup(a,s.reviewSetup||s.setup))}</div>`:''}<div class="mat">${math(s.ask)}</div>${x&&!ok?`<p class="mat mine">${x.map(show).join('<br>')}</p>`:''}<p class="mat good">${s.ok.map(show).join(t(' 或 ',' or '))}</p><div class="mat why">${DecisionCards.feedback(s,x)}</div></li>`
+   const x=xs?.[j],ok=x&&right(s,x),show=k=>s.digits?Kit.num(String(k).padStart(s.digits,'0')):math(s.options[k]);
+   return `<li class="${x?ok?'ok':'no':''}">${s.reviewSetup||a.easy&&s.setup?`<div class="mat given">${math(s.reviewSetup||s.setup)}</div>`:''}<div class="mat">${math(s.ask)}</div>${x&&!ok?`<p class="mat mine">${x.map(show).join('<br>')}</p>`:''}<p class="mat good">${s.ok.map(show).join(t(' 或 ',' or '))}</p><div class="mat why">${DecisionCards.feedback(s,x)}</div></li>`
   }).join('')}</ol>`
  }
  // 简单模式的讲评：每个方法为什么行、为什么不行。
@@ -76,7 +76,7 @@ const Result=(()=>{
  const proud=ex=>!!ex.result&&['direct','team','next','egmo','imoPerfect','imoGold','imoSilver','imoBronze','mpInvite'].includes(ex.result.status);
  let cheered=null;
  const view=()=>{
-  const ex=game.ex,b=currentPaper(),good=proud(ex)||b.total&&b.score===b.total;
+  const ex=game.ex,b=currentPaper(),good=ex.event.hall&&ex.result&&!ex.event.no?ex.score*2>ex.max&&Hall.report(ex).won:proud(ex)||b.total&&b.score===b.total;
   if(good&&cheered!==b){cheered=b;setTimeout(Motion.cheer,420)}
   return {scene:scene(game,ex.event),panel:panel()}
  };

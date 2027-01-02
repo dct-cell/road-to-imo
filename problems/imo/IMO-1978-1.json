@@ -1,0 +1,171 @@
+{
+ "key": "IMO-1978-1",
+ "sub": "N",
+ "kind": "p",
+ "d": 2.4,
+ "r": 0,
+ "min": 9,
+ "tags": [
+  "MOD",
+  "NT"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1978,
+  "no": "1"
+ },
+ "text": [
+  "$m,n$ 是自然数，$1\\le m<n$。在十进制中，$1978^m$ 的最后三位数字依次等于 $1978^n$ 的最后三位数字。求 $m,n$，使 $m+n$ 最小。",
+  "$m$ and $n$ are natural numbers with $1\\le m<n$. In their decimal representations, the last three digits of $1978^m$ are equal, respectively, to the last three digits of $1978^n$. Find $m$ and $n$ such that $m+n$ has its least value."
+ ],
+ "hint": [
+  "$1000=8\\times125$，两部分分开看。",
+  "$1000=8\\times125$. Treat the two parts separately."
+ ],
+ "way": [
+  "提出 $1978^m$，分别看模 8 和模 125。",
+  "Take out $1978^m$ and look modulo 8 and modulo 125 separately."
+ ],
+ "traps": [
+  [
+   [
+    "由欧拉定理，$1978^{400}\\equiv1\\pmod{1000}$，所以 $n-m=400$。",
+    "By Euler's theorem $1978^{400}\\equiv1\\pmod{1000}$, so $n-m=400$."
+   ],
+   [
+    "1978 是偶数，和 1000 不互素，欧拉定理用不上。",
+    "1978 is even, so it is not coprime to 1000 and Euler's theorem does not apply."
+   ]
+  ],
+  [
+   [
+    "末位数字每 4 次重复，所以 $n-m=4$ 就够了。",
+    "The last digit repeats every 4 powers, so $n-m=4$ is enough."
+   ],
+   [
+    "那只管末位。$1978^4\\equiv6\\pmod{125}$，后三位并不重复。",
+    "That settles only the last digit. $1978^4\\equiv6\\pmod{125}$, so the last three digits do not repeat."
+   ]
+  ],
+  [
+   [
+    "只看模 125 求出 $n-m$，再取最小的 $m=1$。",
+    "Use only modulo 125 to find $n-m$, then take the least value $m=1$."
+   ],
+   [
+    "模 8 也要相等。$1978\\equiv2$，而指数不小于 3 时 $1978^n\\equiv0\\pmod8$。",
+    "Modulo 8 must match as well. $1978\\equiv2$, but $1978^n\\equiv0\\pmod8$ once $n\\ge3$."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "条件是 $1000\\mid1978^m(1978^{n-m}-1)$。什么时候能被 8 整除？",
+    "The condition is $1000\\mid1978^m(1978^{n-m}-1)$. Exactly when is it divisible by 8?"
+   ],
+   "ok": "$m\\ge3$",
+   "why": [
+    "$1978^{n-m}-1$ 是奇数，$1978=2\\times989$，所以 2 的幂次恰好是 $m$。",
+    "$1978^{n-m}-1$ is odd and $1978=2\\times989$, so the power of 2 is exactly $m$."
+   ],
+   "no": [
+    [
+     "$m\\ge1$",
+     [
+      "$1978$ 只含一个因子 2，$m=1$ 时不能被 8 整除。",
+      "$1978$ has just one factor 2, so $m=1$ does not give a multiple of 8."
+     ]
+    ],
+    [
+     "$n-m\\ge3$",
+     [
+      "$1978^{n-m}-1$ 是奇数，2 的因子全部来自 $1978^m$。",
+      "$1978^{n-m}-1$ is odd. All factors 2 come from $1978^m$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "令 $d=n-m$，还要 $1978^d\\equiv1\\pmod{125}$。先看模 5，$1978^d\\equiv1$ 当且仅当什么？",
+    "Let $d=n-m$. We also need $1978^d\\equiv1\\pmod{125}$. Look modulo 5 first. Exactly when is $1978^d\\equiv1$?"
+   ],
+   "ok": "$4\\mid d$",
+   "why": [
+    "$1978\\equiv3\\pmod5$，$3$ 的幂依次是 $3,4,2,1$。",
+    "$1978\\equiv3\\pmod5$, and the powers of $3$ are $3,4,2,1$."
+   ],
+   "no": [
+    [
+     "$2\\mid d$",
+     [
+      "$3^2=9\\equiv4\\pmod5$，不是 1。",
+      "$3^2=9\\equiv4\\pmod5$, not 1."
+     ]
+    ],
+    [
+     "$5\\mid d$",
+     [
+      "$3^5\\equiv3\\pmod5$，不是 1。模 5 的周期整除 4。",
+      "$3^5\\equiv3\\pmod5$, not 1. The period modulo 5 divides 4."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$1978^4\\equiv6\\pmod{125}$。设 $d=4k$，$6^k\\equiv1\\pmod{125}$ 当且仅当什么？",
+    "$1978^4\\equiv6\\pmod{125}$. With $d=4k$, exactly when is $6^k\\equiv1\\pmod{125}$?"
+   ],
+   "ok": "$25\\mid k$",
+   "why": [
+    "$(1+5)^k\\equiv1+5k\\pmod{25}$，所以 $k=5t$。又 $6^5\\equiv26$，$26^t\\equiv1+25t\\pmod{125}$，所以 $5\\mid t$。",
+    "$(1+5)^k\\equiv1+5k\\pmod{25}$, so $k=5t$. Then $6^5\\equiv26$ and $26^t\\equiv1+25t\\pmod{125}$, so $5\\mid t$."
+   ],
+   "no": [
+    [
+     "$5\\mid k$",
+     [
+      "$6^5=7776\\equiv26\\pmod{125}$，还不是 1。",
+      "$6^5=7776\\equiv26\\pmod{125}$, which is not yet 1."
+     ]
+    ],
+    [
+     "$125\\mid k$",
+     [
+      "$6^{25}\\equiv26^5\\equiv1+125\\equiv1\\pmod{125}$，25 已经够了。",
+      "$6^{25}\\equiv26^5\\equiv1+125\\equiv1\\pmod{125}$, so 25 is enough."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "所以 $d$ 是 100 的倍数。$m+n$ 最小时 $m,n$ 是多少？",
+    "So $d$ is a multiple of 100. Which $m,n$ make $m+n$ least?"
+   ],
+   "ok": "$m=3,\\ n=103$",
+   "why": [
+    "$m+n=2m+d\\ge2\\cdot3+100=106$，这时取等。",
+    "$m+n=2m+d\\ge2\\cdot3+100=106$, with equality here."
+   ],
+   "no": [
+    [
+     "$m=3,\\ n=100$",
+     [
+      "100 是 $n-m$，不是 $n$。$n=m+100$。",
+      "100 is $n-m$, not $n$, so $n=m+100$."
+     ]
+    ],
+    [
+     "$m=1,\\ n=101$",
+     [
+      "$m\\ge3$ 才能被 8 整除。",
+      "Divisibility by 8 needs $m\\ge3$."
+     ]
+    ]
+   ]
+  }
+ ]
+}

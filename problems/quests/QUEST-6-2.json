@@ -1,0 +1,295 @@
+{
+ "key": "QUEST-6-2",
+ "sub": "G",
+ "kind": "p",
+ "d": 2.0,
+ "r": 0,
+ "min": 7,
+ "tags": [
+  "EUCLID",
+  "INEQ"
+ ],
+ "source": {
+  "series": [
+   "罗马尼亚数学奥林匹克预选题",
+   "Romanian Mathematical Olympiad Shortlist"
+  ],
+  "year": 2007
+ },
+ "text": [
+  "把正方形纸 $ABCD$ 折起来，使 $D$ 落在边 $AB$ 上的一点 $M$（可以是 $A$ 或 $B$）。折痕是 $EF$，$E$ 在 $AD$ 上，$F$ 在 $BC$ 上。证明：不管 $M$ 在边上哪里，折起来的部分 $EDCF$ 的面积总大于正方形面积的 $\\frac14$。",
+  "A square sheet $ABCD$ is folded so that $D$ lands at a point $M$ on side $AB$, possibly $A$ or $B$. The fold line is $EF$, with $E$ on $AD$ and $F$ on $BC$. Prove that the area of the folded part $EDCF$ is greater than $\\frac14$ of the area of the square, wherever $M$ is on the side."
+ ],
+ "hint": [
+  "先看 $E$ 在 $AD$ 的哪一半。",
+  "First find out in which half of $AD$ the point $E$ lies."
+ ],
+ "way": [
+  "证明 $ED$ 至少是边长的一半，再在折起的部分里找一个三角形。",
+  "Show $ED$ is at least half the side, then find a triangle inside the folded part."
+ ],
+ "fig": {
+  "pts": {
+   "A": [
+    0.0,
+    0.0
+   ],
+   "B": [
+    4.0,
+    0.0
+   ],
+   "C": [
+    4.0,
+    4.0
+   ],
+   "D": [
+    0.0,
+    4.0
+   ],
+   "M": [
+    1.3,
+    0.0
+   ],
+   "E": [
+    0.0,
+    1.78875
+   ],
+   "F": [
+    4.0,
+    3.08875
+   ]
+  },
+  "fill": [
+   "EDCF"
+  ],
+  "seg": [
+   "AB",
+   "BC",
+   "CD",
+   "DA"
+  ],
+  "dash": [
+   "EF"
+  ],
+  "facts": [
+   [
+    "perp",
+    "AB",
+    "BC"
+   ],
+   [
+    "perp",
+    "BC",
+    "CD"
+   ],
+   [
+    "perp",
+    "CD",
+    "DA"
+   ],
+   [
+    "eq",
+    "AB",
+    "BC"
+   ],
+   [
+    "col",
+    "A",
+    "M",
+    "B"
+   ],
+   [
+    "col",
+    "A",
+    "E",
+    "D"
+   ],
+   [
+    "col",
+    "B",
+    "F",
+    "C"
+   ],
+   [
+    "eq",
+    "ED",
+    "EM"
+   ],
+   [
+    "eq",
+    "FD",
+    "FM"
+   ],
+   [
+    "perp",
+    "EF",
+    "DM"
+   ],
+   [
+    "less",
+    "EA",
+    "ED"
+   ]
+  ]
+ },
+ "traps": [
+  [
+   [
+    "折痕总过正方形的中心，所以折起的部分正好是一半。",
+    "The fold always passes through the centre, so the folded part is exactly half."
+   ],
+   [
+    "不一定。$M$ 是 $AB$ 中点时，折起的部分只有 $\\frac38$。",
+    "Not always. If $M$ is the midpoint of $AB$, the folded part is only $\\frac38$."
+   ]
+  ],
+  [
+   [
+    "取 $M$ 是 $AB$ 的中点算一次，面积大于 $\\frac14$ 就行了。",
+    "Work out the case where $M$ is the midpoint and see it exceeds $\\frac14$."
+   ],
+   [
+    "这只是一个位置。题目要求 $M$ 在哪里都成立。",
+    "That is a single position. The claim is for every $M$."
+   ]
+  ],
+  [
+   [
+    "证明 $\\triangle DEM$ 全在折起的部分里，再算它的面积。",
+    "Show $\\triangle DEM$ lies in the folded part and find its area."
+   ],
+   [
+    "折起的是含 $D$ 的一侧，$M$ 在折痕另一侧。$\\triangle DEM$ 只有一半在里面。",
+    "The folded part is on the side of $D$, and $M$ is on the other side. Only half of $\\triangle DEM$ is inside."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "折叠使 $D$ 落到 $M$，$E$ 在折痕上。由此得到什么？",
+    "The fold takes $D$ to $M$, and $E$ is on the fold line. What does this give?"
+   ],
+   "ok": "$ED=EM$",
+   "why": [
+    "折过去后，线段 $ED$ 和 $EM$ 重合。",
+    "After folding, the segment $ED$ lies on $EM$."
+   ],
+   "no": [
+    [
+     "$EA=EM$",
+     [
+      "折过去的是 $D$，不是 $A$。",
+      "The point that moves to $M$ is $D$, not $A$."
+     ]
+    ],
+    [
+     "$EM=AM$",
+     [
+      "$\\angle A=90^\\circ$，$EM$ 是斜边，$E\\ne A$ 时比 $AM$ 长。",
+      "$\\angle A=90^\\circ$, so $EM$ is a hypotenuse and is longer than $AM$ when $E\\ne A$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$\\angle A=90^\\circ$。$ED$ 和 $EA$ 比，怎么样？",
+    "$\\angle A=90^\\circ$. How does $ED$ compare with $EA$?"
+   ],
+   "ok": [
+    "$ED\\ge EA$，因为 $EM\\ge EA$",
+    "$ED\\ge EA$, because $EM\\ge EA$"
+   ],
+   "why": [
+    "斜边不短于直角边。设边长是 $a$，$ED+EA=a$，所以 $ED\\ge\\frac a2$。",
+    "A hypotenuse is at least a leg. With side $a$ we have $ED+EA=a$, so $ED\\ge\\frac a2$."
+   ],
+   "no": [
+    [
+     [
+      "$ED\\le EA$，因为 $EM\\le EA$",
+      "$ED\\le EA$, because $EM\\le EA$"
+     ],
+     [
+      "$EM$ 是斜边，不会比直角边 $EA$ 短。",
+      "$EM$ is the hypotenuse, so it cannot be shorter than the leg $EA$."
+     ]
+    ],
+    [
+     [
+      "$ED=EA$，因为 $E$ 是中点",
+      "$ED=EA$, because $E$ is the midpoint"
+     ],
+     [
+      "只有 $M$ 和 $A$ 重合时 $E$ 才是中点。",
+      "$E$ is the midpoint only when $M$ is at $A$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "在折起的部分 $EDCF$ 里取哪个三角形，就能得到 $\\frac14a^2$？",
+    "Which triangle inside the folded part $EDCF$ gives $\\frac14a^2$?"
+   ],
+   "ok": "$\\triangle EDC$",
+   "why": [
+    "$\\angle D=90^\\circ$，面积是 $\\frac12\\cdot a\\cdot ED\\ge\\frac14a^2$。",
+    "$\\angle D=90^\\circ$, so its area is $\\frac12\\cdot a\\cdot ED\\ge\\frac14a^2$."
+   ],
+   "no": [
+    [
+     "$\\triangle ECF$",
+     [
+      "$F$ 可以很靠近 $C$，这个三角形的面积可以接近 0。",
+      "$F$ can be very close to $C$, so this area can be near 0."
+     ]
+    ],
+    [
+     "$\\triangle EAM$",
+     [
+      "它不在折起的部分里，$M$ 靠近 $A$ 时面积也接近 0。",
+      "It is not in the folded part, and its area is near 0 when $M$ is near $A$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "为什么是大于 $\\frac14a^2$，不会正好相等？",
+    "Why is the area greater than $\\frac14a^2$ and never equal?"
+   ],
+   "ok": [
+    "$F\\ne C$ 时还多出 $\\triangle ECF$，$F=C$ 时 $ED=a$",
+    "If $F\\ne C$ there is also $\\triangle ECF$, and if $F=C$ then $ED=a$"
+   ],
+   "why": [
+    "$F=C$ 时 $CM=CD$，$M$ 就是 $B$，$E$ 就是 $A$，折起的部分是一半。",
+    "If $F=C$ then $CM=CD$, so $M$ is $B$ and $E$ is $A$. The folded part is then one half."
+   ],
+   "no": [
+    [
+     [
+      "$ED$ 总比 $\\frac a2$ 大，$\\triangle EDC$ 就已经大于 $\\frac14a^2$",
+      "$ED$ is always more than $\\frac a2$, so $\\triangle EDC$ already exceeds $\\frac14a^2$"
+     ],
+     [
+      "$M$ 和 $A$ 重合时 $ED=\\frac a2$，$\\triangle EDC$ 正好是 $\\frac14a^2$。",
+      "When $M$ is at $A$, $ED=\\frac a2$ and $\\triangle EDC$ is exactly $\\frac14a^2$."
+     ]
+    ],
+    [
+     [
+      "$F$ 总不会和 $C$ 重合，所以总会多出 $\\triangle ECF$",
+      "$F$ never coincides with $C$, so $\\triangle ECF$ is always there"
+     ],
+     [
+      "$M$ 和 $B$ 重合时，折痕就是 $AC$，$F$ 和 $C$ 重合。",
+      "When $M$ is at $B$, the fold line is $AC$ and $F$ coincides with $C$."
+     ]
+    ]
+   ]
+  }
+ ]
+}

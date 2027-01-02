@@ -1,0 +1,225 @@
+{
+ "key": "IMO-1988-6",
+ "sub": "N",
+ "kind": "p",
+ "d": 4.3,
+ "r": 0,
+ "min": 10,
+ "tags": [
+  "DIO",
+  "DIV"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1988,
+  "no": "6"
+ },
+ "text": [
+  "设 $a,b$ 是正整数，$ab+1$ 整除 $a^2+b^2$。证明 $\\dfrac{a^2+b^2}{ab+1}$ 是完全平方数。",
+  "Let $a$ and $b$ be positive integers such that $ab+1$ divides $a^2+b^2$. Prove that $\\dfrac{a^2+b^2}{ab+1}$ is a perfect square."
+ ],
+ "hint": [
+  "固定商，把 $a$ 看成二次方程的一个根。另一个根是什么？",
+  "Fix the quotient and read $a$ as a root of a quadratic. What is the other root?"
+ ],
+ "way": [
+  "固定商 $k$，在所有解里取 $a+b$ 最小的一组，再用韦达定理换根。",
+  "Fix the quotient $k$, take the solution with least $a+b$, then swap roots by Vieta."
+ ],
+ "traps": [
+  [
+   [
+    "对 $ab+1$ 取模，由 $a^2+b^2\\equiv0$ 直接推出商是平方数。",
+    "Work modulo $ab+1$ and deduce from $a^2+b^2\\equiv0$ that the quotient is a square."
+   ],
+   [
+    "同余只说明能整除，说不出商是多少。",
+    "The congruence only restates divisibility. It says nothing about the quotient."
+   ]
+  ],
+  [
+   [
+    "证明只有 $a=b$ 时才能整除，再代进去算商。",
+    "Show that divisibility forces $a=b$, then compute the quotient."
+   ],
+   [
+    "$a=8,b=2$ 也行：$68\\div17=4$。",
+    "$a=8,b=2$ also works: $68\\div17=4$."
+   ]
+  ],
+  [
+   [
+    "用均值不等式估计商，说明它总小于 2。",
+    "Bound the quotient by AM–GM and show it is always below 2."
+   ],
+   [
+    "均值不等式给的是下界。商可以取到 4、9、16。",
+    "AM–GM gives a lower bound. The quotient can be 4, 9 or 16."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "设商为 $k$。反设 $k$ 不是平方数，固定 $k$，取 $a+b$ 最小的正整数解，$a\\ge b$。$a$ 是哪个方程的根？",
+    "Let the quotient be $k$ and suppose $k$ is not a square. Fix $k$ and take the positive solution with least $a+b$, where $a\\ge b$. Which equation has $a$ as a root?"
+   ],
+   "ok": "$x^2-kbx+b^2-k=0$",
+   "why": [
+    "把 $a^2+b^2=k(ab+1)$ 里的 $a$ 换成 $x$，移项。",
+    "Replace $a$ by $x$ in $a^2+b^2=k(ab+1)$ and collect terms."
+   ],
+   "no": [
+    [
+     "$x^2-kbx+b^2+k=0$",
+     [
+      "$k$ 从右边移过来，要变号。",
+      "Moving $k$ across changes its sign."
+     ]
+    ],
+    [
+     "$x^2-kx+b^2-k=0$",
+     [
+      "一次项来自 $kab$，还有一个 $b$。",
+      "The linear term comes from $kab$, so it keeps a factor $b$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "另一个根 $c$ 满足哪两个式子？",
+    "Which two relations hold for the other root $c$?"
+   ],
+   "ok": "$c=kb-a,\\ ac=b^2-k$",
+   "why": [
+    "韦达定理。第一个式子说明 $c$ 是整数。",
+    "Vieta. The first relation shows that $c$ is an integer."
+   ],
+   "no": [
+    [
+     "$c=kb+a,\\ ac=b^2-k$",
+     [
+      "两根之和是 $kb$，所以是减去 $a$。",
+      "The roots add to $kb$, so subtract $a$."
+     ]
+    ],
+    [
+     "$c=kb-a,\\ ac=b^2+k$",
+     [
+      "常数项是 $b^2-k$。",
+      "The constant term is $b^2-k$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "为什么 $c$ 不可能是 0？",
+    "Why can $c$ not be 0?"
+   ],
+   "ok": [
+    "那样 $k=b^2$，和反设矛盾",
+    "Then $k=b^2$, against our assumption"
+   ],
+   "why": [
+    "$ac=b^2-k=0$，于是 $k$ 是平方数。",
+    "$ac=b^2-k=0$ would make $k$ a square."
+   ],
+   "no": [
+    [
+     [
+      "那样 $a=b$，商只能是 1",
+      "Then $a=b$ and the quotient is 1"
+     ],
+     [
+      "$c=0$ 给出 $a=kb$，不是 $a=b$。",
+      "$c=0$ gives $a=kb$, not $a=b$."
+     ]
+    ],
+    [
+     [
+      "方程的两根必须不相等",
+      "The two roots must be different"
+     ],
+     [
+      "两根不相等，不妨碍其中一个是 0。",
+      "Different roots could still include 0."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "为什么 $c$ 也不可能是负数？",
+    "Why can $c$ not be negative?"
+   ],
+   "ok": [
+    "$c\\le-1$ 时，$c^2-kbc+b^2-k\\ge1+kb+b^2-k>0$",
+    "If $c\\le-1$, then $c^2-kbc+b^2-k\\ge1+kb+b^2-k>0$"
+   ],
+   "why": [
+    "$b\\ge1$，所以 $kb\\ge k$。左边大于 0，$c$ 就不是根。",
+    "Since $b\\ge1$, we have $kb\\ge k$. The left side is positive, so $c$ is not a root."
+   ],
+   "no": [
+    [
+     [
+      "两根之积 $b^2-k$ 一定是正数，所以两根同号",
+      "The product $b^2-k$ is always positive, so the roots share a sign"
+     ],
+     [
+      "$b^2-k$ 的正负现在还不知道。",
+      "The sign of $b^2-k$ is not known yet."
+     ]
+    ],
+    [
+     [
+      "两根之和 $kb$ 是正数，所以两个根都是正数",
+      "The sum $kb$ is positive, so both roots are positive"
+     ],
+     [
+      "和是正数，仍可能一正一负，比如 $5$ 和 $-1$。",
+      "A positive sum allows one negative root, such as $5$ and $-1$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "现在 $c>0$，$(c,b)$ 也是同一个 $k$ 的解。怎样得到矛盾？",
+    "Now $c>0$ and $(c,b)$ is a solution with the same $k$. Where is the contradiction?"
+   ],
+   "ok": [
+    "$c=\\dfrac{b^2-k}{a}<\\dfrac{b^2}{a}\\le a$，所以 $c+b<a+b$",
+    "$c=\\dfrac{b^2-k}{a}<\\dfrac{b^2}{a}\\le a$, so $c+b<a+b$"
+   ],
+   "why": [
+    "和更小，违反了最小性。所以 $k$ 是平方数。",
+    "The sum is smaller, against minimality. So $k$ is a square."
+   ],
+   "no": [
+    [
+     [
+      "$c=b^2-k<a$，所以 $c+b<a+b$",
+      "$c=b^2-k<a$, so $c+b<a+b$"
+     ],
+     [
+      "两根的积是 $ac=b^2-k$，别忘了除以 $a$。",
+      "The product of the roots is $ac=b^2-k$. Do not forget to divide by $a$."
+     ]
+    ],
+    [
+     [
+      "$c>a$，可以无限变大，所以解不存在",
+      "$c>a$, so solutions grow forever and none exists"
+     ],
+     [
+      "解变大不矛盾。要的是更小的解。",
+      "Larger solutions are no contradiction. You need a smaller one."
+     ]
+    ]
+   ]
+  }
+ ]
+}

@@ -144,13 +144,6 @@ function skipConfirmed(p,token){
  p.banner=onBoth(()=>t(`已跳过「${titleOf(e)}」。本场不计成绩，也没有奖励。`,`Skipped ${titleOf(e)}. No score or rewards.`));
  p.showDelta=null;logPair(p.banner);nextEvent('skipped')
 }
-function eventRewardOffer(p){
- const credits=p.cash>=12?t('当前课程预算已满。',' Your course credits are already at the cap.'):'';
- return `<div class="optionalOffer">${head(t('参赛奖励','Event reward'),tag(t('可选','Optional'),'ok'))}
- <p>${t('总分达到 70%，课程预算和末卷首题所属学科各加 1 点，均不超过上限。','Score at least 70% overall to earn 1 course credit and 1 point in the subject of the first problem on the last paper. Both rewards are capped.')}${credits}</p>
- ${btn('skipEvent',t('跳过本场比赛','Skip this event'),'wide mini')}
- ${hint(t('不影响参赛资格。跳过没有奖励。','No rewards if skipped. Eligibility is unchanged.'))}</div>`
-}
 function optionalRewardNotice(p,ex){
  if(!ex.result||!optionalContest(p,ex.event)||ex.pi!==ex.papers.length-1)return '';
  if(ex.result.pct<70)return note(t('本场未达到 70% 的奖励线。','The 70% reward threshold was not reached.'),'cream');

@@ -1,0 +1,37 @@
+{
+ "key": "IMO-1969-4", "sub": "G", "kind": "p", "d": 3.8, "r": 0, "min": 11, "tags": ["EUCLID", "TRANS"],
+ "source": {"series": "IMO", "year": 1969, "no": "4"},
+ "text": ["以 $AB$ 为直径作半圆弧 $\\gamma$，$C$ 是 $\\gamma$ 上不同于 $A,B$ 的一点，$D$ 是 $C$ 到 $AB$ 的垂足。三个圆 $\\gamma_1,\\gamma_2,\\gamma_3$ 都与直线 $AB$ 相切，其中 $\\gamma_1$ 是 $\\triangle ABC$ 的内切圆，$\\gamma_2$ 和 $\\gamma_3$ 都与 $CD$ 和 $\\gamma$ 相切，分别在 $CD$ 的两侧。证明 $\\gamma_1,\\gamma_2,\\gamma_3$ 有第二条公切线。", "A semicircular arc $\\gamma$ is drawn on $AB$ as diameter. $C$ is a point on $\\gamma$ other than $A$ and $B$, and $D$ is the foot of the perpendicular from $C$ to $AB$. We consider three circles $\\gamma_1,\\gamma_2,\\gamma_3$, all tangent to the line $AB$. Of these, $\\gamma_1$ is inscribed in $\\triangle ABC$, while $\\gamma_2$ and $\\gamma_3$ are both tangent to $CD$ and to $\\gamma$, one on each side of $CD$. Prove that $\\gamma_1$, $\\gamma_2$ and $\\gamma_3$ have a second tangent in common."],
+ "hint": ["如果三个圆心共线，第二条公切线从哪里来？", "If the three centres were collinear, where would a second tangent come from?"],
+ "way": ["算出三个半径和切点位置，再看三个圆心的位置关系。", "Compute the radii and points of contact, then see how the three centres lie."],
+ "traps": [
+  [["证明三个圆两两外切，再用相切圆的公切线性质。", "Show that the circles are externally tangent in pairs and use tangents of touching circles."], ["$\\gamma_1$ 跨过 $CD$，和 $\\gamma_2,\\gamma_3$ 都相交，不是外切。", "$\\gamma_1$ crosses $CD$ and overlaps both $\\gamma_2$ and $\\gamma_3$. They do not touch externally."]],
+  [["证明三个圆半径相等，第二条公切线就平行于 $AB$。", "Show that the three radii are equal, so the second tangent is parallel to $AB$."], ["只有 $C$ 是弧的中点时才这样。$AC=6,BC=8$ 时半径是 $2,1.6,2.4$。", "This happens only when $C$ is the midpoint of the arc. For $AC=6,BC=8$ the radii are $2,1.6,2.4$."]],
+  [["证明第二条公切线过 $C$，从 $C$ 向三个圆引切线。", "Show that the second tangent passes through $C$ by drawing tangents from $C$."], ["从 $C$ 到 $\\gamma_1$ 的切线只有 $CA,CB$，而 $CA$ 穿过 $\\gamma_2$，$CB$ 穿过 $\\gamma_3$。", "The only tangents from $C$ to $\\gamma_1$ are $CA$ and $CB$, but $CA$ cuts $\\gamma_2$ and $CB$ cuts $\\gamma_3$."]]
+ ],
+ "fig": {
+  "pts": {"A": [0.0, 0.0], "B": [10.0, 0.0], "C": [3.6, 4.8], "D": [3.6, 0.0], "O": [5.0, 0.0], "K": [4.0, 2.0], "L": [2.0, 1.6], "T": [6.0, 2.4]},
+  "seg": ["AB", "AC", "BC", "CD"],
+  "circ": [["O", "A"], ["K", 2], ["L", 1.6], ["T", 2.4]],
+  "hide": ["O", "K", "L", "T"],
+  "right": [["C", "D", "B"]],
+  "facts": [["ang", "ACB", 90], ["perp", "CD", "AB"], ["col", "A", "D", "B"], ["mid", "O", "AB"], ["on", "C", ["O", "A"]], ["tan", "AB", ["K", 2]], ["tan", "BC", ["K", 2]], ["tan", "AC", ["K", 2]], ["tan", "AB", ["L", 1.6]], ["tan", "CD", ["L", 1.6]], ["touch", ["O", "A"], ["L", 1.6]], ["tan", "AB", ["T", 2.4]], ["tan", "CD", ["T", 2.4]], ["touch", ["O", "A"], ["T", 2.4]], ["col", "K", "L", "T"], ["mid", "K", "LT"]]
+ },
+ "steps": [
+  {"ask": ["设 $AD=p$，$DB=q$，$AB=2R$。$\\gamma_2$ 在 $A$ 这一侧，半径是 $r_2$，内切于 $\\gamma$。比较两圆的圆心，得到哪个等式？", "Let $AD=p$, $DB=q$, $AB=2R$. The circle $\\gamma_2$ is on the side of $A$, has radius $r_2$ and touches $\\gamma$ internally. Which equation comes from the two centres?"],
+   "ok": "$(R-r_2)^2=r_2^2+(R-p+r_2)^2$", "why": ["内切时圆心距是 $R-r_2$。$\\gamma_2$ 的圆心高 $r_2$，到 $A$ 的水平距离是 $p-r_2$，到 $AB$ 中点的水平距离就是 $|R-p+r_2|$。", "Internal contact gives centre distance $R-r_2$. The centre of $\\gamma_2$ has height $r_2$ and is $p-r_2$ along from $A$, so it is $|R-p+r_2|$ along from the midpoint of $AB$."],
+   "no": [["$(R+r_2)^2=r_2^2+(R-p+r_2)^2$", ["$R+r_2$ 是外切的圆心距，这里 $\\gamma_2$ 在 $\\gamma$ 里面。", "$R+r_2$ is for external contact, but $\\gamma_2$ is inside $\\gamma$."]], ["$(R-r_2)^2=r_2^2+(R-p-r_2)^2$", ["圆心在 $D$ 的靠 $A$ 一侧，离 $A$ 是 $p-r_2$，代进去是 $R-(p-r_2)$。", "The centre is on $A$'s side of $D$, at $p-r_2$ from $A$, so the term is $R-(p-r_2)$."]]]},
+  {"ask": ["记 $a=BC$，$b=CA$，则 $2R=p+q$，$a^2=q(p+q)$。$r_2$ 等于什么？", "Let $a=BC$ and $b=CA$. Then $2R=p+q$ and $a^2=q(p+q)$. What is $r_2$?"],
+   "ok": "$a-q$", "why": ["化简得 $r_2^2+2qr_2=pq$，也就是 $(r_2+q)^2=q(p+q)=a^2$。", "The equation simplifies to $r_2^2+2qr_2=pq$, that is $(r_2+q)^2=q(p+q)=a^2$."],
+   "no": [["$a-p$", ["配方配出的是 $(r_2+q)^2$，减掉的是 $q$。", "Completing the square gives $(r_2+q)^2$, so subtract $q$."]], ["$b-q$", ["$q(p+q)=DB\\cdot AB=BC^2$，开方得 $a$，不是 $b$。", "$q(p+q)=DB\\cdot AB=BC^2$, whose root is $a$, not $b$."]]]},
+  {"ask": ["同理 $r_3=b-p$。又 $\\angle C=90^\\circ$，记 $c=AB$，则 $r_1=\\frac{a+b-c}2$。三个半径有什么关系？", "Likewise $r_3=b-p$. Since $\\angle C=90^\\circ$, with $c=AB$ we have $r_1=\\frac{a+b-c}2$. How are the radii related?"],
+   "ok": "$r_2+r_3=2r_1$", "why": ["$r_2+r_3=a+b-(p+q)=a+b-c$。", "$r_2+r_3=a+b-(p+q)=a+b-c$."],
+   "no": [["$r_2+r_3=r_1$", ["$a+b-c$ 是内切圆的直径，不是半径。", "$a+b-c$ is the diameter of the incircle, not its radius."]], ["$r_2r_3=r_1^2$", ["$a=8,b=6,c=10$ 时半径是 $1.6,2.4,2$，乘积是 $3.84$，不是 $4$。", "For $a=8,b=6,c=10$ the radii are $1.6,2.4,2$. The product is $3.84$, not $4$."]]]},
+  {"ask": ["$\\gamma_1,\\gamma_2,\\gamma_3$ 与 $AB$ 的切点到 $A$ 的距离依次是多少？", "How far from $A$ do $\\gamma_1,\\gamma_2,\\gamma_3$ touch $AB$, in this order?"],
+   "ok": "$\\frac{b+c-a}2,\\ c-a,\\ b$", "why": ["后两个是 $p-r_2=p+q-a$ 和 $p+r_3=b$，平均数正好是第一个。再加上 $r_1=\\frac{r_2+r_3}2$，$\\gamma_1$ 的圆心就是另两个圆心的中点。", "The last two are $p-r_2=p+q-a$ and $p+r_3=b$, and their mean is the first. With $r_1=\\frac{r_2+r_3}2$, the centre of $\\gamma_1$ is the midpoint of the other two centres."],
+   "no": [["$\\frac{a+c-b}2,\\ c-a,\\ b$", ["$\\frac{a+c-b}2$ 是内切圆切点到 $B$ 的距离。", "$\\frac{a+c-b}2$ is the distance from $B$ to the contact point of the incircle."]], ["$\\frac{b+c-a}2,\\ a,\\ c-b$", ["后两个是到 $B$ 的距离，题目问的是到 $A$ 的距离。", "The last two are distances from $B$, not from $A$."]]]},
+  {"ask": ["三个圆心在同一条直线 $g$ 上。怎样得到第二条公切线？", "The three centres lie on one line $g$. How do we get the second common tangent?"],
+   "ok": ["把直线 $AB$ 关于 $g$ 作轴反射", "Reflect the line $AB$ in $g$"], "why": ["三个圆都关于 $g$ 对称，$AB$ 的像仍和它们相切。三个切点各不相同，$g$ 不垂直于 $AB$，所以像是另一条直线。", "All three circles are symmetric in $g$, so the image of $AB$ still touches them. The three points of contact differ, so $g$ is not perpendicular to $AB$ and the image is a new line."],
+   "no": [[["把直线 $AB$ 绕 $\\gamma_1$ 的圆心转 $180^\\circ$", "Rotate the line $AB$ by $180^\\circ$ about the centre of $\\gamma_1$"], ["得到的直线和 $\\gamma_1$ 相切，但 $r_2\\ne r_3$ 时和另两个圆不相切。", "The image touches $\\gamma_1$, but not the other two circles when $r_2\\ne r_3$."]], [["过 $C$ 作 $g$ 的平行线", "Draw the parallel to $g$ through $C$"], ["半径不全相等时，公切线和圆心连线 $g$ 不平行。", "When the radii differ, a common tangent is not parallel to the line of centres."]]]}
+ ]
+}

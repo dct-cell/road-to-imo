@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1991-3", "sub": "N", "kind": "p", "d": 4.28, "r": 0, "min": 11, "tags": ["NT", "COMB"],
+ "source": {"series": "IMO", "year": 1991, "no": "3"},
+ "text": ["设 $S=\\{1,2,3,\\dots,280\\}$。求最小的整数 $n$，使得 $S$ 的每个 $n$ 元子集都含有五个两两互素的数。", "Let $S=\\{1,2,3,\\dots,280\\}$. Find the smallest integer $n$ such that each $n$-element subset of $S$ contains five numbers which are pairwise relatively prime."],
+ "hint": ["先找一个很大、却选不出五个两两互素的数的子集。看最小的几个素数。", "First find a large subset with no five pairwise coprime numbers. Look at the smallest primes."],
+ "way": ["用 2、3、5、7 的倍数给出下界，再把一些数分成两两互素的组，用抽屉原理。", "Multiples of 2, 3, 5, 7 give the lower bound. Then sort numbers into coprime groups and use pigeonholes."],
+ "traps": [
+  [["$S$ 里有 59 个素数，所以子集去掉这些素数后就选不出五个互素的数。", "$S$ has 59 primes, so removing them leaves no five pairwise coprime numbers."], ["合数也能两两互素：$4,9,25,49,121$。", "Composite numbers can be pairwise coprime too: $4,9,25,49,121$."]],
+  [["偶数有 140 个，任两个不互素，再添 3 个奇数也不行，所以答案是 144。", "No two of the 140 even numbers are coprime, and adding 3 odd numbers still fails, so the answer is 144."], ["这没有用上 3、5、7 的倍数。更大的反例有 216 个数。", "This ignores multiples of 3, 5 and 7. There is a counterexample with 216 numbers."]],
+  [["把 280 个数按最小素因子分组，任取 217 个数，必有五个落在不同组，它们互素。", "Group the numbers by least prime factor. Among 217 numbers five lie in different groups, so they are coprime."], ["不同组的数也可能不互素，比如 6 和 15 都是 3 的倍数。", "Numbers from different groups may share a factor, such as 6 and 15."]]
+ ],
+ "steps": [
+  {"ask": ["取 1 到 280 中所有能被 2、3、5、7 之一整除的数。为什么从中选不出五个两两互素的数？", "Take all numbers from 1 to 280 divisible by 2, 3, 5 or 7. Why can you not choose five pairwise coprime ones?"],
+   "ok": ["五个数只对四个素数，必有两个被同一个素数整除", "Five numbers share four primes, so two are divisible by the same prime"], "why": ["给每个数指定 2、3、5、7 中的一个素因子，用抽屉原理。", "Assign to each number one of its prime factors among 2, 3, 5, 7 and use the pigeonhole principle."],
+   "no": [[["这些数全是合数，任意两个都有公共的素因子", "They are all composite, so any two share a prime factor"], ["2、3、5、7 都在里面，而且 4 和 9 就互素。", "The set contains 2, 3, 5, 7, and 4 and 9 are coprime."]],
+    [["五个两两互素的数里必须有 1，而 1 不在里面", "Five pairwise coprime numbers must include 1, and 1 is not there"], ["不一定要有 1，比如 $2,3,5,7,11$。", "They need not include 1. Take $2,3,5,7,11$."]]]},
+  {"ask": ["这样的数有多少个？", "How many such numbers are there?"],
+   "ok": "$216$", "why": ["$(140+93+56+40)-(46+28+20+18+13+8)+(9+6+4+2)-1$。所以 $n\\ge217$。", "$(140+93+56+40)-(46+28+20+18+13+8)+(9+6+4+2)-1$. Hence $n\\ge217$."],
+   "no": [["$217$", ["容斥最后还要减去 210 的倍数，有 1 个。", "Inclusion and exclusion ends by subtracting the multiples of 210. There is 1."]],
+    ["$196$", ["减去两个素数的公倍数后，要把三个素数的公倍数加回来，共 21 个。", "After subtracting common multiples of two primes, add back those of three primes, 21 in all."]]]},
+  {"ask": ["设 $T$ 有 217 个数，只缺 $S$ 中的 63 个。取几个互不相交的组，每组内两两互素。怎样的分组能保证 $T$ 含某组的 5 个数？", "Let $T$ have 217 numbers, so it misses 63 of $S$. Take disjoint groups, each pairwise coprime. Which grouping forces $T$ to contain 5 numbers of one group?"],
+   "ok": ["6 组，一共 88 个数", "6 groups with 88 numbers in all"], "why": ["$T$ 至少含其中 $88-63=25$ 个，而 $25>6\\cdot4$。", "$T$ contains at least $88-63=25$ of them, and $25>6\\cdot4$."],
+   "no": [[["6 组，一共 87 个数", "6 groups with 87 numbers in all"], ["只保证 $87-63=24=6\\cdot4$ 个，可能每组恰好 4 个。", "This guarantees only $87-63=24=6\\cdot4$, which could be 4 in each group."]],
+    [["5 组，一共 83 个数", "5 groups with 83 numbers in all"], ["只保证 $83-63=20=5\\cdot4$ 个，可能每组恰好 4 个。", "This guarantees only $83-63=20=5\\cdot4$, which could be 4 in each group."]]]},
+  {"ask": ["第一组取 1 和全部 59 个素数，共 60 个。另外五组由合数组成。下面哪一组可以用？", "The first group is 1 with all 59 primes, 60 numbers. The other five consist of composites. Which of these is a valid group?"],
+   "ok": "$2\\cdot41,\\ 3\\cdot37,\\ 5\\cdot31,\\ 7\\cdot29,\\ 11\\cdot23,\\ 13\\cdot19$", "why": ["另四组：$74,93,145,161,209,221$；$62,87,115,133,187,169$；$58,69,95,119,143$；$46,57,85,91,121$。共 $60+28=88$ 个，所以 $n=217$。", "The other four: $74,93,145,161,209,221$; $62,87,115,133,187,169$; $58,69,95,119,143$; $46,57,85,91,121$. In all $60+28=88$, so $n=217$."],
+   "no": [["$2\\cdot43,\\ 3\\cdot41,\\ 5\\cdot37,\\ 7\\cdot31,\\ 11\\cdot29,\\ 13\\cdot23$", ["$11\\cdot29=319$ 和 $13\\cdot23=299$ 都超过 280。", "$11\\cdot29=319$ and $13\\cdot23=299$ are above 280."]],
+    ["$2\\cdot29,\\ 3\\cdot23,\\ 5\\cdot19,\\ 7\\cdot17,\\ 11\\cdot13,\\ 13^2$", ["$11\\cdot13$ 与 $13^2$ 有公因数 13。", "$11\\cdot13$ and $13^2$ share the factor 13."]]]}
+ ]
+}

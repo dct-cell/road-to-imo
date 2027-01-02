@@ -1,0 +1,23 @@
+{
+ "key": "QUEST-12-1", "sub": "C", "kind": "p", "d": 2.6, "r": 0, "min": 10, "tags": ["COMB"],
+ "source": {"series": ["《量子》杂志问题", "Kvant Problems"], "year": 1988, "no": "M1086"},
+ "text": ["对一个数可以做两种操作：乘 2，或者加 1。从 0 开始，最少操作几次能得到 100？", "Two operations are allowed on a number: double it, or add 1. Starting from 0, what is the least number of operations needed to reach 100?"],
+ "hint": ["从 100 倒着走回 0，每一步的选择会少很多。", "Walk backwards from 100 to 0. There is far less choice at each step."],
+ "way": ["倒着走：减 1 或者减半。说明遇到偶数时减半最省。", "Go backwards: subtract 1 or halve. Show that halving is best on even numbers."],
+ "traps": [
+  [["一路翻倍到 64，再一个一个加到 100，翻倍最快，所以最省。", "Double all the way to 64, then add 1 up to 100. Doubling is fastest, so this is best."], ["这样要 $7+36=43$ 次。早一点加 1，后面会跟着翻倍，省得多。", "That takes $7+36=43$ operations. A 1 added early gets doubled later, which saves a lot."]],
+  [["翻倍增长最快，$2^7>100$，所以 7 次就够。", "Doubling grows fastest and $2^7>100$, so 7 operations are enough."], ["这只说明 7 次能超过 100，不说明能正好得到 100。", "This shows 7 operations can pass 100, not that they can hit it exactly."]],
+  [["分解 $100=2^2\\times5^2$，按因数一个一个乘上去。", "Factorise $100=2^2\\times5^2$ and multiply by the factors one at a time."], ["只能乘 2，不能乘 5。因数分解用不上。", "Only doubling is allowed, not multiplying by 5, so the factors do not help."]]
+ ],
+ "steps": [
+  {"ask": ["倒着走：每次减 1 或者减半，从 100 回到 0。走到奇数时怎么办？", "Go backwards from 100 to 0, subtracting 1 or halving. What can we do at an odd number?"],
+   "ok": ["只能减 1", "Only subtract 1"], "why": ["翻倍得到的一定是偶数，奇数只能是加 1 得来的。", "Doubling always gives an even number, so an odd number came from adding 1."],
+   "no": [[["减半再去掉小数", "Halve and drop the fraction"], ["$25$ 变成 $12$，正着走却是 $12\\to24\\to25$，要两次。", "That turns $25$ into $12$, but forwards $12\\to24\\to25$ takes two operations."]], [["加 1 再减半", "Add 1 and halve"], ["倒着加 1，正着就是减 1，没有这种操作。", "Adding 1 backwards means subtracting 1 forwards, which is not allowed."]]]},
+  {"ask": ["走到偶数 $2k$ 时，比较「减 1、减 1、减半」和「减半、减 1」。", "At an even number $2k$, compare “subtract 1, subtract 1, halve” with “halve, subtract 1”."],
+   "ok": ["都到 $k-1$，后者少一次", "Both reach $k-1$, the second is one shorter"], "why": ["所以推迟减半不会更省。一路减 1 到 0 要 $2k$ 次，也不少于先减半的 $k+1$ 次。", "So delaying the halving never helps. Subtracting 1 down to 0 takes $2k$, no fewer than the $k+1$ after halving first."],
+   "no": [[["都到 $k-1$，次数也相同", "Both reach $k-1$ with equally many operations"], ["前者三次，后者两次。", "The first takes three, the second two."]], [["前者到 $k-2$，后者到 $k-1$", "The first reaches $k-2$, the second $k-1$"], ["$(2k-2)\\div2=k-1$，减掉的 2 也被减半了。", "$(2k-2)\\div2=k-1$: the 2 is halved as well."]]]},
+  {"ask": ["偶数就减半，奇数就减 1。从 100 回到 0 要几次？", "Halve even numbers, subtract 1 from odd ones. How many operations from 100 to 0?"],
+   "ok": ["$9$ 次", "$9$"], "why": ["$100\\to50\\to25\\to24\\to12\\to6\\to3\\to2\\to1\\to0$。正过来走，就是最省的做法。", "$100\\to50\\to25\\to24\\to12\\to6\\to3\\to2\\to1\\to0$. Reversed, this is a shortest way."],
+   "no": [[["$8$ 次", "$8$"], ["$25$ 不能一次变成 $12$，中间要经过 $24$。", "$25$ cannot go to $12$ in one step; it must pass through $24$."]], [["$10$ 次", "$10$"], ["$100\\to50\\to25\\to24\\to12\\to6\\to3\\to2\\to1\\to0$ 有 10 个数，只有 9 步。", "$100\\to50\\to25\\to24\\to12\\to6\\to3\\to2\\to1\\to0$ lists 10 numbers but only 9 steps."]]]}
+ ]
+}

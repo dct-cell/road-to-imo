@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1965-3", "sub": "G", "kind": "p", "d": 3.67, "r": 0, "min": 11, "tags": ["SOLID"],
+ "source": {"series": "IMO", "year": 1965, "no": "3"},
+ "text": ["四面体 $ABCD$ 中，棱 $AB$ 长 $a$，棱 $CD$ 长 $b$。异面直线 $AB$ 与 $CD$ 的距离是 $d$，所成的角是 $\\omega$。平面 $\\varepsilon$ 平行于直线 $AB$ 和 $CD$，把四面体分成两部分。$\\varepsilon$ 到 $AB$ 的距离与到 $CD$ 的距离之比是 $k$。求这两部分的体积之比。", "In the tetrahedron $ABCD$ the edges $AB$ and $CD$ have lengths $a$ and $b$. The distance between the skew lines $AB$ and $CD$ is $d$, and the angle between them is $\\omega$. A plane $\\varepsilon$ parallel to both lines $AB$ and $CD$ divides the tetrahedron into two solids. The ratio of the distances of $\\varepsilon$ from $AB$ and from $CD$ is $k$. Find the ratio of the volumes of the two solids."],
+ "hint": ["截面是平行四边形。含 $AB$ 的那块可以再切一刀，变成两个锥体。", "The section is a parallelogram. One more cut turns the solid containing $AB$ into two pyramids."],
+ "way": ["把含 $AB$ 的部分切成两个锥体，分别和整个四面体比体积。", "Cut the solid containing $AB$ into two pyramids and compare each with the whole tetrahedron."],
+ "traps": [
+  [["被平行平面截开的两部分相似，所以体积比是 $k^3$。", "The two solids are similar, so the volumes are in the ratio $k^3$."], ["两部分不相似。$k=2$ 时，真正的比是 $\\dfrac{20}{7}$，不是 8。", "They are not similar. For $k=2$ the true ratio is $\\dfrac{20}{7}$, not 8."]],
+  [["两部分共用一个截面，所以体积比等于高的比 $k$。", "The two solids share the section, so the volumes are in the ratio $k$ of the heights."], ["两部分的截面面积沿高度变化的方式不同。$k=2$ 时真正的比是 $\\dfrac{20}7$。", "Their cross-sections change differently with height. For $k=2$ the true ratio is $\\dfrac{20}7$."]],
+  [["把含 $AB$ 的部分当成一个锥体，直接用三分之一底面积乘高。", "Treat the solid containing $AB$ as one pyramid and use a third of base times height."], ["它的顶上是一条棱 $AB$，不是一个点，所以不是锥体。", "Its top is the edge $AB$, not a point, so it is not a pyramid."]]
+ ],
+ "fig": {"pts": {"A": [-1.3, 1.5, 3], "B": [2.2, -1, 3], "C": [-1.9, -1.7, 0], "D": [2, 1.7, 0], "E": [-1.54, 0.22, 1.8], "F": [0.02, 1.58, 1.8], "G": [0.56, -1.28, 1.8], "H": [2.12, 0.08, 1.8]}, "seg": ["AB", "AC", "BC", "BD", "CD", "GH", "EG"], "dash": ["AD", "EF", "FH"], "fill": ["EFHG"], "facts": [["para", "EF", "CD"], ["para", "GH", "CD"], ["para", "EG", "AB"], ["para", "FH", "AB"], ["col", "A", "E", "C"], ["col", "A", "F", "D"], ["col", "B", "G", "C"], ["col", "B", "H", "D"], ["ratio", "AE", "EC", 0.6666666666666667], ["ratio", "BH", "HD", 0.6666666666666667]]},
+ "steps": [
+  {"ask": ["设 $\\varepsilon$ 到 $AB$ 的距离是 $td$，它与 $AC,AD,BC,BD$ 交于 $E,F,G,H$。$t$、$EF$、$EG$ 是多少？", "Let $\\varepsilon$ be at distance $td$ from $AB$, and let it meet $AC,AD,BC,BD$ at $E,F,G,H$. Find $t$, $EF$ and $EG$."],
+   "ok": "$t=\\dfrac{k}{k+1},\\ EF=tb,\\ EG=(1-t)a$", "why": ["$AE:AC=t$，$EF\\parallel CD$，$EG\\parallel AB$，用两次相似。", "$AE:AC=t$, $EF\\parallel CD$ and $EG\\parallel AB$. Use similar triangles twice."],
+   "no": [["$t=\\dfrac{k}{k+1},\\ EF=(1-t)b,\\ EG=ta$", ["$\\varepsilon$ 靠近 $AB$ 时 $t$ 很小，$E,F$ 都靠近 $A$，$EF$ 应当很短。", "When $\\varepsilon$ is near $AB$, $t$ is small and $E,F$ are both near $A$. So $EF$ must be short."]], ["$t=\\dfrac{1}{k+1},\\ EF=tb,\\ EG=(1-t)a$", ["到 $AB$ 与到 $CD$ 的距离之比是 $k:1$，到 $AB$ 占 $k$ 份。", "The distances from $AB$ and $CD$ are in the ratio $k:1$, so $AB$ gets $k$ parts."]]]},
+  {"ask": ["整个四面体的体积 $V$ 等于什么？", "What is the volume $V$ of the whole tetrahedron?"],
+   "ok": "$\\dfrac16abd\\sin\\omega$", "why": ["以 $AB,CD$ 为一组对面的对角线作平行六面体，底面积是 $\\dfrac12ab\\sin\\omega$，高是 $d$。四面体占它的 $\\dfrac13$。", "Build a parallelepiped with $AB$ and $CD$ as diagonals of opposite faces. Its base is $\\dfrac12ab\\sin\\omega$ and its height $d$. The tetrahedron is $\\dfrac13$ of it."],
+   "no": [["$\\dfrac13abd\\sin\\omega$", ["对角线长 $a,b$、夹角 $\\omega$ 的平行四边形，面积是 $\\dfrac12ab\\sin\\omega$。", "A parallelogram with diagonals $a,b$ at angle $\\omega$ has area $\\dfrac12ab\\sin\\omega$."]], ["$\\dfrac12abd\\sin\\omega$", ["这是外接平行六面体的体积，四面体只占 $\\dfrac13$。", "That is the volume of the surrounding parallelepiped. The tetrahedron is a third of it."]]]},
+  {"ask": ["用平面 $BEF$ 把含 $AB$ 的部分切成两块。四面体 $BAEF$ 的体积是多少？", "The plane $BEF$ cuts the solid containing $AB$ in two. What is the volume of the tetrahedron $BAEF$?"],
+   "ok": "$t^2V$", "why": ["底面 $AEF$ 与 $ACD$ 相似，相似比是 $t$，面积乘 $t^2$。$B$ 到底面的高不变。", "The base $AEF$ is similar to $ACD$ with ratio $t$, so its area is multiplied by $t^2$. The height from $B$ is unchanged."],
+   "no": [["$t^3V$", ["只有底面缩小了，从 $B$ 出发的高没有变。", "Only the base shrinks. The height from $B$ stays the same."]], ["$tV$", ["$AE$ 和 $AF$ 都缩到 $t$ 倍，底面积要乘两次 $t$。", "Both $AE$ and $AF$ shrink by $t$, so the area takes the factor $t$ twice."]]]},
+  {"ask": ["另一块是以 $B$ 为顶点、截面 $EFHG$ 为底的锥体。它的体积是多少？", "The other piece is the pyramid with apex $B$ and base the section $EFHG$. What is its volume?"],
+   "ok": "$2t^2(1-t)V$", "why": ["底面积是 $t(1-t)ab\\sin\\omega$，高是 $td$，再用 $\\dfrac13abd\\sin\\omega=2V$。", "The base area is $t(1-t)ab\\sin\\omega$ and the height is $td$. Then use $\\dfrac13abd\\sin\\omega=2V$."],
+   "no": [["$t^2(1-t)V$", ["$V=\\dfrac16abd\\sin\\omega$，所以 $\\dfrac13abd\\sin\\omega$ 是 $2V$，不是 $V$。", "Since $V=\\dfrac16abd\\sin\\omega$, the product $\\dfrac13abd\\sin\\omega$ is $2V$, not $V$."]], ["$2t(1-t)^2V$", ["高是 $B$ 到 $\\varepsilon$ 的距离 $td$，不是 $(1-t)d$。", "The height is the distance $td$ from $B$ to $\\varepsilon$, not $(1-t)d$."]]]},
+  {"ask": ["两块相加。含 $AB$ 的部分与含 $CD$ 的部分，体积比是多少？", "Add the two pieces. What is the ratio of the solid containing $AB$ to the one containing $CD$?"],
+   "ok": "$\\dfrac{k^2(k+3)}{3k+1}$", "why": ["含 $AB$ 的部分是 $t^2(3-2t)V$，另一部分是 $(1-t)^2(1+2t)V$，代入 $t=\\dfrac k{k+1}$。", "The first is $t^2(3-2t)V$ and the other $(1-t)^2(1+2t)V$. Substitute $t=\\dfrac k{k+1}$."],
+   "no": [["$\\dfrac{k^2(k+3)}{(k+1)^3}$", ["这是含 $AB$ 的部分占整个四面体的比例。", "That is the share of the first solid in the whole tetrahedron."]], ["$\\dfrac{k^2(3-2k)}{(1-k)^2(1+2k)}$", ["要代入的是 $t=\\dfrac k{k+1}$，不是 $t=k$。$k=1$ 时它没有意义，真正的比是 1。", "Substitute $t=\\dfrac k{k+1}$, not $t=k$. At $k=1$ this has no value, while the true ratio is 1."]]]}
+ ]
+}

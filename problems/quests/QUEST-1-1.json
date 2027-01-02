@@ -1,0 +1,36 @@
+{
+ "key": "QUEST-1-1", "sub": "A", "kind": "q", "d": 1.0, "r": 900, "min": 7, "tags": ["COUNT"],
+ "source": {"series": ["爱沙尼亚数学奥林匹克", "Estonian Mathematical Olympiad"], "year": 2006, "no": 1},
+ "text": ["有人钓到 20 条鱼，$70\\%$ 是鲈鱼，其余是狗鱼。所有鱼里有 $40\\%$ 不够大，放回了水里。狗鱼有一半够大，留了下来。放回的鲈鱼有几条？", "An angler caught 20 fish: $70\\%$ were perch and the rest were pike. Of all the fish, $40\\%$ were undersized and were released. Half of the pike were big enough and were kept. How many undersized perch were released?"],
+ "hint": ["看清每个百分数说的是哪些鱼。", "Check which fish each percentage refers to."],
+ "way": ["先算放回的狗鱼，再用放回的总数去减。", "Find the released pike, then subtract from the total released."],
+ "traps": [
+  [["鲈鱼有 14 条，放回的就是 14 的 $40\\%$。", "There are 14 perch, so $40\\%$ of 14 were released."], ["$40\\%$ 说的是全部 20 条鱼，不是鲈鱼。14 的 $40\\%$ 也不是整数。", "The $40\\%$ refers to all 20 fish, not to the perch. And $40\\%$ of 14 is not whole."]],
+  [["狗鱼放回一半，鲈鱼也放回一半。", "Half of the pike were released, so half of the perch were too."], ["一半只说了狗鱼。那样共放回 10 条，不是 $40\\%$。", "Half was said of the pike only. That would release 10 fish, not $40\\%$."]],
+  [["狗鱼占 $30\\%$，所以放回的鲈鱼占 $40\\%-30\\%=10\\%$。", "Pike are $30\\%$, so released perch are $40\\%-30\\%=10\\%$."], ["狗鱼没有全部放回，只放回一半，不能减去 $30\\%$。", "Only half of the pike were released, so we cannot subtract $30\\%$."]]
+ ],
+ "steps": [
+  {"ask": ["狗鱼一共有几条？", "How many pike were there?"],
+   "ok": "$6$",
+   "why": ["狗鱼占 $30\\%$，$20\\times30\\%=6$。", "Pike make up $30\\%$, and $20\\times30\\%=6$."],
+   "no": [
+    ["$14$", ["这是鲈鱼，$20\\times70\\%$。", "That is the perch, $20\\times70\\%$."]],
+    ["$8$", ["这是放回的鱼，$20\\times40\\%$。", "That is the released fish, $20\\times40\\%$."]]
+   ]},
+  {"ask": ["放回的狗鱼有几条？", "How many pike were released?"],
+   "ok": "$3$",
+   "why": ["一半留下，另一半放回，$6\\div2=3$。", "Half were kept and half released: $6\\div2=3$."],
+   "no": [
+    ["$6$", ["狗鱼没有全放回，有一半留下了。", "Not all pike were released. Half were kept."]],
+    ["$7$", ["这是 14 条鲈鱼的一半。一半说的是狗鱼。", "That is half of the 14 perch. The half refers to pike."]]
+   ]},
+  {"ask": ["所以放回的鲈鱼有几条？", "So how many perch were released?"],
+   "ok": "$5$",
+   "why": ["一共放回 $20\\times40\\%=8$ 条，$8-3=5$。", "In total $20\\times40\\%=8$ fish were released, and $8-3=5$."],
+   "no": [
+    ["$8$", ["这是放回的总数，里面还有 3 条狗鱼。", "That is the total released, including 3 pike."]],
+    ["$11$", ["要从总数里减去狗鱼，不是加上。", "The pike are subtracted from the total, not added."]],
+    ["$9$", ["这是留下的鲈鱼，$14-5$。", "That is the perch that were kept, $14-5$."]]
+   ]}
+ ]
+}

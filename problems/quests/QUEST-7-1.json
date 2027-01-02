@@ -1,0 +1,164 @@
+{
+ "key": "QUEST-7-1",
+ "sub": "C",
+ "kind": "q",
+ "d": 0,
+ "r": 1000,
+ "min": 4,
+ "tags": [
+  "COUNT",
+  "LOGIC"
+ ],
+ "source": {
+  "series": [
+   "Crux 数学杂志",
+   "Crux Mathematicorum"
+  ],
+  "year": 2005
+ },
+ "text": [
+  "一副牌去掉大小王，剩 52 张，四种花色各 13 张。闭着眼睛抽牌，至少抽几张，才能保证其中有两张 A，或者有三张同一花色？",
+  "Take a deck of 52 cards, 13 in each of four suits. You draw without looking. How many cards must you draw to be sure of having at least two aces or at least three cards of one suit?"
+ ],
+ "hint": [
+  "手气最差的时候，能抽多少张还不成功？",
+  "With the worst luck, how many cards can you hold and still fail?"
+ ],
+ "way": [
+  "想最倒霉的抽法：能抽多少张，两样都凑不成？",
+  "Think of the worst luck: how many cards can you hold with neither?"
+ ],
+ "traps": [
+  [
+   [
+    "从概率看，抽到一半左右就差不多够了。",
+    "By chance, drawing about half the deck should be enough."
+   ],
+   [
+    "“差不多”不是“保证”，要看最坏的情况。",
+    "Likely is not certain. Look at the worst case."
+   ]
+  ],
+  [
+   [
+    "先把不是 A 的 48 张抽完，再加 2 张。",
+    "Draw all 48 cards that are not aces, then 2 more."
+   ],
+   [
+    "不用等 A，同花色三张早就有了。",
+    "No need to wait for aces. Three of a suit turns up long before."
+   ]
+  ],
+  [
+   [
+    "四种花色各抽三张，一共 12 张。",
+    "Take three cards of each suit, 12 in all."
+   ],
+   [
+    "抽到三张同花色就已经成功了，要在那之前停。",
+    "Three of a suit already counts. Stop before that."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "还没有三张同花色时，手里最多几张牌？",
+    "With no three cards of one suit, how many cards can you hold at most?"
+   ],
+   "ok": "$8$",
+   "why": [
+    "每种花色最多 2 张，$4\\times2=8$。",
+    "At most 2 from each suit, so $4\\times2=8$."
+   ],
+   "no": [
+    [
+     "$12$",
+     [
+      "每种 3 张就已经成功了。",
+      "3 from a suit already counts as success."
+     ]
+    ],
+    [
+     "$4$",
+     [
+      "每种花色可以有 2 张。",
+      "Each suit can have 2 cards."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "哪 8 张牌，两样都凑不成？",
+    "Which 8 cards give neither?"
+   ],
+   "ok": [
+    "四种花色的 2 和 3",
+    "The 2 and 3 of every suit"
+   ],
+   "why": [
+    "没有 A，每种花色正好 2 张。",
+    "No aces, and exactly 2 of each suit."
+   ],
+   "no": [
+    [
+     [
+      "四种花色的 A 和 2",
+      "The ace and 2 of every suit"
+     ],
+     [
+      "这里有 4 张 A。",
+      "That has 4 aces."
+     ]
+    ],
+    [
+     [
+      "黑桃和红心的 2、3、4、5",
+      "The 2, 3, 4 and 5 of spades and hearts"
+     ],
+     [
+      "黑桃就有 4 张了。",
+      "That has 4 spades."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "至少抽几张才能保证？",
+    "How many cards must you draw to be sure?"
+   ],
+   "ok": [
+    "9 张",
+    "9"
+   ],
+   "why": [
+    "8 张可能都不行。抽 9 张，一定有一种花色到 3 张。",
+    "8 cards can fail. With 9, some suit must reach 3."
+   ],
+   "no": [
+    [
+     [
+      "8 张",
+      "8"
+     ],
+     [
+      "刚才那 8 张就不行。",
+      "The 8 cards above fail."
+     ]
+    ],
+    [
+     [
+      "13 张",
+      "13"
+     ],
+     [
+      "第 9 张就够了。",
+      "9 cards are already enough."
+     ]
+    ]
+   ]
+  }
+ ]
+}

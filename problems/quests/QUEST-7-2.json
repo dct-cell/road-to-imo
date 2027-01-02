@@ -1,0 +1,173 @@
+{
+ "key": "QUEST-7-2",
+ "sub": "N",
+ "kind": "q",
+ "d": 0,
+ "r": 1150,
+ "min": 4,
+ "tags": [
+  "DIV",
+  "PATTERN"
+ ],
+ "source": {
+  "series": [
+   "Crux 数学杂志",
+   "Crux Mathematicorum"
+  ],
+  "year": 2015
+ },
+ "text": [
+  "从 1 到 1000000，把每个数都换成它各位数字的和。还不是一位数的，就再加一次，直到全变成一位数。最后是 1 多，还是 2 多？",
+  "Replace each number from 1 to 1000000 by the sum of its digits. Keep doing this until every number has one digit. Are there more 1s or more 2s at the end?"
+ ],
+ "hint": [
+  "多试几个：$10,11,12,\\ldots$ 最后变成什么？",
+  "Try a few: what do $10,11,12,\\ldots$ turn into?"
+ ],
+ "way": [
+  "加数字的时候，除以 9 的余数不变。",
+  "Adding up digits keeps the remainder on division by 9."
+ ],
+ "traps": [
+  [
+   [
+    "小的数字出现得早，所以越小越多。",
+    "Smaller digits come up first, so they must be more common."
+   ],
+   [
+    "开头早一点，不代表总数多。要看最后剩几个。",
+    "Coming first says nothing about the total. Look at the end of the list."
+   ]
+  ],
+  [
+   [
+    "看各位数字的奇偶，1 是奇数，2 是偶数。",
+    "Check odd and even: 1 is odd and 2 is even."
+   ],
+   [
+    "11 是奇数，数字和却是 2，奇偶会变。",
+    "11 is odd but its digit sum is 2, so parity changes."
+   ]
+  ],
+  [
+   [
+    "数一数这些数里一共写了多少个 1 和 2。",
+    "Count how many digits 1 and 2 are written in the list."
+   ],
+   [
+    "问的是最后变成几，不是写了几个。",
+    "The question is what each number turns into, not which digits appear."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "一个数换成数字和，什么不变？",
+    "When a number is replaced by its digit sum, what stays the same?"
+   ],
+   "ok": [
+    "除以 9 的余数",
+    "The remainder on division by 9"
+   ],
+   "why": [
+    "10、100、1000 都比 9 的倍数多 1，所以 $352$ 和 $3+5+2$ 余数一样。",
+    "10, 100 and 1000 are each one more than a multiple of 9, so $352$ and $3+5+2$ leave the same remainder."
+   ],
+   "no": [
+    [
+     [
+      "除以 10 的余数",
+      "The remainder on division by 10"
+     ],
+     [
+      "12 余 2，数字和 3 余 3。",
+      "12 leaves 2, but its digit sum 3 leaves 3."
+     ]
+    ],
+    [
+     [
+      "是奇数还是偶数",
+      "Whether it is odd or even"
+     ],
+     [
+      "12 是偶数，数字和 3 是奇数。",
+      "12 is even, but its digit sum 3 is odd."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "哪些数最后会变成 1？",
+    "Which numbers end up as 1?"
+   ],
+   "ok": [
+    "除以 9 余 1 的数",
+    "Those that leave 1 on division by 9"
+   ],
+   "why": [
+    "余数不变，一位数里余 1 的只有 1。",
+    "The remainder never changes, and 1 is the only digit that leaves 1."
+   ],
+   "no": [
+    [
+     [
+      "首位是 1 的数",
+      "Those that start with 1"
+     ],
+     [
+      "12 最后变成 3。",
+      "12 ends up as 3."
+     ]
+    ],
+    [
+     [
+      "个位是 1 的数",
+      "Those that end in 1"
+     ],
+     [
+      "21 最后变成 3。",
+      "21 ends up as 3."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "连续 9 个数里，1 和 2 各出现一次。$1000000=9\\times111111+1$，最后谁多？",
+    "Any 9 numbers in a row give one 1 and one 2. Since $1000000=9\\times111111+1$, which wins?"
+   ],
+   "ok": [
+    "1 多一个",
+    "One more 1"
+   ],
+   "why": [
+    "前 999999 个一样多，剩下的 1000000 变成 1。",
+    "The first 999999 are even. The last number, 1000000, becomes 1."
+   ],
+   "no": [
+    [
+     [
+      "2 多一个",
+      "One more 2"
+     ],
+     [
+      "剩下的是 1000000，数字和是 1。",
+      "The number left over is 1000000, whose digit sum is 1."
+     ]
+    ],
+    [
+     [
+      "一样多",
+      "The same"
+     ],
+     [
+      "1000000 不是 9 的倍数，还剩一个数。",
+      "1000000 is not a multiple of 9, so one number is left over."
+     ]
+    ]
+   ]
+  }
+ ]
+}

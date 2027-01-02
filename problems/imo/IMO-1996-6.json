@@ -1,0 +1,216 @@
+{
+ "key": "IMO-1996-6",
+ "sub": "C",
+ "kind": "p",
+ "d": 2.9,
+ "r": 0,
+ "min": 10,
+ "tags": [
+  "COMB",
+  "INV"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1996,
+  "no": "6"
+ },
+ "text": [
+  "设 $p,q,n$ 是正整数，$p+q<n$。整数 $x_0,x_1,\\dots,x_n$ 满足：\n(1) $x_0=x_n=0$；\n(2) 对每个 $1\\le i\\le n$，$x_i-x_{i-1}=p$ 或 $x_i-x_{i-1}=-q$。\n证明：存在下标 $i<j$，$(i,j)\\ne(0,n)$，使得 $x_i=x_j$。",
+  "Let $p,q,n$ be three positive integers with $p+q<n$. Let $(x_0,x_1,\\dots,x_n)$ be an $(n+1)$-tuple of integers satisfying the following conditions:\n(a) $x_0=x_n=0$.\n(b) For each $i$ with $1\\le i\\le n$, either $x_i-x_{i-1}=p$ or $x_i-x_{i-1}=-q$.\nShow that there exist indices $i<j$ with $(i,j)\\ne(0,n)$ such that $x_i=x_j$."
+ ],
+ "hint": [
+  "固定一段长度，让这一段沿着下标滑动，看两端的差怎样变。",
+  "Fix a length, slide a window of that length along, and watch the difference of its ends."
+ ],
+ "way": [
+  "看 $y_i=x_{i+p+q}-x_i$，它每滑一步变化很小，又不能总是同号。",
+  "Study $y_i=x_{i+p+q}-x_i$. It changes little at each step and cannot keep one sign."
+ ],
+ "traps": [
+  [
+   [
+    "证明中途一定会再次回到 0，也就是有 $0<i<n$ 使 $x_i=0$。",
+    "Show that the sequence returns to 0 in between, so $x_i=0$ for some $0<i<n$."
+   ],
+   [
+    "不一定。$p=2,q=1$ 时 $0,2,4,3,2,1,0$ 中途没有 0，重复的是 2。",
+    "Not always. For $p=2,q=1$, the sequence $0,2,4,3,2,1,0$ has no 0 inside. The repeated value is 2."
+   ]
+  ],
+  [
+   [
+    "用抽屉原理：$n+1$ 个数落在少于 $n$ 个值里，必有重复。",
+    "Pigeonhole: $n+1$ numbers take fewer than $n$ values, so some value repeats."
+   ],
+   [
+    "$x_i$ 的范围可以很大，能取的值比 $n$ 多得多。",
+    "The $x_i$ may spread over a wide range with far more than $n$ possible values."
+   ]
+  ],
+  [
+   [
+    "对 $n$ 归纳：去掉中间和为 0 的一段，剩下的更短。",
+    "Induct on $n$: remove a block in the middle with sum 0 and use the shorter sequence."
+   ],
+   [
+    "中间有和为 0 的一段，正是要证的结论，不能先用。",
+    "A middle block with sum 0 is exactly what we have to prove."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "$p,q,x_i$ 可以同除以 $\\gcd(p,q)$，所以设 $p,q$ 互素。$n$ 步里有若干步 $+p$，其余 $-q$，总和为 0。再用上 $p+q<n$，$n$ 是什么样的数？",
+    "Divide $p,q$ and all $x_i$ by $\\gcd(p,q)$, so assume $p,q$ coprime. Some of the $n$ steps are $+p$, the rest $-q$, with total 0. Using $p+q<n$ as well, what form does $n$ have?"
+   ],
+   "ok": "$n=k(p+q),\\ k\\ge2$",
+   "why": [
+    "设 $u$ 步 $+p$，$v$ 步 $-q$。$up=vq$ 给出 $u=kq,v=kp$。又 $n>p+q$，所以 $k\\ge2$。",
+    "With $u$ steps $+p$ and $v$ steps $-q$, $up=vq$ gives $u=kq$, $v=kp$. Since $n>p+q$, $k\\ge2$."
+   ],
+   "no": [
+    [
+     "$n=k(p+q),\\ k\\ge1$",
+     [
+      "$k=1$ 时 $n=p+q$，和题设 $p+q<n$ 矛盾。",
+      "$k=1$ means $n=p+q$, against $p+q<n$."
+     ]
+    ],
+    [
+     "$n=kpq,\\ k\\ge2$",
+     [
+      "$u=kq$，$v=kp$，$n$ 是它们的和，不是积。",
+      "$u=kq$ and $v=kp$; $n$ is their sum, not a product."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "设 $s=p+q$，$y_i=x_{i+s}-x_i$。$y_i$ 一定是什么数的倍数？",
+    "Let $s=p+q$ and $y_i=x_{i+s}-x_i$. Of what number is $y_i$ always a multiple?"
+   ],
+   "ok": "$s$",
+   "why": [
+    "$-q\\equiv p\\pmod s$，所以每一步都 $\\equiv p$，走 $s$ 步就是 $sp\\equiv0$。",
+    "$-q\\equiv p\\pmod s$, so every step is $\\equiv p$, and $s$ steps give $sp\\equiv0$."
+   ],
+   "no": [
+    [
+     "$p$",
+     [
+      "里面有 $-q$ 的步子，$q$ 和 $p$ 互素。",
+      "There are steps $-q$ as well, and $q$ is coprime to $p$."
+     ]
+    ],
+    [
+     "$pq$",
+     [
+      "$p=2,q=1$，两步 $+2$ 一步 $-1$ 时 $y_i=3$，不是 2 的倍数。",
+      "For $p=2,q=1$, two steps $+2$ and one $-1$ give $y_i=3$, which is not a multiple of 2."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "从 $y_i$ 到 $y_{i+1}$，可能变化多少？",
+    "By how much can $y_i$ change to $y_{i+1}$?"
+   ],
+   "ok": "$0,\\ s,\\ -s$",
+   "why": [
+    "去掉最前面一步，加上后面一步，各是 $p$ 或 $-q$，差是 $0$ 或 $\\pm(p+q)$。",
+    "One step leaves the window and one enters. Each is $p$ or $-q$, so the change is $0$ or $\\pm(p+q)$."
+   ],
+   "no": [
+    [
+     "$0,\\ p,\\ -q$",
+     [
+      "这是 $x_i$ 一步的变化。$y_i$ 是进一步、出一步。",
+      "That is how $x_i$ moves. For $y_i$ one step enters and one leaves."
+     ]
+    ],
+    [
+     "$0,\\ p-q,\\ q-p$",
+     [
+      "出去 $p$、进来 $-q$ 时，变化是 $-q-p$。",
+      "If $p$ leaves and $-q$ enters, the change is $-q-p$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$y_0+y_s+y_{2s}+\\cdots+y_{(k-1)s}=x_n-x_0=0$。这说明什么？",
+    "$y_0+y_s+y_{2s}+\\cdots+y_{(k-1)s}=x_n-x_0=0$. What does this tell us?"
+   ],
+   "ok": [
+    "这 $k$ 个数里有 0，或者有正也有负",
+    "Among these $k$ numbers, one is 0 or both signs occur"
+   ],
+   "why": [
+    "全是正数或全是负数，和就不会是 0。",
+    "If all were positive or all negative, the sum could not be 0."
+   ],
+   "no": [
+    [
+     [
+      "这 $k$ 个数全都是 0",
+      "All $k$ of these numbers are 0"
+     ],
+     [
+      "和为 0 不代表每个都是 0，比如 $3$ 和 $-3$。",
+      "Sum 0 does not make each term 0, for instance $3$ and $-3$."
+     ]
+    ],
+    [
+     [
+      "这 $k$ 个数里至少有一个是 0",
+      "At least one of these $k$ numbers is 0"
+     ],
+     [
+      "可以一正一负，比如 $3$ 和 $-3$。",
+      "They may be one positive and one negative, for instance $3$ and $-3$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "如果有正有负，为什么 $y_0,y_1,y_2,\\dots$ 中一定有 0？",
+    "If both signs occur, why must some term of $y_0,y_1,y_2,\\dots$ be 0?"
+   ],
+   "ok": [
+    "$y_i$ 是 $s$ 的倍数，每步最多变 $s$，跳不过 0",
+    "Each $y_i$ is a multiple of $s$ and moves by at most $s$, so it cannot jump over 0"
+   ],
+   "why": [
+    "$y_i=0$ 就是 $x_{i+s}=x_i$。$s<n$，所以 $(i,i+s)\\ne(0,n)$。",
+    "$y_i=0$ means $x_{i+s}=x_i$. Since $s<n$, $(i,i+s)\\ne(0,n)$."
+   ],
+   "no": [
+    [
+     [
+      "$y_i$ 每步最多变 $s$，所以会取到正负之间的每个整数",
+      "$y_i$ moves by at most $s$, so it takes every integer in between"
+     ],
+     [
+      "$y_i$ 只能是 $s$ 的倍数，取不到每个整数。",
+      "$y_i$ takes only multiples of $s$, not every integer."
+     ]
+    ],
+    [
+     [
+      "$y_0,y_1,y_2,\\dots$ 全部加起来是 0，所以其中有一个是 0",
+      "All of $y_0,y_1,y_2,\\dots$ add up to 0, so one of them is 0"
+     ],
+     [
+      "和为 0 推不出有一项是 0。",
+      "A zero sum does not force a zero term."
+     ]
+    ]
+   ]
+  }
+ ]
+}

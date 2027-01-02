@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1964-5", "sub": "C", "kind": "p", "d": 6.4, "r": 0, "min": 11, "tags": ["COMB", "COUNT"],
+ "source": {"series": "IMO", "year": 1964, "no": "5"},
+ "text": ["平面上有五个点，连接它们的直线中，任意两条都不平行、不垂直、不重合。从每个点出发，向其余四点两两相连的每条直线作垂线。求这些垂线的交点个数的最大值。（原来的五个点不算在内。）", "Five points in a plane are situated so that no two of the straight lines joining them are parallel, perpendicular, or coincident. From each point perpendiculars are drawn to all the lines joining the other four points. Determine the maximum number of intersections that these perpendiculars can have. (The five given points themselves are not counted.)"],
+ "hint": ["先当作任意两条都交出新点，再把重复算的和不相交的扣掉。", "First pretend every pair gives a new point, then subtract the pairs that do not meet or that share a point."],
+ "way": ["数出 30 条垂线的配对，扣掉平行的和必然共点的，再举例说明能取到。", "Count pairs of the 30 perpendiculars, subtract parallel and forced concurrent ones, then show the bound is reached."],
+ "traps": [
+  [["$n$ 条直线最多有 $\\binom n2$ 个交点，30 条垂线就是 435 个。", "$n$ lines have at most $\\binom n2$ intersections, so 30 perpendiculars give 435."], ["这里有些垂线必然平行，有些必然共点，435 取不到。", "Here some perpendiculars are forced to be parallel or concurrent, so 435 is out of reach."]],
+  [["五个点取正五边形的顶点，数出图里的交点。", "Take the vertices of a regular pentagon and count the intersections."], ["正五边形的边和对角线平行，不符合条件。对称的图也会多出共点。", "In a regular pentagon sides are parallel to diagonals, which is not allowed. Symmetry also adds concurrency."]],
+  [["每三点有一个垂心，所以交点就是 $\\binom53=10$ 个垂心。", "Every three points have an orthocentre, so the intersections are the $\\binom53=10$ orthocentres."], ["不同三角形的高也会相交，那些交点不是垂心。", "Altitudes of different triangles also meet, and those points are not orthocentres."]]
+ ],
+ "steps": [
+  {"ask": ["一共有多少条垂线？", "How many perpendiculars are there?"],
+   "ok": "$5\\times6=30$", "why": ["每个点对着其余四点的 $\\binom42=6$ 条连线。", "Each point faces the $\\binom42=6$ lines joining the other four points."],
+   "no": [["$5\\times4=20$", ["四个点两两相连有 6 条，不是 4 条。", "Four points have 6 joining lines, not 4."]], ["$5\\times10=50$", ["10 条连线里，有 4 条经过这个点本身，不用作。", "Of the 10 lines, 4 pass through the point itself and are not used."]]]},
+  {"ask": ["30 条垂线里，有多少对不平行？", "How many pairs of the 30 perpendiculars are not parallel?"],
+   "ok": "$\\binom{30}2-10\\times3=405$", "why": ["同一条连线的垂线有 3 条，互相平行，占 3 对。共 10 条连线。", "Each of the 10 joining lines has 3 perpendiculars, all parallel. That is 3 pairs each."],
+   "no": [["$\\binom{30}2-10=425$", ["每条连线有 3 条垂线，平行的是 3 对，不是 1 对。", "Each line has 3 perpendiculars, giving 3 parallel pairs, not 1."]], ["$\\binom{30}2-10\\times6=375$", ["3 条线配成 $\\binom32=3$ 对，6 是把顺序也算了。", "Three lines make $\\binom32=3$ pairs. The 6 counts each pair twice."]]]},
+  {"ask": ["有些对相交在原来的五个点上，不能算。去掉后还剩多少对？", "Some pairs meet at the five given points and do not count. How many pairs remain?"],
+   "ok": "$405-5\\times15=330$", "why": ["每个已知点上有 6 条垂线相交，占 $\\binom62=15$ 对。别的垂线不会经过它，否则有两条连线垂直。", "Six perpendiculars meet at each given point: $\\binom62=15$ pairs. No other one passes through it, or two joining lines would be perpendicular."],
+   "no": [["$405-5=400$", ["每个已知点上不止一对，6 条线两两都交在那里。", "More than one pair meets at each given point: all 6 lines pass through it."]], ["$405-5\\times6=375$", ["6 是线的条数，要减的是对数 $\\binom62=15$。", "6 is the number of lines. Subtract pairs: $\\binom62=15$."]]]},
+  {"ask": ["每三个已知点组成一个三角形，三条高共点。再扣掉多算的，上界是多少？", "Each triangle formed by given points has three concurrent altitudes. After removing this overcount, what is the upper bound?"],
+   "ok": "$330-10\\times2=310$", "why": ["有 $\\binom53=10$ 个三角形。三条高占 3 对，只交出 1 个点，多算了 2。", "There are $\\binom53=10$ triangles. Three altitudes make 3 pairs but one point, an overcount of 2."],
+   "no": [["$330-10\\times3=300$", ["垂心本身也是一个交点，要留下 1 个。", "The orthocentre is itself an intersection, so keep 1."]], ["$330-5\\times2=320$", ["三角形有 $\\binom53=10$ 个，不是 5 个。", "There are $\\binom53=10$ triangles, not 5."]]]},
+  {"ask": ["还差什么，才能说最大值就是 310？", "What is still needed before we can say the maximum is 310?"],
+   "ok": ["举出五个点，验算交点恰好有 310 个", "Give five points and check that there are exactly 310 intersections"], "why": ["例如 $(0,0),(5,7),(2,5),(2,3),(7,2)$，它们符合条件，逐对算出来恰好 310 个。", "For example $(0,0),(5,7),(2,5),(2,3),(7,2)$ meet the conditions, and computing all pairs gives exactly 310."],
+   "no": [[["不差什么，上界算出来就是最大值", "Nothing: once the upper bound is found, it is the maximum"], ["上界不一定取得到。也许总有别的三线共点，让个数更少。", "A bound may not be reached. Some other concurrency might always reduce the count."]], [["说明任意符合条件的五个点都恰好有 310 个交点", "Show that any five points meeting the conditions give exactly 310"], ["这不成立。位置特殊时会有多余的共点，个数会更少。", "That is false. Special positions have extra concurrency and give fewer points."]]]}
+ ]
+}

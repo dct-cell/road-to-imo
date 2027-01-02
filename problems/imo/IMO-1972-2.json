@@ -1,0 +1,284 @@
+{
+ "key": "IMO-1972-2",
+ "sub": "G",
+ "kind": "p",
+ "d": 2.54,
+ "r": 0,
+ "min": 10,
+ "tags": [
+  "EUCLID"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1972,
+  "no": "2"
+ },
+ "text": [
+  "证明：当 $n\\ge4$ 时，每个圆内接四边形都可以分割成 $n$ 个四边形，并且每一个都有外接圆。",
+  "Prove that if $n\\ge4$, every quadrilateral that can be inscribed in a circle can be dissected into $n$ quadrilaterals each of which is inscribable in a circle."
+ ],
+ "hint": [
+  "先想哪种四边形能随意切成很多块，再设法切出一块这样的。",
+  "Which quadrilaterals can be cut into as many cyclic pieces as we like? Try to produce one of those."
+ ],
+ "way": [
+  "切成四块圆内接四边形，让其中一块是等腰梯形，再把它切成许多条。",
+  "Cut into four cyclic pieces, one of them an isosceles trapezium, then slice that one into strips."
+ ],
+ "traps": [
+  [
+   [
+    "从内部一点向四边作垂线，每块有一对直角，再把小块照样切下去。",
+    "Drop perpendiculars from an inner point to the sides, so each piece has two right angles, then repeat."
+   ],
+   [
+    "垂足可能落在边的延长线上。就算行，每次多 3 块，得不到 $n=5$。",
+    "A foot may fall outside its side. Even if not, each round adds 3 pieces, so $n=5$ is missed."
+   ]
+  ],
+  [
+   [
+    "作一边的 $n-1$ 条平行线，把四边形直接切成 $n$ 条。",
+    "Draw $n-1$ lines parallel to one side and cut the quadrilateral into $n$ strips."
+   ],
+   [
+    "平行于 $AB$ 切时，靠 $AB$ 的一条只有在 $\\angle A=\\angle B$ 时才共圆。",
+    "Cutting parallel to $AB$, the strip next to $AB$ is cyclic only if $\\angle A=\\angle B$."
+   ]
+  ],
+  [
+   [
+    "连一条对角线，把两个三角形各从内心向三边作垂线，切成三块。",
+    "Draw a diagonal and cut each triangle into three pieces by perpendiculars from its incentre."
+   ],
+   [
+    "这样一次就是 6 块，$n=4$ 和 $n=5$ 没有办法。",
+    "This already gives 6 pieces, so $n=4$ and $n=5$ are out of reach."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "哪种四边形可以切成任意多个圆内接四边形？",
+    "Which quadrilateral can be cut into any number of cyclic quadrilaterals?"
+   ],
+   "ok": [
+    "等腰梯形，沿平行于底边的线切",
+    "An isosceles trapezium, by lines parallel to its bases"
+   ],
+   "why": [
+    "每一条还是等腰梯形，都有外接圆。所以只要切成四块，其中一块是等腰梯形，就能得到所有 $n\\ge4$。",
+    "Every strip is again an isosceles trapezium, hence cyclic. So it is enough to cut into four pieces with one isosceles trapezium."
+   ],
+   "no": [
+    [
+     [
+      "任意梯形，沿平行于底边的线切",
+      "Any trapezium, by lines parallel to its bases"
+     ],
+     [
+      "两底角不相等的梯形没有外接圆。",
+      "A trapezium with unequal base angles is not cyclic."
+     ]
+    ],
+    [
+     [
+      "任意平行四边形，沿平行于一边的线切",
+      "Any parallelogram, by lines parallel to a side"
+     ],
+     [
+      "平行四边形对角相等，不是矩形就没有外接圆。",
+      "Opposite angles of a parallelogram are equal, so it is cyclic only if it is a rectangle."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "设四边形为 $ABCD$，$P$ 是内部靠近 $D$ 的点。在 $AB,BC$ 上取 $K,L$，怎样取能让 $BKPL$ 共圆？",
+    "Let the quadrilateral be $ABCD$ and $P$ an inner point near $D$. How should $K$ on $AB$ and $L$ on $BC$ be chosen so that $BKPL$ is cyclic?"
+   ],
+   "ok": [
+    "$PK\\parallel DA$，$PL\\parallel DC$",
+    "$PK\\parallel DA$ and $PL\\parallel DC$"
+   ],
+   "why": [
+    "$BKPL$ 和 $BADC$ 的角一一相等，所以 $\\angle KPL+\\angle B=\\angle D+\\angle B=180^\\circ$。",
+    "$BKPL$ has the same angles as $BADC$, so $\\angle KPL+\\angle B=\\angle D+\\angle B=180^\\circ$."
+   ],
+   "no": [
+    [
+     [
+      "$PK\\parallel BC$，$PL\\parallel BA$",
+      "$PK\\parallel BC$ and $PL\\parallel BA$"
+     ],
+     [
+      "这样 $BKPL$ 是平行四边形，一般不共圆。",
+      "Then $BKPL$ is a parallelogram, which is not cyclic in general."
+     ]
+    ],
+    [
+     [
+      "$BK=BL$，$PK=PL$",
+      "$BK=BL$ and $PK=PL$"
+     ],
+     [
+      "这样 $BKPL$ 是筝形，只有 $\\angle K=\\angle L=90^\\circ$ 时才共圆。",
+      "Then $BKPL$ is a kite, cyclic only when $\\angle K=\\angle L=90^\\circ$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$PK\\parallel DA$。在 $DA$ 上怎样取 $N$，使 $AKPN$ 也共圆？",
+    "We have $PK\\parallel DA$. How do we choose $N$ on $DA$ so that $AKPN$ is cyclic too?"
+   ],
+   "ok": [
+    "使 $AKPN$ 成为等腰梯形",
+    "Make $AKPN$ an isosceles trapezium"
+   ],
+   "why": [
+    "等腰梯形一定共圆，也正好是能继续切的那块。同样在 $DC$ 上取 $M$，使 $CLPM$ 是等腰梯形。",
+    "Isosceles trapezia are cyclic, and this is the piece we can keep slicing. Choose $M$ on $DC$ likewise, with $CLPM$ an isosceles trapezium."
+   ],
+   "no": [
+    [
+     [
+      "使 $PN\\parallel AB$",
+      "Make $PN\\parallel AB$"
+     ],
+     [
+      "$AKPN$ 成了平行四边形，$\\angle A$ 不是直角就不共圆。",
+      "$AKPN$ becomes a parallelogram, which is not cyclic unless $\\angle A=90^\\circ$."
+     ]
+    ],
+    [
+     [
+      "使 $PN\\perp DA$",
+      "Make $PN\\perp DA$"
+     ],
+     [
+      "$\\angle P=90^\\circ$，对角 $\\angle A$ 也得是 $90^\\circ$ 才行。",
+      "Then $\\angle P=90^\\circ$, and the opposite angle $\\angle A$ would have to be $90^\\circ$ too."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "同样在 $DC$ 上取 $M$，使 $CLPM$ 是等腰梯形。$P$ 处已有 $\\angle KPL=\\angle D$，$\\angle KPN=180^\\circ-\\angle A$，$\\angle LPM=180^\\circ-\\angle C$。$\\angle MPN$ 是多少？",
+    "Choose $M$ on $DC$ likewise, with $CLPM$ an isosceles trapezium. At $P$ we have $\\angle KPL=\\angle D$, $\\angle KPN=180^\\circ-\\angle A$ and $\\angle LPM=180^\\circ-\\angle C$. What is $\\angle MPN$?"
+   ],
+   "ok": "$180^\\circ-\\angle D$",
+   "why": [
+    "四个角共 $360^\\circ$，$\\angle A+\\angle C=180^\\circ$，剩下 $180^\\circ-\\angle D$。它和 $\\angle D$ 互补，所以 $DMPN$ 也共圆。",
+    "The four angles total $360^\\circ$ and $\\angle A+\\angle C=180^\\circ$, leaving $180^\\circ-\\angle D$. This is supplementary to $\\angle D$, so $DMPN$ is cyclic."
+   ],
+   "no": [
+    [
+     "$\\angle D$",
+     [
+      "四个角加起来要是 $360^\\circ$。$\\angle D+180^\\circ+\\angle D$ 一般不够。",
+      "The four angles must total $360^\\circ$, but $\\angle D+180^\\circ+\\angle D$ is generally different."
+     ]
+    ],
+    [
+     "$180^\\circ-\\dfrac{\\angle D}2$",
+     [
+      "$\\angle KPL$ 是整个 $\\angle D$，不是一半。",
+      "$\\angle KPL$ is the whole of $\\angle D$, not half of it."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "$P$ 靠近 $D$ 时 $K,L$ 在边上。还要怎样选 $P$，才能让 $N,M$ 也在边 $DA,DC$ 内部？",
+    "With $P$ near $D$, the points $K,L$ lie on the sides. What else must $P$ satisfy so that $N,M$ lie inside $DA,DC$?"
+   ],
+   "ok": [
+    "$\\angle PDA<\\angle A$，$\\angle PDC<\\angle C$",
+    "$\\angle PDA<\\angle A$ and $\\angle PDC<\\angle C$"
+   ],
+   "why": [
+    "$\\angle PNA=\\angle A>\\angle PDA$，所以 $N$ 在 $D,A$ 之间，$M$ 同理。$\\angle D<180^\\circ=\\angle A+\\angle C$，这样的 $P$ 存在。",
+    "$\\angle PNA=\\angle A>\\angle PDA$, so $N$ lies between $D$ and $A$; likewise $M$. Since $\\angle D<180^\\circ=\\angle A+\\angle C$, such $P$ exists."
+   ],
+   "no": [
+    [
+     [
+      "没有别的要求，离 $D$ 够近就行",
+      "Nothing else, being close enough to $D$ will do"
+     ],
+     [
+      "$\\angle PDA>\\angle A$ 时，$N$ 会跑到 $AD$ 的延长线上，离得再近也一样。",
+      "If $\\angle PDA>\\angle A$, then $N$ falls on the extension of $AD$, however close $P$ is."
+     ]
+    ],
+    [
+     [
+      "$\\angle PDA=\\angle PDC$，也就是在角平分线上",
+      "$\\angle PDA=\\angle PDC$, so $P$ is on the angle bisector"
+     ],
+     [
+      "$\\angle A$ 可能比 $\\dfrac12\\angle D$ 还小，这时 $N$ 仍在边外。",
+      "$\\angle A$ may be smaller than $\\dfrac12\\angle D$, and then $N$ is still outside the side."
+     ]
+    ]
+   ]
+  }
+ ],
+ "fig": {
+  "pts": {
+   "A": [
+    -1.40841,
+    2.64884
+   ],
+   "B": [
+    -2.71892,
+    -1.26785
+   ],
+   "C": [
+    2.78155,
+    -1.12382
+   ],
+   "D": [
+    1.84698,
+    2.36403
+   ],
+   "O": [
+    0,
+    0
+   ]
+  },
+  "hide": [
+   "O"
+  ],
+  "circ": [
+   [
+    "O",
+    "A"
+   ]
+  ],
+  "fill": [
+   "ABCD"
+  ],
+  "seg": [
+   "AB",
+   "BC",
+   "CD",
+   "DA"
+  ],
+  "facts": [
+   [
+    "cyc",
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  ]
+ }
+}

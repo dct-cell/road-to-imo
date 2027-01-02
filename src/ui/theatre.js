@@ -12,34 +12,6 @@ const Theatre=(()=>{
  const climate=s=>seasonTitle(s)+'　/　'+L(s.label);
  const bg=(key,layer='')=>art(key,'backdrop')+(layer?'<span class="shade '+cls(layer)+'" aria-hidden="true"></span>':'');
  const castName=p=>esc(displayName(p));
- const seasonOutfit=(key,s,slot=0,p={},scene='')=>{
-   const {season,outfit}=s;
-   const cold=outfit==='warm',light=outfit==='light';
-   const hero=['lemmaClear','dctClear','aili','fish','mao','snooze','lan','gold','wizard','koiStudy','dreamStudy'].includes(key);
-   // Wardrobe follows temperature, while the pose is tied to place and activity.
-   let picks;
-   if(hero){
-     const coastal=key==='wizard'||key==='koiStudy';
-     picks=[({summer:'OwnHeat',autumn:'OwnRead',winter:coastal?'OwnRain':'OwnCold',spring:''})[season]];
-     if(!scene&&light&&season==='spring')picks.unshift('Light');
-     if(scene==='home'||scene==='online'||scene==='talk'||scene==='class'){
-       if(cold)picks.unshift('');
-       else if(light)picks.unshift('Light');
-     }
-     if(scene==='cast-7-1'||scene==='cast-7-10')picks.unshift('');
-     if(scene==='cast-3-1'||scene==='cast-3-10')picks.unshift('');
-     if(scene==='cast-4-1')picks.unshift('');
-     if(scene==='cast-8-1'&&season!=='autumn')picks.unshift('OwnRead');
-   }else if(cold){
-     picks=season==='winter'?['OwnCold','Cold']:season==='spring'?['Warm','']:['Cold','Warm']
-   }else if(light){
-     picks=season==='summer'?['OwnHeat','Heat']:season==='winter'?['OwnRain','Rain']:season==='spring'?['Light']:['Breeze']
-   }else{
-     picks=season==='summer'?['Read','OwnHeat']:season==='autumn'?['OwnRead','Read']:season==='winter'?['OwnRain','Rain','Read']:['']
-   }
-   if(key==='lan'&&season==='spring')picks.unshift('Spring');
-   return [...picks,''].find(v=>ART_IDS.has(key+v+slot))||''
- };
  function wardrobe(p,stage=Cast.stage(p),month=0,pose=-1){
     const title=displayName(p)+' · '+t('四季立绘','Through the seasons');
     const schoolYear={...p,grade:[2,5,10][stage]},groups=[t('小学低年级','Grades 1–3'),t('小学高年级','Grades 4–6'),t('中学','Grades 7–12')];
@@ -86,7 +58,7 @@ const Theatre=(()=>{
  function personKey(p,who){const {key,i}=identity(p,who);return Acting.group(p,key,i)}
  function portrait(p,who='hero',s=mood(p),scene=''){
    const {key,i}=identity(p,who);
-   return Acting.image(p,key,i,s,scene)||key+seasonOutfit(key,s,i,p,scene)+i
+   return Acting.image(p,key,i,s,scene)
  }
  function speaker(p,who){
     if(who==='narrator')return t('旁白','Narrator');
@@ -201,7 +173,7 @@ const Theatre=(()=>{
    bonusList(p)+actions(btn('looks',t('四季立绘','Outfits'))+btn('abilities',t('查看能力','See skills'),'inkBtn')+btn('schedule',t('查看赛历','Calendar'))))
  }
  const saveWarning=()=>savedOk?'':note(t('自动保存失败，请用存档菜单导出。','Auto-save failed. Export from Saves.'),'rose');
- return {personKey,wardrobe,canvas,duet,view,album,quickView,bonusList,reportCutoff,portrait,seasonOutfit,art,
+ return {personKey,wardrobe,canvas,duet,view,album,quickView,bonusList,reportCutoff,portrait,art,
   bg,avatar,mood,campus,foreground,shotFor,painted,speaker,pp,saveWarning}
 })();
 

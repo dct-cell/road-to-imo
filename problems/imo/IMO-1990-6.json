@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1990-6", "sub": "A", "kind": "p", "d": 5.3, "r": 0, "min": 11, "tags": ["COMPLEX", "NT"],
+ "source": {"series": "IMO", "year": 1990, "no": "6"},
+ "text": ["证明存在一个凸 1990 边形，同时满足：\n(a) 所有内角相等；\n(b) 1990 条边的长是 $1^2,2^2,3^2,\\dots,1990^2$ 的一个排列。", "Prove that there exists a convex 1990-gon with the following two properties:\n(a) all angles are equal;\n(b) the lengths of the 1990 sides are the numbers $1^2,2^2,3^2,\\dots,1990^2$ in some order."],
+ "hint": ["把边看成复数，要求总和是 0。$1990=2\\times5\\times199$ 有什么用？", "Treat the sides as complex numbers with sum 0. How does $1990=2\\times5\\times199$ help?"],
+ "way": ["用 $1990=2\\times5\\times199$ 给方向编号，再按编号分配边长，让总和抵消。", "Use $1990=2\\times5\\times199$ to label directions, then assign lengths by label so that the sum cancels."],
+ "traps": [
+  [["让每两条方向相反的边一样长，一对一对地抵消。", "Make opposite sides equal so that they cancel in pairs."], ["边长 $1^2,\\dots,1990^2$ 互不相同，没有两条一样长。", "The lengths $1^2,\\dots,1990^2$ are all different, so no two sides agree."]],
+  [["沿边界依次取边长 $1^2,2^2,\\dots,1990^2$，角都相等就会闭合。", "Take lengths $1^2,2^2,\\dots,1990^2$ in order along the boundary. Equal angles will close it."], ["这样向量和不是 0，走完一圈回不到起点。", "Then the vector sum is not 0, and the path does not return to its start."]],
+  [["先作边数少的等角多边形，再一条一条地加边，用归纳法。", "Start from an equiangular polygon with few sides and add sides one at a time by induction."], ["每加一条边，所有的角和方向都要变，原来的图形用不上。", "Each new side changes every angle and direction, so the old polygon is of no use."]]
+ ],
+ "steps": [
+  {"ask": ["等角的凸 1990 边形，各边的方向每次转 $\\dfrac{2\\pi}{1990}$。要作出它，只要做到什么？", "In an equiangular convex 1990-gon the direction turns by $\\dfrac{2\\pi}{1990}$ at each vertex. What is enough to build one?"],
+   "ok": ["把 $1^2,\\dots,1990^2$ 分给 1990 个单位根方向，使向量和是 0", "Assign $1^2,\\dots,1990^2$ to the 1990 root-of-unity directions so that the vector sum is 0"], "why": ["按方向依次首尾相接。和是 0 就闭合，转角都相等且共转一圈，所以是凸的。", "Join them head to tail in order of direction. Sum 0 closes the path, and equal turns making one full round give convexity."],
+   "no": [[["把 $1^2,\\dots,1990^2$ 分给 1990 个单位根方向，使相反方向的长度相等", "Assign $1^2,\\dots,1990^2$ to the 1990 root-of-unity directions so that opposite lengths agree"], ["长度互不相同，做不到。闭合也不需要这个条件。", "The lengths are all different, so this is impossible. Closing up does not need it."]], [["把 $1^2,\\dots,1990^2$ 任意分给 1990 个单位根方向，角相等就会闭合", "Assign $1^2,\\dots,1990^2$ to the 1990 root-of-unity directions in any way. Equal angles make it close"], ["角相等只管方向。是否闭合要看向量和是不是 0。", "Equal angles fix only the directions. Closing up needs vector sum 0."]]]},
+  {"ask": ["$1990=2\\times5\\times199$。令 $u=-1,\\ v=e^{2\\pi i/5},\\ w=e^{2\\pi i/199}$。为什么 $u^av^bw^c$（$a<2,b<5,c<199$）恰好是全部 1990 个方向？", "$1990=2\\times5\\times199$. Let $u=-1,\\ v=e^{2\\pi i/5},\\ w=e^{2\\pi i/199}$. Why are the products $u^av^bw^c$ ($a<2,b<5,c<199$) exactly the 1990 directions?"],
+   "ok": ["2、5、199 两两互素，所以这 1990 个乘积互不相同", "2, 5, 199 are pairwise coprime, so the 1990 products are all different"], "why": ["它们都是 1990 次单位根。若两个相等，取 995 次幂得 $a$ 相同，$b,c$ 也类似。", "All are 1990th roots of unity. If two agree, the 995th power shows equal $a$, and similarly $b$ and $c$."],
+   "no": [[["$u,v,w$ 的模都是 1，所以这 1990 个乘积互不相同", "$u,v,w$ have modulus 1, so the 1990 products are all different"], ["模是 1 只说明都在单位圆上，仍可能重合。", "Modulus 1 only puts them on the unit circle. They could still coincide."]], [["$a,b,c$ 的取法有 $2\\times5\\times199$ 种，个数对了就互不相同", "There are $2\\times5\\times199$ choices of $a,b,c$, and the right number means all different"], ["个数对不够。$(-1)^a(-1)^b$ 有四种取法，却只有两个值。", "The number is not enough. $(-1)^a(-1)^b$ has four choices but only two values."]]]},
+  {"ask": ["在方向 $u^av^bw^c$ 上放长度 $N^2$。$N$ 取哪个式子，恰好跑遍 $1$ 到 $1990$？", "Put length $N^2$ in direction $u^av^bw^c$. Which formula makes $N$ run through $1$ to $1990$ exactly once?"],
+   "ok": "$N=1+a+2b+10c$", "why": ["$a+2b$ 跑遍 0 到 9，再加 $10c$，跑遍 0 到 1989。", "$a+2b$ runs through 0 to 9, and adding $10c$ gives 0 to 1989."],
+   "no": [["$N=1+a+5b+10c$", ["$b=2,c=0$ 和 $b=0,c=1$ 给出同一个数。", "$b=2,c=0$ and $b=0,c=1$ give the same number."]], ["$N=1+2a+5b+199c$", ["取不到 2，而且最大的数远超过 1990。", "It never equals 2, and its largest value is far above 1990."]]]},
+  {"ask": ["为什么 $\\sum(1+a+2b+10c)^2u^av^bw^c=0$？", "Why is $\\sum(1+a+2b+10c)^2u^av^bw^c=0$?"],
+   "ok": ["平方展开后，每项至多含 $a,b,c$ 中两个，对没出现的那个求和得 0", "Each term of the expanded square has at most two of $a,b,c$. Summing over the missing one gives 0"], "why": ["$\\sum u^a=\\sum v^b=\\sum w^c=0$。比如含 $bc$ 的项，提出因子 $\\sum u^a=0$。", "$\\sum u^a=\\sum v^b=\\sum w^c=0$. For example, the $bc$ term has the factor $\\sum u^a=0$."],
+   "no": [[["平方展开后，每项至多含 $a,b,c$ 中两个，对出现的那个求和得 0", "Each term of the expanded square has at most two of $a,b,c$. Summing over one that appears gives 0"], ["$\\sum a\\,u^a=-1$，不是 0。要对没出现的字母求和。", "$\\sum a\\,u^a=-1$, not 0. Sum over a letter that is absent."]], [["不带平方时 $\\sum(1+a+2b+10c)u^av^bw^c=0$，两边平方就得到它", "Without the square, $\\sum(1+a+2b+10c)u^av^bw^c=0$. Squaring both sides gives the claim"], ["和的平方不等于各项平方的和，而且方向也会跟着平方。", "The square of a sum is not the sum of squares, and the directions would be squared as well."]]]}
+ ]
+}

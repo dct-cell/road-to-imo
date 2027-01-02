@@ -1,0 +1,237 @@
+{
+ "key": "IMO-1975-5",
+ "sub": "G",
+ "kind": "p",
+ "d": 2.67,
+ "r": 0,
+ "min": 10,
+ "tags": [
+  "TRIG",
+  "NT"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1975,
+  "no": "5"
+ },
+ "text": [
+  "单位圆的圆周上能否找到 1975 个点，使其中任意两点之间的距离都是有理数？给出结论并证明。",
+  "Determine, with proof, whether one can find 1975 points on the circumference of a circle of unit radius such that the distance between any two of them is a rational number."
+ ],
+ "hint": [
+  "把点的极角写成 $2\\theta$，弦长就能用 $\\sin\\theta,\\cos\\theta$ 展开。",
+  "Write the polar angles as $2\\theta$. Then chords expand in $\\sin\\theta$ and $\\cos\\theta$."
+ ],
+ "way": [
+  "能找到。取极角 $2\\theta$ 的点，让每个 $\\sin\\theta,\\cos\\theta$ 都是有理数。",
+  "It is possible. Use points at polar angle $2\\theta$ with $\\sin\\theta$ and $\\cos\\theta$ both rational."
+ ],
+ "traps": [
+  [
+   [
+    "能找到。取圆内接正 1975 边形的顶点，弦长由对称性都是有理数。",
+    "It is possible. Take a regular 1975-gon; by symmetry its chords are all rational."
+   ],
+   [
+    "对称不保证有理。正方形的边长就是 $\\sqrt2$。",
+    "Symmetry does not give rationality. An inscribed square already has side $\\sqrt2$."
+   ]
+  ],
+  [
+   [
+    "不能。圆周上两点距离为有理数的点对只有有限多，凑不够 1975 个点。",
+    "It is impossible. Only finitely many pairs on the circle have rational distance, too few for 1975 points."
+   ],
+   [
+    "弦长可以取 0 到 2 之间的任何有理数，这样的点对有无穷多。",
+    "A chord can have any rational length between 0 and 2, so there are infinitely many pairs."
+   ]
+  ],
+  [
+   [
+    "能找到。从一点出发，每次随便截一条长为有理数的弦，走 1975 次。",
+    "It is possible. Start at a point and cut any chord of rational length, 1975 times in a row."
+   ],
+   [
+    "这只保证相邻两点的距离有理，隔开的两点没有保证。",
+    "This only makes neighbouring distances rational. Other pairs are not controlled."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "单位圆上极角为 $2\\alpha$ 和 $2\\beta$ 的两点，距离是多少？",
+    "What is the distance between the points of the unit circle with polar angles $2\\alpha$ and $2\\beta$?"
+   ],
+   "ok": "$2|\\sin(\\alpha-\\beta)|$",
+   "why": [
+    "圆心角是 $2|\\alpha-\\beta|$，弦长是 $2\\sin$ 圆心角的一半。",
+    "The central angle is $2|\\alpha-\\beta|$, and a chord is $2\\sin$ of half of it."
+   ],
+   "no": [
+    [
+     "$2|\\sin(2\\alpha-2\\beta)|$",
+     [
+      "弦长用的是圆心角的一半，不是整个圆心角。",
+      "A chord uses half of the central angle, not all of it."
+     ]
+    ],
+    [
+     "$2\\left|\\sin\\dfrac{\\alpha-\\beta}{2}\\right|$",
+     [
+      "极角已经写成两倍，取半后正好是 $\\alpha-\\beta$。",
+      "The polar angles are already doubled, so half the difference is $\\alpha-\\beta$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "怎样选这些角 $\\theta$，能保证任意两点的距离都是有理数？",
+    "Which choice of the angles $\\theta$ guarantees that every distance is rational?"
+   ],
+   "ok": [
+    "每个 $\\sin\\theta$ 和 $\\cos\\theta$ 都是有理数",
+    "Every $\\sin\\theta$ and every $\\cos\\theta$ is rational"
+   ],
+   "why": [
+    "$\\sin(\\alpha-\\beta)=\\sin\\alpha\\cos\\beta-\\cos\\alpha\\sin\\beta$，有理数加减乘还是有理数。",
+    "$\\sin(\\alpha-\\beta)=\\sin\\alpha\\cos\\beta-\\cos\\alpha\\sin\\beta$, and rationals are closed under these operations."
+   ],
+   "no": [
+    [
+     [
+      "每个 $\\sin\\theta$ 都是有理数，余弦不用管",
+      "Every $\\sin\\theta$ is rational, whatever the cosines are"
+     ],
+     [
+      "$\\sin\\alpha=\\frac35,\\sin\\beta=\\frac13$ 时，$\\cos\\beta=\\frac{2\\sqrt2}{3}$，差角的正弦是无理数。",
+      "With $\\sin\\alpha=\\frac35$ and $\\sin\\beta=\\frac13$, $\\cos\\beta=\\frac{2\\sqrt2}{3}$ makes $\\sin(\\alpha-\\beta)$ irrational."
+     ]
+    ],
+    [
+     [
+      "每个 $\\theta$ 都是 $\\pi$ 的有理数倍",
+      "Every $\\theta$ is a rational multiple of $\\pi$"
+     ],
+     [
+      "$\\alpha-\\beta=\\frac{\\pi}{4}$ 时距离是 $\\sqrt2$，不是有理数。",
+      "If $\\alpha-\\beta=\\frac{\\pi}{4}$ the distance is $\\sqrt2$, which is irrational."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "怎样用有理数 $t$ 造出一大批这样的角？",
+    "How can a rational $t$ produce many such angles?"
+   ],
+   "ok": "$\\cos\\theta=\\dfrac{1-t^2}{1+t^2},\\ \\sin\\theta=\\dfrac{2t}{1+t^2}$",
+   "why": [
+    "平方和是 $\\frac{(1-t^2)^2+4t^2}{(1+t^2)^2}=1$，所以这样的角存在，两个值都有理。",
+    "The squares add to $\\frac{(1-t^2)^2+4t^2}{(1+t^2)^2}=1$, so the angle exists and both values are rational."
+   ],
+   "no": [
+    [
+     "$\\cos\\theta=\\dfrac{1-t}{1+t},\\ \\sin\\theta=\\dfrac{2t}{1+t}$",
+     [
+      "平方和一般不是 1。$t=\\frac12$ 时是 $\\frac19+\\frac49$。",
+      "The squares do not add to 1 in general. At $t=\\frac12$ they give $\\frac19+\\frac49$."
+     ]
+    ],
+    [
+     "$\\cos\\theta=t,\\ \\sin\\theta=\\sqrt{1-t^2}$",
+     [
+      "$\\sin\\theta$ 常是无理数，比如 $t=\\frac12$。",
+      "$\\sin\\theta$ is often irrational, for example at $t=\\frac12$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "选哪 1975 个 $t$，就得到 1975 个合要求的不同的点？",
+    "Which 1975 values of $t$ give 1975 different points that work?"
+   ],
+   "ok": "$t=\\dfrac{k}{1976}\\ (k=1,2,\\dots,1975)$",
+   "why": [
+    "$\\theta$ 随 $t$ 严格增大，且在 $0$ 到 $\\frac{\\pi}{2}$ 之间，所以极角 $2\\theta$ 互不相同。答案是能。",
+    "$\\theta$ increases strictly with $t$ and stays between $0$ and $\\frac{\\pi}{2}$, so the polar angles $2\\theta$ are distinct. The answer is yes."
+   ],
+   "no": [
+    [
+     "$t=-987,-986,\\dots,986,987$",
+     [
+      "$t=1$ 和 $t=-1$ 给出极角 $\\pi$ 和 $-\\pi$，是同一个点，只有 1974 个点。",
+      "$t=1$ and $t=-1$ give polar angles $\\pi$ and $-\\pi$, the same point. That leaves only 1974."
+     ]
+    ],
+    [
+     "$t=\\sqrt{\\dfrac{k}{1976}}\\ (k=1,2,\\dots,1975)$",
+     [
+      "这里 $t$ 多半是无理数，$\\frac{2t}{1+t^2}$ 也就是无理数。",
+      "Most of these $t$ are irrational, and then $\\frac{2t}{1+t^2}$ is irrational too."
+     ]
+    ]
+   ]
+  }
+ ],
+ "fig": {
+  "pts": {
+   "O": [
+    0.0,
+    0.0
+   ],
+   "A": [
+    0.93937,
+    0.3429
+   ],
+   "B": [
+    -0.06616,
+    0.99781
+   ]
+  },
+  "seg": [
+   "AB"
+  ],
+  "dash": [
+   "OA",
+   "OB"
+  ],
+  "circ": [
+   [
+    "O",
+    1
+   ]
+  ],
+  "facts": [
+   [
+    "on",
+    "A",
+    [
+     "O",
+     1
+    ]
+   ],
+   [
+    "on",
+    "B",
+    [
+     "O",
+     1
+    ]
+   ],
+   [
+    "len",
+    "OA",
+    1
+   ],
+   [
+    "len",
+    "AB",
+    1.2
+   ]
+  ]
+ }
+}

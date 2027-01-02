@@ -58,7 +58,6 @@ const Acting=(()=>{
  }
  function image(p,k,i,s,scene){
     const actor=group(p,k,i),grade=Cast.stage(p),normal=seasons.indexOf(s.season);
-    if(scene==='portrait')return '';
     const intent=cue(scene,p),weather=s.outfit==='warm'&&normal!==3?3:
         s.outfit==='light'&&(normal===3||normal===0&&s.place==='tropic')?1:normal;
     const climateChoice=scene==='gallery'||typeof scene==='number'?normal:weather;

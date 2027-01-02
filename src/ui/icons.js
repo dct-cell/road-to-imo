@@ -16,23 +16,6 @@ const glyphs={
 };
 const ic=k=>`<svg aria-hidden="true" class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[k]||glyphs.star}"/></svg>`;
 
-function skyline(tone=1){
- const wing=(x,y,n)=>`<g transform="translate(${x} ${y})"><rect y="8" width="${n*17+10}" height="112" fill="#20435d"/><path d="M-4 9 8 0H${n*17}l13 9" fill="#10334a"/>${Array.from({length:n*3},(_,i)=>`<rect x="${6+i%n*17}" y="${16+Math.floor(i/n)*19}" width="8" height="11" rx="1" fill="${[0,2,3,7,13,19,28,31].includes(i)?'#ffd398':'#527b86'}"/>`).join('')}</g>`;
- return `<svg aria-hidden="true" class="sky" viewBox="0 0 550 220" preserveAspectRatio="xMaxYMid meet">
- <defs><linearGradient id="masktown"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".29" stop-color="white"/></linearGradient><mask id="fade"><rect width="550" height="220" fill="url(#masktown)"/></mask></defs>
- <g mask="url(#fade)"><circle cx="418" cy="103" r="86" fill="#e5caff" opacity=".1"/><circle cx="418" cy="103" r="66" fill="#fff0d8" opacity=".09"/><circle cx="418" cy="103" r="51" fill="${["#ffd99b","#ffe2a0","#ebf5f4","#fce8b2","#f5b672"][tone]}"/>
- <g fill="#e5eeff">${Array.from({length:27},(_,i)=>`<circle cx="${(i*113)%545}" cy="${(i*i*177+19)%137}" r="${i%3?.9:1.6}"/>`).join('')}</g>
- <g fill="none" stroke="#becdff" opacity=".58"><path d="M44 150 202 26 281 125 64 54 272 62 148 158Z"/><circle cx="173" cy="104" r="86"/><path d="m202 26-54 132 133-33"/></g>
- <g fill="#ffda82">${[[44,150],[202,26],[281,125],[64,54],[272,62],[148,158]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g>
- <path fill="#668a91" d="M0 157 74 137 88 142 213 102 270 132 376 98 449 127 550 60v160H0"/><path fill="#346478" d="M0 172 140 128 196 150 391 130 468 152 550 99v121H0"/>
- ${wing(60,163,10)}${wing(344,149,12)}${wing(199,135,11)}
- <g transform="translate(290 40)"><path fill="#173d55" d="M-24 134V52H24V134M-28 56-8 27 0 0 8 27 28 56Z"/><path d="M-22 58H22M-20 99H20" stroke="#9f9ad0" stroke-width="2"/><circle cy="77" r="13" fill="#ffe1a5"/><path d="M0 67v10l8 3" fill="none" stroke="#3d4272" stroke-width="2"/><path d="M-13 111v14M0 111v14M13 111v14" stroke="#ffda8f" stroke-width="5"/></g>
- <path d="M245 181h105v39H245zM232 181l59-32 70 32Z" fill="#193346"/><path stroke="#9c91b7" stroke-width="4" d="M242 181h105M251 185v28m17-28v28m18-28v28m18-28v28m18-28v28m17-28v28"/>
- <path fill="#0d2a40" d="m0 197 140 5 90-9 15 17 169 4 14-24 122-22v52H0"/>
- ${[98,128,153,395,445,515,535].map((x,i)=>`<path transform="translate(${x} ${165+i%3*10})" d="M0-55Q-5-35-18-2L-8-5-22 24H-3v23H3V24H22L9-6 16-1Q5-37 0-55" fill="#143346"/>`).join('')}</g></svg>`
-}
-
-
 function lamp(){
  return `<svg class="deskArt" viewBox="0 0 380 210" aria-hidden="true"><defs><linearGradient id="beam" x2="0" y2="1"><stop stop-color="#ffdf93" stop-opacity=".78"/><stop offset="1" stop-color="#ffdf93" stop-opacity=".12"/></linearGradient></defs>
  <path fill="#0f2737" d="M0 175H380V210H0Z"/><path d="M0 177H380" stroke="#eaa561" stroke-width="6"/>

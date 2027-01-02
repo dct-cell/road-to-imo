@@ -1,0 +1,55 @@
+{
+ "key": "IMO-1988-5", "sub": "G", "kind": "p", "d": 2.4, "r": 0, "min": 9, "tags": ["EUCLID"],
+ "source": {"series": "IMO", "year": 1988, "no": "5"},
+ "text": ["$\\triangle ABC$ 中 $\\angle A=90^\\circ$，$D$ 是 $A$ 到 $BC$ 的垂足。$U,V$ 分别是 $\\triangle ABD,\\triangle ACD$ 的内心，直线 $UV$ 交边 $AB,AC$ 于 $K,L$。$S,T$ 分别表示 $\\triangle ABC,\\triangle AKL$ 的面积。证明 $S\\ge2T$。", "$ABC$ is a triangle right-angled at $A$, and $D$ is the foot of the altitude from $A$. The straight line joining the incentres $U,V$ of the triangles $ABD,ACD$ intersects the sides $AB,AC$ at the points $K,L$ respectively. $S$ and $T$ denote the areas of the triangles $ABC$ and $AKL$ respectively. Show that $S\\ge2T$."],
+ "hint": ["猜一猜：$AK,AL$ 和 $AD$ 有什么关系？", "Make a guess: how do $AK$ and $AL$ compare with $AD$?"],
+ "way": ["证明 $AK=AL=AD$，把 $T$ 写成 $\\frac12AD^2$，再和 $S$ 比较。", "Show $AK=AL=AD$, write $T=\\frac12AD^2$, and compare with $S$."],
+ "fig": {
+  "pts": {"A": [0, 3], "B": [-2, 0], "C": [4.5, 0], "D": [0, 0], "U": [-0.69722, 0.69722], "V": [1.04584, 1.04584], "K": [-1.6641, 0.50385], "L": [2.49615, 1.3359]},
+  "seg": ["AB", "BC", "CA", "AD", "KL"],
+  "right": [["B", "A", "C"], ["A", "D", "C"]],
+  "facts": [["perp", "AB", "AC"], ["perp", "AD", "BC"], ["col", "B", "D", "C"], ["angeq", "BAU", "UAD"], ["angeq", "ABU", "UBD"], ["angeq", "CAV", "VAD"], ["angeq", "ACV", "VCD"], ["col", "K", "U", "V", "L"], ["col", "A", "K", "B"], ["col", "A", "L", "C"], ["eq", "AK", "AD"], ["eq", "AL", "AD"]]
+ },
+ "traps": [
+  [["证明 $KL\\parallel BC$，再用相似比的平方比较面积。", "Show $KL\\parallel BC$ and compare areas by the square of the ratio."], ["$\\angle AKL$ 总是 $45^\\circ$。只有 $AB=AC$ 时 $KL$ 才平行于 $BC$。", "$\\angle AKL$ is always $45^\\circ$. So $KL\\parallel BC$ only if $AB=AC$."]],
+  [["证明 $K,L$ 是 $AB,AC$ 的中点，得到 $T=\\frac14S$。", "Show that $K,L$ are the midpoints of $AB,AC$, so $T=\\frac14S$."], ["不是中点。$AB=AC$ 时 $AK=\\frac{\\sqrt2}2AB$。", "They are not midpoints. If $AB=AC$ then $AK=\\frac{\\sqrt2}2AB$."]],
+  [["证明 $T$ 总是等于 $\\frac12S$，不等式自然成立。", "Show that $T$ always equals $\\frac12S$, so the inequality follows."], ["$AB=3,AC=4$ 时 $AD=2.4$，$T=2.88$，而 $\\frac12S=3$。", "For $AB=3,AC=4$ we have $AD=2.4$ and $T=2.88$, while $\\frac12S=3$."]]
+ ],
+ "steps": [
+  {"ask": ["$DU,DV$ 平分 $D$ 处的两个直角，所以 $\\angle UDV=90^\\circ$。$\\frac{DU}{DV}$ 等于什么？", "$DU,DV$ bisect the two right angles at $D$, so $\\angle UDV=90^\\circ$. What is $\\frac{DU}{DV}$?"],
+   "ok": "$\\dfrac{AB}{AC}$",
+   "why": ["$\\triangle ABD\\sim\\triangle CAD$，$DU,DV$ 是对应线段，比等于斜边之比。", "$\\triangle ABD\\sim\\triangle CAD$, and $DU,DV$ are corresponding segments. Their ratio is that of the hypotenuses."],
+   "no": [
+    ["$\\dfrac{BD}{DC}$", ["$BD$ 和 $DC$ 不是对应边，$\\frac{BD}{DC}=\\frac{AB^2}{AC^2}$。", "$BD$ and $DC$ are not corresponding sides. In fact $\\frac{BD}{DC}=\\frac{AB^2}{AC^2}$."]],
+    ["$\\dfrac{AC}{AB}$", ["颠倒了。$U$ 在 $\\triangle ABD$ 里，对应的斜边是 $AB$。", "This is upside down. $U$ belongs to $\\triangle ABD$, whose hypotenuse is $AB$."]]
+   ]},
+  {"ask": ["于是 $\\triangle DUV\\sim\\triangle ABC$，$\\angle DUV=\\angle B$。哪四点共圆？", "Hence $\\triangle DUV\\sim\\triangle ABC$ and $\\angle DUV=\\angle B$. Which four points are concyclic?"],
+   "ok": "$B,K,U,D$",
+   "why": ["$\\angle KUD=180^\\circ-\\angle DUV=180^\\circ-\\angle B$，对角互补。", "$\\angle KUD=180^\\circ-\\angle DUV=180^\\circ-\\angle B$, so opposite angles are supplementary."],
+   "no": [
+    ["$B,K,L,C$", ["那要 $\\angle AKL=\\angle C$，这里只知道 $U$ 处的角。", "That needs $\\angle AKL=\\angle C$. We only know an angle at $U$."]],
+    ["$A,K,D,L$", ["那要 $\\angle KDL=90^\\circ$。$90^\\circ$ 的是 $\\angle UDV$，不是它。", "That needs $\\angle KDL=90^\\circ$. The right angle is $\\angle UDV$ instead."]]
+   ]},
+  {"ask": ["由此 $\\angle AKU$ 等于多少？", "What is $\\angle AKU$ then?"],
+   "ok": "$45^\\circ$",
+   "why": ["圆内接四边形的外角 $\\angle AKU=\\angle BDU=45^\\circ$。", "It is an exterior angle of the cyclic quadrilateral, so $\\angle AKU=\\angle BDU=45^\\circ$."],
+   "no": [
+    ["$\\angle B$", ["那是 $KL\\parallel BC$ 才有的。外角等于内对角 $\\angle BDU$。", "That would need $KL\\parallel BC$. The exterior angle equals the opposite angle $\\angle BDU$."]],
+    ["$135^\\circ$", ["这是 $\\angle BKU$，和 $\\angle BDU$ 互补的那个角。", "That is $\\angle BKU$, the supplement of $\\angle BDU$."]]
+   ]},
+  {"ask": ["$AU$ 平分 $\\angle BAD$，$\\angle ADU=45^\\circ$。比较 $\\triangle AKU$ 和 $\\triangle ADU$，$AK$ 等于什么？", "$AU$ bisects $\\angle BAD$ and $\\angle ADU=45^\\circ$. Compare $\\triangle AKU$ with $\\triangle ADU$. What is $AK$?"],
+   "ok": "$AD$",
+   "why": ["两角相等，$AU$ 公共，两三角形全等。同理 $AL=AD$，所以 $T=\\frac12AD^2$。", "Two angles agree and $AU$ is shared, so they are congruent. Likewise $AL=AD$, so $T=\\frac12AD^2$."],
+   "no": [
+    ["$\\dfrac{\\sqrt2}2AD$", ["这把 $AD$ 当成了等腰直角三角形的斜边。全等直接给出 $AK=AD$。", "This treats $AD$ as the hypotenuse of an isosceles right triangle. Congruence gives $AK=AD$ directly."]],
+    ["$AU$", ["那要 $\\angle AUK=45^\\circ$。$45^\\circ$ 的是 $\\angle AKU$，它对着 $AU$。", "That needs $\\angle AUK=45^\\circ$. The $45^\\circ$ angle is $\\angle AKU$, opposite $AU$."]]
+   ]},
+  {"ask": ["$S=\\frac12BC\\cdot AD$，$T=\\frac12AD^2$。还需要哪个不等式？", "$S=\\frac12BC\\cdot AD$ and $T=\\frac12AD^2$. Which inequality finishes the proof?"],
+   "ok": "$BC\\ge2AD$",
+   "why": ["斜边上的中线是 $\\frac12BC$，不短于高 $AD$。所以 $S\\ge2T$。", "The median to the hypotenuse is $\\frac12BC$, which is at least the altitude $AD$. So $S\\ge2T$."],
+   "no": [
+    ["$BC\\ge AD$", ["这只能推出 $S\\ge T$，差一个 2。", "This only gives $S\\ge T$, short by a factor 2."]],
+    ["$AB+AC\\ge2AD$", ["它成立，但 $S$ 里出现的是 $BC$，代不进去。", "It is true, but $S$ contains $BC$, so it does not help."]]
+   ]}
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1983-5", "sub": "C", "kind": "p", "d": 3.3, "r": 0, "min": 10, "tags": ["COMB", "NT"],
+ "source": {"series": "IMO", "year": 1983, "no": "5"},
+ "text": ["能不能选出 $1983$ 个互不相同的正整数，都不超过 $10^5$，并且其中没有三个数是等差数列的连续三项？说明理由。", "Is it possible to choose $1983$ distinct positive integers, all less than or equal to $10^5$, no three of which are consecutive terms of an arithmetic progression? Justify your answer."],
+ "hint": ["从小的数开始，能放就放：$1,2,4,5,10,11,\\dots$ 减 1 后写成三进制看看。", "Choose greedily from the smallest: $1,2,4,5,10,11,\\dots$ Subtract 1 and write them in base three."],
+ "way": ["可以。取三进制里只出现两种数码的数，用不进位说明没有等差。", "Yes. Take numbers using only two base-three digits and use the absence of carries."],
+ "traps": [
+  [["把 $1$ 到 $10^5$ 分组，用抽屉原理证明办不到。", "Group $1$ to $10^5$ and use the pigeonhole principle to show it is impossible."], ["办得到。$1983$ 只占约 $2\\%$，抽屉原理在这里用不上。", "It is possible. $1983$ is only about $2\\%$ of the range, so no pigeonhole argument applies."]],
+  [["选得很稀疏，只占约 $2\\%$，所以自然没有等差三项。", "The choice is sparse, about $2\\%$, so there is no progression."], ["稀疏不保证。只选 $1,2,3$ 也很稀疏，却是等差。", "Sparse is not enough. Choosing just $1,2,3$ is sparse, yet it is a progression."]],
+  [["取等比数列 $1,2,4,8,\\dots$，它没有等差三项。", "Take $1,2,4,8,\\dots$, which contains no progression."], ["不超过 $10^5$ 的只有 $17$ 个，远远不够。", "Only $17$ of them are at most $10^5$, far too few."]]
+ ],
+ "steps": [
+  {"ask": ["哪一类正整数没有等差三项，在 $10^5$ 以内又够 $1983$ 个？", "Which positive integers contain no three-term progression and still number at least $1983$ up to $10^5$?"],
+   "ok": ["三进制里只有 $0$ 和 $1$ 的数", "Those with only digits $0$ and $1$ in base three"], "why": ["这类数够多，也没有等差三项。后面三步来验证。", "There are enough of them and they contain no progression. The next three steps check this."],
+   "no": [[["三进制里只有 $0$ 和 $2$ 的数", "Those with only digits $0$ and $2$ in base three"], ["也没有等差三项，但每个都大了一倍，$10^5$ 以内只有 $1023$ 个。", "They contain no progression either, but each is twice as large. Only $1023$ are at most $10^5$."]], [["三进制里只有 $1$ 和 $2$ 的数", "Those with only digits $1$ and $2$ in base three"], ["$1,4,7$ 都在里面，三进制是 $1,11,21$，它们成等差。", "$1,4,7$ are all included, as $1,11,21$ in base three, and they form a progression."]]]},
+  {"ask": ["取三进制不超过 $11$ 位、数码只有 $0,1$ 的正整数。最大的是多少，共几个？", "Take positive integers with at most $11$ base-three digits, all $0$ or $1$. What is the largest, and how many are there?"],
+   "ok": ["最大 $88573$，共 $2047$ 个", "Largest $88573$, and $2047$ in all"], "why": ["最大是 $1+3+\\cdots+3^{10}=\\frac{3^{11}-1}2=88573<10^5$。个数是 $2^{11}-1=2047\\ge1983$。", "The largest is $1+3+\\cdots+3^{10}=\\frac{3^{11}-1}2=88573<10^5$. The number is $2^{11}-1=2047\\ge1983$."],
+   "no": [[["最大 $177146$，共 $2047$ 个", "Largest $177146$, and $2047$ in all"], ["$177146=3^{11}-1$ 的 $11$ 位全是 $2$，不在这类数里。", "$177146=3^{11}-1$ has all $11$ digits equal to $2$, so it is not of this kind."]], [["最大 $88573$，共 $1023$ 个", "Largest $88573$, and $1023$ in all"], ["$11$ 位各有 $2$ 种选法，是 $2^{11}-1$。$1023=2^{10}-1$ 少算了一位。", "Each of $11$ digits has $2$ options, giving $2^{11}-1$. The count $1023=2^{10}-1$ misses a digit."]]]},
+  {"ask": ["设这类数里 $x,y,z$ 满足 $x+z=2y$。$2y$ 的三进制数码有什么特点？", "Suppose $x,y,z$ from this set satisfy $x+z=2y$. What do the base-three digits of $2y$ look like?"],
+   "ok": ["只有 $0$ 和 $2$", "Only $0$ and $2$"], "why": ["$y$ 的数码是 $0$ 或 $1$，乘 2 后是 $0$ 或 $2$，不进位。", "The digits of $y$ are $0$ or $1$. Doubling gives $0$ or $2$ with no carry."],
+   "no": [[["只有 $0$ 和 $1$", "Only $0$ and $1$"], ["这是 $y$ 的数码。乘 2 后 $1$ 变成 $2$。", "Those are the digits of $y$. Doubling turns $1$ into $2$."]], [["$0,1,2$ 都可能", "Any of $0,1,2$"], ["$2<3$，乘 2 不进位，出不来 $1$。", "$2<3$, so doubling has no carry and never produces a $1$."]]]},
+  {"ask": ["$x+z$ 每一位也不进位。由 $x+z=2y$ 推出什么？", "Adding $x+z$ has no carries either. What follows from $x+z=2y$?"],
+   "ok": ["$x,z$ 每一位都相同，所以 $x=z$", "$x,z$ agree in every digit, so $x=z$"], "why": ["每一位的和是 $0$ 或 $2$，只能是 $0+0$ 或 $1+1$。三个不同的数不成等差，任选 $1983$ 个即可。", "Each digit sum is $0$ or $2$, so it is $0+0$ or $1+1$. No three distinct numbers form a progression. Pick any $1983$ of them."],
+   "no": [[["$x,z$ 每一位都不同，所以 $x\\ne z$", "$x,z$ differ in every digit, so $x\\ne z$"], ["数码不同时这一位的和是 $1$，而 $2y$ 里没有 $1$。", "Different digits add to $1$, but $2y$ has no digit $1$."]], [["$x,z$ 只有末位一定相同，所以 $x-z$ 是 $3$ 的倍数", "$x,z$ must agree only in the last digit, so $3\\mid x-z$"], ["没有进位，每一位都能单独比较，不只是末位。", "With no carries every digit can be compared, not only the last."]]]}
+ ]
+}

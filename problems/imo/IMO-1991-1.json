@@ -1,0 +1,27 @@
+{
+ "key": "IMO-1991-1", "sub": "G", "kind": "p", "d": 2.5, "r": 0, "min": 10, "tags": ["EUCLID", "INEQ"],
+ "source": {"series": "IMO", "year": 1991, "no": "1"},
+ "text": ["给定三角形 $ABC$，$I$ 是它的内心。$\\angle A,\\angle B,\\angle C$ 的内角平分线分别交对边于 $A^\\prime,B^\\prime,C^\\prime$。证明 $$\\frac14<\\frac{AI\\cdot BI\\cdot CI}{AA^\\prime\\cdot BB^\\prime\\cdot CC^\\prime}\\le\\frac8{27}.$$", "Given a triangle $ABC$, let $I$ be the centre of its inscribed circle. The internal bisectors of the angles $A,B,C$ meet the opposite sides in $A^\\prime,B^\\prime,C^\\prime$ respectively. Prove that $$\\frac14<\\frac{AI\\cdot BI\\cdot CI}{AA^\\prime\\cdot BB^\\prime\\cdot CC^\\prime}\\le\\frac8{27}.$$"],
+ "hint": ["先把 $\\frac{AI}{AA^\\prime}$ 用三边表示出来。下界要用到三边能围成三角形。", "Write $\\frac{AI}{AA^\\prime}$ in terms of the sides. The lower bound needs the triangle inequality."],
+ "way": ["把三个比都写成边长的分式，上界用均值不等式，下界用三角形不等式换元。", "Turn each ratio into a fraction in the sides. Use AM–GM above and a triangle substitution below."],
+ "traps": [
+  [["$I$ 把每条角平分线分成 $2:1$，所以乘积总是 $\\frac8{27}$。", "$I$ divides each bisector in the ratio $2:1$, so the product is always $\\frac8{27}$."], ["分成 $2:1$ 的是重心。内心只有在正三角形里才这样。", "That is the centroid. The incentre does so only in an equilateral triangle."]],
+  [["上下界都用均值不等式，只要 $a,b,c$ 是正数。", "Get both bounds from AM–GM, using only that $a,b,c$ are positive."], ["均值不等式只给上界。只用正数，$b,c$ 趋于 $0$ 时式子也趋于 $0$。", "AM–GM gives only the upper bound. With positivity alone, letting $b,c\\to0$ sends the expression to $0$."]],
+  [["逐个估计，证明每个比 $\\frac{AI}{AA^\\prime}$ 都不超过 $\\frac23$，再相乘。", "Show that each ratio $\\frac{AI}{AA^\\prime}$ is at most $\\frac23$, then multiply."], ["单个比可以超过 $\\frac23$。$a$ 很小时，它接近 $1$。", "A single ratio can exceed $\\frac23$. When $a$ is small it is close to $1$."]]
+ ],
+ "fig": {"pts": {"A": [1.6, 4.1], "B": [0.0, 0.0], "C": [5.4, 0.0], "I": [2.105483, 1.438474], "A'": [2.378682, 0.0], "B'": [3.306365, 2.258922], "C'": [0.786157, 2.014528]}, "seg": ["AB", "BC", "CA"], "dash": ["AA'", "BB'", "CC'"], "facts": [["col", "B", "A'", "C"], ["col", "C", "B'", "A"], ["col", "A", "C'", "B"], ["angeq", "BAA'", "CAA'"], ["angeq", "ABB'", "CBB'"], ["angeq", "ACC'", "BCC'"], ["col", "A", "I", "A'"], ["col", "B", "I", "B'"], ["col", "C", "I", "C'"], ["less", "IA'", "AI"]]},
+ "steps": [
+  {"ask": ["设 $BC=a,CA=b,AB=c$，$p=a+b+c$。$\\frac{AI}{AA^\\prime}$ 等于什么？", "Let $BC=a,CA=b,AB=c$ and $p=a+b+c$. What is $\\frac{AI}{AA^\\prime}$?"],
+   "ok": "$\\dfrac{b+c}p$", "why": ["$\\frac{IA^\\prime}{AA^\\prime}$ 是三角形 $IBC$ 和 $ABC$ 的面积比 $\\frac ap$，用 $1$ 减去它。", "$\\frac{IA^\\prime}{AA^\\prime}$ is the area ratio of $IBC$ to $ABC$, which is $\\frac ap$. Subtract it from $1$."],
+   "no": [["$\\dfrac ap$", ["这是 $\\frac{IA^\\prime}{AA^\\prime}$，是靠近边的那一段。", "That is $\\frac{IA^\\prime}{AA^\\prime}$, the part next to the side."]], ["$\\dfrac{b+c}a$", ["这是 $\\frac{AI}{IA^\\prime}$，分母不是整条 $AA^\\prime$。", "That is $\\frac{AI}{IA^\\prime}$. The denominator is not the whole of $AA^\\prime$."]]]},
+  {"ask": ["三个比是 $\\frac{b+c}p,\\frac{c+a}p,\\frac{a+b}p$。怎样得到上界？", "The ratios are $\\frac{b+c}p,\\frac{c+a}p,\\frac{a+b}p$. How do we get the upper bound?"],
+   "ok": ["它们的和是 $2$，所以积不超过 $\\left(\\frac23\\right)^3$", "Their sum is $2$, so the product is at most $\\left(\\frac23\\right)^3$"], "why": ["三个正数用均值不等式，$a=b=c$ 时取等。", "AM–GM for three positive numbers, with equality when $a=b=c$."],
+   "no": [[["它们的和是 $1$，所以积不超过 $\\left(\\frac13\\right)^3$", "Their sum is $1$, so the product is at most $\\left(\\frac13\\right)^3$"], ["每条边在分子里出现两次，和是 $2$。", "Each side appears twice in the numerators, so the sum is $2$."]], [["它们的和是 $2$，所以积不小于 $\\left(\\frac23\\right)^3$", "Their sum is $2$, so the product is at least $\\left(\\frac23\\right)^3$"], ["和固定时，均值不等式给积的上界，不是下界。", "For a fixed sum AM–GM bounds the product from above, not below."]]]},
+  {"ask": ["下界要用三角形不等式。写 $\\frac{b+c}p=\\frac{1+u}2$，$u$ 是什么？", "The lower bound needs the triangle inequality. Write $\\frac{b+c}p=\\frac{1+u}2$. What is $u$?"],
+   "ok": "$\\dfrac{b+c-a}p$", "why": ["$1+u=\\frac{2(b+c)}p$。三角形不等式说明 $u>0$，同样定义 $v,w$，$u+v+w=1$。", "$1+u=\\frac{2(b+c)}p$. The triangle inequality gives $u>0$. Define $v,w$ likewise, and $u+v+w=1$."],
+   "no": [["$\\dfrac{b+c}{2p}$", ["代回去不对，$\\frac{1+u}2$ 会带上多余的 $\\frac12$。", "Substituting back fails: $\\frac{1+u}2$ gets an extra $\\frac12$."]], ["$\\dfrac{a-b-c}p$", ["符号反了，这个数是负的。", "The sign is wrong. This number is negative."]]]},
+  {"ask": ["现在乘积是 $\\frac{(1+u)(1+v)(1+w)}8$，$u,v,w>0$，$u+v+w=1$。为什么大于 $\\frac14$？", "The product is now $\\frac{(1+u)(1+v)(1+w)}8$ with $u,v,w>0$ and $u+v+w=1$. Why is it above $\\frac14$?"],
+   "ok": ["展开后分子是 $2+uv+vw+wu+uvw>2$", "The numerator expands to $2+uv+vw+wu+uvw>2$"], "why": ["前两部分是 $1+(u+v+w)=2$，其余各项都是正的。", "The first part is $1+(u+v+w)=2$, and every other term is positive."],
+   "no": [[["由均值不等式，分子不小于 $\\left(\\frac43\\right)^3>2$", "By AM–GM the numerator is at least $\\left(\\frac43\\right)^3>2$"], ["$\\left(\\frac43\\right)^3$ 是分子的上界，不是下界。", "$\\left(\\frac43\\right)^3$ is an upper bound for the numerator, not a lower one."]], [["每个因子都大于 $1$，所以分子大于 $2$", "Every factor is above $1$, so the numerator is above $2$"], ["每个因子大于 $1$，只能说明积大于 $1$。", "Factors above $1$ only show that the product is above $1$."]]]}
+ ]
+}

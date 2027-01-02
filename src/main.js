@@ -5,14 +5,14 @@ function syncLang(){document.documentElement.lang=lang()==='zh'?'zh-Hans':'en';d
 function refresh(reset=true){
  if(Legacy.working())return;
  syncLang();if(ui==='life'&&!game?.lab){WorldStage.distribute(game);Memories.arrive(game);Memories.finish(game);persist()}
- const state=Theatre.view(),screen={start:Home,new:Create,plan:Day,story:Day,event:Brief,exam:Sheet,report:Result,year:Year,end:Year,lab:Practice}[state];
+ const state=Theatre.view(),screen={start:Home,new:Create,plan:Day,story:Day,event:Brief,exam:Sheet,report:Result,year:Year,end:Year,lab:Practice,hall:Hall}[state];
  const regions=screen.view(),warning=Theatre.saveWarning();
  if(warning)regions.warning=warning;
  Kit.mount(state,regions,reset);
  Trophies.announce()
 }
 function leaveView(){
- cancelAI();resetLocalNotes();if(game&&!game.lab)persist();
+ if(game&&!game.lab)persist();
  game=null;activeCards.clear();paperDraft=[];renderWait++;ui='start';refresh()
 }
 function changeLang(en){EN=en;storeLocal(uiLangKey,lang());refresh(false)}
@@ -108,23 +108,31 @@ async function control(raw){if(!/^(new|language|cast|intro|home|close|edition|la
  case 'dailyWay':if(['easy','standard'].includes(arg)){Easy.setPref(arg==='easy');Daily.open()}return;
  case 'dailyGo':return Daily.start();
  case 'shareDaily':return Daily.share();
+ case 'hall':return idx?Hall.open(idx):Hall.enter(Hall.lastYear());
+ case 'hallWay':if(['easy','standard'].includes(arg))return Hall.way(arg);return;
+ case 'hallOne':return Hall.one(idx,Number(tail[0]));
+ case 'hallSit':return Hall.sit(idx);
+ case 'hallBack':return Hall.back();
+ case 'quest':return Quests.open(p);
+ case 'questGo':return Quests.go(p);
+ case 'keepsakes':return Quests.room();
  case 'rush':return Rush.start();
  case 'rushNext':if(Rush.live()&&a.path>=0)return Rush.go();return;
  case 'rushShare':return Rush.share();
  case 'poster':return Poster.open();
  case 'posterSave':return Poster.save();
  case 'sound':Sound.toggle();return Kit.more();
- case 'quickOne':return Home.one();
  case 'briefInfo':if(beforeCompetition(p))Brief.info();return;
  case 'campSubject':if(beforeCompetition(p)&&curr().side==='camp'&&FIELDS.includes(arg)){p.subject=arg;refresh(false)}return;
  case 'dayMenu':return Day.menu();
  case 'moreTraining':return Day.extra();
- case 'localTraining':return Day.local();
+ case 'courses':return Courses.open(arg||'open');
+ case 'courseArea':if(selectTrainingSubject(p,arg)){refresh(false);Courses.open(tail[0])}return;
  case 'fiveStudy':return Day.five();
  case 'difficulty':if(ui==='new'&&['easy','standard'].includes(arg)){setup.easy=arg==='easy';refresh(false)}return;
  case 'errata':return Errata.open(idx,tail[0]==='show');
  case 'errataTex':if(ui==='lab'&&lab.browse&&REVIEW_NOTES[idx]?.tex)saveFile('IMO-review-'+idx+'.tex',REVIEW_NOTES[idx].tex,'text/plain');return;
- case 'skillBook':return pop(t('特技与训练','Moves and training'),skillPanel(p)+actions(btn('trainingGuide',t('成长规则','Training guide'),'inkBtn')+btn('trickGuide',t('特技说明','Moves'))));
+ case 'skillBook':return pop(t('特技','Moves'),skillPanel(p));
  case 'collectionHome':return Memories.browse(arg,tail[0]);
  case 'homePicture':return Memories.homePicture(idx);
  case 'collection':return Memories.gallery(ui==='new'?setup:p,idx);
@@ -157,21 +165,11 @@ async function control(raw){if(!/^(new|language|cast|intro|home|close|edition|la
  case 'resume':return resumeState(savedGame);
  case 'new':initSetup();ui='new';return refresh();
  case 'shelf':await Files.titles();return openShelf();
- case 'synthesisToggle':{
-   if(ui!=='lab'||!lab?.browse)return;
-   const on=lab.search.entry!=='synthetic';
-   lab.search.entry=on?'synthetic':'any';
-   if(on&&!filterShelf().length){
-     for(const key of ['group','grade','year','area','topic','band','source']){lab.search[key]='any';if(filterShelf().length)break}
-   }
-   lab.pg=0;refresh(false);return
- }
  case 'papers':lab.browse=false;return refresh();
  case 'single':return playSingle(arg);
- case 'randomSingle':{const options=filterShelf(),newOnes=options.filter(x=>!localDeck().has(x.id));return playSingle(pick(varyActivity(newOnes.length?newOnes:options,localDeck()))?.id)}
+ case 'randomSingle':{const options=filterShelf(),newOnes=shelfFresh(options);return playSingle(pick(varyActivity(newOnes.length?newOnes:options,localDeck()))?.id)}
  case 'sheetPage':lab.pg=clamp(lab.pg+idx,0,Math.max(0,Math.ceil(filterShelf().length/shelfSize)-1));return refresh(false);
  case 'lab':initSetup(false);initLab();ui='lab';return refresh();
- case 'labBack':ui='lab';game=null;refresh();return;
  case 'cast':if(ui==='new'){Cast.choose(idx);return refresh(false)}return;
  case 'place':if(byId(arg)){setup.id=arg;setup.jr=false;refresh(false)}return;
  case 'name':enteredLatin=false;setup.hero=draftHero(setup.girl);setup.personEdit=false;return refresh(false);
@@ -196,7 +194,7 @@ async function control(raw){if(!/^(new|language|cast|intro|home|close|edition|la
   if(savedGame)return ask(t('开始另一段生涯？','Start a new career?'),note(t('新的自动存档会覆盖上一次进度。你也可以先在存档菜单保存旧生涯。','This replaces the auto-save. Use Saves first to keep a copy of your previous career.')),'launchNow');
   return start(setup)
  }
- case 'launchNow':resetLocalNotes();return start(setup);
+ case 'launchNow':return start(setup);
  case 'abilities':return viewAbilities();
  case 'tiers':return tiers();
  case 'saves':await Files.holdSlots();return saveMenu();
@@ -210,28 +208,18 @@ async function control(raw){if(!/^(new|language|cast|intro|home|close|edition|la
  case 'readSlot':return ask(t('从存档继续？','Load this save?'),hint(t('将替换当前自动存档。','This replaces the auto-save.')),'slotRead:'+idx);
  case 'slotRead':await Files.holdSlots();return resumeState(loadSlot(idx));
  case 'importNow':return resumeState(queuedSave);
- case 'guide':return guide();
+ case 'guide':return Guide.open(arg||undefined);
  case 'trophies':return Trophies.room(arg);
- case 'bank':return overview();
- case 'resourceFocus':if(selectTrainingSubject(p,arg)){refresh(false);viewResources();modal.querySelector?.('[data-act="resourceFocus:'+arg+'"]')?.scrollIntoView?.({block:'nearest'})}return;
  case 'mentorReview':return requestMentor();
  case 'schoolAction':return schoolAction(arg,tail[0]);
  case 'puzzleClub':return PuzzleClub.open(idx);
  case 'puzzleSend':return PuzzleClub.send(idx,Number(tail[0]));
- case 'tutorAtlas':return TutorAtlas.open(arg,tail[0]);
  case 'campTake':return TutorAtlas.take(arg,tail[0]);
- case 'resourcesMap':return viewResources();
  case 'resources':return explainResources(p,arg);
- case 'trickGuide':return trickGuide();
- case 'trainingGuide':return trainingGuide();
  case 'schedule':return schedule();
  case 'logs':return viewJournal();
  case 'notebook':return viewNotebook();
- case 'aboutCourse':{
-   let r=byId(p.id);
-   pop(t('当地资源','Local resources'),`<h3>${esc(R(r.online))}</h3><p class="mt">${esc(R(r.env))}</p>${note(t('真实课程有年级、语言和报名限制。游戏内课程均为模拟，不收取真实费用。','Schools, age and registration rules affect real courses. All game activities use fictional credits.'))}`);return
- }
- case 'train':if(!p.pending){cancelAI();train(arg)}return;
+ case 'train':if(!p.pending)train(arg);return;
  case 'story':return decide(idx);
  case 'topic':if(selectTrainingSubject(p,arg))refresh(false);return;
  case 'forward':{
@@ -276,10 +264,8 @@ async function control(raw){if(!/^(new|language|cast|intro|home|close|edition|la
 async function examControl(raw){
  const [k,x]=raw.split(':'),i=Number(x),ex=game?.ex;
  if(game?.easy&&ex&&['aiWriting','aiFeedback','doubt','consider','activate','memory','hint','aid','strike','returnEntry','resumeRoute','trail','fastStep','digit','erase','opt','confirmChoice','stepback'].includes(k))return;
- if(k!=='aid'&&k.startsWith('ai'))return aiAction(k,x);
  if(!ex)return;
  const a=currentQ(),b=currentPaper(),card=currentRecord(a);
- if(['route','opt','confirmChoice','stepback'].includes(k)&&anyWaiting())cancelAI();
  switch(k){
  case 'doubt':return HalfCredit.toggle(i);
  case 'consider':return considerTrick(a,x);
@@ -295,7 +281,7 @@ async function examControl(raw){
  case 'tex':if(card.tex&&(!card.reviewFigure||game.phase==='report'))saveFile(`IMO-figure-${a.id}.tex`,card.tex,'text/plain');break;
  case 'route':if(a.easy)return Sheet.pickMethod(a,i);Sheet.reset();return chooseRoute(a,i);
  case 'methodConfirm':if(a.easy)return Sheet.confirmMethod(a);return;
- case 'strike':if(!b.closed){cancelAI();markRoute(a,i)}return;
+ case 'strike':if(!b.closed)markRoute(a,i);return;
  case 'returnEntry':return returnToEntry();
  case 'resumeRoute':return Sheet.back(a);
  case 'trail':return Sheet.trail(a);
@@ -318,15 +304,15 @@ async function examControl(raw){
  case 'confirmChoice':Sheet.commit();break;
  case 'stepback':if(!b.closed&&!a.writing&&Number.isInteger(i)&&i>=0&&written(a).length>i){a.retried=true;written(a).splice(i);if(a.doubt>=i)delete a.doubt;clearPendingCards(a);refresh(false);Sheet.focus()}break;
  case 'jump':if(b.qs[i]){
-   cancelAI();Sheet.reset();
+   Sheet.reset();
    if(b.closed)Result.show(!(Result.isOpen()&&b.focus===i));
    b.focus=i;restorePendingCards();game.aid={};refresh(!b.closed)
   }break;
  case 'quitPaper':if(!game.lab&&!ex.event.drill)return;Kit.confirm(t('退出练习？','Leave practice?'),t('没交的答案不会保存。','Unfinished answers will not be saved.'),'quitNow',t('退出','Leave'));break;
- case 'quitNow':if(!game.lab&&!ex.event.drill)return;if(!closedCareerReview(ex))invalidateTrainingPlan();if(game.lab)resetLocalNotes();activeCards.clear();paperDraft=[];
-  if(game.lab){const e=ex.event;game=null;ui=e.mixed||e.daily||e.rush?'start':'lab'}else{game.phase=ex.returnPhase;game.ex=null}refresh();break;
+ case 'quitNow':if(!game.lab&&!ex.event.drill)return;if(!closedCareerReview(ex))invalidateTrainingPlan();activeCards.clear();paperDraft=[];
+  if(game.lab){const e=ex.event;if(e.hall)return Hall.back();game=null;ui=e.mixed||e.daily||e.rush?'start':'lab'}else{game.phase=ex.returnPhase;game.ex=null}refresh();break;
  case 'submit':return checkSubmission(b);
- case 'seal':if(!b.closed){cancelAI();Sheet.reset();Result.show(false);return feedbackReview()}break;
+ case 'seal':if(!b.closed){Sheet.reset();Result.show(false);return settle()}break;
  case 'nextPaper':if(b.closed)return advancePaper();break
  }
 }
@@ -365,7 +351,6 @@ document.addEventListener('compositionend',ev=>{if(ui==='new'&&ev.target.dataset
 document.addEventListener('input',ev=>{
  const el=ev.target;
  if(el.dataset.person&&ui==='new'){nameInput(el,ev);const title=app.querySelector?.('[data-display-name]');if(title)title.textContent=displayName(setup)}
- else if(!(game?.easy&&el.id==='attempt'))aiInput(el)
 });
 $('readsave').addEventListener('change',async ev=>{
  const f=ev.target.files[0];

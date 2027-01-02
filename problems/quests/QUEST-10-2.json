@@ -1,0 +1,173 @@
+{
+ "key": "QUEST-10-2",
+ "sub": "C",
+ "kind": "q",
+ "d": 0,
+ "r": 1100,
+ "min": 4,
+ "tags": [
+  "LOGIC"
+ ],
+ "source": {
+  "series": [
+   "捷克数学奥林匹克",
+   "Czech Mathematical Olympiad"
+  ],
+  "year": 2005,
+  "no": 6
+ },
+ "text": [
+  "五个孩子依次说：\n“昨天是星期一。”“今天是星期四。”“后天是星期五。”“明天是星期六。”“前天是星期二。”\n只要告诉你有几个人说谎，你马上就能知道今天星期几。今天是星期几？",
+  "Five children speak in turn.\n“Yesterday was Monday.” “Today is Thursday.” “The day after tomorrow is Friday.” “Tomorrow is Saturday.” “The day before yesterday was Tuesday.”\nIf you were told how many of them are lying, you would know at once what day it is. What day is it today?"
+ ],
+ "hint": [
+  "把每句话都改成“今天是星期几”。",
+  "Turn every sentence into “today is …”."
+ ],
+ "way": [
+  "把五句话都换成“今天是星期几”，再数一数。",
+  "Turn all five into “today is …” and count them up."
+ ],
+ "traps": [
+  [
+   [
+    "假设第一个孩子说真话，一路推下去。",
+    "Suppose the first child is telling the truth and carry on from there."
+   ],
+   [
+    "没有理由相信第一个孩子。五个人地位一样。",
+    "There is no reason to trust the first child over the others."
+   ]
+  ],
+  [
+   [
+    "不知道有几个人说谎，所以没法判断。",
+    "We are not told how many are lying, so it cannot be decided."
+   ],
+   [
+    "“知道了就能定下来”本身就是条件。",
+    "The fact that the number would settle it is itself a clue."
+   ]
+  ],
+  [
+   [
+    "五句话里至少一句是真的，挑最像的一句。",
+    "At least one sentence is true, so pick the likeliest."
+   ],
+   [
+    "也可能五句都是假的，比如今天是星期日。",
+    "All five could be false, for instance on a Sunday."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "“后天是星期五”就是说今天星期几？",
+    "“The day after tomorrow is Friday” means today is which day?"
+   ],
+   "ok": [
+    "星期三",
+    "Wednesday"
+   ],
+   "why": [
+    "星期五往前数两天。",
+    "Count back two days from Friday."
+   ],
+   "no": [
+    [
+     [
+      "星期四",
+      "Thursday"
+     ],
+     [
+      "那样明天就是星期五了。",
+      "Then tomorrow would be Friday."
+     ]
+    ],
+    [
+     [
+      "星期日",
+      "Sunday"
+     ],
+     [
+      "要往前数两天，不是往后。",
+      "Count back two days, not forward."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "五句话依次说今天是星期二、四、三、五、四。要是今天星期三，几个人说真话？",
+    "The five sentences say today is Tuesday, Thursday, Wednesday, Friday, Thursday. If it were Wednesday, how many would be telling the truth?"
+   ],
+   "ok": [
+    "1 个",
+    "1"
+   ],
+   "why": [
+    "只有第三个孩子。星期二、星期五也都是 1 个。",
+    "Only the third child. Tuesday and Friday also give 1."
+   ],
+   "no": [
+    [
+     [
+      "2 个",
+      "2"
+     ],
+     [
+      "说星期三的只有一个人。",
+      "Only one child says Wednesday."
+     ]
+    ],
+    [
+     [
+      "0 个",
+      "0"
+     ],
+     [
+      "第三个孩子说的正是星期三。",
+      "The third child says exactly that."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "知道人数就能定下来，说明这个人数只对应一天。今天是星期几？",
+    "The number settles it, so it must fit only one day. What day is it?"
+   ],
+   "ok": [
+    "星期四",
+    "Thursday"
+   ],
+   "why": [
+    "2 个人说真话只有星期四。1 个有三天，0 个也有三天，都定不下来。",
+    "Two truths happen only on Thursday. One truth fits three days and so does none."
+   ],
+   "no": [
+    [
+     [
+      "星期三",
+      "Wednesday"
+     ],
+     [
+      "1 个人说真话时，还可能是星期二、星期五。",
+      "One truth also fits Tuesday and Friday."
+     ]
+    ],
+    [
+     [
+      "星期日",
+      "Sunday"
+     ],
+     [
+      "没人说真话时，还可能是星期一、星期六。",
+      "No truths also fits Monday and Saturday."
+     ]
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1989-6", "sub": "C", "kind": "p", "d": 3.8384, "r": 0, "min": 11, "tags": ["COUNT", "COMB"],
+ "source": {"series": "IMO", "year": 1989, "no": "6"},
+ "text": ["设 $n$ 是正整数。集合 $\\{1,2,\\dots,2n\\}$ 的一个排列 $(x_1,x_2,\\dots,x_{2n})$，如果对 $\\{1,2,\\dots,2n-1\\}$ 中至少一个 $i$ 有 $|x_i-x_{i+1}|=n$，就说它具有性质 $P$。证明：对每个 $n$，具有性质 $P$ 的排列比不具有性质 $P$ 的排列多。", "A permutation $(x_1,x_2,\\dots,x_{2n})$ of the set $\\{1,2,\\dots,2n\\}$, where $n$ is a positive integer, is said to have property $P$ if $|x_i-x_{i+1}|=n$ for at least one $i$ in $\\{1,2,\\dots,2n-1\\}$. Show that, for each $n$, there are more permutations with property $P$ than without."],
+ "hint": ["差为 $n$ 的数只有 $n$ 对。数一数某一对相邻的排列。", "Only $n$ pairs differ by $n$. Count the permutations in which a given pair is adjacent."],
+ "way": ["用容斥的前两项，估计有性质 $P$ 的排列数。", "Estimate the number with property $P$ by the first two terms of inclusion–exclusion."],
+ "traps": [
+  [["把每一对相邻的排列数直接相加，就是有性质 $P$ 的排列数。", "Add the counts for each adjacent pair. The sum is the number with property $P$."], ["两对同时相邻的排列被数了两次。$n=2$ 时相加得 $24$，实际只有 $16$ 个。", "Permutations with two adjacent pairs are counted twice. For $n=2$ the sum is $24$, but the true number is $16$."]],
+  [["把没有性质 $P$ 的排列倒过来写，和有性质 $P$ 的配对。", "Reverse each permutation without property $P$ to match it with one that has it."], ["倒序以后相邻的还是相邻，仍然没有性质 $P$。", "Reversing keeps the same neighbours, so property $P$ is still missing."]],
+  [["对 $n$ 归纳，在短排列里插入两个新数，性质 $P$ 会保留。", "Use induction: insert two new numbers into a shorter permutation, and property $P$ survives."], ["新数可能正好插在相邻的那一对中间，把它们拆开。", "A new number may go right between the adjacent pair and separate them."]]
+ ],
+ "steps": [
+  {"ask": ["设 $A_j$ 是 $j$ 与 $n+j$ 相邻的排列的集合。$|A_j|$ 是多少？", "Let $A_j$ be the set of permutations in which $j$ and $n+j$ are adjacent. What is $|A_j|$?"],
+   "ok": "$2\\cdot(2n-1)!$", "why": ["把这一对捆成一个，共 $2n-1$ 个对象来排，捆内有两种次序。", "Tie the pair together. There are $2n-1$ objects to arrange, and 2 orders inside the pair."],
+   "no": [["$(2n-1)!$", ["漏了捆内的两种次序。", "This misses the two orders inside the pair."]], ["$2\\cdot(2n-2)!$", ["捆好后还有 $2n-1$ 个对象，那一捆也要参加排列。", "After tying there are $2n-1$ objects, since the tied pair is arranged too."]]]},
+  {"ask": ["$i\\ne j$ 时，$|A_i\\cap A_j|$ 是多少？", "For $i\\ne j$, what is $|A_i\\cap A_j|$?"],
+   "ok": "$4\\cdot(2n-2)!$", "why": ["两对各捆成一个，共 $2n-2$ 个对象，每捆各有两种次序。", "Tie both pairs. There are $2n-2$ objects, and each pair has 2 orders."],
+   "no": [["$2\\cdot(2n-2)!$", ["两捆各有两种次序，要乘 $2\\times2$。", "Each of the two pairs has 2 orders, so the factor is $2\\times2$."]], ["$4\\cdot(2n-1)!$", ["捆两对以后，对象少了两个，是 $2n-2$ 个。", "Tying two pairs removes two objects, leaving $2n-2$."]]]},
+  {"ask": ["令 $S=\\sum|A_j|-\\sum_{i<j}|A_i\\cap A_j|$，$N$ 是有性质 $P$ 的排列数。$N$ 和 $S$ 有什么关系？", "Let $S=\\sum|A_j|-\\sum_{i<j}|A_i\\cap A_j|$, and let $N$ count the permutations with property $P$. How are $N$ and $S$ related?"],
+   "ok": "$N\\ge S$", "why": ["属于 $r\\ge1$ 个 $A_j$ 的排列，在 $S$ 里算了 $r-\\binom r2\\le1$ 次。", "A permutation in $r\\ge1$ of the sets is counted $r-\\binom r2\\le1$ times in $S$."],
+   "no": [["$N\\le S$", ["$r=3$ 时只算了 $3-3=0$ 次，$S$ 会偏小，不会偏大。", "For $r=3$ it is counted $3-3=0$ times, so $S$ can be too small, never too large."]], ["$N=S$", ["容斥后面还有三个集合的交，$n\\ge3$ 时不为 0。", "Inclusion–exclusion has further terms with three sets, which are non-zero for $n\\ge3$."]]]},
+  {"ask": ["把 $S=n\\cdot2(2n-1)!-\\binom n2\\cdot4(2n-2)!$ 化简。", "Simplify $S=n\\cdot2(2n-1)!-\\binom n2\\cdot4(2n-2)!$."],
+   "ok": "$2n^2\\cdot(2n-2)!$", "why": ["提出 $2n(2n-2)!$，括号里是 $(2n-1)-(n-1)=n$。", "Take out $2n(2n-2)!$. The bracket is $(2n-1)-(n-1)=n$."],
+   "no": [["$2n\\cdot(2n-2)!$", ["括号里 $(2n-1)-(n-1)=n$，不是 1。", "The bracket is $(2n-1)-(n-1)=n$, not 1."]], ["$2n(3n-2)\\cdot(2n-2)!$", ["两项相减，括号里是 $(2n-1)-(n-1)$，不是相加。", "The terms are subtracted, so the bracket is $(2n-1)-(n-1)$, not a sum."]]]},
+  {"ask": ["$S$ 占全部 $(2n)!$ 个排列的多少？", "What fraction of all $(2n)!$ permutations is $S$?"],
+   "ok": "$\\frac n{2n-1}$", "why": ["$\\frac{2n^2(2n-2)!}{2n(2n-1)(2n-2)!}=\\frac n{2n-1}>\\frac12$，所以有性质 $P$ 的超过一半。", "$\\frac{2n^2(2n-2)!}{2n(2n-1)(2n-2)!}=\\frac n{2n-1}>\\frac12$, so more than half have property $P$."],
+   "no": [["$\\frac n{2n+1}$", ["$(2n)!=2n(2n-1)(2n-2)!$，分母里是 $2n-1$。", "$(2n)!=2n(2n-1)(2n-2)!$, so the denominator is $2n-1$."]], ["$\\frac1{2n-1}$", ["分子有 $2n^2$，约去 $2n$ 还剩 $n$。", "The numerator has $2n^2$. After cancelling $2n$ there is still an $n$."]]]}
+ ]
+}

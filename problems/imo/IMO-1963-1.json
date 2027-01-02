@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1963-1", "sub": "A", "kind": "p", "d": 2.0, "r": 0, "min": 9, "tags": ["EQ"],
+ "source": {"series": "IMO", "year": 1963, "no": "1"},
+ "text": ["求方程 $\\sqrt{x^2-p}+2\\sqrt{x^2-1}=x$ 的所有实根，其中 $p$ 是实参数。", "Find all real roots of the equation $\\sqrt{x^2-p}+2\\sqrt{x^2-1}=x$, where $p$ is a real parameter."],
+ "hint": ["每平方一次，就记下一个符号条件。最后靠这些条件定 $p$ 的范围。", "Each time you square, record a sign condition. Those conditions fix the range of $p$."],
+ "way": ["移项后平方两次，求出 $x^2$，再用两个符号条件定出 $p$ 的范围。", "Rearrange and square twice to find $x^2$, then use the two sign conditions to fix the range of $p$."],
+ "traps": [
+  [["平方两次求出 $x$ 就结束，对每个 $p$ 都写这个根。", "Square twice, solve for $x$, and give that root for every $p$."], ["平方会带来增根。$p=-1$ 时算出 $x=\\frac5{\\sqrt{24}}$，代回去左边大于右边。", "Squaring adds false roots. For $p=-1$ it gives $x=\\frac5{\\sqrt{24}}$, where the left side is too big."]],
+  [["直接把原式两边平方，左边变成 $x^2-p+4(x^2-1)$，就没有根号了。", "Square directly: the left side becomes $x^2-p+4(x^2-1)$ and no roots remain."], ["漏了交叉项 $4\\sqrt{(x^2-p)(x^2-1)}$，根号还在。", "The cross term $4\\sqrt{(x^2-p)(x^2-1)}$ is missing, so roots remain."]],
+  [["左边随 $x$ 递增，所以对每个 $p$ 都恰好有一个根。", "The left side increases with $x$, so there is exactly one root for every $p$."], ["右边也随 $x$ 递增，两边可能不相交。$p=2$ 时就没有根。", "The right side increases too, so they need not meet. For $p=2$ there is no root."]]
+ ],
+ "steps": [
+  {"ask": ["左边是两个非负数相加。由此 $x$ 的范围是什么？", "The left side is a sum of non-negative numbers. What range does this give for $x$?"],
+   "ok": "$x\\ge1$", "why": ["左边不小于 0，所以 $x\\ge0$。又要 $x^2\\ge1$。", "The left side is at least 0, so $x\\ge0$. We also need $x^2\\ge1$."],
+   "no": [[["$x\\ge1$ 或 $x\\le-1$", "$x\\ge1$ or $x\\le-1$"], ["$x$ 等于左边，不会是负数。", "$x$ equals the left side, so it is not negative."]], ["$x>1$", ["$p=0$ 时 $x=1$ 是根：$1+0=1$。", "For $p=0$, $x=1$ is a root: $1+0=1$."]]]},
+  {"ask": ["移项得 $\\sqrt{x^2-p}=x-2\\sqrt{x^2-1}$，再平方。要保持等价，需要加上什么条件？", "Write $\\sqrt{x^2-p}=x-2\\sqrt{x^2-1}$ and square. Which extra condition keeps this an equivalence?"],
+   "ok": "$x^2\\le\\frac43$", "why": ["右边要非负：$x\\ge2\\sqrt{x^2-1}$，即 $x^2\\ge4x^2-4$。", "The right side must be non-negative: $x\\ge2\\sqrt{x^2-1}$, that is, $x^2\\ge4x^2-4$."],
+   "no": [["$x^2\\ge p$", ["平方后 $x^2-p$ 等于一个平方，这条自动成立，挡不住增根。", "After squaring, $x^2-p$ equals a square, so this holds anyway and blocks no false root."]], [["不用加，$x\\ge1$ 就够了", "Nothing, $x\\ge1$ is enough"], ["$x=2$ 时右边是 $2-2\\sqrt3<0$，不可能等于一个平方根。", "At $x=2$ the right side is $2-2\\sqrt3<0$, which cannot equal a square root."]]]},
+  {"ask": ["整理得 $4x\\sqrt{x^2-1}=4x^2-4+p$。再平方一次，得到什么？", "This simplifies to $4x\\sqrt{x^2-1}=4x^2-4+p$. What does squaring again give?"],
+   "ok": "$8(2-p)x^2=(4-p)^2$", "why": ["$16x^4-16x^2=16x^4-8(4-p)x^2+(4-p)^2$，消去 $16x^4$。", "$16x^4-16x^2=16x^4-8(4-p)x^2+(4-p)^2$, and $16x^4$ cancels."],
+   "no": [["$8(2+p)x^2=(4-p)^2$", ["$-16+8(4-p)=16-8p$，$p$ 前面是负号。", "$-16+8(4-p)=16-8p$, so $p$ carries a minus sign."]], ["$8(6-p)x^2=(4-p)^2$", ["左边的 $-16x^2$ 没有变号，应是 $32-8p-16$。", "The $-16x^2$ on the left has the wrong sign. It should be $32-8p-16$."]]]},
+  {"ask": ["所以 $p<2$，$x^2=\\frac{(4-p)^2}{8(2-p)}$。这次平方又要求 $4x^2-4+p\\ge0$。两个条件合起来，$p$ 的范围是什么？", "So $p<2$ and $x^2=\\frac{(4-p)^2}{8(2-p)}$. This squaring also needs $4x^2-4+p\\ge0$. What do the two conditions give for $p$?"],
+   "ok": "$0\\le p\\le\\frac43$", "why": ["$4x^2-4+p=\\frac{p(4-p)}{2(2-p)}\\ge0$ 给出 $p\\ge0$。$x^2\\le\\frac43$ 化为 $(3p-4)(p+4)\\le0$。", "$4x^2-4+p=\\frac{p(4-p)}{2(2-p)}\\ge0$ gives $p\\ge0$. $x^2\\le\\frac43$ becomes $(3p-4)(p+4)\\le0$."],
+   "no": [["$-4\\le p\\le\\frac43$", ["这只用了 $x^2\\le\\frac43$。$p<0$ 时 $4x^2-4+p<0$。", "This uses only $x^2\\le\\frac43$. For $p<0$ we get $4x^2-4+p<0$."]], ["$0\\le p<2$", ["漏了 $x^2\\le\\frac43$。$p=1.5$ 时 $x^2=1.5625$，太大。", "This drops $x^2\\le\\frac43$. At $p=1.5$ we get $x^2=1.5625$, which is too big."]]]},
+  {"ask": ["最后的答案是什么？", "What is the final answer?"],
+   "ok": ["$0\\le p\\le\\frac43$ 时只有 $x=\\frac{4-p}{\\sqrt{8(2-p)}}$，其他 $p$ 无实根", "$x=\\frac{4-p}{\\sqrt{8(2-p)}}$ only, for $0\\le p\\le\\frac43$; no real root for other $p$"], "why": ["$x^2-1=\\frac{p^2}{8(2-p)}\\ge0$，每步都能倒推回去，所以它确实是根。", "$x^2-1=\\frac{p^2}{8(2-p)}\\ge0$, and every step reverses, so this really is a root."],
+   "no": [[["$0\\le p\\le\\frac43$ 时有 $x=\\pm\\frac{4-p}{\\sqrt{8(2-p)}}$，其他 $p$ 无实根", "$x=\\pm\\frac{4-p}{\\sqrt{8(2-p)}}$ for $0\\le p\\le\\frac43$; no real root for other $p$"], ["$x\\ge1$，负的那个要舍去。", "$x\\ge1$, so the negative value is rejected."]], [["$p<2$ 时只有 $x=\\frac{4-p}{\\sqrt{8(2-p)}}$，其他 $p$ 无实根", "$x=\\frac{4-p}{\\sqrt{8(2-p)}}$ only, for $p<2$; no real root for other $p$"], ["$p<2$ 只保证 $x^2$ 有意义。$p<0$ 或 $p>\\frac43$ 时它是增根。", "$p<2$ only makes $x^2$ meaningful. For $p<0$ or $p>\\frac43$ the value is a false root."]]]}
+ ]
+}

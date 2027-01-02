@@ -1,0 +1,398 @@
+{
+ "key": "IMO-1983-2",
+ "sub": "G",
+ "kind": "p",
+ "d": 3.3,
+ "r": 0,
+ "min": 10,
+ "tags": [
+  "EUCLID",
+  "TRANS"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1983,
+  "no": "2"
+ },
+ "text": [
+  "同一平面上两个不相等的圆 $C_1,C_2$ 交于两个不同的点，$A$ 是其中一个，圆心分别是 $O_1,O_2$。一条公切线切 $C_1$ 于 $P_1$，切 $C_2$ 于 $P_2$。另一条公切线切 $C_1$ 于 $Q_1$，切 $C_2$ 于 $Q_2$。$M_1$ 是 $P_1Q_1$ 的中点，$M_2$ 是 $P_2Q_2$ 的中点。证明 $\\angle O_1AO_2=\\angle M_1AM_2$。",
+  "Let $A$ be one of the two distinct points of intersection of two unequal coplanar circles $C_1$ and $C_2$ with centres $O_1$ and $O_2$ respectively. One of the common tangents to the circles touches $C_1$ at $P_1$ and $C_2$ at $P_2$, while the other touches $C_1$ at $Q_1$ and $C_2$ at $Q_2$. Let $M_1$ be the midpoint of $P_1Q_1$ and $M_2$ the midpoint of $P_2Q_2$. Prove that $\\angle O_1AO_2=\\angle M_1AM_2$."
+ ],
+ "hint": [
+  "两条公切线的交点是什么中心？",
+  "What kind of centre is the intersection of the two tangents?"
+ ],
+ "way": [
+  "设两条公切线交于 $S$，用位似算出 $SA^2$，再用相似三角形换角。",
+  "Let the tangents meet at $S$, compute $SA^2$ by homothety, then move the angles with similar triangles."
+ ],
+ "fig": {
+  "pts": {
+   "A": [
+    1.22,
+    1.5848
+   ],
+   "O_1": [
+    0,
+    0
+   ],
+   "O_2": [
+    4,
+    0
+   ],
+   "P_1": [
+    -0.6,
+    1.90788
+   ],
+   "P_2": [
+    3.04,
+    3.05261
+   ],
+   "Q_1": [
+    -0.6,
+    -1.90788
+   ],
+   "Q_2": [
+    3.04,
+    -3.05261
+   ],
+   "M_1": [
+    -0.6,
+    0
+   ],
+   "M_2": [
+    3.04,
+    0
+   ]
+  },
+  "seg": [
+   [
+    "P_1",
+    "P_2"
+   ],
+   [
+    "Q_1",
+    "Q_2"
+   ],
+   [
+    "P_1",
+    "Q_1"
+   ],
+   [
+    "P_2",
+    "Q_2"
+   ],
+   [
+    "A",
+    "O_1"
+   ],
+   [
+    "A",
+    "O_2"
+   ],
+   [
+    "A",
+    "M_1"
+   ],
+   [
+    "A",
+    "M_2"
+   ]
+  ],
+  "circ": [
+   [
+    "O_1",
+    "P_1"
+   ],
+   [
+    "O_2",
+    "P_2"
+   ]
+  ],
+  "facts": [
+   [
+    "on",
+    "A",
+    [
+     "O_1",
+     "P_1"
+    ]
+   ],
+   [
+    "on",
+    "A",
+    [
+     "O_2",
+     "P_2"
+    ]
+   ],
+   [
+    "on",
+    "Q_1",
+    [
+     "O_1",
+     "P_1"
+    ]
+   ],
+   [
+    "on",
+    "Q_2",
+    [
+     "O_2",
+     "P_2"
+    ]
+   ],
+   [
+    "tan",
+    [
+     "P_1",
+     "P_2"
+    ],
+    [
+     "O_1",
+     "P_1"
+    ]
+   ],
+   [
+    "tan",
+    [
+     "P_1",
+     "P_2"
+    ],
+    [
+     "O_2",
+     "P_2"
+    ]
+   ],
+   [
+    "tan",
+    [
+     "Q_1",
+     "Q_2"
+    ],
+    [
+     "O_1",
+     "P_1"
+    ]
+   ],
+   [
+    "tan",
+    [
+     "Q_1",
+     "Q_2"
+    ],
+    [
+     "O_2",
+     "P_2"
+    ]
+   ],
+   [
+    "mid",
+    "M_1",
+    [
+     "P_1",
+     "Q_1"
+    ]
+   ],
+   [
+    "mid",
+    "M_2",
+    [
+     "P_2",
+     "Q_2"
+    ]
+   ],
+   [
+    "angeq",
+    [
+     "O_1",
+     "A",
+     "O_2"
+    ],
+    [
+     "M_1",
+     "A",
+     "M_2"
+    ]
+   ]
+  ]
+ },
+ "traps": [
+  [
+   [
+    "证明 $\\triangle O_1AO_2$ 和 $\\triangle M_1AM_2$ 相似，对应角就相等。",
+    "Show that $\\triangle O_1AO_2$ and $\\triangle M_1AM_2$ are similar, so the angles agree."
+   ],
+   [
+    "不相似。可以算出 $AM_1=AM_2$，而 $AO_1\\ne AO_2$。",
+    "They are not similar. One finds $AM_1=AM_2$, while $AO_1\\ne AO_2$."
+   ]
+  ],
+  [
+   [
+    "证明 $A,O_1,M_1,O_2$ 共圆，再用同弧上的圆周角。",
+    "Show that $A,O_1,M_1,O_2$ are concyclic and use angles on the same arc."
+   ],
+   [
+    "$M_1$ 在直线 $O_1O_2$ 上。三点共线，不可能共圆。",
+    "$M_1$ lies on the line $O_1O_2$. Three collinear points cannot lie on a circle."
+   ]
+  ],
+  [
+   [
+    "作公共弦，证明它同时平分这两个角，再比较一半。",
+    "Draw the common chord, show it bisects both angles, and compare the halves."
+   ],
+   [
+    "公共弦垂直于 $O_1O_2$。$AO_1\\ne AO_2$，它不平分 $\\angle O_1AO_2$。",
+    "The common chord is perpendicular to $O_1O_2$. As $AO_1\\ne AO_2$, it does not bisect $\\angle O_1AO_2$."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "两条公切线交于 $S$，$S,M_1,O_1,M_2,O_2$ 共线。在直角 $\\triangle SP_1O_1$ 中，$SP_1^2$ 等于什么？",
+    "The tangents meet at $S$, and $S,M_1,O_1,M_2,O_2$ are collinear. In the right triangle $SP_1O_1$, what is $SP_1^2$?"
+   ],
+   "ok": "$SM_1\\cdot SO_1$",
+   "why": [
+    "$P_1M_1$ 是斜边 $SO_1$ 上的高，用射影定理。",
+    "$P_1M_1$ is the altitude to the hypotenuse $SO_1$."
+   ],
+   "no": [
+    [
+     "$SM_1\\cdot M_1O_1$",
+     [
+      "这是高的平方 $P_1M_1^2$。",
+      "That is the square of the altitude, $P_1M_1^2$."
+     ]
+    ],
+    [
+     "$SO_1\\cdot M_1O_1$",
+     [
+      "这是另一条直角边的平方 $O_1P_1^2$。",
+      "That is the square of the other leg, $O_1P_1^2$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "以 $S$ 为中心的位似把 $C_1$ 变成 $C_2$。直线 $SA$ 再交 $C_1$ 于 $A'$。$A'$ 变成哪一点？",
+    "The homothety with centre $S$ takes $C_1$ to $C_2$. Line $SA$ meets $C_1$ again at $A'$. Where does $A'$ go?"
+   ],
+   "ok": [
+    "点 $A$",
+    "To $A$"
+   ],
+   "why": [
+    "$C_1$ 上的 $A',A$ 依次变成 $C_2$ 上的两个交点。$A$ 在 $C_2$ 上又不是自己的像，所以是 $A'$ 的像。",
+    "$A'$ and $A$ go to the two points of $C_2$ on this line. $A$ is on $C_2$ and is not its own image, so it is the image of $A'$."
+   ],
+   "no": [
+    [
+     [
+      "直线 $SA$ 与 $C_2$ 的另一个交点",
+      "To the other point where $SA$ meets $C_2$"
+     ],
+     [
+      "那是 $A$ 的像。位似保持先后次序。",
+      "That is the image of $A$. The homothety keeps the order."
+     ]
+    ],
+    [
+     [
+      "两圆的另一个交点",
+      "To the other common point of the circles"
+     ],
+     [
+      "像一定在直线 $SA$ 上，另一个交点不在。",
+      "The image stays on line $SA$, and the other common point is not on it."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "位似比 $k=\\frac{SO_2}{SO_1}$，所以 $SA=k\\cdot SA'$，而 $SA\\cdot SA'=SP_1^2$。$SA^2$ 等于什么？",
+    "With ratio $k=\\frac{SO_2}{SO_1}$ we have $SA=k\\cdot SA'$, and $SA\\cdot SA'=SP_1^2$. What is $SA^2$?"
+   ],
+   "ok": "$SM_1\\cdot SO_2$",
+   "why": [
+    "$SA^2=k\\cdot SP_1^2=k\\cdot SM_1\\cdot SO_1$。同样也等于 $SM_2\\cdot SO_1$。",
+    "$SA^2=k\\cdot SP_1^2=k\\cdot SM_1\\cdot SO_1$. It also equals $SM_2\\cdot SO_1$."
+   ],
+   "no": [
+    [
+     "$SM_1\\cdot SO_1$",
+     [
+      "这是 $SP_1^2$，漏乘了 $k$。",
+      "That is $SP_1^2$. The factor $k$ is missing."
+     ]
+    ],
+    [
+     "$SM_2\\cdot SO_2$",
+     [
+      "这是 $SP_2^2=k^2SP_1^2$，多乘了一个 $k$。",
+      "That is $SP_2^2=k^2SP_1^2$, with one factor $k$ too many."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "由 $SA^2=SM_1\\cdot SO_2$ 得到一对相似三角形。哪两个角相等？",
+    "$SA^2=SM_1\\cdot SO_2$ gives a pair of similar triangles. Which angles are equal?"
+   ],
+   "ok": "$\\angle SAO_2=\\angle SM_1A$",
+   "why": [
+    "$\\frac{SA}{SM_1}=\\frac{SO_2}{SA}$，又有公共角 $S$，所以 $\\triangle SAO_2\\sim\\triangle SM_1A$。",
+    "$\\frac{SA}{SM_1}=\\frac{SO_2}{SA}$ and the angle at $S$ is shared, so $\\triangle SAO_2\\sim\\triangle SM_1A$."
+   ],
+   "no": [
+    [
+     "$\\angle SAO_2=\\angle SAM_1$",
+     [
+      "$M_1$ 和 $O_2$ 是直线上两个不同的点，这两个角不相等。",
+      "$M_1$ and $O_2$ are different points of the line, so these angles differ."
+     ]
+    ],
+    [
+     "$\\angle SAO_2=\\angle SM_2A$",
+     [
+      "$\\angle SM_2A$ 对应的是 $\\angle SAO_1$，来自 $SA^2=SM_2\\cdot SO_1$。",
+      "$\\angle SM_2A$ matches $\\angle SAO_1$, from $SA^2=SM_2\\cdot SO_1$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "同理 $\\angle SAO_1=\\angle SM_2A$。最后怎么算？",
+    "Likewise $\\angle SAO_1=\\angle SM_2A$. How do we finish?"
+   ],
+   "ok": "$\\angle O_1AO_2=\\angle SM_1A-\\angle SM_2A=\\angle M_1AM_2$",
+   "why": [
+    "$\\angle SM_1A$ 是 $\\triangle AM_1M_2$ 的外角。",
+    "$\\angle SM_1A$ is an exterior angle of $\\triangle AM_1M_2$."
+   ],
+   "no": [
+    [
+     "$\\angle O_1AO_2=\\angle SAM_2-\\angle SAO_1=\\angle M_1AM_2$",
+     [
+      "$\\angle SAM_2-\\angle SAO_1$ 是 $\\angle O_1AM_2$。$M_2$ 和 $O_2$ 不是同一点。",
+      "$\\angle SAM_2-\\angle SAO_1$ is $\\angle O_1AM_2$, and $M_2$ and $O_2$ are different points."
+     ]
+    ],
+    [
+     "$\\angle O_1AO_2=\\angle SM_1A+\\angle SM_2A=\\angle M_1AM_2$",
+     [
+      "$\\angle O_1AO_2=\\angle SAO_2-\\angle SAO_1$，是减不是加。",
+      "$\\angle O_1AO_2=\\angle SAO_2-\\angle SAO_1$. This is a difference, not a sum."
+     ]
+    ]
+   ]
+  }
+ ]
+}

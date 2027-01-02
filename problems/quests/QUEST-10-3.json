@@ -1,0 +1,155 @@
+{
+ "key": "QUEST-10-3",
+ "sub": "C",
+ "kind": "q",
+ "d": 0,
+ "r": 1250,
+ "min": 5,
+ "tags": [
+  "COUNT",
+  "INV"
+ ],
+ "source": {
+  "series": [
+   "拉脱维亚数学奥林匹克",
+   "Latvian Mathematical Olympiad"
+  ],
+  "year": 2026
+ },
+ "text": [
+  "24 个黑方块和 25 个白方块，随便摞成一座塔。每个黑方块上，写下它上方白方块的个数。每个白方块上，写下它上方黑方块的个数。写下的数加起来是多少？",
+  "Stack 24 black cubes and 25 white cubes into a tower in any order. On each black cube write how many white cubes are above it. On each white cube write how many black cubes are above it. What do all the numbers add up to?"
+ ],
+ "hint": [
+  "先试一黑一白，再试两黑一白。",
+  "Try one black and one white, then two black and one white."
+ ],
+ "way": [
+  "不看单个方块，看每一对“一黑一白”。",
+  "Look at each pair of one black and one white, not at single cubes."
+ ],
+ "traps": [
+  [
+   [
+    "总和跟怎么摞有关，所以没有固定答案。",
+    "The total depends on the order, so there is no fixed answer."
+   ],
+   [
+    "试两黑一白，三种摞法的总和都是 2。",
+    "Try two black and one white. All three orders give 2."
+   ]
+  ],
+  [
+   [
+    "黑的全放上面，这时每个黑方块写 0，总和就是 0。",
+    "Put all the black cubes on top. They all show 0, so the total is 0."
+   ],
+   [
+    "下面的白方块每个都写 24。",
+    "Each white cube below shows 24."
+   ]
+  ],
+  [
+   [
+    "写下的数是 $1,2,\\ldots,49$，用求和公式。",
+    "The numbers are $1,2,\\ldots,49$, so use the sum formula."
+   ],
+   [
+    "每个数只数另一种颜色，不是数上面全部的方块。",
+    "Each number counts only the other colour, not everything above."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "只有一黑一白时，写下的两个数加起来是多少？",
+    "With just one black and one white cube, what do the two numbers add up to?"
+   ],
+   "ok": "$1$",
+   "why": [
+    "谁在下面，谁就写 1，上面的写 0。",
+    "The lower cube shows 1 and the upper one shows 0."
+   ],
+   "no": [
+    [
+     "$0$",
+     [
+      "下面那个上方有一个另一种颜色的。",
+      "The lower cube has one of the other colour above it."
+     ]
+    ],
+    [
+     "$2$",
+     [
+      "上面那个的上方什么都没有，写 0。",
+      "The upper cube has nothing above it, so it shows 0."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "在大塔里随便挑一对黑白方块。这一对给总和贡献多少？",
+    "Pick any black cube and any white cube in the big tower. How much does this pair add to the total?"
+   ],
+   "ok": [
+    "总是 1",
+    "Always 1"
+   ],
+   "why": [
+    "两个里总有一个在下面，它把另一个数了一次。",
+    "One of them is lower, and it counts the other exactly once."
+   ],
+   "no": [
+    [
+     [
+      "黑的在上才有 1",
+      "1 only if the black one is on top"
+     ],
+     [
+      "黑的在下时，黑方块也会数到白的。",
+      "If the black one is lower, it counts the white one."
+     ]
+    ],
+    [
+     [
+      "要看中间隔几个",
+      "It depends on how far apart they are"
+     ],
+     [
+      "写的是个数，隔多远都只数一次。",
+      "The numbers are counts, so distance does not matter."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "所有的数加起来是多少？",
+    "What do all the numbers add up to?"
+   ],
+   "ok": "$600$",
+   "why": [
+    "黑白成对共有 $24\\times25=600$ 对，每对贡献 1。",
+    "There are $24\\times25=600$ pairs, each adding 1."
+   ],
+   "no": [
+    [
+     "$1176$",
+     [
+      "这是 49 个里任选两个的对数，同色的不算。",
+      "That counts all pairs from 49 cubes, including pairs of one colour."
+     ]
+    ],
+    [
+     "$300$",
+     [
+      "每一对都贡献 1，不用除以 2。",
+      "Every pair adds 1, so do not halve it."
+     ]
+    ]
+   ]
+  }
+ ]
+}

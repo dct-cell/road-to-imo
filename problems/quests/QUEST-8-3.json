@@ -1,0 +1,165 @@
+{
+ "key": "QUEST-8-3",
+ "sub": "A",
+ "kind": "q",
+ "d": 0,
+ "r": 1100,
+ "min": 3,
+ "tags": [
+  "ARITH",
+  "INEQ"
+ ],
+ "source": {
+  "series": [
+   "马来西亚 IMONST",
+   "Malaysia IMONST"
+  ],
+  "year": 2023,
+  "no": 2
+ },
+ "text": [
+  "一家猫舍有 50 只猫，分属 5 个品种。把 5 个品种的只数乘起来，正好是 100000。每个品种各有几只？",
+  "A cattery has 50 cats of 5 breeds. Multiply the numbers of cats of each breed and you get exactly 100000. How many cats of each breed are there?"
+ ],
+ "hint": [
+  "5 个数的和一定是 50，乘积最大能到多少？",
+  "The five numbers add up to 50. How large can their product be?"
+ ],
+ "way": [
+  "和不变时，两个数越接近，乘积越大。",
+  "With the sum fixed, two numbers give a larger product when they are closer."
+ ],
+ "traps": [
+  [
+   [
+    "5 个数里有一个是 20000，其余都是小数。",
+    "One of the five numbers is 20000 and the rest are small."
+   ],
+   [
+    "一共才 50 只猫。",
+    "There are only 50 cats in all."
+   ]
+  ],
+  [
+   [
+    "只要乘积对就行，随便找一组因数。",
+    "Any set of factors with the right product will do."
+   ],
+   [
+    "$1\\times1\\times10\\times100\\times100$ 的积也对，和却是 212。",
+    "$1\\times1\\times10\\times100\\times100$ has the right product but adds up to 212."
+   ]
+  ],
+  [
+   [
+    "$100000\\div50=2000$，再把 2000 拆开。",
+    "Work out $100000\\div50=2000$, then split 2000."
+   ],
+   [
+    "50 是和，不是其中一个因数。",
+    "50 is the sum, not one of the factors."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "两个品种有 12 只和 8 只，积是 96。改成 11 只和 9 只，积是多少？",
+    "Two breeds have 12 and 8 cats, product 96. Change them to 11 and 9. What is the product now?"
+   ],
+   "ok": "$99$",
+   "why": [
+    "$11\\times9=99$，变大了。再挪一只是 $10\\times10=100$。",
+    "$11\\times9=99$, which is larger. One more step gives $10\\times10=100$."
+   ],
+   "no": [
+    [
+     "$96$",
+     [
+      "和没变，积会变。",
+      "The sum stays the same but the product changes."
+     ]
+    ],
+    [
+     "$95$",
+     [
+      "两个数靠近，积会变大。$11\\times9=99$。",
+      "Moving closer makes the product larger: $11\\times9=99$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "要是 5 个数不全是 10，就有一个多于 10，一个少于 10。从多的挪一只到少的，总乘积怎样？",
+    "If the five numbers are not all 10, one is above 10 and one is below. Move one cat from the larger to the smaller. What happens to the product?"
+   ],
+   "ok": [
+    "一定变大",
+    "It always grows"
+   ],
+   "why": [
+    "两个数更接近，它们的积变大，另外三个没动。",
+    "Those two get closer, so their product grows. The other three stay put."
+   ],
+   "no": [
+    [
+     [
+      "一定变小",
+      "It always shrinks"
+     ],
+     [
+      "看上一步，$12\\times8$ 变成 $11\\times9$，变大了。",
+      "In the last step, $12\\times8$ became $11\\times9$, which is larger."
+     ]
+    ],
+    [
+     [
+      "有时变大，有时变小",
+      "Sometimes larger, sometimes smaller"
+     ],
+     [
+      "多的和少的至少差 2，挪一只不会更远，积一定变大。",
+      "The two differ by at least 2, so moving one cat always helps."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "一直挪到全是 10，乘积是 100000。每个品种各有几只？",
+    "Keep going until all five are 10, where the product is 100000. How many of each breed are there?"
+   ],
+   "ok": [
+    "都是 10 只",
+    "10 of each"
+   ],
+   "why": [
+    "只要不全是 10，乘积就小于 100000。",
+    "Unless all are 10, the product is below 100000."
+   ],
+   "no": [
+    [
+     [
+      "8、9、10、11、12 只",
+      "8, 9, 10, 11 and 12"
+     ],
+     [
+      "和是 50，积是 95040，不够。",
+      "The sum is 50 but the product is 95040, too small."
+     ]
+    ],
+    [
+     [
+      "5、5、10、10、20 只",
+      "5, 5, 10, 10 and 20"
+     ],
+     [
+      "和是 50，积只有 50000。",
+      "The sum is 50 but the product is only 50000."
+     ]
+    ]
+   ]
+  }
+ ]
+}

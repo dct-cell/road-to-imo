@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1974-1", "sub": "N", "kind": "p", "d": 2.67, "r": 0, "min": 10, "tags": ["DIO", "DIV"],
+ "source": {"series": "IMO", "year": 1974, "no": "1"},
+ "text": ["甲、乙、丙三人玩一个游戏。三张卡片上各写一个整数 $p,q,r$，满足 $0<p<q<r$。把卡片洗匀后每人发一张，每人按自己卡片上的数领取同样多的筹码。然后收回卡片重新洗匀，筹码留在各人手里。\n这样的过程（洗牌、发牌、领筹码）至少进行了两轮。最后一轮结束后，甲共有 20 个筹码，乙有 10 个，丙有 9 个，并且乙在最后一轮得到 $r$ 个筹码。问：第一轮谁得到 $q$ 个筹码？", "Three players $A$, $B$ and $C$ play the following game. On each of three cards an integer is written, and these numbers $p,q,r$ satisfy $0<p<q<r$. The cards are shuffled and one is dealt to each player. Each then receives the number of counters shown on his card. Then the cards are shuffled again; the counters remain with the players.\nThis process (shuffling, dealing, giving out counters) takes place for at least two rounds. After the last round, $A$ has 20 counters in all, $B$ has 10 and $C$ has 9. In the last round $B$ received $r$ counters. Who received $q$ counters in the first round?"],
+ "hint": ["每轮发出的筹码总数都一样。先看三人一共有多少。", "Every round hands out the same total. Start with how many counters there are altogether."],
+ "way": ["用总数 39 的因数定出轮数，再用乙的 10 个和甲的 20 个夹出 $r$。", "Factor the total 39 to get the number of rounds, then trap $r$ using $B$'s 10 and $A$'s 20."],
+ "traps": [
+  [["三人共 39 个筹码，所以 $p+q+r=39$，再分给三个人。", "There are 39 counters, so $p+q+r=39$. Then share them out."], ["至少有两轮，39 是几轮加起来的总数。", "There are at least two rounds, and 39 is the total over all of them."]],
+  [["甲的筹码最多，所以甲每轮都拿 $r$，第一轮就剩乙和丙来分。", "$A$ has the most, so $A$ always gets $r$, leaving $B$ and $C$ to share the rest."], ["最后一轮的 $r$ 是乙拿的，甲不可能每轮都拿 $r$。", "$B$ got $r$ in the last round, so $A$ cannot have had $r$ every time."]],
+  [["只对甲列方程：若干个 $p,q,r$ 相加得 20，解出三个数。", "Write one equation for $A$: some of $p,q,r$ add to 20. Solve it."], ["一个方程有很多组解，比如 $5+6+9$、$8+8+4$，定不下来。", "One equation has many solutions, such as $5+6+9$ and $8+8+4$."]]
+ ],
+ "steps": [
+  {"ask": ["三人一共 $20+10+9=39$ 个筹码。轮数和 $p+q+r$ 各是多少？", "Altogether there are $20+10+9=39$ counters. What are the number of rounds and $p+q+r$?"],
+   "ok": ["3 轮，$p+q+r=13$", "3 rounds, $p+q+r=13$"], "why": ["$39=$ 轮数 $\\times(p+q+r)$。$p+q+r\\ge1+2+3=6$，轮数至少是 2。", "$39=$ rounds $\\times(p+q+r)$, with $p+q+r\\ge1+2+3=6$ and at least 2 rounds."],
+   "no": [[["13 轮，$p+q+r=3$", "13 rounds, $p+q+r=3$"], ["三个不同的正整数，和至少是 6。", "Three different positive integers add to at least 6."]], [["1 轮，$p+q+r=39$", "1 round, $p+q+r=39$"], ["题目说至少进行了两轮。", "The problem says there were at least two rounds."]]]},
+  {"ask": ["乙三轮共得 10，其中一轮是 $r$。甲三轮共得 20。$r$ 在什么范围？", "$B$ got 10 in three rounds, one of them $r$. $A$ got 20 in three rounds. What is the range of $r$?"],
+   "ok": "$7\\le r\\le8$", "why": ["甲每轮最多 $r$，所以 $3r\\ge20$。乙另外两轮至少各 1，所以 $r\\le8$。", "$A$ gets at most $r$ each time, so $3r\\ge20$. $B$'s other two rounds give at least 1 each, so $r\\le8$."],
+   "no": [["$7\\le r\\le9$", ["$r=9$ 时乙另外两轮只剩 1 个，不够分。", "If $r=9$, $B$ has only 1 counter left for two other rounds."]], ["$6\\le r\\le8$", ["$r=6$ 时甲最多 18 个，到不了 20。", "If $r=6$, $A$ has at most 18, short of 20."]]]},
+  {"ask": ["为什么 $r=7$ 不行？", "Why is $r=7$ impossible?"],
+   "ok": ["甲最多得 $7+7+5=19$", "$A$ would get at most $7+7+5=19$"], "why": ["乙拿走一个 7，甲最多拿两个。$p+q=6$，所以 $q\\le5$。", "$B$ took one 7, so $A$ has at most two. Since $p+q=6$, we have $q\\le5$."],
+   "no": [[["$p+q=6$ 找不到两个不同的正整数", "$p+q=6$ has no solution in different positive integers"], ["$1+5$ 和 $2+4$ 都可以。", "Both $1+5$ and $2+4$ work."]], [["乙最多得 $7+1+1=9$", "$B$ would get at most $7+1+1=9$"], ["这是乙最少得到的数，不是最多。", "That is the least $B$ can get, not the most."]]]},
+  {"ask": ["现在 $r=8$，$p+q=5$。$p,q$ 是多少？", "Now $r=8$ and $p+q=5$. What are $p$ and $q$?"],
+   "ok": "$p=1,\\ q=4$", "why": ["乙另外两轮共得 2，只能是 $1+1$，所以 $p=1$。", "$B$'s other two rounds total 2, which must be $1+1$, so $p=1$."],
+   "no": [["$p=2,\\ q=3$", ["乙至少得 $8+2+2=12$，超过 10。", "$B$ would have at least $8+2+2=12$, more than 10."]], ["$p=1,\\ q=5$", ["三数之和变成 14，不是 13。", "The three numbers would add to 14, not 13."]]]},
+  {"ask": ["三张卡是 $1,4,8$，最后一轮的 8 给了乙。第一轮谁得 4？", "The cards are $1,4,8$, and $B$ got the last 8. Who got 4 in the first round?"],
+   "ok": ["丙，三轮依次得 $4,4,1$", "$C$, who got $4,4,1$ in order"], "why": ["甲的 20 只能是 $8,8,4$，4 在最后一轮。乙是 $1,1,8$，剩下的都归丙。", "$A$'s 20 must be $8,8,4$ with the 4 last. $B$ got $1,1,8$. The rest went to $C$."],
+   "no": [[["甲，三轮依次得 $4,8,8$", "$A$, who got $4,8,8$ in order"], ["最后一轮的 8 是乙拿的，甲的两个 8 在前两轮。", "$B$ had the last 8, so $A$'s two 8s came in the first two rounds."]], [["乙，三轮依次得 $4,1,8$", "$B$, who got $4,1,8$ in order"], ["$4+1+8=13$，乙只有 10 个。", "$4+1+8=13$, but $B$ has only 10."]]]}
+ ]
+}

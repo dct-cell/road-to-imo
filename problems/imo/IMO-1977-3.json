@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1977-3", "sub": "N", "kind": "p", "d": 3.44, "r": 0, "min": 10, "tags": ["DIV", "MOD"],
+ "source": {"series": "IMO", "year": 1977, "no": "3"},
+ "text": ["设 $n>2$ 是给定的整数，$V_n$ 是所有形如 $1+kn$（$k=1,2,\\dots$）的整数组成的集合。$m\\in V_n$ 如果不能写成 $m=pq$（$p,q\\in V_n$），就称 $m$ 在 $V_n$ 中不可分解。证明：存在 $r\\in V_n$，它能用不止一种方式写成 $V_n$ 中不可分解的数的乘积。（只有因子次序不同的乘积算同一种。）", "Let $n$ be a given integer $>2$, and let $V_n$ be the set of integers $1+kn$, where $k=1,2,\\dots$. A number $m\\in V_n$ is called indecomposable in $V_n$ if there do not exist numbers $p,q\\in V_n$ such that $pq=m$. Prove that there exists a number $r\\in V_n$ that can be expressed as the product of elements indecomposable in $V_n$ in more than one way. (Products which differ only in the order of their factors will be considered the same.)"],
+ "hint": ["找两个不在 $V_n$ 里的数 $a,b$，让 $a^2,b^2,ab$ 都在 $V_n$ 里。", "Find $a,b$ outside $V_n$ with $a^2$, $b^2$ and $ab$ all in $V_n$."],
+ "way": ["取 $a=n-1,b=2n-1$，比较 $a^2\\cdot b^2$ 和 $ab\\cdot ab$ 两种拆法。", "Take $a=n-1,b=2n-1$ and compare $a^2\\cdot b^2$ with $ab\\cdot ab$."],
+ "traps": [
+  [["把 $r$ 分解成素因数，再把素因数换个顺序，就有两种写法。", "Factor $r$ into primes and rearrange them to get two expressions."], ["只换次序算同一种，而且素因数不一定在 $V_n$ 里。", "Reordering does not count as different, and the primes need not lie in $V_n$."]],
+  [["取 $r=(n+1)(2n+1)$，$V_n$ 里最小的两个数相乘。", "Take $r=(n+1)(2n+1)$, the product of the two smallest members."], ["$n=3$ 时 $28=4\\times7$ 只有这一种写法。", "For $n=3$, $28=4\\times7$ is the only way."]],
+  [["证明 $V_n$ 里的每个数都有两种写法，随便取一个就行。", "Show that every member of $V_n$ has two expressions, then pick any."], ["不对。$n+1$ 本身不可分解，只有一种写法。", "False. $n+1$ is itself indecomposable, so it has only one."]]
+ ],
+ "steps": [
+  {"ask": ["找 $a,b\\notin V_n$，使 $a^2,b^2,ab$ 都在 $V_n$ 中。取哪一对？", "We want $a,b\\notin V_n$ with $a^2,b^2,ab$ all in $V_n$. Which pair works?"],
+   "ok": "$a=n-1,\\ b=2n-1$", "why": ["$a\\equiv b\\equiv-1\\pmod n$，两两相乘都余 1，而且都大于 1。", "$a\\equiv b\\equiv-1\\pmod n$, so every product is $\\equiv1$, and all exceed 1."],
+   "no": [["$a=n+1,\\ b=2n+1$", ["它们本身就在 $V_n$ 里，拆出来还是同一种。", "They already lie in $V_n$, so both groupings break up the same way."]], ["$a=n-1,\\ b=2n-2$", ["$ab\\equiv(-1)(-2)=2\\pmod n$，不在 $V_n$ 里。", "$ab\\equiv(-1)(-2)=2\\pmod n$, which is not in $V_n$."]]]},
+  {"ask": ["令 $r=a^2b^2=(ab)^2$。为什么 $V_n$ 中每个数都能写成不可分解的数的乘积？", "Let $r=a^2b^2=(ab)^2$. Why is every member of $V_n$ a product of indecomposable ones?"],
+   "ok": ["能拆就继续拆，因子越来越小，总会停下", "Keep splitting: the factors get smaller, so it must stop"], "why": ["$V_n$ 里的数都大于 1，所以拆出来的两个都比原数小。", "Members of $V_n$ exceed 1, so both factors are smaller than the original."],
+   "no": [[["分解成素因数，每个素数都不可分解", "Factor into primes, each of which is indecomposable"], ["素因数不一定在 $V_n$ 里。$n=3$ 时 $4=2\\times2$，$2\\notin V_3$。", "Primes need not be in $V_n$. For $n=3$, $4=2\\times2$ but $2\\notin V_3$."]], [["$V_n$ 里的数都不可分解，不用再拆", "All members of $V_n$ are indecomposable already"], ["$(n+1)^2$ 在 $V_n$ 里，就可以拆成 $(n+1)(n+1)$。", "$(n+1)^2$ is in $V_n$ and splits as $(n+1)(n+1)$."]]]},
+  {"ask": ["第一种写法从 $a^2\\cdot b^2$ 出发。为什么 $a^2=(n-1)^2$ 不可分解？", "The first expression starts from $a^2\\cdot b^2$. Why is $a^2=(n-1)^2$ indecomposable?"],
+   "ok": ["$V_n$ 中两数之积至少是 $(n+1)^2$", "Two members of $V_n$ multiply to at least $(n+1)^2$"], "why": ["$V_n$ 里最小的是 $n+1$，而 $(n-1)^2<(n+1)^2$。所以第一种写法里有因子 $a^2$。", "The least member is $n+1$, and $(n-1)^2<(n+1)^2$. So $a^2$ appears as a factor in the first expression."],
+   "no": [[["$(n-1)^2$ 的因数只有 $1,n-1,(n-1)^2$", "The only divisors of $(n-1)^2$ are $1,n-1,(n-1)^2$"], ["$n-1$ 不一定是素数，比如 $n=7$。", "$n-1$ need not be prime, for example $n=7$."]], [["$V_n$ 里的平方数都不可分解", "Squares in $V_n$ are never decomposable"], ["$(n+1)^2$ 是平方数，却能拆成 $(n+1)(n+1)$。", "$(n+1)^2$ is a square, yet it splits as $(n+1)(n+1)$."]]]},
+  {"ask": ["第二种写法：把 $ab$ 拆成不可分解的数，再写两遍。为什么里面没有因子 $a^2$？", "Second expression: split $ab$ into indecomposables and write them twice. Why does $a^2$ not appear?"],
+   "ok": ["它的每个因子都整除 $ab$，而 $a^2\\nmid ab$", "Each factor there divides $ab$, but $a^2\\nmid ab$"], "why": ["$a^2\\mid ab$ 就要 $a\\mid b=2a+1$，于是 $a\\mid1$，但 $a=n-1\\ge2$。两种写法不同，证完。", "$a^2\\mid ab$ would need $a\\mid b=2a+1$, so $a\\mid1$, but $a=n-1\\ge2$. The two expressions differ, as required."],
+   "no": [[["$ab$ 一定不可分解，所以因子只有 $ab$", "$ab$ is always indecomposable, so $ab$ is the only factor"], ["$n=5$ 时 $ab=4\\times9=36=6\\times6$，可以再拆。", "For $n=5$, $ab=4\\times9=36=6\\times6$ splits further."]], [["它的每个因子都小于 $a^2$", "Each factor there is smaller than $a^2$"], ["$n=3$ 时 $ab=10$ 不可分解，它比 $a^2=4$ 大。", "For $n=3$, $ab=10$ is indecomposable and larger than $a^2=4$."]]]}
+ ]
+}

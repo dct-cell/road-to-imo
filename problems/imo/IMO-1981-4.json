@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1981-4", "sub": "N", "kind": "p", "d": 4.7347, "r": 0, "min": 11, "tags": ["DIV", "NT"],
+ "source": {"series": "IMO", "year": 1981, "no": "4"},
+ "text": ["(a) 对哪些 $n>2$，存在 $n$ 个连续正整数组成的集合，使其中最大的数整除其余 $n-1$ 个数的最小公倍数？\n(b) 对哪些 $n>2$，恰好有一个集合具有这个性质？", "(a) For which values of $n>2$ is there a set of $n$ consecutive positive integers such that the largest number in the set is a divisor of the least common multiple of the remaining $n-1$ numbers?\n(b) For which values of $n>2$ is there exactly one set having the stated property?"],
+ "hint": ["把最大数拆成素数幂，一个一个看。", "Split the largest number into prime powers and treat them one at a time."],
+ "way": ["把条件改写成最大数 $M$ 与 $1,2,\\dots,n-1$ 之间的整除关系。", "Rewrite the condition as divisibility between the largest number $M$ and $1,2,\\dots,n-1$."],
+ "traps": [
+  [["只要最大数整除其余 $n-1$ 个数的乘积就够了。", "It is enough that the largest number divides the product of the other $n-1$ numbers."], ["$8$ 整除 $4\\cdot5\\cdot6\\cdot7=840$，但不整除最小公倍数 $420$。", "$8$ divides $4\\cdot5\\cdot6\\cdot7=840$ but not their least common multiple $420$."]],
+  [["取最大数为素数 $M\\ge n$，再调整其余的数。", "Take the largest number to be a prime $M\\ge n$ and adjust the others."], ["其余的数都小于 $M$，没有一个是 $M$ 的倍数，所以永远不行。", "The others are all smaller than $M$, so none is a multiple of $M$. This never works."]],
+  [["取最大数非常大，让其余的数含有足够多的因子。", "Take the largest number very large so that the others have plenty of factors."], ["其余只有 $n-1$ 个数。$M$ 的素数幂超过 $n-1$ 就不行，$M$ 反而不能太大。", "There are only $n-1$ other numbers. No prime power in $M$ may exceed $n-1$, so $M$ cannot be too large."]]
+ ],
+ "steps": [
+  {"ask": ["设最大数是 $M$，$p^e$ 是 $M$ 含的完整素数幂。若 $p^e$ 整除其余某个数 $M-j$，$1\\le j\\le n-1$，能推出什么？", "Let $M$ be the largest number and $p^e$ the exact power of a prime $p$ in $M$. Suppose $p^e$ divides another member $M-j$ with $1\\le j\\le n-1$. What follows?"],
+   "ok": "$p^e\\mid j,\\ p^e\\le n-1$", "why": ["$p^e$ 同时整除 $M$ 和 $M-j$，所以整除它们的差 $j$。", "$p^e$ divides both $M$ and $M-j$, so it divides their difference $j$."],
+   "no": [["$p^e\\mid n-1,\\ p^e\\le n-1$", ["整除的是某个 $j$，不一定是 $n-1$。例如 $n=6,M=12$，$4\\nmid5$。", "It divides some $j$, not necessarily $n-1$. For $n=6,M=12$ we have $4\\nmid5$."]], ["$p^e\\mid j,\\ p^e\\ge n$", ["$j\\le n-1$，整除 $j$ 的数不会超过 $j$。", "Since $j\\le n-1$, a divisor of $j$ cannot exceed $j$."]]]},
+  {"ask": ["反过来，设 $M\\ge n$，而且 $M$ 的每个完整素数幂 $p^e$ 都不超过 $n-1$。$M$ 一定整除其余数的最小公倍数吗？", "Conversely, let $M\\ge n$ and let every full prime power $p^e$ of $M$ be at most $n-1$. Must $M$ divide the lcm of the others?"],
+   "ok": ["一定，$M-p^e$ 就在其余的数里，它被 $p^e$ 整除", "Yes, $M-p^e$ is one of the others and is divisible by $p^e$"], "why": ["每个 $p^e$ 都整除最小公倍数，而它们两两互素，所以乘积 $M$ 也整除。", "Each $p^e$ divides the lcm, and they are pairwise coprime, so their product $M$ divides it."],
+   "no": [[["不一定，$M$ 的各个素数幂必须整除同一个 $M-j$", "No, all the prime powers of $M$ must divide the same $M-j$"], ["最小公倍数可以从不同的数里取不同的素数幂，不必来自同一个数。", "The lcm can take different prime powers from different numbers."]], [["不一定，$M-p^e$ 可能比集合里最小的数还小", "No, $M-p^e$ may be smaller than the least number in the set"], ["最小的数是 $M-n+1$，而 $p^e\\le n-1$，所以不会。", "The least number is $M-n+1$ and $p^e\\le n-1$, so this cannot happen."]]]},
+  {"ask": ["记 $L$ 为 $1,2,\\dots,n-1$ 的最小公倍数。题目的条件等价于什么？", "Let $L$ be the least common multiple of $1,2,\\dots,n-1$. What is the condition equivalent to?"],
+   "ok": ["$M\\mid L$ 且 $M\\ge n$", "$M\\mid L$ and $M\\ge n$"], "why": ["素数幂不超过 $n-1$，就是整除 $L$。最小的数 $M-n+1\\ge1$，所以 $M\\ge n$。", "A prime power divides $L$ exactly when it is at most $n-1$. The least number $M-n+1$ is at least 1, so $M\\ge n$."],
+   "no": [[["$M\\mid(n-1)!$ 且 $M\\ge n$", "$M\\mid(n-1)!$ and $M\\ge n$"], ["$n=5$ 时 $8\\mid4!$，但素数幂 $8$ 超过了 $4$。", "For $n=5$ we have $8\\mid4!$, but the prime power $8$ is greater than $4$."]], [["$M\\mid L$ 且 $M\\le n-1$", "$M\\mid L$ and $M\\le n-1$"], ["$M\\le n-1$ 时 $M-n+1\\le0$，集合里就有非正的数。", "If $M\\le n-1$, then $M-n+1\\le0$ and the set has a non-positive number."]]]},
+  {"ask": ["$n=3$ 和 $n=4$ 时，各有几个符合条件的集合？", "How many suitable sets are there for $n=3$ and for $n=4$?"],
+   "ok": ["$n=3$ 有 0 个，$n=4$ 有 1 个", "0 for $n=3$ and 1 for $n=4$"], "why": ["$n=3$ 时 $L=2$，没有不小于 3 的因数。$n=4$ 时 $L=6$，只有 $M=6$，集合是 $\\{3,4,5,6\\}$。", "For $n=3$, $L=2$ has no divisor that is at least 3. For $n=4$, $L=6$ gives only $M=6$, with set $\\{3,4,5,6\\}$."],
+   "no": [[["$n=3$ 有 1 个，$n=4$ 有 1 个", "1 for $n=3$ and 1 for $n=4$"], ["$n=3$ 时 $M$ 要整除 $2$ 又不小于 $3$，不可能。", "For $n=3$, $M$ would have to divide $2$ and be at least $3$."]], [["$n=3$ 有 0 个，$n=4$ 有 2 个", "0 for $n=3$ and 2 for $n=4$"], ["$6$ 的因数里 $3$ 小于 $n=4$，不能算。", "Among the divisors of $6$, the number $3$ is less than $n=4$ and does not count."]]]},
+  {"ask": ["$n\\ge5$ 时，取哪两个 $M$ 就能说明至少有两个集合？", "For $n\\ge5$, which two values of $M$ show that there are at least two sets?"],
+   "ok": "$(n-1)(n-2),\\ (n-2)(n-3)$", "why": ["相邻整数互素，所以乘积整除 $L$，且 $(n-2)(n-3)\\ge2(n-2)\\ge n$。于是 (a) 是 $n\\ge4$，(b) 是 $n=4$。", "Consecutive integers are coprime, so both products divide $L$, and $(n-2)(n-3)\\ge2(n-2)\\ge n$. So (a) is $n\\ge4$ and (b) is $n=4$."],
+   "no": [["$(n-1)(n-2),\\ (n-1)(n-3)$", ["$n-1$ 和 $n-3$ 可能有公因子 2。$n=5$ 时 $4\\cdot2=8$ 不整除 $L=12$。", "$n-1$ and $n-3$ may share a factor 2. For $n=5$, $4\\cdot2=8$ does not divide $L=12$."]], ["$n(n-1),\\ (n-1)(n-2)$", ["$n$ 是素数时不整除 $L$，$n(n-1)$ 就不行。", "If $n$ is prime it does not divide $L$, so $n(n-1)$ fails."]]]}
+ ]
+}

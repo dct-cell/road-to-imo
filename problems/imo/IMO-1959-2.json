@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1959-2", "sub": "A", "kind": "p", "d": 1.5, "r": 0, "min": 9, "tags": ["EQ"],
+ "source": {"series": "IMO", "year": 1959, "no": "2"},
+ "text": ["求满足 $\\sqrt{x+\\sqrt{2x-1}}+\\sqrt{x-\\sqrt{2x-1}}=A$ 的所有实数 $x$，其中\n(a) $A=\\sqrt2$；\n(b) $A=1$；\n(c) $A=2$。\n这里的平方根都只取非负实数。", "For what real values of $x$ is $\\sqrt{x+\\sqrt{2x-1}}+\\sqrt{x-\\sqrt{2x-1}}=A$, given\n(a) $A=\\sqrt2$;\n(b) $A=1$;\n(c) $A=2$?\nOnly non-negative real numbers are admitted for square roots."],
+ "hint": ["左边不是负数，平方不会丢信息。平方后里面藏着一个完全平方。", "The left side is never negative, so squaring loses nothing. A perfect square appears inside."],
+ "way": ["把左边整体平方，化成带 $|x-1|$ 的式子，再按 $x$ 和 1 的大小分段。", "Square the whole left side to get an expression with $|x-1|$, then split at $x=1$."],
+ "traps": [
+  [["两个根号下的式子相加得 $2x$，所以左边就是 $\\sqrt{2x}$，直接解方程。", "The two radicands add to $2x$, so the left side is $\\sqrt{2x}$. Solve from there."], ["$\\sqrt u+\\sqrt v$ 不等于 $\\sqrt{u+v}$，少了交叉项。", "$\\sqrt u+\\sqrt v$ is not $\\sqrt{u+v}$. The cross term is missing."]],
+  [["左边随 $x$ 严格递增，所以每个 $A$ 最多对应一个 $x$，逐个试出来。", "The left side is strictly increasing, so each $A$ has at most one $x$. Find it by trial."], ["左边在 $\\frac12\\le x\\le1$ 上是常数，不是严格递增。", "On $\\frac12\\le x\\le1$ the left side is constant, not strictly increasing."]],
+  [["用均值不等式求左边的最大值，再和三个 $A$ 比较。", "Use AM–GM to find the maximum of the left side and compare it with each $A$."], ["左边没有最大值，$x$ 很大时它也很大。而且光有界限解不出 $x$。", "There is no maximum: the left side grows with $x$. A bound alone would not give $x$ either."]]
+ ],
+ "steps": [
+  {"ask": ["要让所有平方根都有意义，$x$ 的范围是什么？", "For which $x$ do all the square roots make sense?"],
+   "ok": "$x\\ge\\frac12$", "why": ["内层要 $2x-1\\ge0$。这时 $x^2-(2x-1)=(x-1)^2\\ge0$，所以 $x\\ge\\sqrt{2x-1}$，外层也没问题。", "The inner root needs $2x-1\\ge0$. Then $x^2-(2x-1)=(x-1)^2\\ge0$, so $x\\ge\\sqrt{2x-1}$ and the outer roots are fine."],
+   "no": [["$x\\ge1$", ["$x=\\frac12$ 时两个外层根号下都是 $\\frac12$，也有意义。", "At $x=\\frac12$ both outer radicands equal $\\frac12$, which is allowed."]], ["$x\\ge0$", ["$x=0$ 时内层是 $\\sqrt{-1}$。", "At $x=0$ the inner root is $\\sqrt{-1}$."]]]},
+  {"ask": ["设左边为 $S$。$S^2$ 等于什么？", "Let $S$ be the left side. What is $S^2$?"],
+   "ok": "$2x+2|x-1|$", "why": ["交叉项是 $2\\sqrt{x^2-(2x-1)}=2\\sqrt{(x-1)^2}=2|x-1|$。", "The cross term is $2\\sqrt{x^2-(2x-1)}=2\\sqrt{(x-1)^2}=2|x-1|$."],
+   "no": [["$2x+2(x-1)$", ["$\\sqrt{(x-1)^2}$ 是 $|x-1|$。$x<1$ 时 $x-1$ 是负数。", "$\\sqrt{(x-1)^2}$ is $|x-1|$. For $x<1$ the number $x-1$ is negative."]], ["$2x+|x-1|$", ["$(u+v)^2$ 的交叉项是 $2uv$，漏了系数 2。", "The cross term of $(u+v)^2$ is $2uv$. The factor 2 is missing."]]]},
+  {"ask": ["$\\frac12\\le x\\le1$ 时，$S$ 是多少？", "What is $S$ when $\\frac12\\le x\\le1$?"],
+   "ok": ["$S=\\sqrt2$，和 $x$ 无关", "$S=\\sqrt2$, whatever $x$ is"], "why": ["这时 $|x-1|=1-x$，$S^2=2x+2-2x=2$。", "Here $|x-1|=1-x$, so $S^2=2x+2-2x=2$."],
+   "no": [[["$S=2$，和 $x$ 无关", "$S=2$, whatever $x$ is"], ["等于 2 的是 $S^2$，还要开方。", "It is $S^2$ that equals 2. Take the root."]], [["$S=\\sqrt{4x-2}$，随 $x$ 增大", "$S=\\sqrt{4x-2}$, growing with $x$"], ["这是 $x\\ge1$ 时的式子。这里 $|x-1|=1-x$。", "That is the formula for $x\\ge1$. Here $|x-1|=1-x$."]]]},
+  {"ask": ["$x>1$ 时，$S$ 怎么变？", "How does $S$ behave when $x>1$?"],
+   "ok": ["$S=\\sqrt{4x-2}$，总大于 $\\sqrt2$", "$S=\\sqrt{4x-2}$, always above $\\sqrt2$"], "why": ["$S^2=2x+2(x-1)=4x-2$，$x>1$ 时大于 2。", "$S^2=2x+2(x-1)=4x-2$, which exceeds 2 for $x>1$."],
+   "no": [[["$S=\\sqrt{4x-2}$，可以小到 1", "$S=\\sqrt{4x-2}$, and it can drop to 1"], ["$4x-2=1$ 给出 $x=\\frac34$，不在 $x>1$ 里。", "$4x-2=1$ gives $x=\\frac34$, which is not above 1."]], [["$S=4x-2$，总大于 2", "$S=4x-2$, always above 2"], ["$4x-2$ 是 $S^2$，不是 $S$。", "$4x-2$ is $S^2$, not $S$."]]]},
+  {"ask": ["三个小问的答案是什么？", "What are the three answers?"],
+   "ok": ["(a) $\\frac12\\le x\\le1$；(b) 无解；(c) $x=\\frac32$", "(a) $\\frac12\\le x\\le1$; (b) none; (c) $x=\\frac32$"], "why": ["$S$ 最小是 $\\sqrt2>1$，所以 (b) 无解。(c) 由 $4x-2=4$ 得 $x=\\frac32$。", "$S$ is at least $\\sqrt2>1$, so (b) has no solution. For (c), $4x-2=4$ gives $x=\\frac32$."],
+   "no": [[["(a) $x=1$；(b) 无解；(c) $x=\\frac32$", "(a) $x=1$; (b) none; (c) $x=\\frac32$"], ["整段 $\\frac12\\le x\\le1$ 上都有 $S=\\sqrt2$，不止 $x=1$。", "$S=\\sqrt2$ on the whole interval $\\frac12\\le x\\le1$, not only at $x=1$."]], [["(a) $\\frac12\\le x\\le1$；(b) $x=\\frac34$；(c) $x=\\frac32$", "(a) $\\frac12\\le x\\le1$; (b) $x=\\frac34$; (c) $x=\\frac32$"], ["$x=\\frac34$ 时 $S=\\sqrt2$，不是 1。", "At $x=\\frac34$ we get $S=\\sqrt2$, not 1."]]]}
+ ]
+}

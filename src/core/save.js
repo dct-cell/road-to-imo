@@ -6,7 +6,7 @@ const saveName=i=>{
  return STORE+':slot'+i
 }
 const SaveSafety=(()=>{
- const stripped=new WeakSet(),expiredReview=new WeakSet(),phases=['plan','event','exam','report','year','end'];
+ const stripped=new WeakSet(),renewed=new WeakSet(),expiredReview=new WeakSet(),phases=['plan','event','exam','report','year','end'];
  const actions=['study','peer','mock','rest','video','online','letter','coach'];
  const attributes=[...FIELDS,'logic','writing','focus','speed','memory','energy','creativity','confidence','bond'];
  const unknownKeys=new Set(['__proto__','prototype','constructor']);
@@ -233,16 +233,15 @@ const SaveSafety=(()=>{
  function inspectQuestion(p,x,b,a,slot,paperNo,questionNo){
   fields(a,'id kind points lens key roll path answers explored paid cost mark tried ruledOut trick learnedTag retried usedHint writing attempt feedback feedbackLang writeCost digits pendingCards doubt flow perk easy changes');
   test(validID(a.id)&&a.kind===slot.kind&&a.points===slot.points);
-  const baseMeta=registry.get(a.id),m=CardBridge31.recordMeta(baseMeta.previousTags&&a.flow!==34&&a.flow!==35?{...baseMeta,tags:baseMeta.previousTags}:baseMeta,a);
+  const m=registry.get(a.id);
   test(m.kind===(quickKind(a.kind)?'q':'p'));
   test(whole(a.key,0,1999999999)&&whole(a.cost,1,2*b.mins+1)&&whole(a.paid,0,b.mins));
   if(a.usedHint!==undefined)test(bool(a.usedHint));
   if(a.retried!==undefined)test(bool(a.retried));
   if(a.learnedTag!=null)test(m.tags.includes(a.learnedTag)&&p.mastered?.[a.learnedTag]===true);
-  test(a.flow===undefined||DecisionCards.modern(a));
-  test(a.flow!==35||Study35.active);
-  test(p.easy?a.easy===true&&(a.flow===34||a.flow===35):a.easy===undefined);
-  test(a.perk===(DecisionCards.modern(a)?DecisionCards.perk(p,x.event,x.seed,paperNo,questionNo)||undefined:undefined));
+  test(a.flow===35);
+  test(p.easy?a.easy===true:a.easy===undefined);
+  test(a.perk===(DecisionCards.perk(p,x.event,x.seed,paperNo,questionNo)||undefined));
   const f=a.lens;fields(f,'score correct slots costFactor lucky recalled');
   test(whole(f.score,0,100)&&whole(f.correct,1,3)&&whole(f.slots,3,7)&&real(f.costFactor,.6,1.35)&&bool(f.lucky));
   if(f.recalled!=null)test(m.tags.includes(f.recalled)&&p.mastered?.[f.recalled]===true);
@@ -254,12 +253,11 @@ const SaveSafety=(()=>{
    // Preserve their option indices. A keypad requires the actual source format.
    const pr=x.event.revisit?{code:h.code===''?'':reviewKeypadCode(m),slot:1,kind:a.kind}:seatProfile({...p,grade:x.event.openGrade||p.grade},x.event,paperNo,questionNo);
    test(h.code===pr.code&&h.slot===pr.slot&&(!h.kind||h.kind===a.kind));
-   if(pr.samoRound===2&&a.flow!==33&&a.flow!==34&&a.flow!==35)delete pr.samoRound; // Earlier exams used multiple choice here.
    const digits=typeof digitsFor==='function'?digitsFor({...pr,kind:a.kind}):0;
    test([0,2,3].includes(a.digits??0)&&(a.digits??0)===(digits??0));
    if(!x.event.revisit&&typeof formOK==='function')test(formOK(m,pr))
   }else bad();
-  const base=cardFor(a.id),record=typeof adaptLesson==='function'?adaptLesson(base,a):base,rs=record.zh.routes;
+  const record=adaptLesson(cardFor(a.id),a),rs=record.zh.routes;
   test(whole(a.path,-1,rs.length-1)&&obj(a.answers)&&obj(a.explored));
   if(a.easy){
    test(!Object.keys(a.answers).length&&!Object.keys(a.explored).length);
@@ -356,6 +354,21 @@ const SaveSafety=(()=>{
    test(Math.abs(a.mark-award)<1e-7)
   }else test(a.mark==null)
  }
+ // 3.3.0 及以前的卷子按旧题卡记选项，旧题卡已经不在了。没考完的这一场重新考，其余进度不动。
+ function renew(p){
+  const x=p.ex,e=x?.event;
+  if(!['exam','report'].includes(p.phase)||!Array.isArray(x?.papers)||!obj(e)||x.papers.every(b=>list(b?.qs,100)&&b.qs.every(a=>a?.flow===35)))return;
+  test(['event','plan','year','end'].includes(x.returnPhase));
+  if(e.drill){
+   if(p.phase==='exam'&&!e.revisit&&p.left<2)p.left++;
+   p.phase=x.returnPhase
+  }else{
+   // 已经出了成绩、还停在讲评页的，把这一条成绩收回，免得记两次。
+   if(x.result&&p.record?.[0]?.when===(e.when||0)&&p.record[0].name?.zh===e.n)p.record.shift();
+   p.phase='event'
+  }
+  p.ex=null;renewed.add(p)
+ }
  function exam(p){
   if(!['exam','report'].includes(p.phase)){p.ex=null;return}
   const x=p.ex;fields(x,'papers pi event train max seed score returnPhase result sample homeBonus');
@@ -405,7 +418,7 @@ const SaveSafety=(()=>{
   }else test(x.result==null)
  }
  function player(p){
-  test(obj(p));tree(p);privateParts(p);
+  test(obj(p));tree(p);privateParts(p);renew(p);
   fields(p,'v id girl prov hero school distance jr talents subject grade personEdit age energy cash bond confidence logic memory focus speed creativity writing A N G C rival friend coach others sid phase lab term left logs record flags storyIds pending agenda cohorts wins seen misses revision learned solved streak banner pos lastAction aiMessage showDelta sessions tutoring ex aid cup mastered reviewAt stats easy');
   test(p.easy===undefined||bool(p.easy));
   test(p.stats?.methodOnly===(p.easy?1:undefined));
@@ -437,12 +450,12 @@ const SaveSafety=(()=>{
   let packet;
   try{packet=JSON.parse(raw)}catch{bad()}
   if(!obj(packet)||packet.version!==2||(packet.library!==INFO.fp&&packet.library!=='32e9ec485176'&&packet.library!=='4b76bdab245c'&&packet.library!=='fcc1e3b53d83'&&packet.library!=='0e9103e96dee'&&(!INFO.bridge||packet.library!==INFO.bridge)))throw Error(t('无法匹配这个存档的题库版本。','Use a save from the same version of this problem pool.'));
-  fields(packet,'version library player legacy gallery');
-  try{return Memories.stage(Legacy.stage(player(packet.player),packet.legacy),packet.gallery)}catch(e){if(e?.kind)throw e;bad()}
+  fields(packet,'version library player legacy gallery extras');
+  try{return Extras.stage(Memories.stage(Legacy.stage(player(packet.player),packet.legacy),packet.gallery),packet.extras)}catch(e){if(e?.kind)throw e;bad()}
  }
  return {player,parse,removed:p=>stripped.has(p),ack:p=>stripped.delete(p),
   validFeedback:f=>reviewShape(f),validText:(s,max)=>str(s,max)&&safeText(s),
-  skippedFeedback:p=>expiredReview.has(p),ackFeedback:p=>expiredReview.delete(p)}
+  renewed:p=>renewed.has(p),skippedFeedback:p=>expiredReview.has(p),ackFeedback:p=>expiredReview.delete(p)}
 })();
 function checkState(p){return SaveSafety.player(p)}
 function parseSave(raw){
@@ -454,6 +467,18 @@ function storeObj(p){
  if(!p||p.lab)throw Error(t('独立练习不写入生涯存档。','Standalone practice cannot replace a career save.'));
  return {version:2,library:INFO.fp,player:p}
 }
+// 不属于某一局的进度：长廊、每日五题、闯关纪录、纪念物。只写进导出的文件，读入时和本机的合在一起，取好的。
+const Extras=(()=>{
+ const parts=()=>({hall:Hall,daily:Daily,rush:Rush,keepsakes:Quests}),staged=new WeakMap();
+ const packet=()=>Object.fromEntries(Object.entries(parts()).map(([k,x])=>[k,x.packet()]));
+ function stage(p,x){if(x&&typeof x==='object'&&!Array.isArray(x))staged.set(p,x);return p}
+ // 没加密的旧文件不收，和成就、传承点一样。
+ function accept(p){
+  const x=p&&staged.get(p);if(!x)return;
+  staged.delete(p);if(!fromOldFile(p))for(const [k,part] of Object.entries(parts()))part.accept(x[k])
+ }
+ return {packet,stage,accept}
+})();
 function portableSave(p){
  const payload=storeObj(p),history=Legacy.packet();
  if(history)payload.legacy=history;
@@ -484,17 +509,16 @@ function saveMenu(){
 async function resumeState(p){
  if(!p)return;
  await Files.holdSave(p);
- const removed=SaveSafety.removed(p),skippedFeedback=SaveSafety.skippedFeedback(p);
+ const removed=SaveSafety.removed(p),again=SaveSafety.renewed(p),skippedFeedback=SaveSafety.skippedFeedback(p);
  // Parse first. No storage or active career is replaced on a validation error.
  const next=checkState(JSON.parse(JSON.stringify(p)));
  const previous={game,ui,activeCards,paperDraft,savedGame,savedOk};
- cancelAI();if(typeof resetLocalNotes==='function')resetLocalNotes();
  game=next;paperDraft=[];restoringCareer=true;
  try{
    if(next.ex)await hydrate();else activeCards=new Map();
    restorePendingCards();
    ui='life';refresh();
-   Legacy.accept(p);Memories.accept(p);Memories.sync(game);restoringCareer=false;refresh(false);
+   Legacy.accept(p);Memories.accept(p);Extras.accept(p);Memories.sync(game);restoringCareer=false;refresh(false);
    if(typeof queuedSave!=='undefined')queuedSave=null;
    if(skippedFeedback||SaveSafety.skippedFeedback(next)){
     SaveSafety.ackFeedback(p);SaveSafety.ackFeedback(next);
@@ -504,6 +528,8 @@ async function resumeState(p){
     SaveSafety.ack(p);SaveSafety.ack(next);
     toast(t('已移除个人草稿和模型内容，原文件不变。','Personal drafts and model content were removed from this copy.'))
    }
+   // 几句话只来得及看一句，重考最要紧，放最后。
+   if(again||SaveSafety.renewed(next))toast(t('题卡换了新版，没考完的这一场重新考。其他进度都在。','The cards have been updated, so this paper starts again. Everything else is as you left it.'));
  }catch(e){
     game=previous.game;ui=previous.ui;activeCards=previous.activeCards;paperDraft=previous.paperDraft;
     savedGame=previous.savedGame;savedOk=previous.savedOk;
@@ -512,5 +538,5 @@ async function resumeState(p){
 }
 function exportData(){
  const p=game&&!game.lab?game:savedGame;
- if(p)saveFile('Road-to-IMO-v'+VERSION+'-G'+p.grade+'-T'+p.term+'-'+Date.now()+'.json',Vault.wrap(JSON.stringify(portableSave(p))))
+ if(p)saveFile('Road-to-IMO-v'+VERSION+'-G'+p.grade+'-T'+p.term+'-'+Date.now()+'.json',Vault.wrap(JSON.stringify({...portableSave(p),extras:Extras.packet()})))
 }

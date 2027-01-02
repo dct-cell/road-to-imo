@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1963-6", "sub": "C", "kind": "p", "d": 3.8, "r": 0, "min": 11, "tags": ["COMB"],
+ "source": {"series": "IMO", "year": 1963, "no": "6"},
+ "text": ["五名学生 $A,B,C,D,E$ 参加比赛，没有并列。\n第一个预测的名次是 $ABCDE$，很不准：没有一个人的名次猜中，而且预测中名次相邻的两人，没有一对真的按这个先后紧挨着。\n第二个预测的名次是 $DAECB$，好一些：恰有两人的名次猜中，并且有两对预测中名次相邻的人真的按预测的先后紧挨着，这两对没有公共的人。\n求实际的名次。", "Five students $A,B,C,D,E$ took part in a contest with no ties.\nOne prediction was the order $ABCDE$. It was very poor: no contestant finished in the position predicted, and no two contestants predicted to finish consecutively actually did so (in that order).\nA second prediction was the order $DAECB$. It was better: exactly two contestants finished in the places predicted, and two disjoint pairs predicted to finish consecutively actually did so (in that order).\nFind the order in which the contestants finished."],
+ "hint": ["从第二个预测入手，把猜中的每一对看成一个整块。", "Start from the second prediction and treat each correct pair as one block."],
+ "way": ["把猜中的两对当成整块，数哪一块在原位，再分情况排。", "Treat the two correct pairs as blocks, see which block is in place, then split into cases."],
+ "traps": [
+  [["只用两个预测的名次条件，就能定出唯一的顺序。", "Use only the position conditions of both predictions to fix the order."], ["不够。$CAEBD$ 也满足两边的名次条件，但只猜中了 $AE$ 一对。", "Not enough. $CAEBD$ meets both position conditions, but only one pair, $AE$, is correct."]],
+  [["猜中的两对都在原来的位置上，剩下一人自动确定。", "Both correct pairs sit in their predicted places, and the last person is forced."], ["两对都在原位，就有至少四人猜中名次。题目说恰好两人。", "Then at least four people are in the right place. Exactly two are allowed."]],
+  [["第一个预测全错，把它倒过来写 $EDCBA$ 就是答案。", "The first prediction is all wrong, so reverse it to get $EDCBA$."], ["$C$ 仍然在第三位，第一个预测就猜中了一人。", "$C$ is still third, so the first prediction would have one hit."]]
+ ],
+ "steps": [
+  {"ask": ["第二个预测里相邻的对是 $DA,AE,EC,CB$。没有公共人的两对有哪几种选法？", "The neighbouring pairs in the second prediction are $DA,AE,EC,CB$. Which choices of two pairs share nobody?"],
+   "ok": ["$DA$ 与 $EC$，$DA$ 与 $CB$，$AE$ 与 $CB$", "$DA$ with $EC$, $DA$ with $CB$, $AE$ with $CB$"], "why": ["六种选法里，去掉共用 $A$、$E$、$C$ 的三种。", "Of the six choices, drop the three that share $A$, $E$ or $C$."],
+   "no": [[["$DA$ 与 $AE$，$AE$ 与 $EC$，$EC$ 与 $CB$", "$DA$ with $AE$, $AE$ with $EC$, $EC$ with $CB$"], ["这三种各共用一个人：$A$、$E$、$C$。", "Each of these shares a person: $A$, $E$, $C$."]], [["$DA$ 与 $EC$，$DA$ 与 $CB$，$AE$ 与 $EC$", "$DA$ with $EC$, $DA$ with $CB$, $AE$ with $EC$"], ["$AE$ 与 $EC$ 共用 $E$，还漏了 $AE$ 与 $CB$。", "$AE$ and $EC$ share $E$, and $AE$ with $CB$ is missing."]]]},
+  {"ask": ["现在是两个整块加一个单人。恰有两人在第二个预测的原位，说明什么？", "We now have two blocks and one single person. Exactly two people are in their places from the second prediction. What does that mean?"],
+   "ok": ["恰有一块在原位，另一块和单人都不在原位", "Exactly one block is in place. The other block and the single are not"], "why": ["一块里两人要么都在原位，要么都不在。所以 $2$ 只能是一整块。", "In a block both people are in place or neither is. So $2$ must be one whole block."],
+   "no": [[["每一块各有一人在原位，单人不在原位", "Each block has one person in place, and the single is not"], ["块里先后紧挨。一人在原位，另一人也在原位。", "Blocks stay together in order. If one person is in place, so is the other."]], [["单人在原位，另有一块里的一人在原位", "The single is in place, plus one person from a block"], ["块里不可能只有一人在原位。", "A block cannot have just one person in place."]]]},
+  {"ask": ["情况一：两块是 $DA$ 与 $EC$，单人是 $B$。结果如何？", "Case 1: the blocks are $DA$ and $EC$, the single is $B$. What happens?"],
+   "ok": ["只能是 $DABEC$，但 $A,B$ 紧挨，不行", "Only $DABEC$ is possible, but $A,B$ are consecutive, so it fails"], "why": ["$EC$ 在原位时 $DA$ 也只能在原位，所以是 $DA$ 在原位。$AB$ 是第一个预测里的相邻对。", "If $EC$ is in place, $DA$ is forced into place too. So $DA$ is in place, and $AB$ is a pair of the first prediction."],
+   "no": [[["只能是 $BDAEC$，符合全部条件", "Only $BDAEC$ is possible, and it meets every condition"], ["$BDAEC$ 与 $DAECB$ 没有一个位置相同，要恰好两个。", "$BDAEC$ agrees with $DAECB$ in no position. Two are needed."]], [["只能是 $ECDAB$，但 $A,B$ 紧挨，不行", "Only $ECDAB$ is possible, but $A,B$ are consecutive, so it fails"], ["$ECDAB$ 只有 $B$ 在原位，不满足恰有一块在原位。", "In $ECDAB$ only $B$ is in place, so no block is in place."]]]},
+  {"ask": ["情况二：两块是 $AE$ 与 $CB$，单人是 $D$。结果如何？", "Case 2: the blocks are $AE$ and $CB$, the single is $D$. What happens?"],
+   "ok": ["只能是 $AEDCB$，但 $A$ 在第一位，不行", "Only $AEDCB$ is possible, but $A$ is first, so it fails"], "why": ["$AE$ 在原位时 $CB$ 也只能在原位，所以是 $CB$ 在原位。$A$ 第一又被第一个预测猜中。", "If $AE$ is in place, $CB$ is forced into place too. So $CB$ is in place, and $A$ first is a hit for the first prediction."],
+   "no": [[["只能是 $DAECB$，符合全部条件", "Only $DAECB$ is possible, and it meets every condition"], ["这和第二个预测完全相同，五人都在原位。", "This is the second prediction itself, with all five in place."]], [["只能是 $CBDAE$，但 $E$ 在第五位，不行", "Only $CBDAE$ is possible, but $E$ is fifth, so it fails"], ["$CBDAE$ 里没有一块在原位，它本来就不该出现。", "No block is in place in $CBDAE$, so it never arises."]]]},
+  {"ask": ["情况三：两块是 $DA$ 与 $CB$，单人是 $E$。哪个顺序符合全部条件？", "Case 3: the blocks are $DA$ and $CB$, the single is $E$. Which order meets every condition?"],
+   "ok": "$EDACB$", "why": ["$CB$ 在原位，$E,D,A$ 都不在原位。也没有人在 $ABCDE$ 的位置上，没有 $AB,BC,CD,DE$。", "$CB$ is in place and $E,D,A$ are not. Nobody is in the $ABCDE$ place, and none of $AB,BC,CD,DE$ occurs."],
+   "no": [["$DACBE$", ["$DA$ 在原位，但 $C$ 第三、$E$ 第五，被第一个预测猜中了。", "$DA$ is in place, but $C$ third and $E$ fifth are hits for the first prediction."]], ["$CBEDA$", ["只有 $E$ 在原位，不够两人。$D$ 第四也被第一个预测猜中。", "Only $E$ is in place, not two people. Also $D$ fourth is a hit for the first prediction."]]]}
+ ]
+}

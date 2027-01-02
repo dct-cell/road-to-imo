@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1989-1", "sub": "C", "kind": "p", "d": 3.8265, "r": 0, "min": 11, "tags": ["COMB", "COUNT"],
+ "source": {"series": "IMO", "year": 1989, "no": "1"},
+ "text": ["证明：集合 $\\{1,2,\\dots,1989\\}$ 可以分成 $117$ 个互不相交的子集 $A_1,A_2,\\dots,A_{117}$，满足：\n(1) 每个 $A_i$ 含 $17$ 个元素；\n(2) 各个 $A_i$ 的元素之和都相等。", "Prove that the set $\\{1,2,\\dots,1989\\}$ can be expressed as the disjoint union of subsets $A_i$ ($i=1,2,\\dots,117$) such that:\n(i) each $A_i$ contains $17$ elements;\n(ii) the sum of all the elements in each $A_i$ is the same."],
+ "hint": ["首尾配对最省事。17 是奇数，多出来的怎么办？", "Pairing small with large is easiest. But 17 is odd, so what about the leftovers?"],
+ "way": ["每组用 7 对首尾配对的数，再加一个和固定的三元组，难点是造出 117 个三元组。", "Give each set 7 pairs of equal sum plus one triple of fixed sum. The work is to build 117 such triples."],
+ "traps": [
+  [["把 $1$ 到 $1989$ 依次轮流发给 $117$ 组，$A_i$ 得到 $i,i+117,i+234,\\dots$。", "Deal $1$ to $1989$ out in turn, so $A_i$ gets $i,i+117,i+234,\\dots$."], ["下一组的每个数都比上一组大 1，和总是多 17。", "Each number in the next set is larger by 1, so the sums go up by 17 each time."]],
+  [["蛇形发牌：第一轮从 $A_1$ 发到 $A_{117}$，第二轮倒着发，这样交替 17 轮。", "Deal in a snake: $A_1$ to $A_{117}$, then backwards, alternating for 17 rounds."], ["两轮抵消一次，17 轮还剩一轮没抵消，各组的和仍差着。", "Rounds cancel in pairs, but 17 is odd, so one round is left and the sums still differ."]],
+  [["从大到小发数，每次把下一个数给当前和最小的组。", "Hand out the numbers from largest down, always to the set with the smallest sum."], ["这只能让各组的和接近，保证不了最后完全相等，也管不住个数。", "This only keeps the sums close. It guarantees neither equality at the end nor 17 elements each."]]
+ ],
+ "steps": [
+  {"ask": ["首尾配对后，每对的和相同。17 个数的一组应该怎样搭配？", "Pairs of small with large all have the same sum. How should a set of 17 be made up?"],
+   "ok": ["7 对，再加 3 个数", "7 pairs and 3 more numbers"], "why": ["拿 $1$ 到 $351$ 分成 $117$ 个三元组，其余 $1638$ 个数配成 $819=7\\times117$ 对。", "Split $1$ to $351$ into $117$ triples. The other $1638$ numbers form $819=7\\times117$ pairs."],
+   "no": [[["8 对，再加 1 个数", "8 pairs and 1 more number"], ["单独的 117 个数互不相同，各组的和就不会相等。", "The 117 single numbers are all different, so the sums could not be equal."]], [["不用配对，取 17 个连续的数", "No pairs, just 17 consecutive numbers"], ["后一组的和总比前一组大。", "Each later block has a larger sum."]]]},
+  {"ask": ["每个三元组从 $1$ 到 $117$、$118$ 到 $234$、$235$ 到 $351$ 里各取一个，写成 $i,\\ 117+j,\\ 234+k$。要让和固定，$i+j+k$ 应是多少？", "Each triple takes one number from each of $1$–$117$, $118$–$234$, $235$–$351$, written $i,\\ 117+j,\\ 234+k$. For a constant sum, what must $i+j+k$ be?"],
+   "ok": "$177$", "why": ["$i,j,k$ 各取遍 $1$ 到 $117$，平均数都是 $59$，$3\\times59=177$。", "Each of $i,j,k$ runs over $1$ to $117$ with mean $59$, and $3\\times59=177$."],
+   "no": [["$174$", ["$1$ 到 $117$ 的平均数是 $\\dfrac{1+117}2=59$，不是 $58$。", "The mean of $1$ to $117$ is $\\dfrac{1+117}2=59$, not $58$."]], ["$118$", ["两个数首尾配对才是 $118$，这里有三个数。", "$118$ is for a pair of numbers. Here there are three."]]]},
+  {"ask": ["$k=177-i-j$ 也要恰好取遍 $1$ 到 $117$。$j$ 怎样取？", "$k=177-i-j$ must also run exactly over $1$ to $117$. How do we choose $j$?"],
+   "ok": ["$i\\le59$ 时 $j=i+58$，$i\\ge60$ 时 $j=i-59$", "$j=i+58$ for $i\\le59$, and $j=i-59$ for $i\\ge60$"], "why": ["$j$ 先取 $59,60,\\dots,117$，再取 $1,2,\\dots,58$，正好一遍。", "$j$ runs through $59,60,\\dots,117$ and then $1,2,\\dots,58$, each value once."],
+   "no": [[["$j=118-i$，和第一列的次序正好相反", "$j=118-i$, the first column in reverse order"], ["这样 $i+j=118$，$k$ 总是 $59$，没有取遍。", "Then $i+j=118$ and $k$ is always $59$."]], [["$j=i$，和第一列的次序完全一样", "$j=i$, the same order as the first column"], ["这样 $k=177-2i$，$i=1$ 时是 $175$，超出范围。", "Then $k=177-2i$, which is $175$ at $i=1$, out of range."]]]},
+  {"ask": ["按这个取法，$k=177-i-j$ 依次是哪些数？", "With this choice, which values does $k=177-i-j$ take in order?"],
+   "ok": ["先是 $117,115,\\dots,1$，再是 $116,114,\\dots,2$", "$117,115,\\dots,1$, then $116,114,\\dots,2$"], "why": ["$i\\le59$ 时 $k=119-2i$，$i\\ge60$ 时 $k=236-2i$。奇数偶数各一遍，没有重复。", "$k=119-2i$ for $i\\le59$ and $k=236-2i$ for $i\\ge60$. Odd and even values each appear once."],
+   "no": [[["先是 $117,116,\\dots,59$，再是 $58,57,\\dots,1$", "$117,116,\\dots,59$, then $58,57,\\dots,1$"], ["$i$ 加 1，$j$ 也加 1，所以 $k$ 每次减 2。", "When $i$ goes up by 1, so does $j$, and $k$ drops by 2."]], [["先是 $117,115,\\dots,1$，再是 $118,116,\\dots,4$", "$117,115,\\dots,1$, then $118,116,\\dots,4$"], ["$i=60$ 时 $j=1$，$k=177-61=116$。", "At $i=60$ we have $j=1$ and $k=177-61=116$."]]]},
+  {"ask": ["三元组的和都是 $177+117+234=528$。剩下的 $352$ 到 $1989$ 怎样配对？", "Every triple has sum $177+117+234=528$. How do we pair up the remaining numbers $352$ to $1989$?"],
+   "ok": ["$352$ 配 $1989$，$353$ 配 $1988$，一直往中间配", "$352$ with $1989$, $353$ with $1988$, and so on inwards"], "why": ["每对的和是 $2341$。每组再放 7 对，和都是 $528+7\\times2341=16915$。", "Each pair has sum $2341$. Put 7 pairs in each set; every sum is $528+7\\times2341=16915$."],
+   "no": [[["$352$ 配 $353$，$354$ 配 $355$，相邻两个配", "$352$ with $353$, $354$ with $355$, always neighbours"], ["每对的和越来越大，各组就不相等了。", "The pair sums keep growing, so the sets would not match."]], [["$352$ 配 $1171$，$353$ 配 $1172$，两半顺着配", "$352$ with $1171$, $353$ with $1172$, both halves in order"], ["两个数一起变大，每对的和差 2。", "Both numbers go up together, so the pair sums differ by 2."]]]}
+ ]
+}

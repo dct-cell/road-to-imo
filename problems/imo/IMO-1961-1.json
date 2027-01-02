@@ -1,0 +1,49 @@
+{
+ "key": "IMO-1961-1", "sub": "A", "kind": "p", "d": 1.9, "r": 0, "min": 9, "tags": ["EQ", "POLY"],
+ "source": {"series": "IMO", "year": 1961, "no": "1"},
+ "text": ["解方程组 $$\\begin{cases}x+y+z=a\\\\x^2+y^2+z^2=b^2\\\\xy=z^2\\end{cases}$$ 其中 $a,b$ 是常数。再求 $a,b$ 应满足什么条件，方程组的解 $x,y,z$ 是互不相等的正数。", "Solve the system of equations $$\\begin{cases}x+y+z=a\\\\x^2+y^2+z^2=b^2\\\\xy=z^2\\end{cases}$$ where $a$ and $b$ are constants. Give the conditions that $a$ and $b$ must satisfy so that $x,y,z$ are distinct positive numbers."],
+ "hint": ["第三个式子能把 $x^2+y^2$ 补成完全平方。", "The third equation lets you complete the square in $x^2+y^2$."],
+ "way": ["用 $xy=z^2$ 凑出 $(x+y)^2$，先解出 $z$，再把 $x,y$ 看成二次方程的两根。", "Use $xy=z^2$ to build $(x+y)^2$, solve for $z$, then read $x,y$ as the roots of a quadratic."],
+ "traps": [
+  [["三个未知数地位对称，所以设 $x=y=z$ 代进去，直接解出来。", "The three unknowns play symmetric roles, so put $x=y=z$ and solve."], ["$xy=z^2$ 里 $z$ 和 $x,y$ 地位不同。这样只得到 $b^2=\\frac{a^2}3$ 一种情况。", "In $xy=z^2$ the unknown $z$ plays a different role. This only covers $b^2=\\frac{a^2}3$."]],
+  [["由柯西不等式 $3b^2\\ge a^2$，去掉等号，就是所求的全部条件。", "Cauchy gives $3b^2\\ge a^2$. Drop equality and that is the whole condition."], ["这只是必要条件。$a=b=1$ 满足它，但解出来 $z=0$。", "That is only necessary. $a=b=1$ satisfies it, yet then $z=0$."]],
+  [["求出 $x,y$ 的二次方程，只要判别式大于 0，条件就齐了。", "Find the quadratic for $x,y$. A positive discriminant is all we need."], ["$a=1,b^2=2$ 时判别式是正的，但 $z=-\\frac12$。", "With $a=1,b^2=2$ the discriminant is positive, but $z=-\\frac12$."]]
+ ],
+ "steps": [
+  {"ask": ["把 $x+y=a-z$ 两边平方，再用后两个方程消去 $x,y$。得到什么？", "Square $x+y=a-z$ and use the other two equations to remove $x,y$. What is left?"],
+   "ok": "$a^2-2az=b^2$",
+   "why": ["左边 $x^2+y^2+2xy=(b^2-z^2)+2z^2$，右边 $a^2-2az+z^2$，$z^2$ 抵消。", "The left is $(b^2-z^2)+2z^2$ and the right is $a^2-2az+z^2$. The $z^2$ terms cancel."],
+   "no": [
+    ["$a^2-2az=b^2+z^2$", ["$x^2+y^2$ 是 $b^2-z^2$，不是 $b^2$。", "$x^2+y^2$ equals $b^2-z^2$, not $b^2$."]],
+    ["$a^2-2az=b^2-2z^2$", ["平方时漏了交叉项 $2xy=2z^2$。", "The cross term $2xy=2z^2$ was left out."]]
+   ]},
+  {"ask": ["$a=0$ 时 $b=0$，只有零解。设 $a\\ne0$，则 $z=\\frac{a^2-b^2}{2a}$。$x,y$ 是哪个方程的两根？", "If $a=0$ then $b=0$ and only the zero solution remains. Let $a\\ne0$, so $z=\\frac{a^2-b^2}{2a}$. Which equation has roots $x,y$?"],
+   "ok": "$t^2-\\dfrac{a^2+b^2}{2a}t+z^2=0$",
+   "why": ["$x+y=a-z=\\frac{a^2+b^2}{2a}$，$xy=z^2$，用韦达定理。", "$x+y=a-z=\\frac{a^2+b^2}{2a}$ and $xy=z^2$. Apply Vieta."],
+   "no": [
+    ["$t^2+\\dfrac{a^2+b^2}{2a}t+z^2=0$", ["一次项系数是两根之和的相反数。", "The linear coefficient is minus the sum of the roots."]],
+    ["$t^2-\\dfrac{3a^2-b^2}{2a}t+z^2=0$", ["$x+y$ 是 $a-z$，这里算成了 $a+z$。", "$x+y$ is $a-z$. This used $a+z$."]]
+   ]},
+  {"ask": ["这个方程的判别式 $\\Delta$ 等于多少？", "What is the discriminant $\\Delta$ of this quadratic?"],
+   "ok": "$\\dfrac{(3a^2-b^2)(3b^2-a^2)}{4a^2}$",
+   "why": ["$\\Delta=(s-2z)(s+2z)$，$s=x+y$。于是 $x,y=\\frac12\\left(s\\pm\\sqrt\\Delta\\right)$，第一问解完。", "$\\Delta=(s-2z)(s+2z)$ with $s=x+y$. So $x,y=\\frac12\\left(s\\pm\\sqrt\\Delta\\right)$, which solves the system."],
+   "no": [
+    ["$\\dfrac{(3a^2-b^2)(a^2-3b^2)}{4a^2}$", ["第二个因式 $s-2z=\\frac{3b^2-a^2}{2a}$，符号反了。", "The factor $s-2z$ is $\\frac{3b^2-a^2}{2a}$. The sign is reversed."]],
+    ["$\\dfrac{(a^2+b^2)^2-(a^2-b^2)^2}{4a^2}$", ["判别式是 $s^2-4z^2$，这里漏了 4。", "The discriminant is $s^2-4z^2$. The factor 4 is missing."]]
+   ]},
+  {"ask": ["要 $x,y,z$ 都是正数，而且 $x\\ne y$，$a,b$ 必须满足什么？", "For $x,y,z$ positive with $x\\ne y$, what must $a,b$ satisfy?"],
+   "ok": ["$a>0$ 且 $\\dfrac{a^2}3<b^2<a^2$", "$a>0$ and $\\dfrac{a^2}3<b^2<a^2$"],
+   "why": ["和为正给 $a>0$，$z>0$ 给 $b^2<a^2$。这时 $3a^2-b^2>0$，$\\Delta>0$ 就是 $3b^2>a^2$。", "A positive sum gives $a>0$, and $z>0$ gives $b^2<a^2$. Then $3a^2-b^2>0$, so $\\Delta>0$ means $3b^2>a^2$."],
+   "no": [
+    [["$a>0$ 且 $\\dfrac{a^2}3<b^2<3a^2$", "$a>0$ and $\\dfrac{a^2}3<b^2<3a^2$"], ["只用了 $\\Delta>0$。$b^2\\ge a^2$ 时 $z\\le0$。", "This only uses $\\Delta>0$. If $b^2\\ge a^2$ then $z\\le0$."]],
+    [["$a>0$ 且 $\\dfrac{a^2}3\\le b^2<a^2$", "$a>0$ and $\\dfrac{a^2}3\\le b^2<a^2$"], ["$b^2=\\frac{a^2}3$ 时 $x=y=z=\\frac a3$，三个数相等。", "If $b^2=\\frac{a^2}3$ then $x=y=z=\\frac a3$."]]
+   ]},
+  {"ask": ["反过来，条件成立时 $x+y>0$，$xy=z^2>0$，$x,y$ 都是正数且不相等。$z$ 为什么和它们也不相等？", "Conversely, under this condition $x+y>0$ and $xy=z^2>0$, so $x,y$ are positive and different. Why is $z$ different from both?"],
+   "ok": ["若 $x=z$，由 $xy=z^2$ 得 $y=z$，于是 $x=y$", "If $x=z$ then $xy=z^2$ gives $y=z$, so $x=y$"],
+   "why": ["和 $x\\ne y$ 矛盾，$y=z$ 同理。条件是充要的。", "This contradicts $x\\ne y$. The case $y=z$ is the same. So the condition is necessary and sufficient."],
+   "no": [
+    [["$z$ 是 $x,y$ 的算术平均，所以夹在两者之间", "$z$ is the arithmetic mean of $x,y$, so it lies between them"], ["$xy=z^2$ 说的是几何平均，$z\\ne\\frac{x+y}2$。", "$xy=z^2$ makes $z$ the geometric mean, not $\\frac{x+y}2$."]],
+    [["若 $x=z$，则 $b^2=3z^2$，$a=3z$，和 $b^2<a^2$ 矛盾", "If $x=z$ then $b^2=3z^2$ and $a=3z$, against $b^2<a^2$"], ["$3z^2<9z^2$，和 $b^2<a^2$ 并不矛盾。", "$3z^2<9z^2$, which agrees with $b^2<a^2$."]]
+   ]}
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "key": "IMO-1981-2", "sub": "C", "kind": "p", "d": 2.0, "r": 0, "min": 9, "tags": ["COMB", "COUNT"],
+ "source": {"series": "IMO", "year": 1981, "no": "2"},
+ "text": ["设 $1\\le r\\le n$，考虑集合 $\\{1,2,\\ldots,n\\}$ 的所有 $r$ 元子集。每个子集都有一个最小的数。$F(n,r)$ 是这些最小数的算术平均值。证明 $$F(n,r)=\\frac{n+1}{r+1}.$$", "Let $1\\le r\\le n$ and consider all subsets of $r$ elements of the set $\\{1,2,\\ldots,n\\}$. Each of these subsets has a smallest member. Let $F(n,r)$ denote the arithmetic mean of these smallest numbers. Prove that $$F(n,r)=\\frac{n+1}{r+1}.$$"],
+ "hint": ["选出的数把没选的数隔成几段？", "Into how many blocks do the chosen numbers split the rest?"],
+ "way": ["看选出的 $r$ 个数隔出的各段空隙，用对调证明它们平均一样长。", "Look at the gaps left by the $r$ chosen numbers and show by swapping that they have equal average length."],
+ "traps": [
+  [["最小数在 $1$ 到 $n-r+1$ 之间等可能，取中间值就是平均。", "The smallest number is equally likely to be any of $1$ to $n-r+1$, so take the middle value."], ["不是等可能。$r\\ge2$ 时，最小数是 1 的子集最多，是 $n-r+1$ 的只有一个。", "Not equally likely. For $r\\ge2$ a minimum of 1 is the most common, while $n-r+1$ occurs only once."]],
+  [["用 $x\\to n+1-x$ 对称，最小数的平均是 $\\frac{n+1}2$。", "Use the symmetry $x\\to n+1-x$, so the average minimum is $\\frac{n+1}2$."], ["这个对称把最小数变成最大数。只得到两者的平均之和是 $n+1$。", "This symmetry turns minima into maxima. It only shows that the two averages add to $n+1$."]],
+  [["$r$ 个数把 $1$ 到 $n$ 平均分成 $r$ 段，最小数平均是 $\\frac nr$。", "The $r$ numbers cut $1$ to $n$ into $r$ equal parts, so the average minimum is $\\frac nr$."], ["$r=1$ 时平均是 $\\frac{n+1}2$，不是 $n$。两头都有空隙，段数不对。", "For $r=1$ the average is $\\frac{n+1}2$, not $n$. There are gaps at both ends, so the count is wrong."]]
+ ],
+ "steps": [
+  {"ask": ["把 $1$ 到 $n$ 排成一行，选出 $r$ 个。没选的数被隔成几段（可以是空段），一共多少个？", "Write $1$ to $n$ in a row and choose $r$ of them. How many gaps (possibly empty) do the others form, and how many numbers do they hold?"],
+   "ok": ["$r+1$ 段，共 $n-r$ 个", "$r+1$ gaps holding $n-r$ numbers"],
+   "why": ["最左、最右各一段，中间 $r-1$ 段。", "One at each end and $r-1$ in between."],
+   "no": [
+    [["$r-1$ 段，共 $n-r$ 个", "$r-1$ gaps holding $n-r$ numbers"], ["只数了中间的，漏了两头。", "This counts only the inner gaps and misses both ends."]],
+    [["$r+1$ 段，共 $n-r-1$ 个", "$r+1$ gaps holding $n-r-1$ numbers"], ["没选的数正好是 $n-r$ 个。", "Exactly $n-r$ numbers are not chosen."]]
+   ]},
+  {"ask": ["设最左边一段有 $g_0$ 个数。这个子集的最小数是多少？", "Let the leftmost gap hold $g_0$ numbers. What is the smallest member of the subset?"],
+   "ok": "$g_0+1$",
+   "why": ["$1$ 到 $g_0$ 都没选，下一个就是最小的选中的数。", "The numbers $1$ to $g_0$ are not chosen, and the next one is."],
+   "no": [
+    ["$g_0$", ["$g_0$ 是最后一个没选的数，下一个才被选中。", "$g_0$ is the last number not chosen. The next one is chosen."]],
+    ["$n-g_0$", ["这是从右边数。最左一段从 1 开始。", "This counts from the right. The leftmost gap starts at 1."]]
+   ]},
+  {"ask": ["对所有子集取平均，为什么这 $r+1$ 段的平均长度都相等？", "Averaged over all subsets, why do the $r+1$ gaps have the same mean length?"],
+   "ok": ["对调两段的长度，子集之间一一对应", "Swapping two gap lengths pairs up the subsets one to one"],
+   "why": ["各段长度决定子集，只要求非负、和是 $n-r$。对调后还是一个合法的子集。", "The gap lengths determine the subset. They only need to be non-negative with sum $n-r$, so a swap gives another valid subset."],
+   "no": [
+    [["在每个子集里，各段的长度都相等", "Within each subset all the gaps have equal length"], ["$\\{1,2\\}\\subset\\{1,2,3\\}$ 的三段长度是 $0,0,1$。", "For $\\{1,2\\}\\subset\\{1,2,3\\}$ the three gaps are $0,0,1$."]],
+    [["每个数被选中的机会都相同，所以各段一样长", "Every number is equally likely to be chosen, so the gaps match"], ["理由不够。只取 $12,23,34,41$ 这四个子集，机会也相同，各段平均却不等。", "Not enough. The four subsets $12,23,34,41$ also use each number equally, yet their mean gaps differ."]]
+   ]},
+  {"ask": ["所以 $g_0$ 的平均值是多少？", "So what is the mean of $g_0$?"],
+   "ok": "$\\dfrac{n-r}{r+1}$",
+   "why": ["$r+1$ 段总长恒为 $n-r$，平分。于是 $F(n,r)=1+\\frac{n-r}{r+1}=\\frac{n+1}{r+1}$。", "The $r+1$ gaps always total $n-r$, shared equally. So $F(n,r)=1+\\frac{n-r}{r+1}=\\frac{n+1}{r+1}$."],
+   "no": [
+    ["$\\dfrac{n-r}r$", ["段数是 $r+1$，不是 $r$。", "There are $r+1$ gaps, not $r$."]],
+    ["$\\dfrac n{r+1}$", ["各段总长是 $n-r$，选中的 $r$ 个不算在内。", "The gaps total $n-r$. The $r$ chosen numbers are not in them."]]
+   ]}
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1966-5", "sub": "A", "kind": "p", "d": 2.2, "r": 0, "min": 9, "tags": ["LINEAR", "EQ"],
+ "source": {"series": "IMO", "year": 1966, "no": "5"},
+ "text": ["解方程组\n$$\\begin{cases}|a_1-a_2|x_2+|a_1-a_3|x_3+|a_1-a_4|x_4=1\\\\|a_2-a_1|x_1+|a_2-a_3|x_3+|a_2-a_4|x_4=1\\\\|a_3-a_1|x_1+|a_3-a_2|x_2+|a_3-a_4|x_4=1\\\\|a_4-a_1|x_1+|a_4-a_2|x_2+|a_4-a_3|x_3=1\\end{cases}$$\n其中 $a_1,a_2,a_3,a_4$ 是四个互不相同的实数。", "Solve the system of equations\n$$\\begin{cases}|a_1-a_2|x_2+|a_1-a_3|x_3+|a_1-a_4|x_4=1\\\\|a_2-a_1|x_1+|a_2-a_3|x_3+|a_2-a_4|x_4=1\\\\|a_3-a_1|x_1+|a_3-a_2|x_2+|a_3-a_4|x_4=1\\\\|a_4-a_1|x_1+|a_4-a_2|x_2+|a_4-a_3|x_3=1\\end{cases}$$\nwhere $a_1,a_2,a_3,a_4$ are four distinct real numbers."],
+ "hint": ["给 $a_i$ 排好大小，绝对值就去掉了。然后相邻两个方程相减。", "Order the $a_i$ to remove the absolute values, then subtract neighbouring equations."],
+ "way": ["先设 $a_1<a_2<a_3<a_4$ 去掉绝对值，再把相邻方程相减。", "Assume $a_1<a_2<a_3<a_4$ to drop the absolute values, then subtract neighbouring equations."],
+ "traps": [
+  [["四个未知数地位相同，所以 $x_1=x_2=x_3=x_4$，代入第一个方程解出来。", "The unknowns play the same role, so $x_1=x_2=x_3=x_4$. Solve the first equation."], ["系数依赖 $a_i$，四个方程的系数和不同，四数相等一般不满足。", "The coefficients depend on the $a_i$. The four rows have different sums, so equal unknowns fail in general."]],
+  [["两边平方去掉绝对值，得到关于 $x_i$ 的二次方程组。", "Square both sides to remove the absolute values and get a quadratic system."], ["平方会产生 $x_ix_j$ 交叉项，交叉项里的绝对值还在。", "Squaring creates cross terms $x_ix_j$, and these still contain absolute values."]],
+  [["四个方程全部相加，用一个方程定出四个未知数。", "Add all four equations and read off the four unknowns from the result."], ["相加只得到一个关系，定不出四个未知数。", "Adding leaves one relation, which cannot fix four unknowns."]]
+ ],
+ "steps": [
+  {"ask": ["设 $a_1<a_2<a_3<a_4$。第二个方程减第一个，再除以 $a_2-a_1$，得到？", "Let $a_1<a_2<a_3<a_4$. Subtract the first equation from the second and divide by $a_2-a_1$. What do you get?"],
+   "ok": "$x_1-x_2-x_3-x_4=0$", "why": ["$x_1$ 的系数多了 $a_2-a_1$，$x_2,x_3,x_4$ 的系数都少了 $a_2-a_1$。", "The coefficient of $x_1$ grows by $a_2-a_1$. Those of $x_2,x_3,x_4$ each drop by $a_2-a_1$."],
+   "no": [["$x_1+x_2-x_3-x_4=0$", ["$x_2$ 的系数从 $a_2-a_1$ 变成 0，是减少，符号为负。", "The coefficient of $x_2$ goes from $a_2-a_1$ to 0. It drops, so the sign is minus."]],
+    ["$x_1-x_2+x_3+x_4=0$", ["$a_3,a_4$ 离 $a_2$ 比离 $a_1$ 近，$x_3,x_4$ 的系数也变小。", "$a_3$ and $a_4$ are closer to $a_2$ than to $a_1$, so those coefficients drop too."]]]},
+  {"ask": ["同样得到 $x_1+x_2-x_3-x_4=0$ 和 $x_1+x_2+x_3-x_4=0$。三个式子合起来说明？", "In the same way $x_1+x_2-x_3-x_4=0$ and $x_1+x_2+x_3-x_4=0$. What do the three relations give?"],
+   "ok": "$x_2=x_3=0,\\ x_1=x_4$", "why": ["前两式相减得 $2x_2=0$，后两式相减得 $2x_3=0$，代回得 $x_1=x_4$。", "Subtracting the first two gives $2x_2=0$, the last two give $2x_3=0$, and then $x_1=x_4$."],
+   "no": [["$x_1=x_4=0,\\ x_2=x_3$", ["相邻两式只差 $x_2$ 或 $x_3$ 的符号，所以为 0 的是它们。", "Neighbouring relations differ only in the sign of $x_2$ or $x_3$, so those are the zeros."]],
+    ["$x_1=x_2=x_3=x_4$", ["代入第一式得 $-2x_1=0$，全是 0，可右边的常数是 1。", "The first relation would give $-2x_1=0$, so all are 0, but the right sides equal 1."]]]},
+  {"ask": ["代回第一个方程，$x_1$ 和 $x_4$ 等于？", "Put this into the first equation. What are $x_1$ and $x_4$?"],
+   "ok": "$x_1=x_4=\\dfrac{1}{a_4-a_1}$", "why": ["第一个方程只剩 $(a_4-a_1)x_4=1$。", "The first equation reduces to $(a_4-a_1)x_4=1$."],
+   "no": [["$x_1=x_4=\\dfrac{1}{2(a_4-a_1)}$", ["第一个方程里没有 $x_1$，不会出现两份。", "The first equation has no $x_1$ term, so nothing is doubled."]],
+    ["$x_1=x_4=\\dfrac{1}{a_1-a_4}$", ["$|a_1-a_4|=a_4-a_1$，因为 $a_4$ 更大。", "$|a_1-a_4|=a_4-a_1$, because $a_4$ is larger."]]]},
+  {"ask": ["原题没有给 $a_i$ 排序。一般情形的解是？", "The problem does not order the $a_i$. What is the solution in general?"],
+   "ok": ["最大、最小的 $a$ 对应的两个未知数都是 $\\frac{1}{a_{\\max}-a_{\\min}}$，其余为 0", "The unknowns of the largest and smallest $a$ both equal $\\frac{1}{a_{\\max}-a_{\\min}}$, the others are 0"], "why": ["下标一起重排，方程组不变。验算：第 $i$ 个方程左边是 $\\frac{(a_i-a_{\\min})+(a_{\\max}-a_i)}{a_{\\max}-a_{\\min}}=1$。", "Renumbering keeps the system the same. Check: the left side of equation $i$ is $\\frac{(a_i-a_{\\min})+(a_{\\max}-a_i)}{a_{\\max}-a_{\\min}}=1$."],
+   "no": [[["不论大小顺序，总是 $x_1=x_4=\\frac{1}{|a_4-a_1|}$，$x_2=x_3=0$", "Whatever the order, $x_1=x_4=\\frac{1}{|a_4-a_1|}$ and $x_2=x_3=0$"], ["若 $a_2$ 最大，第二个方程左边会大于 1。", "If $a_2$ is the largest, the left side of the second equation exceeds 1."]],
+    [["最大的 $a$ 对应的未知数是 $\\frac{1}{a_{\\max}-a_{\\min}}$，其余三个为 0", "The unknown of the largest $a$ equals $\\frac{1}{a_{\\max}-a_{\\min}}$, the other three are 0"], ["代入最大的 $a$ 对应的那个方程，左边是 0，不是 1。", "In the equation belonging to the largest $a$ the left side is 0, not 1."]]]}
+ ]
+}

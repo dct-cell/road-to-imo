@@ -1,0 +1,26 @@
+{
+ "key": "IMO-1974-3", "sub": "N", "kind": "p", "d": 3.0, "r": 0, "min": 10, "tags": ["MOD", "POLY"],
+ "source": {"series": "IMO", "year": 1974, "no": "3"},
+ "text": ["证明：对任何整数 $n\\ge0$，$$\\sum_{k=0}^{n}\\binom{2n+1}{2k+1}2^{3k}$$ 都不能被 $5$ 整除。", "Prove that the number $$\\sum_{k=0}^{n}\\binom{2n+1}{2k+1}2^{3k}$$ is not divisible by $5$ for any integer $n\\ge0$."],
+ "hint": ["$2^{3k}=(\\sqrt8)^{2k}$。这像哪个二项式展开的一半？", "$2^{3k}=(\\sqrt8)^{2k}$. Which binomial expansion is this one half of?"],
+ "way": ["把和看成 $(1+\\sqrt8)^{2n+1}$ 里 $\\sqrt8$ 的系数，乘共轭后模 $5$。", "See the sum as the coefficient of $\\sqrt8$ in $(1+\\sqrt8)^{2n+1}$, multiply by the conjugate and work mod $5$."],
+ "traps": [
+  [["说明每一项都不是 $5$ 的倍数，所以和也不是。", "Show that no single term is a multiple of $5$, so neither is the sum."], ["$n=2$ 时就有 $\\binom51=5$。而且不是倍数的数加起来也可能是倍数。", "For $n=2$ there is $\\binom51=5$. Also, non-multiples can add to a multiple."]],
+  [["用 $(1+8)^{2n+1}$ 的二项式定理直接求出和。", "Evaluate the sum directly from the binomial theorem for $(1+8)^{2n+1}$."], ["那里 $\\binom{2n+1}{j}$ 配的是 $8^j$。这里 $\\binom{2n+1}{2k+1}$ 配 $8^k$，对不上。", "There $\\binom{2n+1}{j}$ goes with $8^j$. Here $\\binom{2n+1}{2k+1}$ goes with $8^k$, which does not match."]],
+  [["对 $n$ 归纳：前一个和不是 $5$ 的倍数，后一个就不是。", "Induct on $n$: if one sum is not a multiple of $5$, the next is not either."], ["记和为 $S_n$，$S_{n+1}\\equiv3S_n+S_{n-1}$。只知道前面不是 0，加起来仍可能是 0。", "With $S_n$ for the sum, $S_{n+1}\\equiv3S_n+S_{n-1}$. Two nonzero residues could still combine to 0."]]
+ ],
+ "steps": [
+  {"ask": ["展开 $(1+\\sqrt8)^{2n+1}=A+B\\sqrt8$，$A,B$ 是整数。题目里的和 $S$ 是哪一个？", "Expand $(1+\\sqrt8)^{2n+1}=A+B\\sqrt8$ with integers $A,B$. Which one is the sum $S$ in the problem?"],
+   "ok": "$S=B$", "why": ["奇数次项 $\\binom{2n+1}{2k+1}(\\sqrt8)^{2k+1}=\\binom{2n+1}{2k+1}8^k\\sqrt8$。", "The odd terms are $\\binom{2n+1}{2k+1}(\\sqrt8)^{2k+1}=\\binom{2n+1}{2k+1}8^k\\sqrt8$."],
+   "no": [["$S=A$", ["$A$ 来自偶数次项，里面是 $\\binom{2n+1}{2k}$。", "$A$ comes from the even terms, with $\\binom{2n+1}{2k}$."]], ["$S=8B$", ["$(\\sqrt8)^{2k+1}=8^k\\sqrt8$，只提出一个 $\\sqrt8$，没有多出的 $8$。", "$(\\sqrt8)^{2k+1}=8^k\\sqrt8$. Only one $\\sqrt8$ comes out, with no extra $8$."]]]},
+  {"ask": ["再乘上共轭 $(1-\\sqrt8)^{2n+1}=A-S\\sqrt8$。$A^2-8S^2$ 等于什么？", "Multiply by the conjugate $(1-\\sqrt8)^{2n+1}=A-S\\sqrt8$. What is $A^2-8S^2$?"],
+   "ok": "$-7^{2n+1}$", "why": ["$(1+\\sqrt8)(1-\\sqrt8)=-7$，奇数次方还是负的。", "$(1+\\sqrt8)(1-\\sqrt8)=-7$, and an odd power keeps the minus sign."],
+   "no": [["$7^{2n+1}$", ["$1-8=-7$，指数 $2n+1$ 是奇数，负号还在。", "$1-8=-7$ and the exponent $2n+1$ is odd, so the minus sign stays."]], ["$9^{2n+1}$", ["这是 $(1+8)^{2n+1}$。共轭相乘是 $1-8$。", "That is $(1+8)^{2n+1}$. Conjugates multiply to $1-8$."]]]},
+  {"ask": ["假设 $5\\mid S$。$A^2$ 除以 $5$ 余几？", "Suppose $5\\mid S$. What is $A^2$ modulo $5$?"],
+   "ok": ["$2$ 或 $3$", "$2$ or $3$"], "why": ["$-7\\equiv3$，$3^{2n+1}=3\\cdot9^n\\equiv3\\cdot(-1)^n$，即 $3$ 或 $-3\\equiv2$。", "$-7\\equiv3$ and $3^{2n+1}=3\\cdot9^n\\equiv3\\cdot(-1)^n$, which is $3$ or $-3\\equiv2$."],
+   "no": [[["$1$ 或 $4$", "$1$ or $4$"], ["这是 $3^{2n}$ 的余数，还要再乘一个 $3$。", "Those are the residues of $3^{2n}$. One more factor $3$ is needed."]], [["$0$ 或 $3$", "$0$ or $3$"], ["$7^{2n+1}$ 没有因数 $5$，余数不会是 $0$。$n$ 是奇数时余 $2$。", "$7^{2n+1}$ has no factor $5$, so the residue is never $0$. For odd $n$ it is $2$."]]]},
+  {"ask": ["矛盾在哪里？", "Where is the contradiction?"],
+   "ok": ["整数的平方除以 $5$ 只能余 $0,1,4$", "An integer square leaves only $0,1,4$ modulo $5$"], "why": ["$0^2,1^2,2^2,3^2,4^2$ 余 $0,1,4,4,1$，没有 $2$ 和 $3$。所以 $5\\nmid S$。", "$0^2,1^2,2^2,3^2,4^2$ leave $0,1,4,4,1$, never $2$ or $3$. So $5\\nmid S$."],
+   "no": [[["$A$ 是 $5$ 的倍数，所以 $A^2$ 只能余 $0$", "$A$ is a multiple of $5$, so $A^2$ leaves $0$"], ["假设的是 $5\\mid S$，没说 $5\\mid A$。", "We assumed $5\\mid S$, not $5\\mid A$."]], [["$A^2$ 是正数，而 $-7^{2n+1}$ 是负数", "$A^2$ is positive but $-7^{2n+1}$ is negative"], ["等式是 $A^2-8S^2=-7^{2n+1}$，左边本来就可以是负的。", "The equation is $A^2-8S^2=-7^{2n+1}$, and its left side may well be negative."]]]}
+ ]
+}

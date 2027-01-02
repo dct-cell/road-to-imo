@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1998-6", "sub": "N", "kind": "p", "d": 4.3, "r": 0, "min": 11, "tags": ["FE", "NT"],
+ "source": {"series": "IMO", "year": 1998, "no": "6"},
+ "text": ["$\\mathbb N$ 是全体正整数的集合。考虑所有从 $\\mathbb N$ 到 $\\mathbb N$ 的函数 $f$，它们对 $\\mathbb N$ 中所有 $s,t$ 满足 $$f(t^2f(s))=s(f(t))^2.$$ 求 $f(1998)$ 的最小可能值。", "Consider all functions $f$ from the set $\\mathbb N$ of all positive integers into itself satisfying $$f(t^2f(s))=s(f(t))^2$$ for all $s$ and $t$ in $\\mathbb N$. Determine the least possible value of $f(1998)$."],
+ "hint": ["$f$ 除以 $f(1)$ 后很像一个给素数换位置的函数。$1998=2\\cdot3^3\\cdot37$。", "Divided by $f(1)$, $f$ behaves like a map that swaps primes. $1998=2\\cdot3^3\\cdot37$."],
+ "way": ["证明 $g=\\frac f{f(1)}$ 完全积性，而且把素数变成素数，再挑最小的素数。", "Show that $g=\\frac f{f(1)}$ is completely multiplicative and sends primes to primes, then choose the smallest primes."],
+ "traps": [
+  [["猜 $f(n)=n$ 是唯一解，答案就是 $1998$。", "Guess that $f(n)=n$ is the only solution, so the answer is $1998$."], ["还有别的解。例如把素因子 $2$ 和 $3$ 对换的积性函数也满足。", "There are others, such as the multiplicative function that swaps the prime factors $2$ and $3$."]],
+  [["由 $f$ 是单射，说 $f(1998)$ 可以取到 $1$，答案是 $1$。", "Use only that $f$ is injective, so $f(1998)$ could be $1$ and the answer is $1$."], ["单射太弱。方程还逼出积性，$f(1998)$ 受素因子限制。", "Injectivity is too weak. The equation also forces multiplicativity, which restricts $f(1998)$."]],
+  [["证明 $f$ 单调递增，于是 $f(n)\\ge n$。", "Show that $f$ is increasing, so $f(n)\\ge n$."], ["$f$ 不必单调。对换 $2$ 和 $3$ 时，$f(2)=3>f(3)=2$。", "$f$ need not be increasing. Swapping $2$ and $3$ gives $f(2)=3>f(3)=2$."]]
+ ],
+ "steps": [
+  {"ask": ["设 $c=f(1)$。令 $t=1$，得到什么？", "Let $c=f(1)$. What does $t=1$ give?"],
+   "ok": "$f(f(s))=c^2s$", "why": ["右边是 $s\\cdot f(1)^2$。$f$ 因此是单射，取 $s=1$ 还有 $f(c)=c^2$。", "The right side is $s\\cdot f(1)^2$. So $f$ is injective, and $s=1$ gives $f(c)=c^2$."],
+   "no": [["$f(f(s))=cs$", ["$f(t)$ 是平方的，$t=1$ 时贡献 $c^2$。", "$f(t)$ is squared, so $t=1$ contributes $c^2$."]], ["$f(f(s))=sf(s)^2$", ["平方的是 $f(t)=f(1)$，不是 $f(s)$。", "The square is of $f(t)=f(1)$, not of $f(s)$."]]]},
+  {"ask": ["把 $s$ 换成 $f(s)$，得 $f(c^2st^2)=f(s)f(t)^2$，取 $t=1$ 知 $f(c^2u)=c^2f(u)$。由此 $f(st)$ 满足什么？", "Replace $s$ by $f(s)$ to get $f(c^2st^2)=f(s)f(t)^2$. With $t=1$, $f(c^2u)=c^2f(u)$. What does this give for $f(st)$?"],
+   "ok": "$cf(st)=f(s)f(t)$", "why": ["先有 $c^2f(st^2)=f(s)f(t)^2$，$s=1$ 得 $cf(t^2)=f(t)^2$。再把 $s$ 换成 $s^2$，得 $c^2f(st)^2=f(s)^2f(t)^2$。", "We have $c^2f(st^2)=f(s)f(t)^2$, and $s=1$ gives $cf(t^2)=f(t)^2$. Now replace $s$ by $s^2$ to get $c^2f(st)^2=f(s)^2f(t)^2$."],
+   "no": [["$f(st)=f(s)f(t)$", ["$s=t=1$ 时会逼出 $c=c^2$，只在 $c=1$ 时才对。", "At $s=t=1$ this forces $c=c^2$, so it holds only for $c=1$."]], ["$f(st)=cf(s)f(t)$", ["$c$ 放错了一边。$s=t=1$ 时左边是 $c$，右边是 $c^3$。", "$c$ is on the wrong side. At $s=t=1$ the left is $c$ and the right is $c^3$."]]]},
+  {"ask": ["为什么 $c$ 整除每个 $f(s)$？", "Why does $c$ divide every $f(s)$?"],
+   "ok": ["对所有 $k$，$f(s^k)=\\dfrac{f(s)^k}{c^{k-1}}$ 都是整数", "$f(s^k)=\\dfrac{f(s)^k}{c^{k-1}}$ is an integer for every $k$"], "why": ["某个素数在 $c$ 中的次数若比在 $f(s)$ 中高，$k$ 大时就除不尽。", "If a prime had a higher power in $c$ than in $f(s)$, the division would fail for large $k$."],
+   "no": [[["$f(f(s))=c^2s$，所以 $f$ 的每个值都是 $c$ 的倍数", "$f(f(s))=c^2s$, so every value of $f$ is a multiple of $c$"], ["这只说明在 $f(s)$ 这些点上的值是 $c$ 的倍数。", "This only covers values at points of the form $f(s)$."]], [["在 $cf(st)=f(s)f(t)$ 中取 $t=1$，就得到 $c\\mid f(s)$", "Put $t=1$ in $cf(st)=f(s)f(t)$ to get $c\\mid f(s)$"], ["取 $t=1$ 得到 $cf(s)=f(s)c$，什么也没说。", "$t=1$ gives $cf(s)=f(s)c$, which says nothing."]]]},
+  {"ask": ["令 $g=\\frac fc$，则 $g$ 完全积性，$g(g(s))=s$。素数 $p$ 的像 $g(p)$ 是什么？", "Let $g=\\frac fc$. Then $g$ is completely multiplicative and $g(g(s))=s$. What is $g(p)$ for a prime $p$?"],
+   "ok": ["素数，不同素数的像也不同", "A prime, and different primes have different images"], "why": ["若 $g(p)=ab$，$a,b>1$，则 $p=g(a)g(b)$，两个因子都大于 $1$，矛盾。$g(g(s))=s$ 说明 $g$ 是单射。", "If $g(p)=ab$ with $a,b>1$, then $p=g(a)g(b)$ with both factors above $1$, a contradiction. $g(g(s))=s$ makes $g$ injective."],
+   "no": [[["素数，不同素数的像可以相同", "A prime, and different primes may share an image"], ["$g(p)=g(q)$ 时，再作用一次 $g$ 就得 $p=q$。", "If $g(p)=g(q)$, applying $g$ again gives $p=q$."]], [["可以是合数，不同素数的像互素", "Possibly composite, with coprime images for different primes"], ["合数 $ab$ 会使 $p=g(a)g(b)$ 分解，做不到。", "A composite $ab$ would factor $p$ as $g(a)g(b)$, which is impossible."]]]},
+  {"ask": ["$f(1998)=c\\,g(2)\\,g(3)^3\\,g(37)$。最小值是多少？", "$f(1998)=c\\,g(2)\\,g(3)^3\\,g(37)$. What is the least value?"],
+   "ok": "$1\\cdot3\\cdot2^3\\cdot5=120$", "why": ["立方的位置放 $2$，另两个放 $3,5$。取 $c=1$，$g$ 对换 $2,3$，对换 $5,37$，其余素数不动，原方程成立。", "Put $2$ under the cube and $3,5$ in the other places. With $c=1$ and $g$ swapping $2,3$ and $5,37$ and fixing other primes, the equation holds."],
+   "no": [["$1\\cdot2\\cdot3^3\\cdot5=270$", ["立方的位置应放最小的素数 $2$。", "The smallest prime $2$ belongs under the cube."]], ["$1\\cdot2\\cdot2^3\\cdot2=32$", ["三个素数的像必须互不相同。", "The three images must be different primes."]]]}
+ ]
+}

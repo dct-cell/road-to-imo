@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1990-3", "sub": "N", "kind": "p", "d": 3.9, "r": 0, "min": 11, "tags": ["NT", "MOD"],
+ "source": {"series": "IMO", "year": 1990, "no": "3"},
+ "text": ["求所有整数 $n>1$，使 $$\\frac{2^n+1}{n^2}$$ 是整数。", "Determine all integers $n>1$ such that $$\\frac{2^n+1}{n^2}$$ is an integer."],
+ "hint": ["$n$ 一定是奇数。看看它最小的素因子。", "$n$ must be odd. Look at its smallest prime factor."],
+ "way": ["用最小素因子定出 $3\\mid n$，再算 3 的次数，最后排除别的素因子。", "Use the smallest prime factor to get $3\\mid n$, count powers of 3, then rule out other primes."],
+ "traps": [
+  [["由费马小定理 $2^n\\equiv2\\pmod n$，所以 $n\\mid3$，得 $n=3$。", "By Fermat $2^n\\equiv2\\pmod n$, so $n\\mid3$ and $n=3$."], ["这只对素数 $n$ 成立，题目没有说 $n$ 是素数。", "That holds for prime $n$, and $n$ is not assumed prime."]],
+  [["$2^n+1$ 增长比 $n^2$ 快得多，所以 $n$ 大时不可能整除。", "$2^n+1$ grows much faster than $n^2$, so divisibility fails for large $n$."], ["被除数大并不妨碍整除。大小只能排除 $2^n+1<n^2$ 的情形。", "A large dividend does not prevent divisibility. Size only rules out $2^n+1<n^2$."]],
+  [["模 8 计算，商除以 8 余 1，所以商只能是 1。", "Work modulo 8: the quotient leaves remainder 1, so the quotient must be 1."], ["除以 8 余 1 的数还有 $9,17,25,\\dots$，不能断定商是 1。", "$9,17,25,\\dots$ also leave remainder 1 modulo 8, so the quotient need not be 1."]]
+ ],
+ "steps": [
+  {"ask": ["$2^n+1$ 是奇数，所以 $n$ 是奇数。设 $p$ 是 $n$ 的最小素因子，$2n$ 和 $p-1$ 的最大公约数是多少？", "$2^n+1$ is odd, so $n$ is odd. Let $p$ be the smallest prime factor of $n$. What is $\\gcd(2n,p-1)$?"],
+   "ok": "$2$", "why": ["$p-1$ 的素因子都小于 $p$，不可能整除 $n$。$2^{2n}$ 和 $2^{p-1}$ 模 $p$ 都是 1，所以 $2^2\\equiv1$，$p=3$。", "Prime factors of $p-1$ are below $p$, so none divides $n$. Both $2^{2n}$ and $2^{p-1}$ are 1 modulo $p$, hence $2^2\\equiv1$ and $p=3$."],
+   "no": [["$1$", ["$2n$ 和 $p-1$ 都是偶数。", "Both $2n$ and $p-1$ are even."]], ["$2p$", ["$p$ 整除 $2n$，但不整除 $p-1$。", "$p$ divides $2n$ but not $p-1$."]]]},
+  {"ask": ["设 $n=3^am$，$a\\ge1$，$3\\nmid m$，$n$ 是奇数。$2^n+1$ 里恰好有几个因子 3？", "Let $n=3^am$ with $a\\ge1$, $3\\nmid m$, $n$ odd. Exactly how many factors 3 does $2^n+1$ contain?"],
+   "ok": "$a+1$", "why": ["升幂引理：$2+1=3$ 提供 1 个，$n$ 提供 $a$ 个。比如 $2^3+1=9$，$2^9+1=513=27\\times19$。", "Lifting the exponent: $2+1=3$ gives one and $n$ gives $a$. For example $2^3+1=9$ and $2^9+1=513=27\\times19$."],
+   "no": [["$a$", ["$n=3$ 时 $2^3+1=9$，有 2 个 3。", "For $n=3$, $2^3+1=9$ has two factors 3."]], ["$2a$", ["$n=9$ 时 $513=27\\times19$，只有 3 个 3。", "For $n=9$, $513=27\\times19$ has only three factors 3."]]]},
+  {"ask": ["$n^2$ 整除 $2^n+1$，$a$ 只能是多少？", "Since $n^2$ divides $2^n+1$, what can $a$ be?"],
+   "ok": ["只能是 1", "Only 1"], "why": ["$n^2$ 有 $2a$ 个因子 3，所以 $2a\\le a+1$。", "$n^2$ contains $2a$ factors 3, so $2a\\le a+1$."],
+   "no": [[["1 或 2", "1 or 2"], ["$a=2$ 时需要 4 个 3，$2^n+1$ 只有 3 个。", "$a=2$ needs four factors 3, but $2^n+1$ has only three."]], [["任意正整数", "Any positive integer"], ["$2a\\le a+1$ 限制了 $a\\le1$。", "$2a\\le a+1$ forces $a\\le1$."]]]},
+  {"ask": ["于是 $n=3m$。如果 $m>1$，设 $q$ 是 $m$ 的最小素因子。$q$ 可能是哪些数？", "So $n=3m$. If $m>1$, let $q$ be the smallest prime factor of $m$. Which values can $q$ take?"],
+   "ok": ["只有 7", "Only 7"], "why": ["$\\gcd(2n,q-1)=\\gcd(6m,q-1)$ 整除 6，所以 $q\\mid2^6-1=63$。又 $3\\nmid m$，只剩 7。", "$\\gcd(2n,q-1)=\\gcd(6m,q-1)$ divides 6, so $q\\mid2^6-1=63$. Since $3\\nmid m$, only 7 is left."],
+   "no": [[["3 或 7", "3 or 7"], ["$a=1$，$m$ 里已经没有 3 了。", "$a=1$, so $m$ has no factor 3 left."]], [["5 或 7", "5 or 7"], ["$5\\nmid63$，$q$ 必须整除 $2^6-1$。", "$5\\nmid63$, and $q$ must divide $2^6-1$."]]]},
+  {"ask": ["为什么 $q=7$ 也不行？", "Why does $q=7$ fail as well?"],
+   "ok": ["$2^n=8^m\\equiv1$，所以 $2^n+1\\equiv2\\pmod7$", "$2^n=8^m\\equiv1$, so $2^n+1\\equiv2\\pmod7$"], "why": ["$7\\nmid2^n+1$，矛盾。所以 $m=1$，$n=3$，而 $\\dfrac{2^3+1}{3^2}=1$，符合。", "Then $7\\nmid2^n+1$, a contradiction. So $m=1$ and $n=3$, and indeed $\\dfrac{2^3+1}{3^2}=1$."],
+   "no": [[["$7-1=6$ 不整除 $n$，所以 $7\\nmid2^n+1$", "$7-1=6$ does not divide $n$, so $7\\nmid2^n+1$"], ["这个推理不成立。比如 $5-1=4$ 不整除 2，但 $5\\mid2^2+1$。", "That inference fails: $5-1=4$ does not divide 2, yet $5\\mid2^2+1$."]], [["$7\\mid2^n+1$ 可以，但是 $49\\nmid2^n+1$", "$7\\mid2^n+1$ is possible, but $49\\nmid2^n+1$"], ["$2^n$ 模 7 只有 $1,2,4$，连 7 都不整除。", "$2^n$ modulo 7 is only $1,2,4$, so even 7 never divides it."]]]}
+ ]
+}

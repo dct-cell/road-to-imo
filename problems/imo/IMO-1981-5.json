@@ -1,0 +1,36 @@
+{
+ "key": "IMO-1981-5", "sub": "G", "kind": "p", "d": 3.5347, "r": 0, "min": 11, "tags": ["EUCLID", "TRANS"],
+ "source": {"series": "IMO", "year": 1981, "no": "5"},
+ "text": ["三个相等的圆有一个公共点 $O$，并且都在一个给定的三角形内。每个圆都与三角形的一对边相切。证明：三角形的内心 $I$、外心 $K$ 与点 $O$ 共线。", "Three congruent circles have a common point $O$ and lie inside a given triangle. Each circle touches a pair of sides of the triangle. Prove that the incentre $I$ and the circumcentre $K$ of the triangle and the point $O$ are collinear."],
+ "hint": ["看三个圆的圆心组成的三角形。", "Look at the triangle formed by the three centres."],
+ "way": ["比较三个圆心组成的三角形和原三角形。", "Compare the triangle formed by the three centres with the given one."],
+ "traps": [
+  [["证明 $O$ 就是原三角形的外心，再用两心连线。", "Show that $O$ is the circumcentre of the given triangle and use the line through the two centres."], ["$O$ 到三个圆心等距，不是到三个顶点等距。一般 $O\\ne K$。", "$O$ is equidistant from the three centres, not from the three vertices. In general $O\\ne K$."]],
+  [["证明 $O$ 是原三角形的重心，再用欧拉线。", "Show that $O$ is the centroid of the given triangle and use the Euler line."], ["欧拉线一般不过内心，证不出 $I$ 在这条线上。", "The Euler line does not pass through the incentre in general, so this cannot place $I$ on the line."]],
+  [["以 $O$ 为中心放大，把三个圆同时变成内切圆。", "Enlarge about $O$ so that all three circles become the incircle."], ["三个圆的圆心不同，以同一点放大后圆心仍不同，不会重合。", "The three centres are different, and they stay different after any enlargement."]]
+ ],
+ "fig": {
+  "pts": {"A": [0.0, 0.0], "B": [10.0, 0.0], "C": [1.5, 12.0], "O": [4.09309, 3.93566], "I": [3.69397, 3.26097], "K": [5.0, 5.46875], "U": [2.56511, 2.26444], "V": [5.62106, 2.26444], "W": [3.02351, 5.93157]},
+  "seg": ["AB", "BC", "CA"],
+  "circ": [["U", 2.26444], ["V", 2.26444], ["W", 2.26444]],
+  "hide": ["U", "V", "W"],
+  "facts": [["on", "O", ["U", 2.26444]], ["on", "O", ["V", 2.26444]], ["on", "O", ["W", 2.26444]], ["tan", "AB", ["U", 2.26444]], ["tan", "AC", ["U", 2.26444]], ["tan", "AB", ["V", 2.26444]], ["tan", "BC", ["V", 2.26444]], ["tan", "AC", ["W", 2.26444]], ["tan", "BC", ["W", 2.26444]], ["eq", "KA", "KB"], ["eq", "KA", "KC"], ["angeq", "IAB", "IAC"], ["angeq", "IBA", "IBC"], ["col", "I", "K", "O"]]
+ },
+ "steps": [
+  {"ask": ["设三角形为 $ABC$，与 $\\angle A,\\angle B,\\angle C$ 两边相切的圆心分别是 $A',B',C'$。$A'$ 在哪条线上？", "Let the triangle be $ABC$, and let the circles touching the sides of $\\angle A,\\angle B,\\angle C$ have centres $A',B',C'$. On which line is $A'$?"],
+   "ok": "$AI$", "why": ["$A'$ 到 $AB,AC$ 的距离都是半径，所以在 $\\angle A$ 的平分线上。同理 $B'$ 在 $BI$ 上，$C'$ 在 $CI$ 上。", "$A'$ is one radius away from both $AB$ and $AC$, so it is on the bisector of $\\angle A$. Likewise $B'$ is on $BI$ and $C'$ on $CI$."],
+   "no": [["$AK$", ["$AK$ 上的点到两边一般不等距。", "Points of $AK$ are not equidistant from the two sides in general."]], ["$AO$", ["$O$ 在圆上，不一定到 $AB,AC$ 等距。", "$O$ is on the circle and need not be equidistant from $AB$ and $AC$."]]]},
+  {"ask": ["三个圆的半径相等。$A'B'$ 和 $AB$ 有什么位置关系？", "The three radii are equal. How do $A'B'$ and $AB$ lie relative to each other?"],
+   "ok": ["平行", "They are parallel"], "why": ["这两个圆都与 $AB$ 相切，$A',B'$ 到 $AB$ 的距离相等，又在同侧。另外两边同理。", "Both circles touch $AB$, so $A'$ and $B'$ are at equal distances from $AB$ on the same side. The other two sides are similar."],
+   "no": [[["不平行，交点在 $CI$ 上", "Not parallel, they meet on $CI$"], ["$A',B'$ 到 $AB$ 的距离都等于半径，不会相交。", "$A'$ and $B'$ are both one radius from $AB$, so the lines never meet."]], [["不平行，除非 $AC=BC$", "Not parallel unless $AC=BC$"], ["只用到两圆半径相等，与 $AC,BC$ 的长短无关。", "Only the equal radii matter, not the lengths of $AC$ and $BC$."]]]},
+  {"ask": ["三组对应边都平行，$AA',BB',CC'$ 都过 $I$。哪个变换把 $\\triangle ABC$ 变成 $\\triangle A'B'C'$？", "All three pairs of sides are parallel, and $AA',BB',CC'$ pass through $I$. Which map takes $\\triangle ABC$ to $\\triangle A'B'C'$?"],
+   "ok": ["以 $I$ 为中心的位似", "A homothety with centre $I$"], "why": ["由平行线，$\\frac{IA'}{IA}=\\frac{IB'}{IB}=\\frac{IC'}{IC}$。", "By the parallel lines, $\\frac{IA'}{IA}=\\frac{IB'}{IB}=\\frac{IC'}{IC}$."],
+   "no": [[["以 $O$ 为中心的位似", "A homothety with centre $O$"], ["对应点的连线都过位似中心，它们交于 $I$，不是 $O$。", "Lines joining matching points pass through the centre, and they meet at $I$, not $O$."]], [["绕 $I$ 的旋转", "A rotation about $I$"], ["旋转不改变大小，也不保持各边平行。", "A rotation keeps the size and does not keep the sides parallel."]]]},
+  {"ask": ["三个圆都过 $O$，半径都相等。$O$ 是 $\\triangle A'B'C'$ 的什么心？", "All three circles pass through $O$ and have equal radii. Which centre of $\\triangle A'B'C'$ is $O$?"],
+   "ok": ["外心", "The circumcentre"], "why": ["$OA',OB',OC'$ 都等于这个公共半径。", "$OA',OB',OC'$ all equal the common radius."],
+   "no": [[["内心", "The incentre"], ["相等的是 $O$ 到三个顶点的距离，不是到三边的距离。", "$O$ is equidistant from the three vertices, not from the three sides."]], [["垂心", "The orthocentre"], ["三个圆的另外三个交点才以 $O$ 为垂心，那是另一个三角形。", "$O$ is the orthocentre of the other three intersection points of the circles, which form a different triangle."]]]},
+  {"ask": ["怎样得到 $I,K,O$ 共线？", "How do we conclude that $I,K,O$ are collinear?"],
+   "ok": ["这个位似把外心 $K$ 变成外心 $O$", "The homothety takes the circumcentre $K$ to the circumcentre $O$"], "why": ["一个点、它的像和位似中心总在一条直线上，所以 $K,O,I$ 共线。", "A point, its image and the centre of homothety always lie on one line, so $K,O,I$ are collinear."],
+   "no": [[["这个位似把内心 $I$ 变成外心 $O$", "The homothety takes the incentre $I$ to the circumcentre $O$"], ["$I$ 是位似中心，变换后不动。", "$I$ is the centre of the homothety, so it stays fixed."]], [["两个三角形的外心相同，$K$ 就是 $O$", "The two triangles share a circumcentre, so $K$ is $O$"], ["位似中心是 $I$，只有 $K=I$ 时外心才不动。", "The centre is $I$, so the circumcentre stays fixed only if $K=I$."]]]}
+ ]
+}

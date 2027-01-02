@@ -1,0 +1,30 @@
+{
+ "key": "IMO-1967-2", "sub": "G", "kind": "p", "d": 2.98, "r": 0, "min": 10, "tags": ["SOLID", "INEQ"],
+ "source": {"series": "IMO", "year": 1967, "no": "2"},
+ "text": ["四面体有且只有一条棱的长大于 $1$。证明它的体积不超过 $\\dfrac18$。", "Exactly one edge of a tetrahedron is longer than $1$. Prove that its volume is at most $\\dfrac18$."],
+ "hint": ["看长棱的对棱。有两个面不含长棱，它们都含这条对棱。", "Look at the edge opposite the long one. The two faces avoiding the long edge share it."],
+ "way": ["设长棱 $AB$ 的对棱 $CD=x$，用 $x$ 估计 $A,B$ 到 $CD$ 的距离，再估体积。", "Let $CD=x$ be opposite the long edge $AB$. Bound the distances from $A,B$ to $CD$ by $x$, then the volume."],
+ "traps": [
+  [["以含长棱的面 $ABC$ 为底，底面积不超过 $\\frac12$，高不超过 $1$，相乘就行。", "Take the face $ABC$ with the long edge as base. Its area is at most $\\frac12$ and the height at most $1$. Multiply."], ["这样只得到 $V\\le\\frac16$，比 $\\frac18$ 大，不够。", "This only gives $V\\le\\frac16$, which is weaker than $\\frac18$."]],
+  [["把其余五条棱都设成 $1$，只让 $AB$ 变化，求体积的最大值。", "Set the other five edges equal to $1$ and maximise the volume as $AB$ varies."], ["其余的棱可以小于 $1$。为什么都取 $1$ 时最大，正是要证的。", "The other edges may be shorter than $1$. Why all equal to $1$ is best is exactly what needs proof."]],
+  [["把四面体放进棱长为 $1$ 的正方体，再比较体积。", "Fit the tetrahedron into a unit cube and compare volumes."], ["就算放得进去，正方体里的四面体体积也能到 $\\frac13$，估得太松。", "Even if it fits, a tetrahedron in a unit cube can have volume $\\frac13$. Far too weak."]]
+ ],
+ "fig": {"pts": {"A": [0.42, 0.3, 0.78], "B": [0.38, -0.82, 0.0], "C": [0.0, 0.0, 0.0], "D": [0.9, 0.0, 0.0]}, "seg": ["AC", "AB", "AD", "BC", "BD"], "dash": ["CD"], "facts": [["less", "CD", "AB"], ["len", "AB", 1.36543], ["len", "AC", 0.93531], ["len", "AD", 0.96374], ["len", "BC", 0.90377], ["len", "BD", 0.97098], ["len", "CD", 0.9]]},
+ "steps": [
+  {"ask": ["设只有 $AB>1$，$CD=x$。哪两个面的三条边都不超过 $1$？", "Let $AB$ be the only edge above $1$ and $CD=x$. Which two faces have all sides at most $1$?"],
+   "ok": ["$ACD$ 和 $BCD$", "$ACD$ and $BCD$"], "why": ["这两个面都不含 $AB$，公共边是 $CD$。", "Neither contains $AB$. Their common side is $CD$."],
+   "no": [[["$ABC$ 和 $ABD$", "$ABC$ and $ABD$"], ["它们都含长棱 $AB$。", "Both contain the long edge $AB$."]], [["$ABC$ 和 $BCD$", "$ABC$ and $BCD$"], ["$ABC$ 含长棱 $AB$。", "$ABC$ contains the long edge $AB$."]]]},
+  {"ask": ["在三角形 $ACD$ 里，$AC,AD\\le1$，$CD=x$。$A$ 到 $CD$ 的距离最大能是多少？", "In triangle $ACD$ we have $AC,AD\\le1$ and $CD=x$. What is the largest possible distance from $A$ to $CD$?"],
+   "ok": "$\\sqrt{1-\\dfrac{x^2}4}$", "why": ["高的垂足离 $C,D$ 中的一个至少 $\\frac x2$，用勾股定理。$AC=AD=1$ 时取到。", "The foot is at least $\\frac x2$ from $C$ or from $D$. Use Pythagoras. Equality when $AC=AD=1$."],
+   "no": [["$\\sqrt{1-x^2}$", ["这是 $\\angle D=90^\\circ$、$AC=1$ 的情形。$AC=AD=1$ 时高更大。", "That is the case $\\angle D=90^\\circ$, $AC=1$. With $AC=AD=1$ the height is larger."]], ["$1-\\dfrac x2$", ["$x=1$ 时它等于 $\\frac12$，而边长 $1$ 的正三角形高是 $\\frac{\\sqrt3}2$。", "At $x=1$ this is $\\frac12$, but a unit equilateral triangle has height $\\frac{\\sqrt3}2$."]]]},
+  {"ask": ["设 $AE\\perp CD$，$E$ 在直线 $CD$ 上。$A$ 到平面 $BCD$ 的距离和 $AE$ 比，怎么样？", "Let $AE\\perp CD$ with $E$ on line $CD$. How does the distance from $A$ to plane $BCD$ compare with $AE$?"],
+   "ok": ["不超过 $AE$，因为 $E$ 在平面 $BCD$ 内", "At most $AE$, because $E$ lies in plane $BCD$"], "why": ["点到平面的距离，是它到平面内各点距离里最短的。", "The distance to a plane is the least distance to any of its points."],
+   "no": [[["等于 $AE$，因为 $AE\\perp CD$", "Equal to $AE$, because $AE\\perp CD$"], ["只垂直于平面内一条直线，$AE$ 不一定垂直于平面。", "Being perpendicular to one line of the plane does not make $AE$ perpendicular to the plane."]], [["不小于 $AE$，因为平面比直线 $CD$ 大", "At least $AE$, because a plane is larger than line $CD$"], ["反了。平面里的点更多，最短距离只会更小。", "The wrong way round. More points can only make the least distance smaller."]]]},
+  {"ask": ["以 $BCD$ 为底，它在 $CD$ 上的高和体高都用上限 $\\sqrt{1-\\frac{x^2}4}$ 代。算出来 $V$ 的上界是什么？", "Take $BCD$ as base. Replace both its height on $CD$ and the height of the solid by the bound $\\sqrt{1-\\frac{x^2}4}$. What upper bound for $V$ comes out?"],
+   "ok": "$\\dfrac{x(4-x^2)}{24}$", "why": ["$\\frac13\\cdot\\frac12x\\cdot\\left(1-\\frac{x^2}4\\right)=\\frac{x(4-x^2)}{24}$。", "$\\frac13\\cdot\\frac12x\\cdot\\left(1-\\frac{x^2}4\\right)=\\frac{x(4-x^2)}{24}$."],
+   "no": [["$\\dfrac{x(4-x^2)}{12}$", ["三角形面积漏了 $\\frac12$。", "The factor $\\frac12$ in the triangle area is missing."]], ["$\\dfrac{x(4-x^2)}{8}$", ["棱锥体积漏了 $\\frac13$。", "The factor $\\frac13$ in the volume of a pyramid is missing."]]]},
+  {"ask": ["$0<x\\le1$ 时，$\\frac{x(4-x^2)}{24}$ 最大是多少？", "For $0<x\\le1$, what is the maximum of $\\frac{x(4-x^2)}{24}$?"],
+   "ok": ["它在 $(0,1]$ 上递增，$x=1$ 时得 $\\frac18$", "It increases on $(0,1]$, so $x=1$ gives $\\frac18$"], "why": ["导数的符号看 $4-3x^2$，在 $(0,1]$ 上大于 $0$。所以 $V\\le\\frac18$。", "The derivative has the sign of $4-3x^2>0$ on $(0,1]$. So $V\\le\\frac18$."],
+   "no": [[["导数在 $x=\\frac2{\\sqrt3}$ 为 $0$，那里得 $\\frac{2\\sqrt3}{27}$", "The derivative vanishes at $x=\\frac2{\\sqrt3}$, which gives $\\frac{2\\sqrt3}{27}$"], ["$\\frac2{\\sqrt3}>1$，不在范围里。算出来的值也比 $\\frac18$ 大。", "$\\frac2{\\sqrt3}>1$ is out of range, and the value exceeds $\\frac18$."]], [["它在 $(0,1]$ 上递减，$x$ 趋于 $0$ 时得 $\\frac16$", "It decreases on $(0,1]$, so $x\\to0$ gives $\\frac16$"], ["$x$ 趋于 $0$ 时，因子 $x$ 让它也趋于 $0$。", "As $x\\to0$ the factor $x$ sends it to $0$."]]]}
+ ]
+}

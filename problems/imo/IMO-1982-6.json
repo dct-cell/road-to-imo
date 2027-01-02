@@ -1,0 +1,198 @@
+{
+ "key": "IMO-1982-6",
+ "sub": "C",
+ "kind": "p",
+ "d": 3.7,
+ "r": 0,
+ "min": 11,
+ "tags": [
+  "COMB",
+  "EUCLID"
+ ],
+ "source": {
+  "series": "IMO",
+  "year": 1982,
+  "no": "6"
+ },
+ "text": [
+  "设 $S$ 是边长为 100 的正方形，$L$ 是 $S$ 内一条不自交的折线，由线段 $A_0A_1,A_1A_2,\\dots,A_{n-1}A_n$ 组成，$A_0\\ne A_n$。已知对 $S$ 边界上的每个点 $P$，$L$ 上都有一点到 $P$ 的距离不超过 $\\frac12$。证明：$L$ 上存在两点 $X,Y$，它们的距离不超过 1，而 $L$ 上介于 $X$ 和 $Y$ 之间的那一段长度不小于 198。",
+  "Let $S$ be a square with sides of length 100, and let $L$ be a path within $S$ which does not meet itself and which is composed of line segments $A_0A_1,A_1A_2,\\dots,A_{n-1}A_n$ with $A_0\\ne A_n$. Suppose that for every point $P$ of the boundary of $S$ there is a point of $L$ at a distance from $P$ not greater than $\\frac12$. Prove that there are two points $X$ and $Y$ in $L$ such that the distance between $X$ and $Y$ is not greater than 1, and the length of that part of $L$ which lies between $X$ and $Y$ is not smaller than 198."
+ ],
+ "hint": [
+  "把 $L$ 在某个顶点附近切成前后两段，再找一条边同时靠近这两段。",
+  "Cut $L$ near a corner into an earlier and a later part. Then look for a side close to both parts."
+ ],
+ "way": [
+  "在一个顶点附近切开 $L$，在对着它的一条边上找同时靠近前后两段的点。",
+  "Cut $L$ near one corner, and on a side away from it find a point close to both parts."
+ ],
+ "traps": [
+  [
+   [
+    "$L$ 要靠近整个边界，所以很长，直接取两个端点 $A_0,A_n$ 作 $X,Y$。",
+    "$L$ stays near the whole boundary, so it is very long. Just take $X=A_0$ and $Y=A_n$."
+   ],
+   [
+    "两个端点不一定靠得近，可以相距很远。",
+    "The two endpoints need not be close. They may be far apart."
+   ]
+  ],
+  [
+   [
+    "在 $L$ 上任取长为 198 的一段，它的两个端点距离总不超过 1。",
+    "Take any part of $L$ of length 198. Its endpoints are always within distance 1."
+   ],
+   [
+    "一般的一段没有这个性质，比如沿边走的一段两端相距很远。",
+    "That fails in general. A part running along the sides has endpoints far apart."
+   ]
+  ],
+  [
+   [
+    "$L$ 不自交，所以它绕边界一圈后回到起点附近，起点和终点就是 $X,Y$。",
+    "$L$ does not meet itself, so it goes round the boundary once and returns near its start. Take the start and end."
+   ],
+   [
+    "$L$ 可以中途折返，或者靠近边界后又走进内部，不一定绕一圈。",
+    "$L$ may turn back or wander inside. It need not go round once."
+   ]
+  ]
+ ],
+ "steps": [
+  {
+   "ask": [
+    "在正方形每个顶点附近 $\\frac12$ 内取 $L$ 上一点，沿 $L$ 从 $A_0$ 走到 $A_n$，看先后。怎样选切开 $L$ 的位置，使某条边的两端分别靠近前段和后段，而切口离这条边很远？",
+    "Near each corner pick a point of $L$ within $\\frac12$, and note their order along $L$ from $A_0$ to $A_n$. Where should $L$ be cut so that some side has one end near the earlier part and one near the later part, with the cut far from that side?"
+   ],
+   "ok": [
+    "最先到的顶点叫 $A$，它的邻顶点先到的叫 $B$，后到的叫 $D$，在 $B$ 附近切",
+    "Call the first corner $A$, its neighbours $B$ (reached earlier) and $D$ (later), and cut near $B$"
+   ],
+   "why": [
+    "顺序是 $A$、$B$、$D$。边 $AD$ 的 $A$ 端靠近前段，$D$ 端靠近后段，而 $B$ 离 $AD$ 有 100。",
+    "The order is $A$, $B$, $D$. On side $AD$ the end $A$ is near the earlier part and $D$ near the later part, while $B$ is 100 away from $AD$."
+   ],
+   "no": [
+    [
+     [
+      "最先到的顶点叫 $A$，它的对顶点叫 $C$，在 $C$ 附近切，再看边 $AD$",
+      "Call the first corner $A$ and the opposite one $C$, cut near $C$, then look at side $AD$"
+     ],
+     [
+      "$C$ 可能最后才到，那时后段不靠近任何顶点。",
+      "$C$ may be reached last. Then the later part is near no corner."
+     ]
+    ],
+    [
+     [
+      "最先到的顶点叫 $A$，就在 $A$ 附近切，再看过 $A$ 的两条边 $AB$ 和 $AD$",
+      "Call the first corner $A$ and cut right there, then look at the two sides $AB$ and $AD$"
+     ],
+     [
+      "$B,C,D$ 都在后段，前段不一定靠近哪条边。$A$ 离这两条边的距离也是 0。",
+      "$B,C,D$ all come later, and $A$ is at distance 0 from both sides, so no long part arises."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "切点记为 $V$，前段 $L_1$，后段 $L_2$。$AD$ 上每点都在 $L_1$ 或 $L_2$ 的 $\\frac12$ 以内。为什么有一点 $P$ 同时靠近两段？",
+    "Let $V$ be the cut, $L_1$ the earlier part and $L_2$ the later part. Every point of $AD$ is within $\\frac12$ of $L_1$ or $L_2$. Why is some point $P$ within $\\frac12$ of both?"
+   ],
+   "ok": [
+    "靠近 $L_1$ 的点和靠近 $L_2$ 的点是两个非空闭集，盖住 $AD$，必相交",
+    "The points near $L_1$ and those near $L_2$ form two non-empty closed sets covering $AD$, so they meet"
+   ],
+   "why": [
+    "$A$ 在第一个集合，$D$ 在第二个。从 $A$ 走向 $D$，靠近 $L_1$ 的最后一点就是这样的 $P$。",
+    "$A$ is in the first set and $D$ in the second. Going from $A$ to $D$, the last point near $L_1$ is such a $P$."
+   ],
+   "no": [
+    [
+     [
+      "$AD$ 的中点到 $A$ 和 $D$ 一样远，所以它到 $L_1$ 和 $L_2$ 也一样近",
+      "The midpoint of $AD$ is equally far from $A$ and $D$, so it is equally near $L_1$ and $L_2$"
+     ],
+     [
+      "到 $A,D$ 的距离管不了到 $L_1,L_2$ 的距离。",
+      "Distances to $A$ and $D$ say nothing about distances to $L_1$ and $L_2$."
+     ]
+    ],
+    [
+     [
+      "$L_1$ 和 $L_2$ 都经过 $V$，而 $V$ 就在 $AD$ 的 $\\frac12$ 以内，取离 $V$ 最近的点",
+      "$L_1$ and $L_2$ both pass through $V$, and $V$ is within $\\frac12$ of $AD$, so take the point nearest to $V$"
+     ],
+     [
+      "$V$ 在 $B$ 附近，离 $AD$ 至少 $99\\frac12$。",
+      "$V$ is near $B$, at least $99\\frac12$ away from $AD$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "取 $L_1$ 上的 $X$、$L_2$ 上的 $Y$，使 $PX,PY\\le\\frac12$，于是 $XY\\le1$。$XV$ 至少能保证多大？",
+    "Take $X$ on $L_1$ and $Y$ on $L_2$ with $PX,PY\\le\\frac12$, so $XY\\le1$. How large is $XV$ guaranteed to be?"
+   ],
+   "ok": "$99$",
+   "why": [
+    "$PB\\ge100$，而 $PX\\le\\frac12$，$VB\\le\\frac12$，所以 $XV\\ge100-\\frac12-\\frac12$。$YV$ 同理。",
+    "$PB\\ge100$, while $PX\\le\\frac12$ and $VB\\le\\frac12$, so $XV\\ge100-\\frac12-\\frac12$. The same holds for $YV$."
+   ],
+   "no": [
+    [
+     "$100$",
+     [
+      "$X$ 不一定就是 $P$，$V$ 也不一定就是 $B$，两头都有误差。",
+      "$X$ need not be $P$ and $V$ need not be $B$. Both ends carry an error."
+     ]
+    ],
+    [
+     "$99\\frac12$",
+     [
+      "只减了一头的误差。$X$ 和 $V$ 各要减 $\\frac12$。",
+      "Only one error was subtracted. Both $X$ and $V$ cost $\\frac12$."
+     ]
+    ]
+   ]
+  },
+  {
+   "ask": [
+    "为什么 $L$ 上从 $X$ 到 $Y$ 的那段长度至少是 198？",
+    "Why does the part of $L$ from $X$ to $Y$ have length at least 198?"
+   ],
+   "ok": [
+    "$X$ 在 $V$ 前，$Y$ 在 $V$ 后，这段经过 $V$，长度 $\\ge XV+VY$",
+    "$X$ comes before $V$ and $Y$ after, so the part passes $V$ and has length $\\ge XV+VY$"
+   ],
+   "why": [
+    "折线长不小于直线距离，$XV+VY\\ge99+99$。",
+    "A path is at least as long as the straight distance, and $XV+VY\\ge99+99$."
+   ],
+   "no": [
+    [
+     [
+      "$L$ 要走遍四条边，$X,Y$ 把它平分成两段，每段 $\\ge198$",
+      "$L$ runs along all four sides, and $X,Y$ split it into two equal parts of length $\\ge198$"
+     ],
+     [
+      "$X,Y$ 并不平分 $L$，它们的位置由 $P$ 决定。",
+      "$X$ and $Y$ do not halve $L$. Their positions depend on $P$."
+     ]
+    ],
+    [
+     [
+      "三角形 $XVY$ 中两边之和大于第三边，所以长度 $\\ge XY+198$",
+      "In triangle $XVY$ two sides exceed the third, so the length is $\\ge XY+198$"
+     ],
+     [
+      "三角不等式只给出 $XV+VY\\ge XY$，得不到 198。",
+      "The triangle inequality only gives $XV+VY\\ge XY$, which is far from 198."
+     ]
+    ]
+   ]
+  }
+ ]
+}

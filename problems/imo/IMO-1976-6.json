@@ -1,0 +1,29 @@
+{
+ "key": "IMO-1976-6", "sub": "A", "kind": "p", "d": 3.2, "r": 0, "min": 10, "tags": ["SEQ"],
+ "source": {"series": "IMO", "year": 1976, "no": "6"},
+ "text": ["数列 $\\{u_n\\}$ 定义为 $u_0=2,\\ u_1=\\frac52$，$u_{n+1}=u_n(u_{n-1}^2-2)-u_1$（$n=1,2,\\dots$）。证明：对任意正整数 $n$，\n$$[u_n]=2^{\\frac{2^n-(-1)^n}3},$$\n其中 $[x]$ 表示不超过 $x$ 的最大整数。", "A sequence $\\{u_n\\}$ is defined by $u_0=2,\\ u_1=\\frac52$ and $u_{n+1}=u_n(u_{n-1}^2-2)-u_1$ for $n=1,2,\\dots$. Prove that for positive integers $n$,\n$$[u_n]=2^{\\frac{2^n-(-1)^n}3},$$\nwhere $[x]$ denotes the greatest integer $\\le x$."],
+ "hint": ["算出 $u_2,u_3$，看小数部分和整数部分有什么关系。", "Work out $u_2$ and $u_3$. How is the fractional part related to the integer part?"],
+ "way": ["先猜出 $u_n=2^{r_n}+2^{-r_n}$ 的精确形式，再归纳证明，最后取整。", "Guess the exact form $u_n=2^{r_n}+2^{-r_n}$, prove it by induction, then take the integer part."],
+ "traps": [
+  [["直接对 $[u_n]$ 归纳，把递推式里的每一项都换成它的整数部分。", "Use induction directly on $[u_n]$, replacing each term of the recurrence by its integer part."], ["取整和乘法不能交换，小数部分乘上大数以后不能丢。", "Integer parts do not respect products. A fraction times a large number cannot be dropped."]],
+  [["写出特征方程，像斐波那契数列那样求通项。", "Write a characteristic equation and solve as for the Fibonacci sequence."], ["递推里有 $u_nu_{n-1}^2$，不是线性的，没有特征方程。", "The recurrence contains $u_nu_{n-1}^2$. It is not linear, so there is no such equation."]],
+  [["$n$ 很大时 $u_{n+1}\\approx u_nu_{n-1}^2$，由这个近似取整。", "For large $n$, $u_{n+1}\\approx u_nu_{n-1}^2$. Take integer parts of this."], ["近似有误差，不能给出每个 $n$ 的精确整数部分。", "An approximation has error and cannot give the exact integer part for every $n$."]]
+ ],
+ "steps": [
+  {"ask": ["记 $r_n=\\frac{2^n-(-1)^n}3$。算出 $u_2=2+\\frac12$，$u_3=8+\\frac18$。$u_n$ 应该是什么？", "Let $r_n=\\frac{2^n-(-1)^n}3$. We find $u_2=2+\\frac12$ and $u_3=8+\\frac18$. What should $u_n$ be?"],
+   "ok": "$u_n=2^{r_n}+2^{-r_n}$", "why": ["$r_2=1,r_3=3$，都对得上。$r_0=0,r_1=1$ 也给出 $2$ 和 $\\frac52$。", "$r_2=1$ and $r_3=3$ fit. Also $r_0=0$ and $r_1=1$ give $2$ and $\\frac52$."],
+   "no": [["$u_n=2^{r_n}+2^{-n}$", ["$n=2$ 时给出 $2+\\frac14$，不对。", "At $n=2$ this gives $2+\\frac14$, which is wrong."]], ["$u_n=2^{r_n}+\\frac12$", ["$n=3$ 时小数部分是 $\\frac18$，不是 $\\frac12$。", "At $n=3$ the fractional part is $\\frac18$, not $\\frac12$."]]]},
+  {"ask": ["设 $T(s)=2^s+2^{-s}$。$T(s)\\left(T(t)^2-2\\right)$ 等于什么？", "Let $T(s)=2^s+2^{-s}$. What is $T(s)\\left(T(t)^2-2\\right)$?"],
+   "ok": "$T(s+2t)+T(s-2t)$", "why": ["$T(t)^2-2=2^{2t}+2^{-2t}$，再和 $2^s+2^{-s}$ 相乘。", "$T(t)^2-2=2^{2t}+2^{-2t}$. Now multiply by $2^s+2^{-s}$."],
+   "no": [["$T(s+t)+T(s-t)$", ["这是 $T(s)T(t)$。平方让指数变成 $2t$。", "That is $T(s)T(t)$. Squaring doubles the exponent to $2t$."]], ["$T(s+2t)-T(s-2t)$", ["四个乘积都是正的，中间是加号。", "All four products are positive, so the sign is plus."]]]},
+  {"ask": ["归纳时取 $s=r_n,\\ t=r_{n-1}$。想让 $T(s-2t)$ 和 $u_1=\\frac52$ 抵消，需要什么？", "In the induction take $s=r_n,\\ t=r_{n-1}$. What makes $T(s-2t)$ cancel $u_1=\\frac52$?"],
+   "ok": "$r_n-2r_{n-1}=\\pm1$", "why": ["$T(1)=T(-1)=\\frac52$。这样 $u_{n+1}=T(r_n+2r_{n-1})$。", "$T(1)=T(-1)=\\frac52$. Then $u_{n+1}=T(r_n+2r_{n-1})$."],
+   "no": [["$r_n-2r_{n-1}=0$", ["$T(0)=2$，不是 $\\frac52$。", "$T(0)=2$, not $\\frac52$."]], ["$r_n-2r_{n-1}=\\pm2$", ["$T(2)=4+\\frac14$，不是 $\\frac52$。", "$T(2)=4+\\frac14$, not $\\frac52$."]]]},
+  {"ask": ["用 $r_n=\\frac{2^n-(-1)^n}3$ 计算，哪一组等式成立？", "Using $r_n=\\frac{2^n-(-1)^n}3$, which pair of identities holds?"],
+   "ok": "$r_n-2r_{n-1}=(-1)^{n-1},\\ r_n+2r_{n-1}=r_{n+1}$", "why": ["第一式让 $T$ 抵消 $u_1$，第二式让剩下的正好是 $T(r_{n+1})$。归纳完成。", "The first cancels $u_1$, and the second makes the remaining term $T(r_{n+1})$. The induction is complete."],
+   "no": [["$r_n-2r_{n-1}=(-1)^n,\\ r_n+2r_{n-1}=r_{n+1}$", ["$n=1$ 时 $r_1-2r_0=1$，而 $(-1)^1=-1$。", "At $n=1$, $r_1-2r_0=1$, but $(-1)^1=-1$."]], ["$r_n-2r_{n-1}=(-1)^{n-1},\\ r_n+r_{n-1}=r_{n+1}$", ["$r_2+r_1=2$，但 $r_3=3$。系数应是 2。", "$r_2+r_1=2$, but $r_3=3$. The coefficient should be 2."]]]},
+  {"ask": ["最后，为什么 $[u_n]=2^{r_n}$（$n\\ge1$）？", "Finally, why is $[u_n]=2^{r_n}$ for $n\\ge1$?"],
+   "ok": ["$r_n$ 是正整数，所以 $2^{r_n}$ 是整数，$0<2^{-r_n}<1$", "$r_n$ is a positive integer, so $2^{r_n}$ is an integer and $0<2^{-r_n}<1$"], "why": ["$2^n\\equiv(-1)^n\\pmod3$，所以 $r_n$ 是整数，$n\\ge1$ 时 $r_n\\ge1$。", "$2^n\\equiv(-1)^n\\pmod3$, so $r_n$ is an integer, and $r_n\\ge1$ for $n\\ge1$."],
+   "no": [[["$2^{-r_n}$ 趋于 0，所以 $n$ 足够大时可以直接丢掉它", "$2^{-r_n}$ tends to 0, so for large $n$ it can simply be dropped"], ["要对每个 $n\\ge1$ 证明，不是只对很大的 $n$。", "The claim is for every $n\\ge1$, not only for large $n$."]], [["$0<2^{-r_n}<1$，所以不管 $r_n$ 是不是整数，结论都成立", "$0<2^{-r_n}<1$, so it holds whether or not $r_n$ is an integer"], ["$2^{r_n}$ 不是整数的话，它就不可能等于 $[u_n]$。", "If $2^{r_n}$ were not an integer, it could not equal $[u_n]$."]]]}
+ ]
+}

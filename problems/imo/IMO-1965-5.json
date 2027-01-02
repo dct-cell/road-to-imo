@@ -1,0 +1,57 @@
+{
+ "key": "IMO-1965-5", "sub": "G", "kind": "p", "d": 2.6, "r": 0, "min": 10, "tags": ["EUCLID", "VECTOR"],
+ "source": {"series": "IMO", "year": 1965, "no": "5"},
+ "text": ["$\\triangle OAB$ 中，$\\angle AOB$ 是锐角。从点 $M\\ne O$ 向 $OA,OB$ 作垂线，垂足分别是 $P,Q$。$H$ 是 $\\triangle OPQ$ 三条高的交点。求 $H$ 的轨迹：\n(a) $M$ 在边 $AB$ 上移动；\n(b) $M$ 在 $\\triangle OAB$ 内部移动。", "In $\\triangle OAB$ the angle $AOB$ is acute. From a point $M\\ne O$ perpendiculars are drawn to $OA$ and $OB$, with feet $P$ and $Q$ respectively. The altitudes of $\\triangle OPQ$ meet at $H$. Find the locus of $H$ if\n(a) $M$ ranges over the side $AB$;\n(b) $M$ ranges over the interior of $\\triangle OAB$."],
+ "hint": ["看看四边形 $MPHQ$ 的对边。", "Look at the opposite sides of $MPHQ$."],
+ "way": ["证明 $MPHQ$ 是平行四边形，把 $H$ 写成 $M$ 的线性函数，再看端点。", "Show $MPHQ$ is a parallelogram, write $H$ as a linear function of $M$, and check the endpoints."],
+ "fig": {
+  "pts": {"O": [0, 0], "A": [6, 0], "B": [2.75558, 4.40985], "M": [4.63734, 1.85214], "P": [4.63734, 0], "Q": [2.13458, 3.41604], "H": [2.13458, 1.5639], "A'": [1.68489, 2.69638], "B'": [2.75558, 0]},
+  "seg": ["OA", "OB", "AB", "MP", "MQ", "PQ"],
+  "dash": ["PH", "QH"],
+  "right": [["M", "P", "A"], ["M", "Q", "B"]],
+  "hide": ["A'", "B'"],
+  "facts": [["col", "O", "P", "A"], ["col", "O", "Q", "B"], ["col", "A", "M", "B"], ["perp", "MP", "OA"], ["perp", "MQ", "OB"], ["perp", "PH", "OQ"], ["perp", "QH", "OP"], ["perp", "AA'", "OB"], ["perp", "BB'", "OA"], ["col", "A'", "H", "B'"]]
+ },
+ "traps": [
+  [["$\\angle PHQ=180^\\circ-\\angle AOB$ 是定值，所以 $H$ 在一个定圆上。", "$\\angle PHQ=180^\\circ-\\angle AOB$ is constant, so $H$ lies on a fixed circle."], ["$P,Q$ 也在动，弦 $PQ$ 不固定，定角得不到定圆。", "$P$ and $Q$ move as well. Without a fixed chord $PQ$, a constant angle gives no fixed circle."]],
+  [["$H$ 是把 $M$ 向 $O$ 按固定比例缩过去得到的，所以轨迹是平行于 $AB$ 的线段。", "$H$ is $M$ shrunk towards $O$ by a fixed ratio, so the locus is a segment parallel to $AB$."], ["$O,H,M$ 一般不共线。$M=A$ 时，$H$ 落在 $OB$ 上。", "$O,H,M$ are not collinear in general. When $M=A$, the point $H$ is on $OB$."]],
+  [["算出 $M$ 在 $A$、$B$ 和 $AB$ 中点时的 $H$，三点共线，轨迹就是线段。", "Find $H$ for $M$ at $A$, at $B$ and at the midpoint. These are collinear, so the locus is a segment."], ["三个位置排除不了曲线，还缺一般位置的证明。", "Three positions cannot rule out a curve. The general position still needs a proof."]]
+ ],
+ "steps": [
+  {"ask": ["$H$ 和 $M,P,Q$ 是什么关系？", "How is $H$ related to $M,P,Q$?"],
+   "ok": ["$MPHQ$ 是平行四边形", "$MPHQ$ is a parallelogram"],
+   "why": ["$PH$ 和 $MQ$ 都垂直于 $OB$，$QH$ 和 $MP$ 都垂直于 $OA$。", "$PH$ and $MQ$ are both perpendicular to $OB$; $QH$ and $MP$ are both perpendicular to $OA$."],
+   "no": [
+    [["$M,P,H,Q$ 四点共圆", "$M,P,H,Q$ are concyclic"], ["过 $M,P,Q$ 的圆就是 $\\triangle OPQ$ 的外接圆。只有直角三角形的垂心才在外接圆上。", "The circle through $M,P,Q$ is the circumcircle of $\\triangle OPQ$. Only a right triangle has its orthocentre there."]],
+    [["$H$ 是 $OM$ 的中点", "$H$ is the midpoint of $OM$"], ["$\\angle OPM=\\angle OQM=90^\\circ$，$OM$ 的中点是 $\\triangle OPQ$ 的外心。", "As $\\angle OPM=\\angle OQM=90^\\circ$, the midpoint of $OM$ is the circumcentre of $\\triangle OPQ$."]]
+   ]},
+  {"ask": ["以 $O$ 为原点，$H=P+Q-M$。$M=\\lambda A+\\mu B$ 时，$H$ 怎么表示？", "With origin $O$ we have $H=P+Q-M$. If $M=\\lambda A+\\mu B$, what is $H$?"],
+   "ok": ["$H=\\lambda A'+\\mu B'$，$A',B'$ 是 $M$ 取 $A,B$ 时的 $H$", "$H=\\lambda A'+\\mu B'$, where $A',B'$ are the values of $H$ at $M=A,B$"],
+   "why": ["投影是线性的，$P,Q$ 都随 $M$ 线性变化，$H$ 也一样。", "Projection is linear, so $P$ and $Q$ depend linearly on $M$, and so does $H$."],
+   "no": [
+    [["$H=\\mu A'+\\lambda B'$，$A',B'$ 是 $M$ 取 $A,B$ 时的 $H$", "$H=\\mu A'+\\lambda B'$, where $A',B'$ are the values of $H$ at $M=A,B$"], ["代 $\\lambda=1,\\mu=0$，应该得到 $A'$，这里却是 $B'$。", "Put $\\lambda=1,\\mu=0$. We should get $A'$, but this gives $B'$."]],
+    [["$H=\\lambda A+\\mu B-\\lambda A'-\\mu B'$，$A',B'$ 是 $M$ 取 $A,B$ 时的 $H$", "$H=\\lambda A+\\mu B-\\lambda A'-\\mu B'$, where $A',B'$ are the values of $H$ at $M=A,B$"], ["代 $\\lambda=1,\\mu=0$，得到 $A-A'$，不是 $A'$。", "Put $\\lambda=1,\\mu=0$. This gives $A-A'$, not $A'$."]]
+   ]},
+  {"ask": ["$M=A$ 时，$H$ 落在哪一点？", "Where is $H$ when $M=A$?"],
+   "ok": ["$A$ 在 $OB$ 上的垂足", "The foot of the perpendicular from $A$ to $OB$"],
+   "why": ["这时 $P=A=M$，所以 $H=P+Q-M=Q$。同理 $M=B$ 时，$H$ 是 $B$ 在 $OA$ 上的垂足。", "Here $P=A=M$, so $H=P+Q-M=Q$. Likewise $M=B$ gives the foot from $B$ to $OA$."],
+   "no": [
+    [["$\\triangle OAB$ 的垂心", "The orthocentre of $\\triangle OAB$"], ["$H$ 是 $\\triangle OPQ$ 的垂心。$M=A$ 时它在 $Q$ 处是直角，垂心就是 $Q$。", "$H$ belongs to $\\triangle OPQ$. When $M=A$ that triangle has a right angle at $Q$, so $H=Q$."]],
+    [["点 $A$ 自己", "The point $A$ itself"], ["$P=A$，但直角在 $Q$ 处，垂心是 $Q$。", "$P=A$, but the right angle is at $Q$, so the orthocentre is $Q$."]]
+   ]},
+  {"ask": ["记这两个垂足为 $A',B'$。(a) 的轨迹是什么？", "Call these feet $A',B'$. What is the locus in (a)?"],
+   "ok": ["线段 $A'B'$，包括两个端点", "The segment $A'B'$ with both endpoints"],
+   "why": ["$M=(1-t)A+tB$ 对应 $H=(1-t)A'+tB'$，$0\\le t\\le1$，来回都成立。", "$M=(1-t)A+tB$ corresponds to $H=(1-t)A'+tB'$ for $0\\le t\\le1$, in both directions."],
+   "no": [
+    [["线段 $A'B'$，去掉两个端点", "The segment $A'B'$ without its endpoints"], ["$M$ 可以取 $A$ 和 $B$，端点取得到。", "$M$ may be $A$ or $B$, so the endpoints are reached."]],
+    [["整条直线 $A'B'$", "The whole line $A'B'$"], ["$M$ 只在边上，$0\\le t\\le1$，$H$ 不会跑出线段。", "$M$ stays on the side, so $0\\le t\\le1$ and $H$ stays on the segment."]]
+   ]},
+  {"ask": ["$M$ 在 $\\triangle OAB$ 内部时，$\\lambda,\\mu>0$，$\\lambda+\\mu<1$。(b) 的轨迹是什么？", "For $M$ inside $\\triangle OAB$ we have $\\lambda,\\mu>0$ and $\\lambda+\\mu<1$. What is the locus in (b)?"],
+   "ok": ["$\\triangle OA'B'$ 的内部", "The interior of $\\triangle OA'B'$"],
+   "why": ["$\\angle AOB$ 是锐角，$O,A',B'$ 不共线。$H=\\lambda A'+\\mu B'$，系数条件完全一样。", "Since $\\angle AOB$ is acute, $O,A',B'$ are not collinear. $H=\\lambda A'+\\mu B'$ has the same conditions on the coefficients."],
+   "no": [
+    [["$\\triangle OA'B'$ 的内部和边界", "The interior and boundary of $\\triangle OA'B'$"], ["$\\lambda,\\mu>0$ 和 $\\lambda+\\mu<1$ 都是严格的，边界取不到。", "The inequalities $\\lambda,\\mu>0$ and $\\lambda+\\mu<1$ are strict, so the boundary is not reached."]],
+    [["$\\triangle OAB$ 内部去掉 $\\triangle OA'B'$", "The interior of $\\triangle OAB$ with $\\triangle OA'B'$ removed"], ["$M$ 靠近 $O$ 时，$H$ 也靠近 $O$，落在 $\\triangle OA'B'$ 里面。", "When $M$ is near $O$, so is $H$, and it lies inside $\\triangle OA'B'$."]]
+   ]}
+ ]
+}

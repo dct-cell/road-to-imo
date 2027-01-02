@@ -1,0 +1,42 @@
+{
+ "key": "IMO-1990-4", "sub": "N", "kind": "p", "d": 4.1, "r": 0, "min": 11, "tags": ["FE", "DIV"],
+ "source": {"series": "IMO", "year": 1990, "no": "4"},
+ "text": ["$\\mathbb Q^+$ 是全体正有理数的集合。构造一个函数 $f:\\mathbb Q^+\\to\\mathbb Q^+$，使得对所有 $x,y\\in\\mathbb Q^+$ 都有 $$f(xf(y))=\\frac{f(x)}y.$$", "Let $\\mathbb Q^+$ be the set of positive rational numbers. Construct a function $f:\\mathbb Q^+\\to\\mathbb Q^+$ such that $$f(xf(y))=\\frac{f(x)}y$$ for all $x,y$ in $\\mathbb Q^+$."],
+ "hint": ["只要造出一个。让 $f$ 保持乘法，从素数入手。", "One example is enough. Make $f$ respect products and start from the primes."],
+ "way": ["让 $f$ 保持乘法，再把素数两两配对，使 $f$ 连做两次变成倒数。", "Make $f$ multiplicative and pair up the primes so that applying $f$ twice gives the reciprocal."],
+ "traps": [
+  [["设 $f(x)=x^c$，代入方程求出常数 $c$。", "Try $f(x)=x^c$ and solve for the constant $c$."], ["代入得 $c^2=-1$，没有实数 $c$。", "Substituting gives $c^2=-1$, which has no real solution."]],
+  [["取 $f(x)=\\frac1x$，右边的 $\\frac1y$ 正好由它产生。", "Take $f(x)=\\frac1x$, which produces the $\\frac1y$ on the right."], ["左边变成 $\\frac yx$，右边是 $\\frac1{xy}$，对不上。", "The left side becomes $\\frac yx$ and the right side is $\\frac1{xy}$."]],
+  [["先证明 $f$ 只有一个，再由方程把它解出来。", "Prove that $f$ is unique, then solve the equation for it."], ["$f$ 不唯一，素数换一种配法就得到另一个函数。题目也只要求造一个。", "$f$ is not unique: another pairing of the primes gives another function. We only need one."]]
+ ],
+ "steps": [
+  {"ask": ["设 $f(uv)=f(u)f(v)$ 总成立。原方程还需要 $f$ 满足什么？", "Suppose $f(uv)=f(u)f(v)$ always holds. What else does the equation require?"],
+   "ok": "$f(f(y))=\\dfrac1y$",
+   "why": ["左边变成 $f(x)f(f(y))$，和 $\\frac{f(x)}y$ 比较。", "The left side is $f(x)f(f(y))$. Compare with $\\frac{f(x)}y$."],
+   "no": [
+    ["$f(f(y))=y$", ["那样左边是 $f(x)\\cdot y$，$y$ 跑到分子上了。", "Then the left side is $f(x)\\cdot y$, with $y$ on top."]],
+    ["$f(y)=\\dfrac1y$", ["那样 $f(f(y))=y$，不是 $\\frac1y$。", "Then $f(f(y))=y$, not $\\frac1y$."]]
+   ]},
+  {"ask": ["把素数两两配对。对一对素数 $p,q$，怎样规定 $f$，才能使 $f(f(p))=\\frac1p$？", "Pair up the primes. For a pair $p,q$, how should $f$ be defined so that $f(f(p))=\\frac1p$?"],
+   "ok": "$f(p)=q,\\ f(q)=\\dfrac1p$",
+   "why": ["$p\\to q\\to\\frac1p$。素数有无穷多个，可以全部配完。", "$p\\to q\\to\\frac1p$. There are infinitely many primes, so all can be paired."],
+   "no": [
+    ["$f(p)=q,\\ f(q)=p$", ["$p\\to q\\to p$，做两次回到 $p$，不是 $\\frac1p$。", "$p\\to q\\to p$ returns to $p$, not $\\frac1p$."]],
+    ["$f(p)=\\dfrac1q,\\ f(q)=\\dfrac1p$", ["$f(f(p))=f\\left(\\frac1q\\right)=\\frac1{f(q)}=p$，又回到 $p$。", "$f(f(p))=f\\left(\\frac1q\\right)=\\frac1{f(q)}=p$, back at $p$ again."]]
+   ]},
+  {"ask": ["怎样把 $f$ 从素数推广到所有正有理数，并保持乘法？", "How do we extend $f$ from primes to all positive rationals and keep it multiplicative?"],
+   "ok": ["$x=\\prod p_i^{e_i}$ 时，令 $f(x)=\\prod f(p_i)^{e_i}$，$e_i$ 可以是负数", "For $x=\\prod p_i^{e_i}$ put $f(x)=\\prod f(p_i)^{e_i}$, where $e_i$ may be negative"],
+   "why": ["正有理数的素数分解唯一，所以 $f$ 定义清楚。相乘时指数相加，$f$ 保持乘法。", "The factorisation of a positive rational is unique, so $f$ is well defined. Exponents add, so $f$ is multiplicative."],
+   "no": [
+    [["$x=\\prod p_i^{e_i}$ 时，令 $f(x)=\\prod f(p_i)^{|e_i|}$，指数取绝对值", "For $x=\\prod p_i^{e_i}$ put $f(x)=\\prod f(p_i)^{|e_i|}$, using absolute values"], ["那样 $f(p)f\\left(\\frac1p\\right)=f(p)^2$，应该等于 $f(1)=1$。", "Then $f(p)f\\left(\\frac1p\\right)=f(p)^2$, but it should be $f(1)=1$."]],
+    [["$x=\\prod p_i^{e_i}$ 时，令 $f(x)=\\sum e_if(p_i)$，把指数乘下来", "For $x=\\prod p_i^{e_i}$ put $f(x)=\\sum e_if(p_i)$, bringing exponents down"], ["这是把乘变成加，$f(uv)=f(u)+f(v)$，还可能是负数。", "This turns products into sums, $f(uv)=f(u)+f(v)$, and may be negative."]]
+   ]},
+  {"ask": ["还要核对另一个素数：$f(f(q))$ 等于多少？", "Check the other prime of the pair too. What is $f(f(q))$?"],
+   "ok": "$f\\left(\\dfrac1p\\right)=\\dfrac1{f(p)}=\\dfrac1q$",
+   "why": ["所以对所有素数，从而对所有 $y$，$f(f(y))=\\frac1y$。$f(xf(y))=f(x)f(f(y))=\\frac{f(x)}y$，构造完成。", "So $f(f(y))=\\frac1y$ for primes, hence for all $y$. Then $f(xf(y))=f(x)f(f(y))=\\frac{f(x)}y$, as required."],
+   "no": [
+    ["$f\\left(\\dfrac1p\\right)=f(p)=q$", ["$f(p)f\\left(\\frac1p\\right)=f(1)=1$，所以 $f\\left(\\frac1p\\right)$ 是 $f(p)$ 的倒数。", "$f(p)f\\left(\\frac1p\\right)=f(1)=1$, so $f\\left(\\frac1p\\right)$ is the reciprocal of $f(p)$."]],
+    ["$f\\left(\\dfrac1p\\right)=\\dfrac1{f(q)}=p$", ["$\\frac1p$ 的像用 $f(p)$ 算，不是 $f(q)$。", "The image of $\\frac1p$ uses $f(p)$, not $f(q)$."]]
+   ]}
+ ]
+}
