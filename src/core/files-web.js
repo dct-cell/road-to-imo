@@ -38,7 +38,7 @@ const Files=(()=>{
   const ex=p?.player?.ex||p?.ex;
   if(!ex)return;
   const text=JSON.stringify(ex);
-  if(!/"flow":35\b/.test(text))return; // 旧卷子要重考，不用取题
+  if(!/"flow":3[56]\b/.test(text))return; // 旧卷子要重考，不用取题
   await hold(text.match(/\b[0-9a-f]{18}\b/g)||[]);
  }
  const holdSlots=()=>Promise.all([0,1,2,3].map(i=>holdSave(readLocal(saveName(i))||'null')));

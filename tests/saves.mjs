@@ -20,6 +20,16 @@ const queue=[
   await page.evaluate(()=>control('saves'));check(/改动过/.test(await page.locator('#modal').innerText())&&await page.evaluate(()=>localStorage.getItem('rti:'+saveName(0)))===broken,'存档页说明有一份被改动过，其他存档还能读');
   check(await page.locator('#modal [data-act="readSlot:1"]:not(:disabled)').count()===1&&!page.errors.length,'没有报错 '+page.errors);await page.context().close()
  },
+ async()=>{ // 3.4.0 里停在一道后来换过步骤的题上：这一题重来，生涯不动
+  const page=await open();await career(page,10);
+  const id=await page.evaluate(async()=>{const m=CATALOG.find(x=>x.rev&&x.kind==='q'&&x.min<=10);await beginPaper({n:'重做一题',enName:'Try again',revisit:m.id,drill:true,practice:true,m:1,papers:['12|1q1'],level:m.level});return m.id});
+  await page.waitForFunction(()=>game.phase==='exam');
+  const was=await page.evaluate(()=>{persist();const all=JSON.parse(readLocal(saveName(0))),p=all.player,q=p.ex.papers[0].qs[0],flow=q.flow;q.flow=35;storeLocal(saveName(0),JSON.stringify(all));return {flow,left:p.left,energy:p.energy,logs:p.logs.length}});
+  await page.reload();await up(page);await act(page,'resume');await page.waitForFunction(()=>ui==='life');
+  const r=await page.evaluate(()=>({phase:game.phase,ex:game.ex,energy:game.energy,logs:game.logs.length,said:$('toast').textContent}));
+  check(was.flow===36&&r.phase==='plan'&&!r.ex&&r.energy===was.energy&&r.logs===was.logs&&/重新考/.test(r.said),'旧存档停在换过步骤的题 '+id+'：这一题重来，生涯不动');
+  check(!page.errors.length,'没有报错 '+page.errors);await page.context().close()
+ },
  async()=>{ // 导出再读入
   const page=await open();await career(page,9);await page.evaluate(()=>{game.energy=37;persist();refresh()});
   const save=async()=>{const [d]=await Promise.all([page.waitForEvent('download'),page.evaluate(()=>control('export'))]);return fs.readFileSync(await d.path(),'utf8')},text=await save();
@@ -46,8 +56,9 @@ for(const file of fs.readdirSync(dir).filter(f=>f.endsWith('.json')))queue.push(
   await act(page,'importNow');await page.waitForFunction(()=>ui==='life');
   const paper=p=>!!p.ex&&JSON.stringify(p.ex.papers.map(b=>[b.spent,b.qs.map(q=>[q.id,q.path,q.answers])]));
   const now=JSON.parse(await page.evaluate(()=>JSON.stringify(game)));
-  // 3.3.0 及以前没考完的卷子要重考：生涯、成绩、能力都不变，只是回到开考前。
-  const old=!!raw.ex&&!raw.ex.papers.every(b=>b.qs.every(q=>q.flow===35)),contest=old&&!raw.ex.event.drill,done=contest&&!!raw.ex.result;
+  // 题卡换过步骤的，没考完的卷子要重考：生涯、成绩、能力都不变，只是回到开考前。
+  const flows=await page.evaluate(ids=>Object.fromEntries(ids.map(id=>[id,cardFlow(id)])),raw.ex?.papers.flatMap(b=>b.qs.map(q=>q.id))||[]);
+  const old=!!raw.ex&&!raw.ex.papers.every(b=>b.qs.every(q=>q.flow===flows[q.id])),contest=old&&!raw.ex.event.drill,done=contest&&!!raw.ex.result;
   const rest=p=>JSON.stringify(['A','N','G','C','energy','cash','bond','confidence','solved','grade','term','storyIds','misses','agenda'].map(k=>p[k]).concat([p.record.slice(p===raw&&done?1:0)]));
   if(old){
    check(now.phase===(contest?'event':raw.ex.returnPhase)&&!now.ex&&rest(now)===rest(raw),file+' 没考完的卷子重考，其余进度一致');

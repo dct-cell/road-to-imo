@@ -1,7 +1,15 @@
 const areaCities={"北京":["北京","Beijing"],"天津":["天津","Tianjin"],"河北":["石家庄","Shijiazhuang"],"山西":["太原","Taiyuan"],"内蒙古":["呼和浩特","Hohhot"],"辽宁":["沈阳","Shenyang"],"吉林":["长春","Changchun"],"黑龙江":["哈尔滨","Harbin"],"上海":["上海","Shanghai"],"江苏":["南京","Nanjing"],"浙江":["杭州","Hangzhou"],"安徽":["芜湖","Wuhu"],"福建":["福州","Fuzhou"],"江西":["南昌","Nanchang"],"山东":["济南","Jinan"],"河南":["郑州","Zhengzhou"],"湖北":["武汉","Wuhan"],"湖南":["长沙","Changsha"],"广东":["广州","Guangzhou"],"广西":["南宁","Nanning"],"海南":["海口","Haikou"],"重庆":["重庆","Chongqing"],"四川":["成都","Chengdu"],"贵州":["贵阳","Guiyang"],"云南":["昆明","Kunming"],"西藏":["拉萨","Lhasa"],"陕西":["西安","Xi’an"],"甘肃":["兰州","Lanzhou"],"青海":["西宁","Xining"],"宁夏":["银川","Yinchuan"],"新疆":["乌鲁木齐","Urumqi"]};
 
 
-function town(c){return c.id==='USA'&&c.stats?.castId===2?t('洛杉矶','Los Angeles'):c.id==='CHN'&&c.stats?.castId===11?t('巴东县','Badong County'):c.id==='CHN'?areaCities[c.prov][+EN]:L(LOCALES[c.id].town)}
+// 有自己家乡的同学按角色算，别的人按省份算。
+const castTowns={2:['洛杉矶','Los Angeles'],3:['衡水','Hengshui'],8:['徐州','Xuzhou'],9:['衡水','Hengshui'],11:['巴东县','Badong County'],12:['温州','Wenzhou']};
+function town(c){const id=c.stats?.castId,own=castTowns[id];return own&&c.id===(id===2?'USA':'CHN')?own[+EN]:c.id==='CHN'?areaCities[c.prov][+EN]:L(LOCALES[c.id].town)}
+// 3.4.0 及以前，这几位同学的日志开头写的是省会。
+function homeLog(p){
+ const own=castTowns[p.stats?.castId],was=areaCities[p.prov],m=p.logs?.at(-1)?.msg;
+ if(p.id!=='CHN'||!own||!was||typeof m?.zh!=='string'||typeof m.en!=='string'||!/^(.{2,4}，新的同桌叫|.{2,6}开学了。在)/.test(m.zh))return;
+ m.zh=m.zh.replace(was[0],own[0]);m.en=m.en.replace('in '+was[1],'in '+own[1]).replace('In '+was[1],'In '+own[1])
+}
 function draftHero(girl){return clone(pick(HEROES.filter(x=>x.gender===(girl?'F':'M'))))}
 function initSetup(show=true){Create.reset();Legacy.begin();enteredLatin=false;setup={easy:false,distance:1,sid:randi(2100000000),id:'CHN',girl:true,prov:'浙江',hero:draftHero(true),school:1,jr:false,talents:{insight:3,creativity:3,focus:3,wealth:3,luck:3},subject:'A',grade:1,prep:1,personEdit:false};Cast.reset(setup,show)}
 function people(c){

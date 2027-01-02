@@ -239,7 +239,7 @@ const SaveSafety=(()=>{
   if(a.usedHint!==undefined)test(bool(a.usedHint));
   if(a.retried!==undefined)test(bool(a.retried));
   if(a.learnedTag!=null)test(m.tags.includes(a.learnedTag)&&p.mastered?.[a.learnedTag]===true);
-  test(a.flow===35);
+  test(a.flow===cardFlow(a.id));
   test(p.easy?a.easy===true:a.easy===undefined);
   test(a.perk===(DecisionCards.perk(p,x.event,x.seed,paperNo,questionNo)||undefined));
   const f=a.lens;fields(f,'score correct slots costFactor lucky recalled');
@@ -354,10 +354,10 @@ const SaveSafety=(()=>{
    test(Math.abs(a.mark-award)<1e-7)
   }else test(a.mark==null)
  }
- // 3.3.0 及以前的卷子按旧题卡记选项，旧题卡已经不在了。没考完的这一场重新考，其余进度不动。
+ // 存档按题卡的步骤记选项。题卡后来换过步骤的，没考完的这一场重新考，其余进度不动。
  function renew(p){
   const x=p.ex,e=x?.event;
-  if(!['exam','report'].includes(p.phase)||!Array.isArray(x?.papers)||!obj(e)||x.papers.every(b=>list(b?.qs,100)&&b.qs.every(a=>a?.flow===35)))return;
+  if(!['exam','report'].includes(p.phase)||!Array.isArray(x?.papers)||!obj(e)||x.papers.every(b=>list(b?.qs,100)&&b.qs.every(a=>a&&a.flow===cardFlow(a.id))))return;
   test(['event','plan','year','end'].includes(x.returnPhase));
   if(e.drill){
    if(p.phase==='exam'&&!e.revisit&&p.left<2)p.left++;
@@ -442,7 +442,7 @@ const SaveSafety=(()=>{
   }
   progress(p);learning(p);schedule(p);exam(p);
   for(const r of p.record)test(HomeCourt.recordOK(p,r));
-  Cast.realign(p);WorldStage.migrate(p);test(Cast.safe(p)&&WorldStage.valid(p));
+  Cast.realign(p);homeLog(p);WorldStage.migrate(p);test(Cast.safe(p)&&WorldStage.valid(p));
   return p
  }
  function parse(raw){

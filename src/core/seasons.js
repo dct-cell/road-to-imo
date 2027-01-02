@@ -218,6 +218,12 @@ const Seasons=(()=>{
       ["cool","河风翻动练习册，同桌递来一个长尾夹。","A river breeze turns the pages. Your classmate hands you a binder clip."],
       ["frost","桥栏上有一层薄霜，你把手缩回袖口。","Frost dusts the bridge rail. You tuck your hands back into your sleeves."]
     ],
+    Hengshui:["plain","north",
+      ["breeze","衡水的风卷起杨絮，一团挂在了书包扣上。","A tuft of poplar fluff catches on your schoolbag in the Hengshui wind."],
+      ["heat","衡水湖的荷花开了，大家约好周末戴草帽去看。","The lotus is out on Hengshui Lake. You all plan to go this weekend, straw hats and all."],
+      ["blue","天很高，一群候鸟朝衡水湖那边飞去。","High in the clear sky, a flock of migrating birds heads for Hengshui Lake."],
+      ["cold","校门外的烤红薯冒着白气，你停下来暖手。","You warm your hands over the steaming sweet potatoes by the school gate."]
+    ],
     河北:["plain","north",
       ["breeze","石家庄的风卷起杨絮，一团挂在了书包扣上。","A tuft of poplar fluff catches on your schoolbag in the Shijiazhuang wind."],
       ["bright","操场晒得发亮，大家顺着教学楼的影子走。","The playground shimmers. Everyone walks in the shadow of the school building."],
@@ -308,11 +314,23 @@ const Seasons=(()=>{
       ["leaves","弄堂口的梧桐黄了，书包里多了一袋热栗子。","Plane trees turn gold by the lane. A bag of hot chestnuts warms your schoolbag."],
       ["chilly","冷空气从窗缝钻进来，同桌拿旧报纸卷了个纸条。","A draft slips through the window. Your classmate rolls up newspaper to stop it."]
     ],
+    Xuzhou:["plain","north",
+      ["petal","云龙湖边的杏花开了，一片花瓣落进你的车筐。","Apricot trees bloom by Yunlong Lake. A petal drops into your bike basket."],
+      ["shade","故黄河边的柳树遮住半条路，你推着车贴着树影走。","Willows shade half the path by the old Yellow River. You walk your bike along the edge."],
+      ["leaves","云龙山的树叶黄了，同桌送你一片夹在书里。","The leaves turn gold on Yunlong Hill. Your classmate gives you one to press in a book."],
+      ["cold","徐州的早点摊冒着热气，你捧着一碗热汤暖手。","Steam rises from the breakfast stalls in Xuzhou. You warm your hands on a bowl of soup."]
+    ],
     江苏:["river","mild",
       ["petal","南京的花瓣落了一车筐，你留了一片夹在书里。","Petals fill your bike basket in Nanjing. You tuck one in a book."],
       ["storm","一阵雷雨过去，梧桐叶上的水还在往车棚上滴。","After the storm, water drips from the plane trees onto the bike shelter."],
       ["leafwind","车铃响过，梧桐叶打了个转，飘到车轮边。","A bike bell rings. A leaf from a plane tree spins down beside your wheel."],
       ["cold","紫金山方向透出一点阳光，你往窗边挪了半个座位。","Sunlight breaks over Purple Mountain. You edge your chair closer to the window."]
+    ],
+    Wenzhou:["river","mild",
+      ["wet","温州的细雨沾湿了车座，你借了一张纸巾。","Drizzle wets your bike seat in Wenzhou. You borrow a tissue."],
+      ["shade","河边的榕树撑开一片阴凉，放学路上全是蝉声。","Banyans shade the riverside. Cicadas sing all the way home."],
+      ["blue","瓯江上的雾散了，从窗边看得见江心屿的两座塔。","The mist lifts off the Ou River. From the window you can see the twin pagodas on Jiangxin Island."],
+      ["cool","早餐铺的糯米饭冒着热气，你捧着它往教室走。","Steam rises from the sticky rice at the breakfast shop. You carry yours to class."]
     ],
     浙江:["river","mild",
       ["wet","杭州的细雨沾湿了车座，你借了一张纸巾。","Drizzle wets your bike seat in Hangzhou. You borrow a tissue."],
@@ -401,7 +419,7 @@ const Seasons=(()=>{
   };
   function get(p={},month=0){
     const id=Object.hasOwn(starts,p?.id)?p.id:'CHN';
-    const key=id==='USA'&&p?.stats?.castId===2?'LA':id==='CHN'?(p?.stats?.castId===11?'Badong':p?.prov):id;
+    const key=id==='USA'&&p?.stats?.castId===2?'LA':id==='CHN'?({3:'Hengshui',8:'Xuzhou',9:'Hengshui',11:'Badong',12:'Wenzhou'}[p?.stats?.castId]||p?.prov):id;
     const [place,wardrobe,...scenes]=towns[Object.hasOwn(towns,key)?key:'浙江'];
     const m=monthOK(month)?month:monthOf(p||{},id);
     const i=(Math.floor(m%12/3)+3+(south.has(id)?2:0))%4;

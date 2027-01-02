@@ -5,6 +5,8 @@ if(typeof PRIZE_TOPICS!=='undefined')for(const m of CATALOG){
  const t=PRIZE_TOPICS[m.id];if(t)Object.assign(m,{sub:t.sub,tags:t.tags,min:t.min,series:'MPfG'});
  if(m.series==='Math Prize Olympiad')m.series='MPfGO'
 }
+// 题卡的步骤版本，记进卷子。换过步骤的题是 36，旧存档里没考完的那一场对不上就重考。
+const cardFlow=id=>registry.get(id)?.rev?36:35;
 const registry=new Map(CATALOG.map(row=>[row.id,row])),visited=new Map(),inflight=new Map();
 // Retired questions are reachable solely by IDs already present in an old save.
 const archiveBase=PACK_COUNT;
@@ -263,7 +265,7 @@ function rollPaper(player,e,seed,history=[]){
       lens.costFactor=Math.round(100*clamp(cost,.6,1.35))/100
     }
     const perk=DecisionCards.perk(player,e,seed,p,seat);
-    return {id:meta.id,kind,points,lens,flow:35,...(player.easy?{easy:true}:{}),...(perk?{perk}:{}),digits:digitsFor(pr),key:Math.floor(rng()*2000000000),roll:{target:pr.target,quality:pr.quality,years:pr.years,n:pr.n,slot:pr.slot,match,code:pr.code},path:-1,answers:{},explored:{},paid:0}
+    return {id:meta.id,kind,points,lens,flow:cardFlow(meta.id),...(player.easy?{easy:true}:{}),...(perk?{perk}:{}),digits:digitsFor(pr),key:Math.floor(rng()*2000000000),roll:{target:pr.target,quality:pr.quality,years:pr.years,n:pr.n,slot:pr.slot,match,code:pr.code},path:-1,answers:{},explored:{},paid:0}
   });
   const totalWeight=sum(qs,a=>quickKind(a.kind)?1:2.6);
   for(let [slot,a] of qs.entries()){

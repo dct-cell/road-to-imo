@@ -71,6 +71,7 @@
   "src/data/catalog.js",
   "src/data/filler.js",
   "src/data/checked.js",
+  "src/data/revised.js",
   "src/data/synthetic.js",
   "@curated",
   "src/core/curated.js",

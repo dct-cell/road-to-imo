@@ -94,7 +94,7 @@ node build.mjs web && npm test
 | `art/` | 人物、场景、题图 |
 | `apps/` | Windows、Mac、安卓的外壳 |
 | `tools/` | 维护用的小脚本 |
-| `tests/` | 自动检查：像玩家一样点、断网、旧存档、加密、精选题、历届 IMO、委托、排版、整段生涯、全部题目各发一遍、随机乱点 |
+| `tests/` | 自动检查：像玩家一样点、断网、旧存档、加密、题卡内容、角色家乡、精选题、历届 IMO、委托、排版、整段生涯、全部题目各发一遍、随机乱点 |
 
 ## 加一道精选题
 
@@ -113,6 +113,7 @@ node build.mjs web && npm test
 
 ## 维护脚本
 
+- `node tools/fix-cards.mjs 改动.jsonl`：改 `problems/packs/` 里已有的题，可以换步骤、换思路、改题面。加 `--check` 只检查不写。写法见文件开头。改完再跑下一条。
 - `node tools/mark-filler.mjs`：换了 `problems/packs/` 后重跑，重新标出凑数题。
 - `node tools/mark-checked.mjs 台账.html`：从题卡检查台账里取出逐题通读过的题。台账有 40 MB，不放进仓库。
 - `node tools/app-icons.mjs`：改了图标后重跑，重新生成 App 图标和 Mac 安装窗口的背景。

@@ -487,7 +487,7 @@ const TaleBook=(()=>{
 
   arc(3,1,
     frame('class','rival','轮到我当老师','My turn to teach',
-      '石家庄的教室里，你在紫色小本上画星星。{rival}递来几颗扣子，想和你一起摆两堆，一堆六颗，一堆八颗。','You’re drawing stars in your purple notebook in Shijiazhuang. {rival} passes you some buttons to start making two piles, one of six and one of eight.',
+      '衡水的教室里，你在紫色小本上画星星。{rival}递来几颗扣子，想和你一起摆两堆，一堆六颗，一堆八颗。','You’re drawing stars in your purple notebook in Hengshui. {rival} passes you some buttons to start making two piles, one of six and one of eight.',
       '我知道哪堆多。你能不数就讲给我听吗？','I know which pile is bigger. Can you show me without counting?',
       q('两排扣子手拉手','Pair up the buttons','你把扣子排成两队，剩下两颗没伙伴。','Two neat rows leave two buttons without partners.',{logic:1,writing:2}),
       q('请同桌边摆边讲','Let your classmate demonstrate','你负责提问，同桌摆出两条小蛇。','You ask the questions while your classmate arranges the buttons into two little snakes.',{bond:2,creativity:1})),
@@ -541,7 +541,7 @@ const TaleBook=(()=>{
     ['你学会在重讲前先问，大家听到了哪一步。','You learned to ask where the listener lost the thread.']);
   arc(3,10,
     frame('teamwork','coach','红笔借给你','The borrowed red pen',
-      '你喜欢神秘学，紫色手记里夹着亲手绘的星图。石家庄的周末集训快散场时，教练递给你一支红笔和一份只有四行的匿名证明。','You’re fond of mysticism and keep a hand-drawn star chart in your purple notebook. As practice ends in Shijiazhuang, your coach hands you a red pen and an unsigned four-line proof.',
+      '你喜欢神秘学，紫色手记里夹着亲手绘的星图。衡水的周末集训快散场时，教练递给你一支红笔和一份只有四行的匿名证明。','You’re fond of mysticism and keep a hand-drawn star chart in your purple notebook. As practice ends in Hengshui, your coach hands you a red pen and an unsigned four-line proof.',
       '如果只能写一句评语，你想让作者明天做什么？','You have one sentence. What do you want the writer to try tomorrow?',
       q('请补一个逆向推导','Ask for the reverse implication','你在箭头旁写下“反过来也成立吗？”','You write “Does it work the other way too?” beside the arrow.',{logic:2,writing:1}),
       q('先标出最值得保留的一步','Mark the strongest step','你给巧妙的换元画了波浪线，旁边点一颗星，建议作者从这里开讲。','You draw a wavy line under a clever substitution, add a little star and suggest starting there.',{creativity:1,bond:2})),
@@ -857,7 +857,7 @@ const TaleBook=(()=>{
 
   arc(8,1,
     frame('home','hero','少了一只白袜子','A missing white sock',
-      '南京的早晨，你拉好运动外套，准备下楼跳绳。家里的黑白猫趴在一堆白袜子上，四只爪子也白白的。','One morning in Nanjing you zip up your track jacket to go jump rope. Your black-and-white cat is sitting on a pile of white socks. All four paws are white too.',
+      '徐州的早晨，你拉好运动外套，准备下楼跳绳。家里的黑白猫趴在一堆白袜子上，四只爪子也白白的。','One morning in Xuzhou you zip up your track jacket to go jump rope. Your black-and-white cat is sitting on a pile of white socks. All four paws are white too.',
       '我刚才是不是把猫爪也数进去了？','Did I count the cat’s paws too?',
       q('把袜子一双双卷起来','Roll the socks into pairs','卷好三双，还剩一只。猫挪挪身子，露出另一只。','Three pairs and one spare. The cat shifts and uncovers its mate.',{C:2,logic:1}),
       q('画一张找袜子的小地图','Make a map to help find the socks','你把床下、椅背和猫窝各画了一个圈。','You circle the space under the bed, the back of the chair and the cat’s basket.',{creativity:2,memory:1})),
@@ -875,7 +875,7 @@ const TaleBook=(()=>{
     ['那张寻袜地图上，猫窝的位置画得最仔细。','The cat’s basket was the most carefully drawn spot on your map.']);
   arc(8,4,
     frame('home','hero','爪印落在星期三','A paw print on Wednesday',
-      '你把晨跑表贴在南京家里的门边。每跑一次就画个勾。黑白猫踩过湿地垫，恰好在星期三留下一朵小梅花。','Your morning running chart hangs by the door in Nanjing. One check per run. Your black-and-white cat steps off the damp mat and stamps a paw print on Wednesday.',
+      '你把晨跑表贴在徐州家里的门边。每跑一次就画个勾。黑白猫踩过湿地垫，恰好在星期三留下一朵小梅花。','Your morning running chart hangs by the door in Xuzhou. One check per run. Your black-and-white cat steps off the damp mat and stamps a paw print on Wednesday.',
       '这一天我到底跑没跑？','Did I actually run that day?',
       q('翻翻运动手表的记录','Check your running watch','周三有一条短记录，正好是去操场绕一圈的路。','Wednesday’s log shows one short run, a single lap of the field.',{focus:2,memory:1}),
       q('把爪印也编进新表格','Give paw prints a place on a new chart','新表有两栏，左边记晨跑，右边记陪猫玩。','Your new chart has columns for running and playing with your cat.',{C:1,creativity:2})),
@@ -893,7 +893,7 @@ const TaleBook=(()=>{
     ['晨跑和陪猫玩，你给两件喜欢的事各留了一栏。','Your chart had a column for running and another for playing with your cat.']);
   arc(8,7,
     frame('outdoor','rival','湖边的两条路','Two paths by the lake',
-      '南京玄武湖边，{rival}等你系好跑鞋。你们给两条慢跑路线起了绰号，一条叫黑耳朵，一条叫白爪子，都是照着你家的猫取的。','At Xuanwu Lake in Nanjing, {rival} waits while you tie your running shoes. Your two jogging routes, Black Ears and White Paws, are named after your cat.',
+      '徐州云龙湖边，{rival}等你系好跑鞋。你们给两条慢跑路线起了绰号，一条叫黑耳朵，一条叫白爪子，都是照着你家的猫取的。','At Yunlong Lake in Xuzhou, {rival} waits while you tie your running shoes. Your two jogging routes, Black Ears and White Paws, are named after your cat.',
       '两条路跑完都回到这棵树。能不能拼出一条新路线？','Both loops end at this tree. Could we put together a new route?',
       q('画下两条路共用的那一段','Sketch the stretch shared by both routes','你用黑笔描了两遍，重合的路段一下子变粗了。','You trace the paths in black. The shared stretch stands out in bold.',{G:2,focus:1}),
       q('把岔路口挨个编号','Number the junctions','你们在纸上标出三个岔路口，树旁的起点记作零。','You mark three junctions. The tree starts the list at zero.',{C:2,memory:1})),
@@ -907,11 +907,11 @@ const TaleBook=(()=>{
       '起点和终点是同一棵树，编号也得一样。','Same tree at both ends. Same number too.',
       q('把路线写成一串编号','Write the route as a list of numbers','一头一尾都是零，中间的次序一点也不含糊。','A zero at each end shows you start and finish at the same tree.',{C:2,writing:1}),
       q('把圈剪开画成直线','Unroll the loop into a line','你用虚线连起两端，提醒自己它们是同一处。','A dotted line reminds you that both ends are the same place.',{G:1,creativity:2})),
-    ['玄武湖边有段小路，你用黑笔描过两次。','You traced one stretch of path by the lake twice in black ink.'],
-    ['你记得零号路口，玄武湖边的那棵树。','Junction zero was a tree beside Xuanwu Lake.']);
+    ['云龙湖边有段小路，你用黑笔描过两次。','You traced one stretch of path by the lake twice in black ink.'],
+    ['你记得零号路口，云龙湖边的那棵树。','Junction zero was a tree beside Yunlong Lake.']);
   arc(8,10,
     frame('home','hero','训练日志的空白页','A blank training page',
-      '南京入秋了。你做完一组俯卧撑，换上运动外套。黑白猫趴在训练日志上，正好挡住昨晚那张模拟卷的分数。','It’s fall in Nanjing. After a set of push-ups, you pull on your track jacket. Your black-and-white cat curls up on your training log, covering last night’s practice score.',
+      '徐州入秋了。你做完一组俯卧撑，换上运动外套。黑白猫趴在训练日志上，正好挡住昨晚那张模拟卷的分数。','It’s fall in Xuzhou. After a set of push-ups, you pull on your track jacket. Your black-and-white cat curls up on your training log, covering last night’s practice score.',
       '行，今天先不看分数。那我记点什么？','All right, no scores for now. What should I write instead?',
       q('记下做题时换节奏的时刻','Log when you changed pace','你在训练日志上写下两次停笔的时间。','You log the two times you put down your pen.',{focus:2,speed:1}),
       q('用一页记录训练和休息','Log practice and rest together','你给晚间训练留了截止时间，最后一栏画上猫爪。','You set a stopping time for evening practice and draw a paw in the last column.',{memory:1,confidence:3})),
@@ -931,7 +931,7 @@ const TaleBook=(()=>{
 
   arc(9,1,
     frame('class','rival','猫耳朵响了','A chime from the little cat',
-      '石家庄的午休结束了。桌上长着两只猫耳朵的小计时器响了两声。你扶正四角星饰物，{rival}正用手挡住一排彩珠。','Nap time ends in Shijiazhuang. The little timer with cat ears chimes twice on your desk. As you straighten your star charm, {rival} covers a row of beads.',
+      '衡水的午休结束了。桌上长着两只猫耳朵的小计时器响了两声。你扶正四角星饰物，{rival}正用手挡住一排彩珠。','Nap time ends in Hengshui. The little timer with cat ears chimes twice on your desk. As you straighten your star charm, {rival} covers a row of beads.',
       'deepsleep，睡前咱们排的珠子，你还记得吗？','Hey, deepsleep. Remember the beads we laid out before your nap?',
       q('闭上眼睛小声念颜色','Close your eyes and name the colors','黄、蓝、蓝。再来一次黄、蓝、蓝。你睁开眼，一颗都没错。','Yellow, blue, blue. Yellow, blue, blue. You open your eyes. Every bead matches.',{memory:2,confidence:2}),
       q('请同桌只露出头三颗','Peek at the first three beads','你看见一颗黄珠、两颗蓝珠，用笔袋里的彩笔画出了下一组。','One yellow bead, two blue. You draw the next group with pencils from your case.',{creativity:1,bond:2})),
@@ -967,7 +967,7 @@ const TaleBook=(()=>{
     ['星星拉链下面，你把一排正写、一排倒写的纸条收好了。','Inside your pencil case you kept the note with one row forward and one backward.']);
   arc(9,7,
     frame('quiet','hero','两种颜色的批注','Two colors of ink',
-      '石家庄的教室渐渐安静。你把灰白运动服的袖口往上挽了挽，露出黑色手表，拿出金色和粉色两支笔，准备凭记忆重写上午的证明。','The classroom in Shijiazhuang falls quiet. You roll up the sleeve of your gray and white tracksuit to see your black watch. With gold and pink pens, you’ll try to recall this morning’s proof.',
+      '衡水的教室渐渐安静。你把灰白运动服的袖口往上挽了挽，露出黑色手表，拿出金色和粉色两支笔，准备凭记忆重写上午的证明。','The classroom in Hengshui falls quiet. You roll up the sleeve of your gray and white tracksuit to see your black watch. With gold and pink pens, you’ll try to recall this morning’s proof.',
       '金色写我记得的。粉色那支，留给什么好呢？','Gold for the steps I remember. What should I save the pink pen for?',
       q('粉色标出想不起来的地方','Mark gaps in pink','两行金字之间空了一行。你在旁边点了一颗粉色的小点。','A line stays empty between two golden lines. You mark it with a pink dot.',{memory:2,focus:1}),
       q('粉色只写每一步的理由','Use pink for the reasons','你把为什么能这样做写在右边，写到第三行时停住了。','You put the reasons on the right and pause at line three.',{logic:1,writing:2})),
@@ -1171,8 +1171,8 @@ const TaleBook=(()=>{
 
 
   arc(12,4,
-    frame('outdoor','hero','西湖边的扇骨','The ribs of a fan',
-      '湖边风大，太师把扇子只打开一半。扇面上有九根等距排开的扇骨，都从同一枚铜钉出发。','In the breeze by West Lake, Taishi opens his fan halfway. Nine evenly spaced ribs radiate from one brass pin.',
+    frame('outdoor','hero','九山湖边的扇骨','The ribs of a fan',
+      '湖边风大，太师把扇子只打开一半。扇面上有九根等距排开的扇骨，都从同一枚铜钉出发。','In the breeze by Jiushan Lake, Taishi opens his fan halfway. Nine evenly spaced ribs radiate from one brass pin.',
       '任选两根扇骨，能夹出多少种大小不同的角？','How many different angle sizes can two ribs make?',
       q('把第一根按住','Keep the first rib still','你让另一根从第二根移到最远一根，画下八种开口。','You pair it with each of the other eight and draw the openings.',{G:2,logic:1}),
       q('沿扇沿给扇骨编号','Number the ribs along the edge','你用一到九给扇骨编号，旁边只记两个号码之差。','You number the ribs one through nine and note just the gaps between numbers.',{N:1,C:2})),
@@ -1186,7 +1186,7 @@ const TaleBook=(()=>{
       '三十六和八，怎么会都对？','Can thirty-six and eight both be right?',
       q('把相同开口放在一行','Group equal openings','隔一格的有八对，隔两格的有七对，一直加到一，八行共三十六对。','The rows have eight pairs, then seven, down to one. Eight rows hold thirty-six pairs.',{C:2,writing:1}),
       q('先选两根，再看夹角','Choose the ribs before measuring','九选二有三十六种选法，编号之差却只有一到八。','There are thirty-six unordered pairs, but only eight possible differences.',{C:1,logic:2})),
-    ['你还记得西湖边那八种不同的开口。','You can still picture the eight openings by West Lake.'],
+    ['你还记得九山湖边那八种不同的开口。','You can still picture the eight openings by Jiushan Lake.'],
     ['扇面上三十六对扇骨，分成了八行。','Thirty-six pairs of ribs filled eight rows.']);
 
   arc(12,7,
