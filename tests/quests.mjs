@@ -1,5 +1,5 @@
 // 同学的委托：12 位同学各走三段，标准、简单都走；做错、不理、中途退出、换设备。
-import {start,career,nap} from './lib.mjs';
+import {start,act,career,nap} from './lib.mjs';
 const {open,check,finish}=await start();
 // 在页面里用的几个动作：到某个学段，把眼前这道题做对或做错。
 const tools=()=>{
@@ -64,7 +64,7 @@ await Promise.all([[false,1440,900,false],[true,390,844,true]].map(async([en,w,h
   // 导出，换一台设备读入
   const raw=await p.evaluate(()=>{storeLocal(STORE+':rush','17');storeLocal(STORE+':hall',JSON.stringify({1988:{m:3,b:42,s:63,e:1}}));storeLocal(STORE+':daily',JSON.stringify({last:20270101,run:4,best:9,days:{20270101:'00120'}}));
    let out;const old=saveFile;saveFile=(n,x)=>{out=x};try{exportData()}finally{saveFile=old}return out});
-  const q=await open({w:1200,h:800});await q.setInputFiles('#readsave',{name:'a.json',mimeType:'application/json',buffer:Buffer.from(raw)});await nap(800);await q.evaluate(()=>control('importNow'));await nap(800);
+  const q=await open({w:1200,h:800});await q.setInputFiles('#readsave',{name:'a.json',mimeType:'application/json',buffer:Buffer.from(raw)});await act(q,'importNow');await q.waitForFunction(()=>ui==='life');await nap(300);
   const got=await q.evaluate(()=>{const j=k=>JSON.parse(readLocal(STORE+':'+k)||'null');return {rush:j('rush'),hall:j('hall')?.[1988],daily:j('daily'),keep:Object.keys(j('keepsakes')||{}).length,phase:game?.phase}});
   check(got.rush===17&&got.hall?.m===3&&got.hall.s===63&&got.daily?.best===9&&got.daily.run===4&&got.daily.days[20270101]==='00120'&&got.keep===12&&got.phase==='plan','导出再读入：长廊、每日五题、闯关纪录、纪念物都在 '+JSON.stringify(got));
   const worse=await q.evaluate(()=>{Rush.accept(3);Hall.accept({1988:{m:1,b:2,s:1,e:2},1400:{m:3}});Daily.accept({last:20260101,run:50,best:2,days:{x:'1',20260101:'9'}});Quests.accept({1:1,99:2});for(const x of [null,1,'a',[],{}])for(const y of [Rush,Hall,Daily,Quests])y.accept(x);

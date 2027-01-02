@@ -38,14 +38,14 @@ const queue=[
   check(await other.evaluate(()=>game.energy===37&&!game.stats.oldFile),'换一台设备读入，和原来一样');
   const at=text.length-60,bad=text.slice(0,at)+(text[at]==='A'?'B':'A')+text.slice(at+1),was=await other.evaluate(()=>readLocal(saveName(0)));
   for(const [name,x] of [['改过的文件',bad],['不相干的文件','{"a":1}'],['不是 JSON','hello']]){
-   await other.setInputFiles('#readsave',file('b.json',x));await nap(300);
+   await other.setInputFiles('#readsave',file('b.json',x));await other.waitForFunction(()=>modal.open);
    check(!await other.locator('#modal [data-act=importNow]').count()&&await other.evaluate(()=>modal.open&&modal.innerText.length>8)&&await other.evaluate(()=>readLocal(saveName(0)))===was,name+'：说明原因，当前进度没动');await other.evaluate(()=>modal.close())
   }
   await page.context().close();await other.context().close()
  },
  async()=>{ // 旧版导出的明文：能玩，不带传承和成就
   const page=await open(),x=JSON.parse(sample('v3.3.0-plan.json'));x.legacy={v:1,runs:[[5,'CHN',2]],read:[],kit:0,best:{solved:50}};
-  await page.setInputFiles('#readsave',file('old.json',JSON.stringify(x)));check(/不计成就/.test(await page.locator('#modal').innerText()),'旧明文存档：读入前说清楚');
+  await page.setInputFiles('#readsave',file('old.json',JSON.stringify(x)));await page.waitForSelector('#modal [data-act=importNow]');check(/不计成就/.test(await page.locator('#modal').innerText()),'旧明文存档：读入前说清楚');
   await act(page,'importNow');await page.waitForFunction(()=>ui==='life');await page.reload();await up(page);
   check(await page.evaluate(()=>savedGame?.stats.oldFile===1&&!Legacy.points()&&!Legacy.bests().solved),'能接着玩，文件里的传承和成就不带进来');await page.context().close()
  }

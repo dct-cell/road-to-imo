@@ -38,7 +38,7 @@ const jobs=[
   const b=await open('play');await ready(b.page);check(await saved(b.page)===s&&await b.page.locator('#app [data-act=resume]').count()===1,'关掉再打开，存档还在');
   await act(b.page,'resume');await b.page.waitForFunction(()=>game?.phase==='report');check(true,'能接着玩');
   await b.page.evaluate(()=>{localStorage.removeItem('rti:'+saveName(0))});
-  await b.page.setInputFiles('#readsave',path.join(root,'tests/saves/v3.1.0-exam.json'));await b.page.click('#modal [data-act=importNow]');await b.page.waitForFunction(()=>game?.phase==='exam');check(true,'读入旧版导出的存档');
+  await b.page.setInputFiles('#readsave',path.join(root,'tests/saves/v3.1.0-exam.json'));await b.page.click('#modal [data-act=importNow]');await b.page.waitForFunction(()=>game?.phase==='event'&&!game.ex);check(true,'读入旧版导出的存档，没考完的那场回到开考前');
   // 突然断电：最多丢最后几秒。
   await nap(4500);const last=await saved(b.page);await b.kill();
   const c=await open('play');await ready(c.page);check(!!last&&await saved(c.page)===last,'突然被强行结束，存档还在');await c.close()

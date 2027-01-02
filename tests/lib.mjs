@@ -1,4 +1,4 @@
-// 检查脚本共用的部分。SITE 可以指定要测的网址，不指定就测本机打包出来的 dist/web。
+// 检查脚本共用的部分。SITE 可以指定要测的网址，不指定就测本机打包出来的 dist/web。SLOW=6 把 CPU 放慢 6 倍，模拟慢机器。
 import {chromium} from 'playwright-core';
 import {serve} from './server.mjs';
 
@@ -9,6 +9,7 @@ export async function start(){
   const check=(ok,what)=>{if(!ok)fails.push(what);console.log((ok?'  ✓ ':'  ✗ ')+what);return ok};
   async function open({w=1440,h=900,en=false,ready=true,...options}={}){
     const context=await browser.newContext({viewport:{width:w,height:h},locale:'zh-CN',...options}),page=await context.newPage();
+    if(process.env.SLOW)await (await context.newCDPSession(page)).send('Emulation.setCPUThrottlingRate',{rate:+process.env.SLOW});
     page.setDefaultTimeout(8000);page.errors=[];page.missing=[];
     page.on('pageerror',e=>page.errors.push(String(e)));
     page.on('console',m=>{if(m.type()==='error')page.errors.push(m.text())});
