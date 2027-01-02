@@ -17,12 +17,13 @@ const where=new Map(box.rows.map((m,i)=>[m.id,{...m,i}])),packs=new Map(),name=b
 const pack=b=>packs.get(b)||packs.set(b,JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(dir,name(b)))))).get(b);
 const math=s=>[...s.replace(/\$\$/g,'$').matchAll(/\$([^$]+)\$/g)].map(m=>m[1].replace(/\s|\\[,;!]|\\displaystyle/g,'')),both=x=>Array.isArray(x)?x:[x,x];
 let bad=0,soft=0;const say=(id,m,hard=true)=>{hard?bad++:soft++;console.log(`${hard?'✗':'·'} ${id}：${m}`)};
-function words(id,at,x,{same=false}={}){
+function words(id,at,x,{same=false,old=[]}={}){
   if(typeof x==='string'){if(!same||/[\u3400-\u9fff]/.test(x))return say(id,at+' 要写成 [中文, 英文]');x=[x,x]}
   if(!Array.isArray(x)||x.length!==2||x.some(s=>typeof s!=='string'||!s.trim()))return say(id,at+' 要写成 [中文, 英文]，都不能空');
   if(/[\u3000-\u9fff\uff00-\uffef]/.test(x[1].replace(/　/g,'')))say(id,at+' 英文里有中文字符');
   if(!same&&!/[\u3400-\u9fff]/.test(x[0])&&/[a-zA-Z]{4}/.test(x[0].replace(/\$[^$]*\$/g,'')))say(id,at+' 第一项应是中文');
   for(let s of x){
+    if(old.includes(s))continue;
     if(/[\x00-\x08\x0b-\x1f]/.test(s))say(id,at+' 有控制字符，多半是反斜杠没写成两个');
     s=s.replace(/\$\$/g,'$');if((s.match(/\$/g)||[]).length%2){say(id,at+' 的 $ 没有成对');continue}
     s.replace(/\$([^$]+)\$/g,(m,f)=>{try{katex.renderToString(f,{throwOnError:true,strict:false})}catch{say(id,`${at} 公式有错：${m.slice(0,70)}`)}});
@@ -42,7 +43,7 @@ for(const p of list){
   const m=where.get(p.id);if(!m){say(p.id,'没有这道题');continue}
   if(seen.has(p.id))say(p.id,'写了两遍');seen.add(p.id);
   const card=pack(m.b)[m.j],route=l=>card[l].routes[0];if(card.id!==p.id)throw Error('题包和目录对不上');
-  for(const k of ['text','derivation','title','idea'])if(p[k])words(p.id,k,p[k]);
+  for(const k of ['text','derivation','title','idea'])if(p[k])words(p.id,k,p[k],{old:['zh','en'].map(l=>card[l][k])});
   if(p.options){if(!route('zh').steps.at(-1).final||p.options.length!==route('zh').steps.at(-1).options.length)say(p.id,'options 的个数要和末步一样');p.options.forEach((x,i)=>words(p.id,`options[${i}]`,x,{same:true}))}
   if((p.title||p.idea||p.traps)&&!(p.title&&p.idea&&p.traps))say(p.id,'换思路要把 title、idea、traps 写全');
   if(p.traps){
