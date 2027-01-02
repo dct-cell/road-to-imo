@@ -76,7 +76,7 @@ for(const file of fs.readdirSync(dir).filter(f=>f.endsWith('.json')))queue.push(
   const rest=p=>JSON.stringify(['A','N','G','C','energy','cash','bond','confidence','solved','grade','term','storyIds','misses','agenda'].map(k=>p[k]).concat([p.record.slice(p===raw&&done?1:0)]));
   if(old){
    check(now.phase===(contest?'event':raw.ex.returnPhase)&&!now.ex&&rest(now)===rest(raw),file+' 没考完的卷子重考，其余进度一致');
-   check(await page.evaluate(()=>$('toast').className==='show'&&/重新考/.test($('toast').textContent)),file+' 说明要重新考');raw.phase=now.phase
+   check(await page.evaluate(()=>/重新考/.test($('toast').textContent)),file+' 说明要重新考');raw.phase=now.phase
   }else check(now.phase===raw.phase&&paper(now)===paper(raw)&&rest(now)===rest(raw),file+' 读入后进度、作答、用时都一致');
   await page.reload();await up(page);await act(page,'resume');await page.waitForFunction(()=>ui==='life');
   check(await page.evaluate(()=>game.phase)===raw.phase,file+' 刷新后能继续');

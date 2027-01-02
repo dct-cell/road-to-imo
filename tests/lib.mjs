@@ -10,7 +10,7 @@ export async function start(){
   async function open({w=1440,h=900,en=false,ready=true,...options}={}){
     const context=await browser.newContext({viewport:{width:w,height:h},locale:'zh-CN',...options}),page=await context.newPage();
     if(process.env.SLOW)await (await context.newCDPSession(page)).send('Emulation.setCPUThrottlingRate',{rate:+process.env.SLOW});
-    page.setDefaultTimeout(8000);page.errors=[];page.missing=[];
+    page.setDefaultTimeout(process.env.SLOW?40000:8000);page.errors=[];page.missing=[];
     page.on('pageerror',e=>page.errors.push(String(e)));
     page.on('console',m=>{if(m.type()==='error')page.errors.push(m.text())});
     page.on('response',r=>{if(r.status()>=400)page.missing.push(r.status()+' '+r.url())});
