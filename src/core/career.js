@@ -175,9 +175,14 @@ function nextEvent(result){
 
 function selectionTable(e,r,cut,n) {
  const p=game,rng=seedRand(e.seed^11203217);
- const peers=shuffle([...p.others,p.rival,p.friend].filter(w=>n!==4||LOCALES[p.id].girls.some(z=>z.en===w.en)),rng);
+ const his=p.ex?.event===e?Rival.result(p,p.ex):null; // 对手按真实成绩排
+ const peers=shuffle([...p.others,p.friend].filter(w=>n!==4||LOCALES[p.id].girls.some(z=>z.en===w.en)),rng);
  for(const w of LOCALES[p.id].girls)if(peers.length<8&&w.en!==p.hero.en&&!peers.some(z=>z.en===w.en))peers.push(w);
  const others=peers.slice(0,9).map((who,j)=>({who,percent:dec(j===n-1?cut:j<n-1?cut+(100-cut)*(rng()*.88+.05):Math.max(0,cut-rng()*28-1))}));
+ if(his){
+  const up=his.pct+1e-7>=cut,slot=up?0:Math.min(n,others.length-1);
+  others[slot]={who:p.rival,percent:dec(up?Math.max(cut,his.pct):Math.min(his.pct,cut-.1))}
+ }
  return [...others,{who:p.hero,percent:dec(r),me:true}].sort((a,b)=>b.percent-a.percent||(+!!b.me)-(+!!a.me))
 }
 function qualifyGirls(){

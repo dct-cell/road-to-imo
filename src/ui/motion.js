@@ -44,6 +44,16 @@ const Motion=(()=>{
    else{count(el,was,to);el.animate([{transform:'scale(1)'},{transform:'scale(1.35)',offset:.3},{transform:'scale(1)'}],{duration:520,easing:'ease-out'})}
   }
  }
+ // 排证明：段落挪到新位置时滑过去。
+ function shift(root,change){
+  if(off())return change();
+  const at=()=>new Map([...root.querySelectorAll('[data-k]')].map(x=>[x.dataset.k,x.getBoundingClientRect()])),was=at();
+  change();
+  for(const el of root.querySelectorAll('[data-k]')){
+   const a=was.get(el.dataset.k),b=el.getBoundingClientRect(),d=a&&a.top-b.top;
+   if(d)el.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})
+  }
+ }
  const countIn=root=>{for(const el of root.querySelectorAll('[data-count]'))count(el,0,Number(el.dataset.count),900)};
 
  // 满分、晋级时撒一把多边形。
@@ -65,5 +75,21 @@ const Motion=(()=>{
    if(now-t0<2600)requestAnimationFrame(draw);else c.remove()
   })
  }
- return {swap,read,settle,countIn,cheer,off}
+ // 红笔批卷：勾和叉一笔一笔画出来，再写总分，对手的成绩最后揭晓。点一下直接看结果。
+ function grade(root){
+  if(!root||off())return;
+  root.classList.add('grading');
+  const pens=[...root.querySelectorAll('.graded .pen')],gap=Math.min(110,1000/Math.max(1,pens.length)),start=420;
+  pens.forEach((x,i)=>{x.style.setProperty('--at',Math.round(start+i*gap)+'ms');if(gap>35||i%3===0)Sound.pen((start+i*gap)/1000)});
+  root.style.setProperty('--end',Math.round(start+pens.length*gap+120)+'ms');
+  const done=()=>{root.classList.remove('grading');clearTimeout(timer);window.removeEventListener('pointerdown',skip,true)};
+  const skip=()=>{for(const a of root.getAnimations({subtree:true}))try{a.finish()}catch{}done()};
+  const timer=setTimeout(done,start+pens.length*gap+1500);
+  window.addEventListener('pointerdown',skip,{capture:true,once:true})
+ }
+ // 盖章：从大到小落下来。
+ function stamp(){
+  for(const x of app.querySelectorAll('.stamp'))if(!off())x.animate([{transform:'rotate(-9deg) scale(2.4)',opacity:0},{transform:'rotate(-9deg) scale(.94)',opacity:1,offset:.7},{transform:'rotate(-9deg) scale(1)',opacity:1}],{duration:420,easing:'cubic-bezier(.4,0,.6,1)'})
+ }
+ return {swap,read,settle,shift,countIn,cheer,grade,stamp,off}
 })();

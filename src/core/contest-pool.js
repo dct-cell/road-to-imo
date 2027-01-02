@@ -36,8 +36,15 @@ if(profile.stageKey?.startsWith('p:'+profile.code+'/')&&typeof STAGE_TARGETS!=='
    if(['CML_REG','CML1','CML2','IMO','MPfG','MPfGO','AMC10','AMC12','AMC8','AIME'].includes(profile.code))return fit.length?fit:native;
    return real.some(x=>!history.has(x.id))?real:native
  }
+ // 先照原来的规则选，再从里面挑提问具体的题。这一题号没有，就用同一赛事别的题号，都没有才用笼统的。
+ function choose(list,profile,history){
+   const first=prefer(list,profile,history),clear=first.filter(x=>!x.filler);
+   if(clear.length)return clear;
+   const own=list.filter(x=>original(x)&&match(x,profile)&&!x.filler&&!history.has(x.id));
+   return own.length?own:first
+ }
  function diagrams(list,profile,history){
    return prefer(list.filter(x=>exam(x)&&!history.has(x.id)),profile,history)
  }
- return {official,exam,original,prefer,match,diagrams}
+ return {official,exam,original,prefer,choose,match,diagrams}
 })();

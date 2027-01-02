@@ -4,11 +4,11 @@
 function syncLang(){document.documentElement.lang=lang()==='zh'?'zh-Hans':'en';document.title=t('走向IMO','Road to the IMO')+(Files.web?'':' · '+t('离线版','Offline'))}
 function refresh(reset=true){
  if(Legacy.working())return;
- syncLang();if(ui==='life'&&!game?.lab){WorldStage.distribute(game);Memories.arrive(game);Memories.finish(game);persist()}
- const state=Theatre.view(),screen={start:Home,new:Create,plan:Day,story:Day,event:Brief,exam:Sheet,report:Result,year:Year,end:Year,lab:Practice,hall:Hall}[state];
+ syncLang();if(ui==='life'&&!game?.lab){WorldStage.distribute(game);Memories.arrive(game);Memories.finish(game);Goals.check(game);persist()}
+ const state=Theatre.view(),screen={start:Home,new:Create,plan:Day,story:Day,event:Brief,exam:Sheet,report:Result,year:Year,end:Year,lab:Practice,hall:Hall,proofs:Proofs}[state];
  const regions=screen.view(),warning=Theatre.saveWarning();
  if(warning)regions.warning=warning;
- Kit.mount(state,regions,reset);
+ Kit.mount(state==='proofs'?'exam':state,regions,reset);
  Trophies.announce()
 }
 function leaveView(){
@@ -116,6 +116,15 @@ async function control(raw){if(!/^(new|language|cast|intro|home|close|edition|la
  case 'quest':return Quests.open(p);
  case 'questGo':return Quests.go(p);
  case 'keepsakes':return Quests.room();
+ case 'goals':return Day.goals();
+ case 'goalTake':if(Goals.take(p,idx))refresh(false);return;
+ case 'copyProblem':return Sheet.copy(a);
+ case 'proofs':return Proofs.start(arg);
+ case 'proofCheck':return Proofs.check();
+ case 'proofAgain':return Proofs.again();
+ case 'proofShow':return Proofs.show();
+ case 'proofNext':return Proofs.more();
+ case 'proofQuit':ui='start';return refresh();
  case 'rush':return Rush.start();
  case 'rushNext':if(Rush.live()&&a.path>=0)return Rush.go();return;
  case 'rushShare':return Rush.share();
@@ -256,6 +265,7 @@ async function control(raw){if(!/^(new|language|cast|intro|home|close|edition|la
    let m=registry.get(arg);if(!m)return;
    return beginPaper({n:'错题重做',enName:'Review drill',revisit:arg,drill:true,practice:true,m:1,papers:[m.kind==='p'?'60|1p7':'12|1q1'],level:m.level})
  }
+ case 'opt':if(ui==='proofs')return Proofs.tap(idx);
  default:return examControl(raw)
  }
 }
@@ -263,7 +273,7 @@ async function control(raw){if(!/^(new|language|cast|intro|home|close|edition|la
 
 async function examControl(raw){
  const [k,x]=raw.split(':'),i=Number(x),ex=game?.ex;
- if(game?.easy&&ex&&['aiWriting','aiFeedback','doubt','consider','activate','memory','hint','aid','strike','returnEntry','resumeRoute','trail','fastStep','digit','erase','opt','confirmChoice','stepback'].includes(k))return;
+ if(game?.easy&&ex&&['aiWriting','aiFeedback','doubt','consider','activate','memory','hint','aid','strike','returnEntry','resumeRoute','fastStep','digit','erase','opt','confirmChoice','stepback'].includes(k))return;
  if(!ex)return;
  const a=currentQ(),b=currentPaper(),card=currentRecord(a);
  switch(k){
@@ -284,7 +294,6 @@ async function examControl(raw){
  case 'strike':if(!b.closed)markRoute(a,i);return;
  case 'returnEntry':return returnToEntry();
  case 'resumeRoute':return Sheet.back(a);
- case 'trail':return Sheet.trail(a);
  case 'readiness':return Sheet.readiness(a);
  case 'examMenu':return Sheet.menu(a);
  case 'examRules':return Sheet.rules();
@@ -328,6 +337,7 @@ function checkSubmission(b){
 
 
 function commandForTile(code){
+ if(ui==='proofs')return code;
  const [kind,label]=code.split(':'),index=Number(label);
  if(!['route','strike','opt'].includes(kind)||!game?.ex||!Number.isInteger(index))return code;
  const a=currentQ(),step=nextItem(a);

@@ -9,5 +9,5 @@ const Files=(()=>{
  const picture=name=>{const n=node('local-'+name);return n?'data:image/'+n.dataset.format+';base64,'+n.textContent:''};
  const nothing=async()=>{};
  return {web:false,bytes,picture,figure:name=>name?.startsWith('data:')?name:picture(name),ready:()=>true,load:nothing,pictured:nothing,
-  hold:nothing,holdSave:nothing,holdSlots:nothing,titles:nothing,title:id=>TITLES[id]}
+  hold:nothing,holdSave:nothing,holdSlots:nothing,titles:nothing,proofs:async()=>readPack(bytes(PROOF_PACK)),title:id=>TITLES[id]}
 })();

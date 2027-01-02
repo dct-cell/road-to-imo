@@ -20,5 +20,6 @@ Contest problems belong to their organizers or authors and appear here for study
 |---|---|---|---|
 | [KaTeX](https://katex.org) 0.16.25（含字体） | 显示公式 | MIT，© Khan Academy and other contributors | `src/lib/katex.min.js` 开头 |
 | [fflate](https://github.com/101arrowz/fflate) 0.8.2 | 解压题包，压缩存档 | MIT，© Arjun Barrett | `src/lib/fflate.js` 开头 |
+| [得意黑 Smiley Sans](https://github.com/atelier-anchor/smiley-sans) 2.0.1，只留用到的字，改名 Road Title | 标题字体 | SIL OFL 1.1，© 2022–2024 atelierAnchor | `src/fonts/OFL.txt` |
 | [Electron](https://www.electronjs.org)（含 Chromium） | Windows、Mac 版的外壳 | MIT，© Electron contributors、GitHub Inc.；Chromium 各组件见其许可 | 随安装包附带 |
 | Unicode `kMandarin` 数据 | 中文名转拼音 | Unicode License V3，© Unicode, Inc. | `src/data/unicode-notice.js` |

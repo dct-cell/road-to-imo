@@ -10,7 +10,7 @@ dialog#modal:has(>.v4){width:min(560px,calc(100% - 32px));padding:0;border:0;ove
 .v4.dlg>footer .mainAct{flex:1}.v4.dlg>footer .sideAct{min-height:58px}
 .v4 .pairRow{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #e6ecf5}
 .v4 .pairRow b{white-space:nowrap}
-.v4 .dlgBody .bigScore{font-size:72px}
+.v4 .dlgBody .bigScore{font-size:88px}
 @media (max-width:620px){
  dialog#modal:has(>.v4){width:100%;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0}
  .v4 .dlgBody{padding:4px 18px calc(24px + env(safe-area-inset-bottom))}.v4.dlg>header{padding-left:20px}

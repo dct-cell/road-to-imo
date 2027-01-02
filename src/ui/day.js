@@ -44,7 +44,18 @@ const Day=(()=>{
    <div class="subjects" role="group" aria-label="${t('学科','Subject')}">${FIELDS.map(k=>btn('topic:'+k,`${topicName(k)}${Kit.live('s'+k,p[k])}`,p.subject===k?'on':'',false,`aria-pressed="${p.subject===k}"`)).join('')}</div>
    <div class="trainCards">${['study','peer','mock','rest'].map(k=>card(k,p)).join('')}</div>
    <div class="planMore">${Kit.side('drill',ic('pen')+t('做一道题','Solve a problem'),!p.left)}${Kit.side('moreTraining',t('更多训练','More training'))}${tips?Kit.icon('suggest','lamp',t('教练建议','Coach’s picks')):''}</div>
-   ${Quests.invite(p)}${forward(p)}`
+   <div class="notes">${goal(p)}${Quests.invite(p)}</div>${forward(p)}`
+ }
+ // 便签：今年的目标。没定就提醒一下，定了显示走了多远，完成盖章。
+ function goal(p){
+  if(Goals.open(p))return btn('goals',`${ic('flag')}<span><strong>${t('定个今年的目标','Set a goal for this year')}</strong></span>${ic('next')}`,'goalNote');
+  const g=Goals.mine(p);if(!g)return '';
+  const [n,all]=Goals.progress(p,g),done=Goals.done(p);
+  return `<div class="goalNote">${ic('flag')}<span><strong>${esc(Goals.text(p,g))}</strong>${done?'':`<i class="bar"><b style="width:${100*n/all}%"></b></i>`}</span>${done?`<b class="stamp">${t('达成','Done')}</b>`:all>1?Kit.num(n+' / '+all):''}</div>`
+ }
+ function goals(){
+  const p=game;if(!Goals.open(p))return;
+  Kit.sheet(t('今年想做到什么？','What will you aim for this year?'),`<div class="choices goalPick">${Goals.offers(p).map((g,i)=>btn('goalTake:'+i,`<strong>${esc(Goals.text(p,g))}</strong>`,'choice')).join('')}</div><p>${t('做到了，课程预算加 2。没做到也不扣。','Reach it for 2 course credits. No penalty if you don’t.')}</p>`)
  }
  function story(p,s,x){
   const b=TaleBook.beat(x,p),second=['hero','narrator'].includes(b.speaker)?null:b.speaker;
@@ -102,5 +113,5 @@ const Day=(()=>{
    ${Kit.side('oneAny',ic('die')+t('随便来一道','Surprise me'))}<h3>${t('指定考点','Pick a topic')}</h3>${kinds.map(x=>`<details><summary>${x.kind==='p'?t('证明题','Proof'):t('短答题','Short answer')}</summary><div class="topics">${[...new Set(x.pool.flatMap(y=>y.tags))].map(tag=>btn(`one:${x.kind}:${tag}`,tagTitle(tag))).join('')}</div></details>`).join('')}`:`<p>${t('这一科暂时没有适合的题，换一科试试。','Nothing fits this subject yet. Try another.')}</p>`}`)
  }
  const five=()=>pop(t('五科课表','Five subjects'),FiveStudy.render(game));
- return {view,top,menu,extra,drill,five}
+ return {view,top,menu,extra,drill,five,goals,goal}
 })();

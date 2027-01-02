@@ -25,14 +25,16 @@ const stamp=(...x)=>x.reduce((h,d)=>h.update(d),createHash('sha1')).digest('hex'
 const hand=packHand();
 const packs=fs.readdirSync(at('problems/packs')).sort().map(f=>fs.readFileSync(at('problems/packs',f)));
 packs.push(...hand.packs);
+// 排证明、找错的题单独一个包，排在最后。
+const PROOF_PACK=packs.push(packProofs())-1;
 const titles=listTitles();
 const packStamp=stamp(...packs,JSON.stringify(titles));
 
 const css=list=>list.map(p=>fs.readFileSync(at(p),'utf8')).join('\n');
 // 旧样式放进低优先级的层，新样式（styles/new）总能盖过它，不必比选择器权重。
-const styles=`@layer old{\n${css(order.styles.old)}\n}\n${css(order.styles.new)}\n`;
+const styles=`@layer old{\n${css(order.styles.old)}\n}\n${css(order.styles.new).replace('{{title-font}}',()=>fs.readFileSync(at('src/fonts/title.woff2')).toString('base64'))}\n`;
 function script(p){
-  if(p==='@curated')return `const CURATED=${JSON.stringify(hand.metas)},PACK_COUNT=${packs.length};`;
+  if(p==='@curated')return `const CURATED=${JSON.stringify(hand.metas)},PACK_COUNT=${packs.length},PROOF_PACK=${PROOF_PACK};`;
   if(p==='@files')return WEB?`const PACK_STAMP='${packStamp}';\n${text('core/files-web.js')}`:`const TITLES=${JSON.stringify(titles)};\n${text('core/files-inline.js')}`;
   const s=fs.readFileSync(at(p),'utf8');
   // 旧存档才用到的题包：网页版只留目录，内容单独存放。
@@ -41,7 +43,7 @@ function script(p){
 }
 const app='\n'+order.scripts.map(x=>[x].flat().map(script).join('\n')).join('\n;\n')+'\n';
 
-// 手写的题：一题一个 JSON，写法见 README。curated 精选题，imo 历届 IMO，quests 同学的委托。
+// 手写的题：一题一个 JSON，写法见 docs/开发.md。curated 精选题，imo 历届 IMO，quests 同学的委托。
 function packHand(){
   const first=fs.readdirSync(at('problems/packs')).length,packs=[],metas=[],pick=(x,l)=>Array.isArray(x)?x[l]:x;
   for(const [kind,size] of [['curated',999],['imo',20],['quests',999]]){
@@ -64,6 +66,11 @@ function packHand(){
     }
   }
   return {packs,metas}
+}
+
+function packProofs(){
+  const read=k=>{const f=at('problems/proofs',k+'.jsonl');return fs.existsSync(f)?fs.readFileSync(f,'utf8').split('\n').filter(s=>s.trim()).map(s=>JSON.parse(s)):[]};
+  return gzipSync(JSON.stringify({order:read('order'),spot:read('spot')}),{level:9})
 }
 
 // 比赛、年份、题号都相同的题，在列表里要显示完整出处才分得清。出处写在题包里，打包时先抄出来。
@@ -93,7 +100,7 @@ if(WEB)buildWeb();else buildFile();
 
 function buildFile(){
   const embed=p=>{
-    if(p==='@curated')return hand.packs.map((b,i)=>`<script type="application/octet-stream" id="sheet-${packs.length-hand.packs.length+i}">${b.toString('base64')}</script>`).join('\n');
+    if(p==='@curated')return packs.slice(-hand.packs.length-1).map((b,i)=>`<script type="application/octet-stream" id="sheet-${packs.length-hand.packs.length-1+i}">${b.toString('base64')}</script>`).join('\n');
     if(p==='@early-start')return '<script>InlineMedia.init();InlineMedia.start();</script>';
     if(p==='@complete')return '<script>InlineMedia.complete();</script>';
     const data=fs.readFileSync(at(p)).toString('base64');

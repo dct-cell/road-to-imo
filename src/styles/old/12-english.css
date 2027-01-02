@@ -1,14 +1,7 @@
 /* English UI. Keep labels whole at phone widths without shrinking math. */
-.novel.latin .traitRows:not(.compact)>div,html:lang(en) #modal .traitRows>div{min-width:0}
-.novel.latin .traitRows:not(.compact) span,html:lang(en) #modal .traitRows span{white-space:normal;overflow-wrap:anywhere}
-@media (max-width:760px){
- .novel.latin .field input{font-size:16px;min-height:40px}
-}
+html:lang(en) #modal .traitRows>div{min-width:0}
+html:lang(en) #modal .traitRows span{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:530px){
- .novel.latin .traitRows:not(.compact),html:lang(en) #modal .traitRows:not(.compact){grid-template-columns:minmax(0,1fr);gap:8px}
- .novel.latin .traitRows:not(.compact) span,html:lang(en) #modal .traitRows span{margin-top:0;line-height:1.45}
- .novel.latin .eligibility{min-width:0}
-}
-@media(max-width:370px){
- .novel.latin .slots i{width:16px}
+ html:lang(en) #modal .traitRows:not(.compact){grid-template-columns:minmax(0,1fr);gap:8px}
+ html:lang(en) #modal .traitRows span{margin-top:0;line-height:1.45}
 }

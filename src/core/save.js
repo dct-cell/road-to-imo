@@ -6,7 +6,7 @@ const saveName=i=>{
  return STORE+':slot'+i
 }
 const SaveSafety=(()=>{
- const stripped=new WeakSet(),renewed=new WeakSet(),expiredReview=new WeakSet(),phases=['plan','event','exam','report','year','end'];
+ const stripped=new WeakSet(),renewed=new WeakMap(),expiredReview=new WeakSet(),phases=['plan','event','exam','report','year','end'];
  const actions=['study','peer','mock','rest','video','online','letter','coach'];
  const attributes=[...FIELDS,'logic','writing','focus','speed','memory','energy','creativity','confidence','bond'];
  const unknownKeys=new Set(['__proto__','prototype','constructor']);
@@ -284,7 +284,7 @@ const SaveSafety=(()=>{
    for(const [j,choices] of answers.entries()){
     const s=r.steps[j],other=record.en.routes[+k]?.steps?.[j];
     test(!!s&&!!other&&list(choices,s.options.length)&&choices.length>0&&unique(choices));
-    test(s.multi===true||choices.length===1);
+    test(s.order?choices.length===s.options.length:s.multi===true||choices.length===1);
     const visible=layoutStep(a,s,+k,j);
     test(choices.every(i=>whole(i,0,s.options.length-1)&&i<other.options.length&&visible.includes(i)));
     test(a.explored[k+':'+j]===true)
@@ -302,7 +302,7 @@ const SaveSafety=(()=>{
     fields(d,'step values');
     test(whole(d.step,0,route.steps.length-1)&&d.step===(a.answers[k]?.length??0));
     const step=route.steps[d.step],other=record.en.routes[+k]?.steps?.[d.step],values=d.values;
-    test(!!step&&!!other&&step.options.length===other.options.length&&!!step.multi===!!other.multi);
+    test(!!step&&!!other&&step.options.length===other.options.length&&!!step.multi===!!other.multi&&!!step.order===!!other.order);
     if(step.digits){
      const count=step.digits;
      const nativePad=!a.digits&&record.direct===true&&Number.isInteger(step.integer)&&step.integer===other.integer&&
@@ -354,10 +354,21 @@ const SaveSafety=(()=>{
    test(Math.abs(a.mark-award)<1e-7)
   }else test(a.mark==null)
  }
- // 存档按题卡的步骤记选项。题卡后来换过步骤的，没考完的这一场重新考，其余进度不动。
+ // 存档按题卡的步骤记选项。题卡后来换过步骤的，那一题从头做，用掉的时间退回。
+ // 换过的题在已经交了的卷子里，或者存档来自 3.3.0 及以前，就整场重考。
  function renew(p){
   const x=p.ex,e=x?.event;
   if(!['exam','report'].includes(p.phase)||!Array.isArray(x?.papers)||!obj(e)||x.papers.every(b=>list(b?.qs,100)&&b.qs.every(a=>a&&a.flow===cardFlow(a.id))))return;
+  const stale=x.papers.flatMap((b,i)=>(list(b?.qs,100)&&b.qs||[]).filter(a=>a?.flow!==cardFlow(a?.id)).map(a=>({a,b,i})));
+  if(p.phase==='exam'&&!e.drill&&stale.every(({a,i})=>obj(a)&&whole(a.flow,35,99)&&i>=x.pi)){
+   const opened=stale.some(({a})=>a.path>=0);
+   for(const {a,b} of stale){
+    if(whole(a.paid,0,b.mins)&&real(b.spent))b.spent-=a.paid;
+    for(const k of ['pendingCards','trick','attempt','writing','feedback','feedbackLang','writeCost','doubt','tried','ruledOut','usedHint','changes','retried','learnedTag'])delete a[k];
+    Object.assign(a,{path:-1,answers:{},explored:{},paid:0,flow:cardFlow(a.id)})
+   }
+   renewed.set(p,opened?'some':'');return
+  }
   test(['event','plan','year','end'].includes(x.returnPhase));
   if(e.drill){
    if(p.phase==='exam'&&!e.revisit&&p.left<2)p.left++;
@@ -367,7 +378,7 @@ const SaveSafety=(()=>{
    if(x.result&&p.record?.[0]?.when===(e.when||0)&&p.record[0].name?.zh===e.n)p.record.shift();
    p.phase='event'
   }
-  p.ex=null;renewed.add(p)
+  p.ex=null;renewed.set(p,'all')
  }
  function exam(p){
   if(!['exam','report'].includes(p.phase)){p.ex=null;return}
@@ -413,6 +424,7 @@ const SaveSafety=(()=>{
   test(x.max===sum(x.papers,b=>b.total)&&HomeCourt.validate(p,x));
   if(p.phase==='report'&&x.pi===x.papers.length-1){
    const r=x.result;test(obj(r)&&phasesDone.includes(r.status)&&bool(r.pass)&&real(r.pct)&&real(r.val)&&Math.abs(r.pct-x.score*100/x.max)<.00001);
+   if(r.rival!=null)test(whole(r.rival,0,100));
    if(r.rank!=null)test(list(r.rank,50)&&r.rank.every(z=>obj(z)&&pair(z.who,80)&&real(z.percent)));
    if(r.weights!=null)test(list(r.weights,100)&&r.weights.every(z=>obj(z)&&str(z.n,250)&&str(z.enName,250)&&real(z.w,0,100)&&real(z.pct)))
   }else test(x.result==null)
@@ -455,7 +467,7 @@ const SaveSafety=(()=>{
  }
  return {player,parse,removed:p=>stripped.has(p),ack:p=>stripped.delete(p),
   validFeedback:f=>reviewShape(f),validText:(s,max)=>str(s,max)&&safeText(s),
-  renewed:p=>renewed.has(p),skippedFeedback:p=>expiredReview.has(p),ackFeedback:p=>expiredReview.delete(p)}
+  renewed:p=>renewed.get(p)||'',skippedFeedback:p=>expiredReview.has(p),ackFeedback:p=>expiredReview.delete(p)}
 })();
 function checkState(p){return SaveSafety.player(p)}
 function parseSave(raw){
@@ -469,7 +481,7 @@ function storeObj(p){
 }
 // 不属于某一局的进度：长廊、每日五题、闯关纪录、纪念物。只写进导出的文件，读入时和本机的合在一起，取好的。
 const Extras=(()=>{
- const parts=()=>({hall:Hall,daily:Daily,rush:Rush,keepsakes:Quests}),staged=new WeakMap();
+ const parts=()=>({hall:Hall,daily:Daily,rush:Rush,keepsakes:Quests,proofs:Proofs}),staged=new WeakMap();
  const packet=()=>Object.fromEntries(Object.entries(parts()).map(([k,x])=>[k,x.packet()]));
  function stage(p,x){if(x&&typeof x==='object'&&!Array.isArray(x))staged.set(p,x);return p}
  // 没加密的旧文件不收，和成就、传承点一样。
@@ -529,7 +541,9 @@ async function resumeState(p){
     toast(t('已移除个人草稿和模型内容，原文件不变。','Personal drafts and model content were removed from this copy.'))
    }
    // 几句话只来得及看一句，重考最要紧，放最后。
-   if(again||SaveSafety.renewed(next))toast(t('题卡换了新版，没考完的这一场重新考。其他进度都在。','The cards have been updated, so this paper starts again. Everything else is as you left it.'));
+   const redo=again||SaveSafety.renewed(next);
+   if(redo==='all')toast(t('题卡换了新版，没考完的这一场重新考。其他进度都在。','The cards have been updated, so this paper starts again. Everything else is as you left it.'));
+   else if(redo)toast(t('有的题换了新版，要重新做，用掉的时间已经退回。','Some problems have been updated. Redo those; the time they took is back on the clock.'));
  }catch(e){
     game=previous.game;ui=previous.ui;activeCards=previous.activeCards;paperDraft=previous.paperDraft;
     savedGame=previous.savedGame;savedOk=previous.savedOk;

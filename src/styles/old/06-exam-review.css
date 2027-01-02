@@ -1,12 +1,9 @@
 /* 考场与复盘 */
-.txt,.mat,.path,.why{ white-space:pre-wrap; overflow-wrap:anywhere; min-width:0 }
-.txt{ font-size:17px; line-height:1.92; color:#172948 }
+.mat,.path,.why{ white-space:pre-wrap; overflow-wrap:anywhere; min-width:0 }
 .mat{ font-size:15.5px; line-height:1.82 }
 .katex{ font-size:1.11em }
 .katex-display{ overflow-x:auto; overflow-y:hidden; padding:4px 0 7px; margin:.55em 0; max-width:100%; scrollbar-width:thin }
 .katex-display>.katex{ white-space:nowrap }
-.figure{ display:block; max-width:100%; max-height:315px; margin:14px auto; text-align:center; object-fit:contain }
-.figure>img,.figure>svg{ display:block; width:auto; height:auto; max-width:100%; max-height:315px; margin:auto; object-fit:contain }
 .opt{
   width:100%; min-height:52px; padding:12px 14px; gap:12px;
   justify-content:flex-start; align-items:flex-start; text-align:left;
@@ -27,6 +24,4 @@
 .links{ font-size:13px; gap:6px 15px }
 .links a{ text-decoration:none; border-bottom:1px dotted #92a2c5 }
 .links a:hover{ border-color:currentColor }
-.loader{ display:inline-flex; gap:9px; align-items:center; color:var(--indigo); font-size:14px }
-.loader::before{ content:""; flex:none; width:17px; height:17px; border:2px solid #d9def8; border-top-color:var(--indigo); border-radius:50%; animation:rotate .8s linear infinite }
 @keyframes rotate { to { transform:rotate(360deg) } }

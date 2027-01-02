@@ -38,11 +38,13 @@ const Files=(()=>{
   const ex=p?.player?.ex||p?.ex;
   if(!ex)return;
   const text=JSON.stringify(ex);
-  if(!/"flow":3[56]\b/.test(text))return; // 旧卷子要重考，不用取题
+  if(!/"flow":3[5-9]\b/.test(text))return; // 旧卷子要重考，不用取题
   await hold(text.match(/\b[0-9a-f]{18}\b/g)||[]);
  }
  const holdSlots=()=>Promise.all([0,1,2,3].map(i=>holdSave(readLocal(saveName(i))||'null')));
  function bytes(ix){const b=packs.get(ix);if(!b)throw trouble('offline');return b}
+
+ const proofs=()=>holdPack(PROOF_PACK).then(()=>readPack(bytes(PROOF_PACK)));
 
  const picture=name=>ART_IDS.has(name)?root+'art/'+name+'.avif':'',figure=name=>!name?'':name.startsWith('data:')?name:root+'figures/'+name+'.webp';
  const ready=name=>pictures.get(name)?.done===true;
@@ -74,5 +76,5 @@ const Files=(()=>{
  }
 
  const titles=()=>titleTask??=get('titles.json?v='+PACK_STAMP).then(b=>{titleTable=JSON.parse(new TextDecoder().decode(b))}).catch(()=>{titleTask=null});
- return {web:true,bytes,picture,figure,ready,load,pictured,hold,holdSave,holdSlots,titles,title:id=>titleTable?.[id]}
+ return {web:true,bytes,picture,figure,ready,load,pictured,hold,holdSave,holdSlots,titles,proofs,title:id=>titleTable?.[id]}
 })();

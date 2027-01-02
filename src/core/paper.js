@@ -6,7 +6,7 @@ if(typeof PRIZE_TOPICS!=='undefined')for(const m of CATALOG){
  if(m.series==='Math Prize Olympiad')m.series='MPfGO'
 }
 // 题卡的步骤版本，记进卷子。换过步骤的题是 36，旧存档里没考完的那一场对不上就重考。
-const cardFlow=id=>registry.get(id)?.rev?36:35;
+const cardFlow=id=>35+(registry.get(id)?.rev||0);
 const registry=new Map(CATALOG.map(row=>[row.id,row])),visited=new Map(),inflight=new Map();
 // Retired questions are reachable solely by IDs already present in an old save.
 const archiveBase=PACK_COUNT;
@@ -155,7 +155,7 @@ function pickSeat(c,e,profile,scope,used,history,prefer,subjects,yearUse,random,
   const sourceCount=yearUse[x.series+':'+x.year]||0;
   let rank=Number(x.top||0)/10;
   let variety=(subjects[x.sub]||0)*(e.mixed?6:.31);
-  return d+subPenalty+variety+Math.min(.9,sourceCount*.35)-(same?(localSeries&&d<=.4?1.2:.52):0)-rank*.3+(history.has(x.id)?3.1:0)+(x.filler&&!ContestPool.official(e)?2.4:0)-(x.checked?.4:0)-random()*1.6;
+  return d+subPenalty+variety+Math.min(.9,sourceCount*.35)-(same?(localSeries&&d<=.4?1.2:.52):0)-rank*.3+(history.has(x.id)?3.1:0)+(x.filler?2.4:0)-(x.checked?.4:0)-random()*1.6;
  };
  if(profile.sub&&valid.some(x=>x.sub===profile.sub))valid=valid.filter(x=>x.sub===profile.sub);
  else if(prefer&&e.drill&&valid.some(x=>x.sub===prefer))valid=valid.filter(x=>x.sub===prefer);
@@ -167,7 +167,7 @@ function pickSeat(c,e,profile,scope,used,history,prefer,subjects,yearUse,random,
   else{let best=valid.reduce((n,x)=>Math.min(n,delta(x)),Infinity);pool=valid.filter(x=>delta(x)<=best+.55)}
  }
  const atLevel=pool;
- if(ContestPool.official(e))pool=ContestPool.prefer(pool,profile,history);
+ if(ContestPool.official(e))pool=ContestPool.choose(pool,profile,history);
  const unseen=pool.filter(x=>!history.has(x.id));
  if(unseen.length)pool=unseen;
  else if((young||e.drill)&&valid.some(x=>!history.has(x.id)))pool=valid.filter(x=>!history.has(x.id));
@@ -297,7 +297,11 @@ function layoutStep(a,step,routeNo,j){
   }
   return shuffle(all,rng)
  }
- if(step.multi)return shuffle(all,r);
+ if(step.multi){
+  const ids=shuffle(all,r);
+  // 排证明：洗出来碰巧就是正确次序的，挪一张。
+  return step.order&&ids.every((k,i)=>k===step.ok[i])?[...ids.slice(1),ids[0]]:ids
+ }
  if(DecisionCards.uses(a,step))return DecisionCards.layout(a,step,routeNo,j,r,ok,bad);
  if(step.draw!==undefined&&typeof STOCK!=='undefined'){
    let tier=f.correct>=3?5:f.correct===2?(f.slots>=5?3:f.slots<=3?6:4):f.slots>=7?0:f.slots===6?1:2;
@@ -322,7 +326,7 @@ function layoutStep(a,step,routeNo,j){
  no.push(...bad);
  return shuffle([...yes,...no.slice(0,Math.max(1,count-n))],r)
 }
-const right=(s,choice)=>!!choice?.length&&(s.multi?new Set(choice).size===choice.length&&choice.length===s.ok.length&&choice.every(k=>s.ok.includes(k)):choice.length===1&&s.ok.includes(choice[0]));
+const right=(s,choice)=>!!choice?.length&&(s.order?choice.length===s.ok.length&&choice.every((k,i)=>k===s.ok[i]):s.multi?new Set(choice).size===choice.length&&choice.length===s.ok.length&&choice.every(k=>s.ok.includes(k)):choice.length===1&&s.ok.includes(choice[0]));
 const currentRoute=a=>currentText(a).routes[a.path];
 const written=a=>a.answers[a.path]||[];
 const nextItem=a=>a.easy?undefined:currentRoute(a)?.steps[written(a).length];
@@ -384,6 +388,7 @@ function commitChoice(){
  if(!s||a.writing||!paperDraft.length||p.closed||c>p.mins-p.spent)return;
  const visible=layoutStep(a,s,a.path,k);
  if(s.digits&&(paperDraft.length!==s.digits||paperDraft.some(x=>!Number.isInteger(x)||x<0||x>9)))return;
+ if(s.order&&paperDraft.length!==s.options.length)return;
  const confirmed=s.digits?[Number(paperDraft.join(""))]:[...paperDraft];
  if(confirmed.some(i=>!visible.includes(i)))return;
  a.explored[a.path+':'+k]=true;p.spent+=c;a.paid+=c;
@@ -453,6 +458,7 @@ function settle(){
   let rv=ex.score*100/ex.max;
   ex.result=p.lab||e.drill?{status:p.lab?'lab':'study',pct:rv,val:rv,pass:true}:outcome(ex,p);
   if(!p.lab&&!archive){
+   Rival.settle(p,ex);
    const partialRetry=e.drill&&e.revisit&&ex.score<ex.max;
    const quest=Quests.settle(p,ex),sign=repeat||quest&&rv<100?0:rv<50?-2:partialRetry?0:rv>=80?4:2;
    const bonus=rv>=70&&optionalContest(p,e);

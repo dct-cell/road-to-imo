@@ -1,8 +1,8 @@
 /* Layers share illumination, with physical objects in front of the students. */
 :is(.sceneView,.daySketch,.duet,.interlude,.playback,.yearShot){--sun:#ffcf87;--shade:#122348;--blueCast:#253563;--temperature:1;--softness:1}
 .light-night{--sun:#ffb54e;--shade:#0b153c;--blueCast:#132064;--temperature:.84;--softness:.92}
-.light-frost,.light-rain{--sun:#def3ff;--shade:#203965;--blueCast:#0f3455;--temperature:.95;--softness:.87}
-.light-golden,.light-amber{--sun:#ffae54;--shade:#4e2444;--blueCast:#452756;--temperature:.97;--softness:1}
+.light-rain{--sun:#def3ff;--shade:#203965;--blueCast:#0f3455;--temperature:.95;--softness:.87}
+.light-golden{--sun:#ffae54;--shade:#4e2444;--blueCast:#452756;--temperature:.97;--softness:1}
 .closeLayer,.sunWash{position:absolute;inset:0;pointer-events:none;display:block}
 .closeLayer{background-size:100% 100%;z-index:1}
 .closeLayer.vn-deskFront{top:19%;bottom:-10%;filter:drop-shadow(0 -3px 4px #2025413b)}

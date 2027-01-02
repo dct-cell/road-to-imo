@@ -61,12 +61,12 @@ const Daily=(()=>{
    r?Kit.side('dailyGo',t('再做一遍','Play again'))+Kit.main('shareDaily',t('分享成绩','Share')):Kit.main('dailyGo',t('开始','Start')))
  }
  // 手机上弹出系统的分享，电脑上复制文字。
- async function send(words){
+ async function send(words,said){
   if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{return await navigator.share({text:words})}catch(e){if(e?.name==='AbortError')return}
   let ok=false;try{await navigator.clipboard.writeText(words);ok=true}catch{
    const x=document.createElement('textarea');x.value=words;x.style.cssText='position:fixed;opacity:0';(modal.open?modal:document.body).append(x);x.select();try{ok=document.execCommand('copy')}catch{}x.remove()
   }
-  toast(ok?t('已复制，去粘贴给朋友吧。','Copied. Paste it to a friend.'):t('没能复制。','Could not copy.'))
+  toast(ok?said||t('已复制，去粘贴给朋友吧。','Copied. Paste it to a friend.'):t('没能复制。','Could not copy.'))
  }
  const panel=ex=>{record(ex);const r=done(ex.event.daily);return `<div class="today left">${tiles(r)}${streak()?`<h3>${streak()}</h3>`:''}</div>`};
  return {packet,accept,mark,open,start,panel,send,share:()=>send(text()),done,deal,dayOf,run}

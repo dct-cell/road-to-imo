@@ -1,18 +1,16 @@
 /* 面板与基本布局 */
-.grid,.two,.three,.four,.places{ display:grid; align-items:start; min-width:0 }
+.grid,.two,.three{ display:grid; align-items:start; min-width:0 }
 .grid{ grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:var(--gap) }
-.two,.three,.four{ gap:12px; align-items:stretch }
+.two,.three{ gap:12px; align-items:stretch }
 .two{ grid-template-columns:repeat(2,minmax(0,1fr)) }
 .three{ grid-template-columns:repeat(3,minmax(0,1fr)) }
-.four{ grid-template-columns:repeat(4,minmax(0,1fr)) }
-.grid>*,.two>*,.three>*,.four>*,.row>*,.btw>*,.actions>*,.tabs>*,.head>*{ min-width:0 }
-.aside{ position:sticky; top:16px; align-self:start; min-width:0 }
+.grid>*,.two>*,.three>*,.row>*,.btw>*,.actions>*,.tabs>*,.head>*{ min-width:0 }
 .panel{
   min-width:0; border:1px solid var(--line); border-radius:var(--radius); padding:var(--pad);
   background:var(--card); box-shadow:var(--shadow);
 }
 .panel+.panel{ margin-top:16px }
-.grid>.panel+.panel,.two>.panel+.panel,.three>.panel+.panel,.four>.panel+.panel{ margin-top:0 }
+.grid>.panel+.panel,.two>.panel+.panel,.three>.panel+.panel{ margin-top:0 }
 .panel>.head{
   padding:16px var(--pad); margin:0 calc(-1 * var(--pad)) 18px; background:#f5f8fe;
   border-block:1px solid #e2e9f5; color:var(--navy);
@@ -21,7 +19,6 @@
   margin-top:calc(-1 * var(--pad)); border-top:0;
   border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
 }
-.head .over{ margin-bottom:4px }
 .actions{ gap:10px; margin-top:18px }
 .tabs{ gap:6px; row-gap:8px }
 .tabs:not(:last-child){ margin-bottom:14px }

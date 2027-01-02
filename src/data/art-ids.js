@@ -1,1 +1,460 @@
-const ART_IDS=new Set(["cover","deskFront","fgGreen","fgAutumn","fgWinter","examDesk","class","library","hall","win","heroF2","heroM2","lemmaClear2","dctClear2","aili2","fish2","mao2","snooze2","snoozePrize0","snoozePrize1","snoozePrize2","lan2","gold2","koiStudy2","dreamStudy2","wizard2","taishiGold2","plain-spring","plain-summer","plain-autumn","plain-winter","mist-spring","mist-summer","mist-autumn","mist-winter","harbor-spring","harbor-summer","harbor-autumn","harbor-winter","tropic-spring","tropic-summer","tropic-autumn","tropic-winter","snow-spring","snow-summer","snow-autumn","snow-winter","river-spring","river-summer","river-autumn","river-winter","south-spring","south-summer","south-autumn","south-winter","field-spring","field-summer","field-autumn","field-winter","stone-spring","stone-summer","stone-autumn","stone-winter","east-spring","east-summer","east-autumn","east-winter","dry-spring","dry-summer","dry-autumn","dry-winter","plateau-spring","plateau-summer","plateau-autumn","plateau-winter","badong-spring","badong-summer","badong-autumn","badong-winter","lanzhou-spring","lanzhou-summer","lanzhou-autumn","lanzhou-winter","moat","bridge","bridgeNight","lake","doupi","rainDesk","kitten","magicDesk","purpleBook","lecture","stopwatch","lockers","home","outdoor","online","camp","origami","sunset","exams","teamwork","leaving","bus","quiet","festival","heroFV000","heroFV001","heroFV002","heroFV003","heroFV004","heroFV005","heroFV006","heroFV007","heroFV008","heroFV010","heroFV011","heroFV012","heroFV013","heroFV014","heroFV015","heroFV016","heroFV017","heroFV018","heroFV020","heroFV021","heroFV022","heroFV023","heroFV024","heroFV025","heroFV026","heroFV027","heroFV028","heroFV030","heroFV031","heroFV032","heroFV033","heroFV034","heroFV035","heroFV036","heroFV037","heroFV038","heroFV100","heroFV101","heroFV102","heroFV103","heroFV104","heroFV105","heroFV106","heroFV107","heroFV108","heroFV110","heroFV111","heroFV112","heroFV113","heroFV114","heroFV115","heroFV116","heroFV117","heroFV118","heroFV120","heroFV121","heroFV122","heroFV123","heroFV124","heroFV125","heroFV126","heroFV127","heroFV128","heroFV130","heroFV131","heroFV132","heroFV133","heroFV134","heroFV135","heroFV136","heroFV137","heroFV138","heroFV200","heroFV201","heroFV202","heroFV203","heroFV204","heroFV205","heroFV206","heroFV207","heroFV208","heroFV210","heroFV211","heroFV212","heroFV213","heroFV214","heroFV215","heroFV216","heroFV217","heroFV218","heroFV220","heroFV221","heroFV222","heroFV223","heroFV224","heroFV225","heroFV226","heroFV227","heroFV228","heroFV230","heroFV231","heroFV232","heroFV233","heroFV234","heroFV235","heroFV236","heroFV237","heroFV238","heroMV000","heroMV001","heroMV002","heroMV003","heroMV004","heroMV005","heroMV006","heroMV007","heroMV008","heroMV010","heroMV011","heroMV012","heroMV013","heroMV014","heroMV015","heroMV016","heroMV017","heroMV018","heroMV020","heroMV021","heroMV022","heroMV023","heroMV024","heroMV025","heroMV026","heroMV027","heroMV028","heroMV030","heroMV031","heroMV032","heroMV033","heroMV034","heroMV035","heroMV036","heroMV037","heroMV038","heroMV100","heroMV101","heroMV102","heroMV103","heroMV104","heroMV105","heroMV106","heroMV107","heroMV108","heroMV110","heroMV111","heroMV112","heroMV113","heroMV114","heroMV115","heroMV116","heroMV117","heroMV118","heroMV120","heroMV121","heroMV122","heroMV123","heroMV124","heroMV125","heroMV126","heroMV127","heroMV128","heroMV130","heroMV131","heroMV132","heroMV133","heroMV134","heroMV135","heroMV136","heroMV137","heroMV138","heroMV200","heroMV201","heroMV202","heroMV203","heroMV204","heroMV205","heroMV206","heroMV207","heroMV208","heroMV210","heroMV211","heroMV212","heroMV213","heroMV214","heroMV215","heroMV216","heroMV217","heroMV218","heroMV220","heroMV221","heroMV222","heroMV223","heroMV224","heroMV225","heroMV226","heroMV227","heroMV228","heroMV230","heroMV231","heroMV232","heroMV233","heroMV234","heroMV235","heroMV236","heroMV237","heroMV238","lemmaClearV000","lemmaClearV001","lemmaClearV002","lemmaClearV003","lemmaClearV004","lemmaClearV005","lemmaClearV006","lemmaClearV007","lemmaClearV008","lemmaClearV010","lemmaClearV011","lemmaClearV012","lemmaClearV013","lemmaClearV014","lemmaClearV015","lemmaClearV016","lemmaClearV017","lemmaClearV018","lemmaClearV020","lemmaClearV021","lemmaClearV022","lemmaClearV023","lemmaClearV024","lemmaClearV025","lemmaClearV026","lemmaClearV027","lemmaClearV028","lemmaClearV030","lemmaClearV031","lemmaClearV032","lemmaClearV033","lemmaClearV034","lemmaClearV035","lemmaClearV036","lemmaClearV037","lemmaClearV038","lemmaClearV100","lemmaClearV101","lemmaClearV102","lemmaClearV103","lemmaClearV104","lemmaClearV105","lemmaClearV106","lemmaClearV107","lemmaClearV108","lemmaClearV110","lemmaClearV111","lemmaClearV112","lemmaClearV113","lemmaClearV114","lemmaClearV115","lemmaClearV116","lemmaClearV117","lemmaClearV118","lemmaClearV120","lemmaClearV121","lemmaClearV122","lemmaClearV123","lemmaClearV124","lemmaClearV125","lemmaClearV126","lemmaClearV127","lemmaClearV128","lemmaClearV130","lemmaClearV131","lemmaClearV132","lemmaClearV133","lemmaClearV134","lemmaClearV135","lemmaClearV136","lemmaClearV137","lemmaClearV138","lemmaClearV200","lemmaClearV201","lemmaClearV202","lemmaClearV203","lemmaClearV204","lemmaClearV205","lemmaClearV206","lemmaClearV207","lemmaClearV208","lemmaClearV210","lemmaClearV211","lemmaClearV212","lemmaClearV213","lemmaClearV214","lemmaClearV215","lemmaClearV216","lemmaClearV217","lemmaClearV218","lemmaClearV220","lemmaClearV221","lemmaClearV222","lemmaClearV223","lemmaClearV224","lemmaClearV225","lemmaClearV226","lemmaClearV227","lemmaClearV228","lemmaClearV230","lemmaClearV231","lemmaClearV232","lemmaClearV233","lemmaClearV234","lemmaClearV235","lemmaClearV236","lemmaClearV237","lemmaClearV238","dctClearV000","dctClearV001","dctClearV002","dctClearV003","dctClearV004","dctClearV005","dctClearV006","dctClearV007","dctClearV008","dctClearV010","dctClearV011","dctClearV012","dctClearV013","dctClearV014","dctClearV015","dctClearV016","dctClearV017","dctClearV018","dctClearV020","dctClearV021","dctClearV022","dctClearV023","dctClearV024","dctClearV025","dctClearV026","dctClearV027","dctClearV028","dctClearV030","dctClearV031","dctClearV032","dctClearV033","dctClearV034","dctClearV035","dctClearV036","dctClearV037","dctClearV038","dctClearV100","dctClearV101","dctClearV102","dctClearV103","dctClearV104","dctClearV105","dctClearV106","dctClearV107","dctClearV108","dctClearV110","dctClearV111","dctClearV112","dctClearV113","dctClearV114","dctClearV115","dctClearV116","dctClearV117","dctClearV118","dctClearV120","dctClearV121","dctClearV122","dctClearV123","dctClearV124","dctClearV125","dctClearV126","dctClearV127","dctClearV128","dctClearV130","dctClearV131","dctClearV132","dctClearV133","dctClearV134","dctClearV135","dctClearV136","dctClearV137","dctClearV138","dctClearV200","dctClearV201","dctClearV202","dctClearV203","dctClearV204","dctClearV205","dctClearV206","dctClearV207","dctClearV208","dctClearV210","dctClearV211","dctClearV212","dctClearV213","dctClearV214","dctClearV215","dctClearV216","dctClearV217","dctClearV218","dctClearV220","dctClearV221","dctClearV222","dctClearV223","dctClearV224","dctClearV225","dctClearV226","dctClearV227","dctClearV228","dctClearV230","dctClearV231","dctClearV232","dctClearV233","dctClearV234","dctClearV235","dctClearV236","dctClearV237","dctClearV238","ailiV000","ailiV001","ailiV002","ailiV003","ailiV004","ailiV005","ailiV006","ailiV007","ailiV008","ailiV010","ailiV011","ailiV012","ailiV013","ailiV014","ailiV015","ailiV016","ailiV017","ailiV018","ailiV020","ailiV021","ailiV022","ailiV023","ailiV024","ailiV025","ailiV026","ailiV027","ailiV028","ailiV030","ailiV031","ailiV032","ailiV033","ailiV034","ailiV035","ailiV036","ailiV037","ailiV038","ailiV100","ailiV101","ailiV102","ailiV103","ailiV104","ailiV105","ailiV106","ailiV107","ailiV108","ailiV110","ailiV111","ailiV112","ailiV113","ailiV114","ailiV115","ailiV116","ailiV117","ailiV118","ailiV120","ailiV121","ailiV122","ailiV123","ailiV124","ailiV125","ailiV126","ailiV127","ailiV128","ailiV130","ailiV131","ailiV132","ailiV133","ailiV134","ailiV135","ailiV136","ailiV137","ailiV138","ailiV200","ailiV201","ailiV202","ailiV203","ailiV204","ailiV205","ailiV206","ailiV207","ailiV208","ailiV210","ailiV211","ailiV212","ailiV213","ailiV214","ailiV215","ailiV216","ailiV217","ailiV218","ailiV220","ailiV221","ailiV222","ailiV223","ailiV224","ailiV225","ailiV226","ailiV227","ailiV228","ailiV230","ailiV231","ailiV232","ailiV233","ailiV234","ailiV235","ailiV236","ailiV237","ailiV238","fishV000","fishV001","fishV002","fishV003","fishV004","fishV005","fishV006","fishV007","fishV008","fishV010","fishV011","fishV012","fishV013","fishV014","fishV015","fishV016","fishV017","fishV018","fishV020","fishV021","fishV022","fishV023","fishV024","fishV025","fishV026","fishV027","fishV028","fishV030","fishV031","fishV032","fishV033","fishV034","fishV035","fishV036","fishV037","fishV038","fishV100","fishV101","fishV102","fishV103","fishV104","fishV105","fishV106","fishV107","fishV108","fishV110","fishV111","fishV112","fishV113","fishV114","fishV115","fishV116","fishV117","fishV118","fishV120","fishV121","fishV122","fishV123","fishV124","fishV125","fishV126","fishV127","fishV128","fishV130","fishV131","fishV132","fishV133","fishV134","fishV135","fishV136","fishV137","fishV138","fishV200","fishV201","fishV202","fishV203","fishV204","fishV205","fishV206","fishV207","fishV208","fishV210","fishV211","fishV212","fishV213","fishV214","fishV215","fishV216","fishV217","fishV218","fishV220","fishV221","fishV222","fishV223","fishV224","fishV225","fishV226","fishV227","fishV228","fishV230","fishV231","fishV232","fishV233","fishV234","fishV235","fishV236","fishV237","fishV238","koiStudyV000","koiStudyV001","koiStudyV002","koiStudyV003","koiStudyV004","koiStudyV005","koiStudyV006","koiStudyV007","koiStudyV008","koiStudyV010","koiStudyV011","koiStudyV012","koiStudyV013","koiStudyV014","koiStudyV015","koiStudyV016","koiStudyV017","koiStudyV018","koiStudyV020","koiStudyV021","koiStudyV022","koiStudyV023","koiStudyV024","koiStudyV025","koiStudyV026","koiStudyV027","koiStudyV028","koiStudyV030","koiStudyV031","koiStudyV032","koiStudyV033","koiStudyV034","koiStudyV035","koiStudyV036","koiStudyV037","koiStudyV038","koiStudyV100","koiStudyV101","koiStudyV102","koiStudyV103","koiStudyV104","koiStudyV105","koiStudyV106","koiStudyV107","koiStudyV108","koiStudyV110","koiStudyV111","koiStudyV112","koiStudyV113","koiStudyV114","koiStudyV115","koiStudyV116","koiStudyV117","koiStudyV118","koiStudyV120","koiStudyV121","koiStudyV122","koiStudyV123","koiStudyV124","koiStudyV125","koiStudyV126","koiStudyV127","koiStudyV128","koiStudyV130","koiStudyV131","koiStudyV132","koiStudyV133","koiStudyV134","koiStudyV135","koiStudyV136","koiStudyV137","koiStudyV138","koiStudyV200","koiStudyV201","koiStudyV202","koiStudyV203","koiStudyV204","koiStudyV205","koiStudyV206","koiStudyV207","koiStudyV208","koiStudyV210","koiStudyV211","koiStudyV212","koiStudyV213","koiStudyV214","koiStudyV215","koiStudyV216","koiStudyV217","koiStudyV218","koiStudyV220","koiStudyV221","koiStudyV222","koiStudyV223","koiStudyV224","koiStudyV225","koiStudyV226","koiStudyV227","koiStudyV228","koiStudyV230","koiStudyV231","koiStudyV232","koiStudyV233","koiStudyV234","koiStudyV235","koiStudyV236","koiStudyV237","koiStudyV238","dreamStudyV000","dreamStudyV001","dreamStudyV002","dreamStudyV003","dreamStudyV004","dreamStudyV005","dreamStudyV006","dreamStudyV007","dreamStudyV008","dreamStudyV010","dreamStudyV011","dreamStudyV012","dreamStudyV013","dreamStudyV014","dreamStudyV015","dreamStudyV016","dreamStudyV017","dreamStudyV018","dreamStudyV020","dreamStudyV021","dreamStudyV022","dreamStudyV023","dreamStudyV024","dreamStudyV025","dreamStudyV026","dreamStudyV027","dreamStudyV028","dreamStudyV030","dreamStudyV031","dreamStudyV032","dreamStudyV033","dreamStudyV034","dreamStudyV035","dreamStudyV036","dreamStudyV037","dreamStudyV038","dreamStudyV100","dreamStudyV101","dreamStudyV102","dreamStudyV103","dreamStudyV104","dreamStudyV105","dreamStudyV106","dreamStudyV107","dreamStudyV108","dreamStudyV110","dreamStudyV111","dreamStudyV112","dreamStudyV113","dreamStudyV114","dreamStudyV115","dreamStudyV116","dreamStudyV117","dreamStudyV118","dreamStudyV120","dreamStudyV121","dreamStudyV122","dreamStudyV123","dreamStudyV124","dreamStudyV125","dreamStudyV126","dreamStudyV127","dreamStudyV128","dreamStudyV130","dreamStudyV131","dreamStudyV132","dreamStudyV133","dreamStudyV134","dreamStudyV135","dreamStudyV136","dreamStudyV137","dreamStudyV138","dreamStudyV200","dreamStudyV201","dreamStudyV202","dreamStudyV203","dreamStudyV204","dreamStudyV205","dreamStudyV206","dreamStudyV207","dreamStudyV208","dreamStudyV210","dreamStudyV211","dreamStudyV212","dreamStudyV213","dreamStudyV214","dreamStudyV215","dreamStudyV216","dreamStudyV217","dreamStudyV218","dreamStudyV220","dreamStudyV221","dreamStudyV222","dreamStudyV223","dreamStudyV224","dreamStudyV225","dreamStudyV226","dreamStudyV227","dreamStudyV228","dreamStudyV230","dreamStudyV231","dreamStudyV232","dreamStudyV233","dreamStudyV234","dreamStudyV235","dreamStudyV236","dreamStudyV237","dreamStudyV238","wizardV000","wizardV001","wizardV002","wizardV003","wizardV004","wizardV005","wizardV006","wizardV007","wizardV008","wizardV010","wizardV011","wizardV012","wizardV013","wizardV014","wizardV015","wizardV016","wizardV017","wizardV018","wizardV020","wizardV021","wizardV022","wizardV023","wizardV024","wizardV025","wizardV026","wizardV027","wizardV028","wizardV030","wizardV031","wizardV032","wizardV033","wizardV034","wizardV035","wizardV036","wizardV037","wizardV038","wizardV100","wizardV101","wizardV102","wizardV103","wizardV104","wizardV105","wizardV106","wizardV107","wizardV108","wizardV110","wizardV111","wizardV112","wizardV113","wizardV114","wizardV115","wizardV116","wizardV117","wizardV118","wizardV120","wizardV121","wizardV122","wizardV123","wizardV124","wizardV125","wizardV126","wizardV127","wizardV128","wizardV130","wizardV131","wizardV132","wizardV133","wizardV134","wizardV135","wizardV136","wizardV137","wizardV138","wizardV200","wizardV201","wizardV202","wizardV203","wizardV204","wizardV205","wizardV206","wizardV207","wizardV208","wizardV210","wizardV211","wizardV212","wizardV213","wizardV214","wizardV215","wizardV216","wizardV217","wizardV218","wizardV220","wizardV221","wizardV222","wizardV223","wizardV224","wizardV225","wizardV226","wizardV227","wizardV228","wizardV230","wizardV231","wizardV232","wizardV233","wizardV234","wizardV235","wizardV236","wizardV237","wizardV238","maoV000","maoV001","maoV002","maoV003","maoV004","maoV005","maoV006","maoV007","maoV008","maoV010","maoV011","maoV012","maoV013","maoV014","maoV015","maoV016","maoV017","maoV018","maoV020","maoV021","maoV022","maoV023","maoV024","maoV025","maoV026","maoV027","maoV028","maoV030","maoV031","maoV032","maoV033","maoV034","maoV035","maoV036","maoV037","maoV038","maoV100","maoV101","maoV102","maoV103","maoV104","maoV105","maoV106","maoV107","maoV108","maoV110","maoV111","maoV112","maoV113","maoV114","maoV115","maoV116","maoV117","maoV118","maoV120","maoV121","maoV122","maoV123","maoV124","maoV125","maoV126","maoV127","maoV128","maoV130","maoV131","maoV132","maoV133","maoV134","maoV135","maoV136","maoV137","maoV138","maoV200","maoV201","maoV202","maoV203","maoV204","maoV205","maoV206","maoV207","maoV208","maoV210","maoV211","maoV212","maoV213","maoV214","maoV215","maoV216","maoV217","maoV218","maoV220","maoV221","maoV222","maoV223","maoV224","maoV225","maoV226","maoV227","maoV228","maoV230","maoV231","maoV232","maoV233","maoV234","maoV235","maoV236","maoV237","maoV238","snoozeV000","snoozeV001","snoozeV002","snoozeV003","snoozeV004","snoozeV005","snoozeV006","snoozeV007","snoozeV008","snoozeV010","snoozeV011","snoozeV012","snoozeV013","snoozeV014","snoozeV015","snoozeV016","snoozeV017","snoozeV018","snoozeV020","snoozeV021","snoozeV022","snoozeV023","snoozeV024","snoozeV025","snoozeV026","snoozeV027","snoozeV028","snoozeV030","snoozeV031","snoozeV032","snoozeV033","snoozeV034","snoozeV035","snoozeV036","snoozeV037","snoozeV038","snoozeV100","snoozeV101","snoozeV102","snoozeV103","snoozeV104","snoozeV105","snoozeV106","snoozeV107","snoozeV108","snoozeV110","snoozeV111","snoozeV112","snoozeV113","snoozeV114","snoozeV115","snoozeV116","snoozeV117","snoozeV118","snoozeV120","snoozeV121","snoozeV122","snoozeV123","snoozeV124","snoozeV125","snoozeV126","snoozeV127","snoozeV128","snoozeV130","snoozeV131","snoozeV132","snoozeV133","snoozeV134","snoozeV135","snoozeV136","snoozeV137","snoozeV138","snoozeV200","snoozeV201","snoozeV202","snoozeV203","snoozeV204","snoozeV205","snoozeV206","snoozeV207","snoozeV208","snoozeV210","snoozeV211","snoozeV212","snoozeV213","snoozeV214","snoozeV215","snoozeV216","snoozeV217","snoozeV218","snoozeV220","snoozeV221","snoozeV222","snoozeV223","snoozeV224","snoozeV225","snoozeV226","snoozeV227","snoozeV228","snoozeV230","snoozeV231","snoozeV232","snoozeV233","snoozeV234","snoozeV235","snoozeV236","snoozeV237","snoozeV238","lanV000","lanV001","lanV002","lanV003","lanV004","lanV005","lanV006","lanV007","lanV008","lanV010","lanV011","lanV012","lanV013","lanV014","lanV015","lanV016","lanV017","lanV018","lanV020","lanV021","lanV022","lanV023","lanV024","lanV025","lanV026","lanV027","lanV028","lanV030","lanV031","lanV032","lanV033","lanV034","lanV035","lanV036","lanV037","lanV038","lanV100","lanV101","lanV102","lanV103","lanV104","lanV105","lanV106","lanV107","lanV108","lanV110","lanV111","lanV112","lanV113","lanV114","lanV115","lanV116","lanV117","lanV118","lanV120","lanV121","lanV122","lanV123","lanV124","lanV125","lanV126","lanV127","lanV128","lanV130","lanV131","lanV132","lanV133","lanV134","lanV135","lanV136","lanV137","lanV138","lanV200","lanV201","lanV202","lanV203","lanV204","lanV205","lanV206","lanV207","lanV208","lanV210","lanV211","lanV212","lanV213","lanV214","lanV215","lanV216","lanV217","lanV218","lanV220","lanV221","lanV222","lanV223","lanV224","lanV225","lanV226","lanV227","lanV228","lanV230","lanV231","lanV232","lanV233","lanV234","lanV235","lanV236","lanV237","lanV238","goldV000","goldV001","goldV002","goldV003","goldV004","goldV005","goldV006","goldV007","goldV008","goldV010","goldV011","goldV012","goldV013","goldV014","goldV015","goldV016","goldV017","goldV018","goldV020","goldV021","goldV022","goldV023","goldV024","goldV025","goldV026","goldV027","goldV028","goldV030","goldV031","goldV032","goldV033","goldV034","goldV035","goldV036","goldV037","goldV038","goldV100","goldV101","goldV102","goldV103","goldV104","goldV105","goldV106","goldV107","goldV108","goldV110","goldV111","goldV112","goldV113","goldV114","goldV115","goldV116","goldV117","goldV118","goldV120","goldV121","goldV122","goldV123","goldV124","goldV125","goldV126","goldV127","goldV128","goldV130","goldV131","goldV132","goldV133","goldV134","goldV135","goldV136","goldV137","goldV138","goldV200","goldV201","goldV202","goldV203","goldV204","goldV205","goldV206","goldV207","goldV208","goldV210","goldV211","goldV212","goldV213","goldV214","goldV215","goldV216","goldV217","goldV218","goldV220","goldV221","goldV222","goldV223","goldV224","goldV225","goldV226","goldV227","goldV228","goldV230","goldV231","goldV232","goldV233","goldV234","goldV235","goldV236","goldV237","goldV238","peerAV000","peerAV001","peerAV002","peerAV003","peerAV004","peerAV005","peerAV006","peerAV007","peerAV008","peerAV010","peerAV011","peerAV012","peerAV013","peerAV014","peerAV015","peerAV016","peerAV017","peerAV018","peerAV020","peerAV021","peerAV022","peerAV023","peerAV024","peerAV025","peerAV026","peerAV027","peerAV028","peerAV030","peerAV031","peerAV032","peerAV033","peerAV034","peerAV035","peerAV036","peerAV037","peerAV038","peerAV100","peerAV101","peerAV102","peerAV103","peerAV104","peerAV105","peerAV106","peerAV107","peerAV108","peerAV110","peerAV111","peerAV112","peerAV113","peerAV114","peerAV115","peerAV116","peerAV117","peerAV118","peerAV120","peerAV121","peerAV122","peerAV123","peerAV124","peerAV125","peerAV126","peerAV127","peerAV128","peerAV130","peerAV131","peerAV132","peerAV133","peerAV134","peerAV135","peerAV136","peerAV137","peerAV138","peerAV200","peerAV201","peerAV202","peerAV203","peerAV204","peerAV205","peerAV206","peerAV207","peerAV208","peerAV210","peerAV211","peerAV212","peerAV213","peerAV214","peerAV215","peerAV216","peerAV217","peerAV218","peerAV220","peerAV221","peerAV222","peerAV223","peerAV224","peerAV225","peerAV226","peerAV227","peerAV228","peerAV230","peerAV231","peerAV232","peerAV233","peerAV234","peerAV235","peerAV236","peerAV237","peerAV238","peerBV000","peerBV001","peerBV002","peerBV003","peerBV004","peerBV005","peerBV006","peerBV007","peerBV008","peerBV010","peerBV011","peerBV012","peerBV013","peerBV014","peerBV015","peerBV016","peerBV017","peerBV018","peerBV020","peerBV021","peerBV022","peerBV023","peerBV024","peerBV025","peerBV026","peerBV027","peerBV028","peerBV030","peerBV031","peerBV032","peerBV033","peerBV034","peerBV035","peerBV036","peerBV037","peerBV038","peerBV100","peerBV101","peerBV102","peerBV103","peerBV104","peerBV105","peerBV106","peerBV107","peerBV108","peerBV110","peerBV111","peerBV112","peerBV113","peerBV114","peerBV115","peerBV116","peerBV117","peerBV118","peerBV120","peerBV121","peerBV122","peerBV123","peerBV124","peerBV125","peerBV126","peerBV127","peerBV128","peerBV130","peerBV131","peerBV132","peerBV133","peerBV134","peerBV135","peerBV136","peerBV137","peerBV138","peerBV200","peerBV201","peerBV202","peerBV203","peerBV204","peerBV205","peerBV206","peerBV207","peerBV208","peerBV210","peerBV211","peerBV212","peerBV213","peerBV214","peerBV215","peerBV216","peerBV217","peerBV218","peerBV220","peerBV221","peerBV222","peerBV223","peerBV224","peerBV225","peerBV226","peerBV227","peerBV228","peerBV230","peerBV231","peerBV232","peerBV233","peerBV234","peerBV235","peerBV236","peerBV237","peerBV238","peerCV000","peerCV001","peerCV002","peerCV003","peerCV004","peerCV005","peerCV006","peerCV007","peerCV008","peerCV010","peerCV011","peerCV012","peerCV013","peerCV014","peerCV015","peerCV016","peerCV017","peerCV018","peerCV020","peerCV021","peerCV022","peerCV023","peerCV024","peerCV025","peerCV026","peerCV027","peerCV028","peerCV030","peerCV031","peerCV032","peerCV033","peerCV034","peerCV035","peerCV036","peerCV037","peerCV038","peerCV100","peerCV101","peerCV102","peerCV103","peerCV104","peerCV105","peerCV106","peerCV107","peerCV108","peerCV110","peerCV111","peerCV112","peerCV113","peerCV114","peerCV115","peerCV116","peerCV117","peerCV118","peerCV120","peerCV121","peerCV122","peerCV123","peerCV124","peerCV125","peerCV126","peerCV127","peerCV128","peerCV130","peerCV131","peerCV132","peerCV133","peerCV134","peerCV135","peerCV136","peerCV137","peerCV138","peerCV200","peerCV201","peerCV202","peerCV203","peerCV204","peerCV205","peerCV206","peerCV207","peerCV208","peerCV210","peerCV211","peerCV212","peerCV213","peerCV214","peerCV215","peerCV216","peerCV217","peerCV218","peerCV220","peerCV221","peerCV222","peerCV223","peerCV224","peerCV225","peerCV226","peerCV227","peerCV228","peerCV230","peerCV231","peerCV232","peerCV233","peerCV234","peerCV235","peerCV236","peerCV237","peerCV238","teachAV000","teachAV001","teachAV002","teachAV003","teachAV004","teachAV005","teachAV006","teachAV007","teachAV008","teachAV010","teachAV011","teachAV012","teachAV013","teachAV014","teachAV015","teachAV016","teachAV017","teachAV018","teachAV020","teachAV021","teachAV022","teachAV023","teachAV024","teachAV025","teachAV026","teachAV027","teachAV028","teachAV030","teachAV031","teachAV032","teachAV033","teachAV034","teachAV035","teachAV036","teachAV037","teachAV038","teachAV100","teachAV101","teachAV102","teachAV103","teachAV104","teachAV105","teachAV106","teachAV107","teachAV108","teachAV110","teachAV111","teachAV112","teachAV113","teachAV114","teachAV115","teachAV116","teachAV117","teachAV118","teachAV120","teachAV121","teachAV122","teachAV123","teachAV124","teachAV125","teachAV126","teachAV127","teachAV128","teachAV130","teachAV131","teachAV132","teachAV133","teachAV134","teachAV135","teachAV136","teachAV137","teachAV138","teachAV200","teachAV201","teachAV202","teachAV203","teachAV204","teachAV205","teachAV206","teachAV207","teachAV208","teachAV210","teachAV211","teachAV212","teachAV213","teachAV214","teachAV215","teachAV216","teachAV217","teachAV218","teachAV220","teachAV221","teachAV222","teachAV223","teachAV224","teachAV225","teachAV226","teachAV227","teachAV228","teachAV230","teachAV231","teachAV232","teachAV233","teachAV234","teachAV235","teachAV236","teachAV237","teachAV238","teachBV000","teachBV001","teachBV002","teachBV003","teachBV004","teachBV005","teachBV006","teachBV007","teachBV008","teachBV010","teachBV011","teachBV012","teachBV013","teachBV014","teachBV015","teachBV016","teachBV017","teachBV018","teachBV020","teachBV021","teachBV022","teachBV023","teachBV024","teachBV025","teachBV026","teachBV027","teachBV028","teachBV030","teachBV031","teachBV032","teachBV033","teachBV034","teachBV035","teachBV036","teachBV037","teachBV038","teachBV100","teachBV101","teachBV102","teachBV103","teachBV104","teachBV105","teachBV106","teachBV107","teachBV108","teachBV110","teachBV111","teachBV112","teachBV113","teachBV114","teachBV115","teachBV116","teachBV117","teachBV118","teachBV120","teachBV121","teachBV122","teachBV123","teachBV124","teachBV125","teachBV126","teachBV127","teachBV128","teachBV130","teachBV131","teachBV132","teachBV133","teachBV134","teachBV135","teachBV136","teachBV137","teachBV138","teachBV200","teachBV201","teachBV202","teachBV203","teachBV204","teachBV205","teachBV206","teachBV207","teachBV208","teachBV210","teachBV211","teachBV212","teachBV213","teachBV214","teachBV215","teachBV216","teachBV217","teachBV218","teachBV220","teachBV221","teachBV222","teachBV223","teachBV224","teachBV225","teachBV226","teachBV227","teachBV228","teachBV230","teachBV231","teachBV232","teachBV233","teachBV234","teachBV235","teachBV236","teachBV237","teachBV238","teachCV000","teachCV001","teachCV002","teachCV003","teachCV004","teachCV005","teachCV006","teachCV007","teachCV008","teachCV010","teachCV011","teachCV012","teachCV013","teachCV014","teachCV015","teachCV016","teachCV017","teachCV018","teachCV020","teachCV021","teachCV022","teachCV023","teachCV024","teachCV025","teachCV026","teachCV027","teachCV028","teachCV030","teachCV031","teachCV032","teachCV033","teachCV034","teachCV035","teachCV036","teachCV037","teachCV038","teachCV100","teachCV101","teachCV102","teachCV103","teachCV104","teachCV105","teachCV106","teachCV107","teachCV108","teachCV110","teachCV111","teachCV112","teachCV113","teachCV114","teachCV115","teachCV116","teachCV117","teachCV118","teachCV120","teachCV121","teachCV122","teachCV123","teachCV124","teachCV125","teachCV126","teachCV127","teachCV128","teachCV130","teachCV131","teachCV132","teachCV133","teachCV134","teachCV135","teachCV136","teachCV137","teachCV138","teachCV200","teachCV201","teachCV202","teachCV203","teachCV204","teachCV205","teachCV206","teachCV207","teachCV208","teachCV210","teachCV211","teachCV212","teachCV213","teachCV214","teachCV215","teachCV216","teachCV217","teachCV218","teachCV220","teachCV221","teachCV222","teachCV223","teachCV224","teachCV225","teachCV226","teachCV227","teachCV228","teachCV230","teachCV231","teachCV232","teachCV233","teachCV234","teachCV235","teachCV236","teachCV237","teachCV238","taishiGoldV000","taishiGoldV001","taishiGoldV002","taishiGoldV003","taishiGoldV004","taishiGoldV005","taishiGoldV006","taishiGoldV007","taishiGoldV008","taishiGoldV010","taishiGoldV011","taishiGoldV012","taishiGoldV013","taishiGoldV014","taishiGoldV015","taishiGoldV016","taishiGoldV017","taishiGoldV018","taishiGoldV020","taishiGoldV021","taishiGoldV022","taishiGoldV023","taishiGoldV024","taishiGoldV025","taishiGoldV026","taishiGoldV027","taishiGoldV028","taishiGoldV030","taishiGoldV031","taishiGoldV032","taishiGoldV033","taishiGoldV034","taishiGoldV035","taishiGoldV036","taishiGoldV037","taishiGoldV038","taishiGoldV100","taishiGoldV101","taishiGoldV102","taishiGoldV103","taishiGoldV104","taishiGoldV105","taishiGoldV106","taishiGoldV107","taishiGoldV108","taishiGoldV110","taishiGoldV111","taishiGoldV112","taishiGoldV113","taishiGoldV114","taishiGoldV115","taishiGoldV116","taishiGoldV117","taishiGoldV118","taishiGoldV120","taishiGoldV121","taishiGoldV122","taishiGoldV123","taishiGoldV124","taishiGoldV125","taishiGoldV126","taishiGoldV127","taishiGoldV128","taishiGoldV130","taishiGoldV131","taishiGoldV132","taishiGoldV133","taishiGoldV134","taishiGoldV135","taishiGoldV136","taishiGoldV137","taishiGoldV138","taishiGoldV200","taishiGoldV201","taishiGoldV202","taishiGoldV203","taishiGoldV204","taishiGoldV205","taishiGoldV206","taishiGoldV207","taishiGoldV208","taishiGoldV210","taishiGoldV211","taishiGoldV212","taishiGoldV213","taishiGoldV214","taishiGoldV215","taishiGoldV216","taishiGoldV217","taishiGoldV218","taishiGoldV220","taishiGoldV221","taishiGoldV222","taishiGoldV223","taishiGoldV224","taishiGoldV225","taishiGoldV226","taishiGoldV227","taishiGoldV228","taishiGoldV230","taishiGoldV231","taishiGoldV232","taishiGoldV233","taishiGoldV234","taishiGoldV235","taishiGoldV236","taishiGoldV237","taishiGoldV238","panel-heroF-1","panel-heroF-4","panel-heroF-7","panel-heroF-10","cg-heroF-4","cg-heroF-5","cg-heroF-6","cg-heroF-7","cg-heroF-8","cg-heroF-9","cg-heroF-10","cg-heroF-11","cg-heroF-12","cg-heroF-13","cg-heroF-14","cg-heroF-15","cg-heroF-16","panel-heroM-1","panel-heroM-4","panel-heroM-7","panel-heroM-10","cg-heroM-4","cg-heroM-5","cg-heroM-6","cg-heroM-7","cg-heroM-8","cg-heroM-9","cg-heroM-10","cg-heroM-11","cg-heroM-12","cg-heroM-13","cg-heroM-14","panel-lemmaClear-1","panel-lemmaClear-4","panel-lemmaClear-7","panel-lemmaClear-10","cg-lemmaClear-4","cg-lemmaClear-5","cg-lemmaClear-6","cg-lemmaClear-7","cg-lemmaClear-8","cg-lemmaClear-9","cg-lemmaClear-10","cg-lemmaClear-11","cg-lemmaClear-12","cg-lemmaClear-13","cg-lemmaClear-14","cg-lemmaClear-15","cg-lemmaClear-16","panel-dctClear-1","panel-dctClear-4","panel-dctClear-7","panel-dctClear-10","cg-dctClear-4","cg-dctClear-5","cg-dctClear-6","cg-dctClear-7","cg-dctClear-8","cg-dctClear-9","cg-dctClear-10","cg-dctClear-11","cg-dctClear-12","cg-dctClear-13","cg-dctClear-14","cg-dctClear-16","panel-aili-1","panel-aili-4","panel-aili-7","panel-aili-10","cg-aili-4","cg-aili-5","cg-aili-6","cg-aili-7","cg-aili-8","cg-aili-9","cg-aili-10","cg-aili-11","cg-aili-12","cg-aili-13","cg-aili-14","panel-fish-1","panel-fish-4","panel-fish-7","panel-fish-10","cg-fish-4","cg-fish-5","cg-fish-6","cg-fish-7","cg-fish-8","cg-fish-9","cg-fish-10","cg-fish-11","cg-fish-12","cg-fish-13","cg-fish-14","panel-koiStudy-1","panel-koiStudy-4","panel-koiStudy-7","panel-koiStudy-10","cg-koiStudy-4","cg-koiStudy-5","cg-koiStudy-6","cg-koiStudy-7","cg-koiStudy-8","cg-koiStudy-9","cg-koiStudy-10","cg-koiStudy-11","cg-koiStudy-12","cg-koiStudy-13","cg-koiStudy-14","cg-koiStudy-15","cg-koiStudy-16","cg-koiStudy-17","panel-dreamStudy-1","panel-dreamStudy-4","panel-dreamStudy-7","panel-dreamStudy-10","cg-dreamStudy-4","cg-dreamStudy-5","cg-dreamStudy-6","cg-dreamStudy-7","cg-dreamStudy-8","cg-dreamStudy-9","cg-dreamStudy-10","cg-dreamStudy-11","cg-dreamStudy-12","cg-dreamStudy-13","cg-dreamStudy-14","panel-wizard-1","panel-wizard-4","panel-wizard-7","panel-wizard-10","cg-wizard-4","cg-wizard-5","cg-wizard-6","cg-wizard-7","cg-wizard-8","cg-wizard-9","cg-wizard-10","cg-wizard-11","cg-wizard-12","cg-wizard-13","cg-wizard-14","panel-mao-1","panel-mao-4","panel-mao-7","panel-mao-10","cg-mao-4","cg-mao-5","cg-mao-6","cg-mao-7","cg-mao-8","cg-mao-9","cg-mao-10","cg-mao-11","cg-mao-12","cg-mao-13","cg-mao-14","panel-snooze-1","panel-snooze-4","panel-snooze-7","panel-snooze-10","cg-snooze-4","cg-snooze-5","cg-snooze-6","cg-snooze-7","cg-snooze-8","cg-snooze-9","cg-snooze-10","cg-snooze-11","cg-snooze-12","cg-snooze-13","cg-snooze-14","cg-snooze-15","cg-snooze-16","panel-lan-1","panel-lan-4","panel-lan-7","panel-lan-10","cg-lan-4","cg-lan-5","cg-lan-6","cg-lan-7","cg-lan-8","cg-lan-9","cg-lan-10","cg-lan-11","cg-lan-12","cg-lan-13","cg-lan-14","panel-gold-1","panel-gold-4","panel-gold-7","panel-gold-10","cg-gold-4","cg-gold-5","cg-gold-6","cg-gold-7","cg-gold-8","cg-gold-9","cg-gold-10","cg-gold-11","cg-gold-12","cg-gold-13","cg-gold-14","cg-peerA-0","cg-peerA-1","cg-peerA-2","cg-peerA-3","cg-peerA-4","cg-peerA-5","cg-peerA-6","cg-peerA-7","cg-peerA-8","cg-peerA-9","cg-peerB-0","cg-peerB-1","cg-peerB-2","cg-peerB-3","cg-peerB-4","cg-peerB-5","cg-peerB-6","cg-peerB-7","cg-peerB-8","cg-peerB-9","cg-peerC-0","cg-peerC-1","cg-peerC-2","cg-peerC-3","cg-peerC-4","cg-peerC-5","cg-peerC-6","cg-peerC-7","cg-peerC-8","cg-peerC-9","cg-teachA-0","cg-teachA-1","cg-teachA-2","cg-teachA-3","cg-teachA-4","cg-teachA-5","cg-teachA-6","cg-teachA-7","cg-teachA-8","cg-teachA-9","cg-teachB-0","cg-teachB-1","cg-teachB-2","cg-teachB-3","cg-teachB-4","cg-teachB-5","cg-teachB-6","cg-teachB-7","cg-teachB-8","cg-teachB-9","cg-teachC-0","cg-teachC-1","cg-teachC-2","cg-teachC-3","cg-teachC-4","cg-teachC-5","cg-teachC-6","cg-teachC-7","cg-teachC-8","cg-teachC-9","panel-taishiGold-1","panel-taishiGold-4","panel-taishiGold-7","panel-taishiGold-10","cg-taishiGold-4","cg-taishiGold-5","cg-taishiGold-6","cg-taishiGold-7","cg-taishiGold-8","cg-taishiGold-9","cg-taishiGold-10","cg-taishiGold-11","cg-taishiGold-12","cg-taishiGold-13","cg-taishiGold-14","cg-taishiGold-17","cg-dctClear-18","cg-taishiGold-18","cg-fish-18","cg-gold-18","cg-heroF-18","cg-heroM-18","cg-lemmaClear-18","cg-snooze-18","cg-aili-18","cg-dreamStudy-18","cg-wizard-18","cg-mao-18","cg-koiStudy-18","cg-lan-18","cg-dctClear-19"]);
+// 每张图的名字和宽高。连号的图写成一行：名字开头、起始编号、各张的宽、/高。加图时照着补一行。
+const ART_SIZES=new Map(`
+cover 1672/941
+deskFront 1672/941
+fgGreen 1672/941
+fgAutumn 1672/941
+fgWinter 1672/941
+examDesk 1672/941
+class 1672/941
+library 1672/941
+hall 1672/941
+win 1672/941
+heroF 2 426 /770
+heroM 2 427 /770
+lemmaClear 2 457 /770
+dctClear 2 496 /770
+aili 2 477 /770
+fish 2 503 /770
+mao 2 547 /770
+snooze 2 498 /770
+snoozePrize 0 500 486 506 /770
+lan 2 465 /770
+gold 2 464 /770
+koiStudy 2 420 /770
+dreamStudy 2 472 /770
+wizard 2 497 /770
+taishiGold 2 483 /770
+plain-spring 832/466
+plain-summer 832/466
+plain-autumn 832/467
+plain-winter 832/467
+mist-spring 832/466
+mist-summer 832/466
+mist-autumn 832/467
+mist-winter 832/467
+harbor-spring 832/466
+harbor-summer 832/466
+harbor-autumn 832/467
+harbor-winter 832/467
+tropic-spring 832/466
+tropic-summer 832/466
+tropic-autumn 832/467
+tropic-winter 832/467
+snow-spring 832/466
+snow-summer 832/466
+snow-autumn 832/467
+snow-winter 832/467
+river-spring 832/466
+river-summer 832/466
+river-autumn 832/467
+river-winter 832/467
+south-spring 832/466
+south-summer 832/466
+south-autumn 832/467
+south-winter 832/467
+field-spring 832/466
+field-summer 832/466
+field-autumn 832/467
+field-winter 832/467
+stone-spring 832/466
+stone-summer 832/466
+stone-autumn 832/467
+stone-winter 832/467
+east-spring 832/466
+east-summer 832/466
+east-autumn 832/467
+east-winter 832/467
+dry-spring 832/466
+dry-summer 832/466
+dry-autumn 832/467
+dry-winter 832/467
+plateau-spring 832/466
+plateau-summer 832/466
+plateau-autumn 832/467
+plateau-winter 832/467
+badong-spring 832/466
+badong-summer 832/466
+badong-autumn 832/467
+badong-winter 832/467
+lanzhou-spring 832/466
+lanzhou-summer 832/466
+lanzhou-autumn 832/467
+lanzhou-winter 832/467
+moat 832/466
+bridge 832/466
+bridgeNight 832/467
+lake 832/467
+doupi 832/466
+rainDesk 832/466
+kitten 832/467
+magicDesk 832/467
+purpleBook 832/466
+lecture 832/466
+stopwatch 832/467
+lockers 832/467
+home 832/466
+outdoor 832/466
+online 832/467
+camp 832/467
+origami 832/466
+sunset 832/466
+exams 832/467
+teamwork 832/467
+leaving 832/466
+bus 832/466
+quiet 832/467
+festival 832/467
+heroFV 000 335/396 291/397 325/389 346/383 363/392 314/389 329/395 314/398 297/405
+heroFV 010 342/393 302/400 365/394 347/393 330/391 371/392 375/399 348/389 376/393
+heroFV 020 352/405 345/405 367/399 379/387 400/387 372/388 350/406 370/389 399/356
+heroFV 030 350/395 368/386 348/395 404/384 381/394 405/389 391/400 395/406 341/403
+heroFV 100 342/403 270/403 396/398 383/396 368/398 394/395 296/412 332/411 378/407
+heroFV 110 345/396 325/391 365/397 387/386 355/398 404/395 353/409 410/399 370/408
+heroFV 120 361/399 374/394 353/399 370/403 376/403 391/402 311/407 356/409 342/409
+heroFV 130 362/400 373/388 384/397 332/396 389/398 405/398 363/400 371/397 351/397
+heroFV 200 372/405 306/405 335/407 355/409 381/409 343/413 386/411 303/409 398/412
+heroFV 210 391/402 346/407 340/406 391/403 386/405 328/406 412/406 307/409 341/411
+heroFV 220 318/392 366/385 366/397 377/398 390/395 374/402 320/399 363/397 354/396
+heroFV 230 391/404 391/400 383/407 375/409 391/409 394/406 324/404 337/401 348/405
+heroMV 000 339/391 303/386 378/385 376/388 347/384 365/390 363/391 385/390 350/399
+heroMV 010 314/389 330/383 359/391 379/380 345/390 387/382 347/380 263/383 333/380
+heroMV 020 356/397 312/397 322/398 363/395 333/395 351/394 290/409 396/400 309/400
+heroMV 030 378/397 344/396 385/389 384/393 352/396 360/395 377/396 376/395 316/402
+heroMV 100 358/404 385/403 364/402 403/405 383/404 406/391 279/408 383/391 365/408
+heroMV 110 331/414 378/401 359/409 340/410 345/406 369/410 342/406 370/412 385/403
+heroMV 120 326/398 341/398 390/396 397/395 381/392 383/397 378/399 375/391 348/398
+heroMV 130 401/397 316/395 342/397 394/378 320/386 395/383 384/399 378/397 343/403
+heroMV 200 392/401 395/396 396/393 398/404 383/405 379/404 393/402 383/402 388/402
+heroMV 210 365/398 326/403 374/396 367/400 387/400 361/398 383/406 339/403 398/402
+heroMV 220 333/393 334/392 359/394 404/382 379/386 417/383 362/408 363/394 416/402
+heroMV 230 391/397 339/398 390/393 400/391 390/398 389/395 331/406 387/402 381/378
+lemmaClearV 000 313/401 300/398 321/400 361/393 322/398 360/393 356/400 345/399 342/391
+lemmaClearV 010 378/391 299/395 301/393 306/398 356/398 307/400 300/393 353/396 318/395
+lemmaClearV 020 337/399 331/401 336/394 331/402 333/404 352/406 318/402 351/401 325/402
+lemmaClearV 030 347/401 320/400 345/399 351/406 348/407 347/402 326/401 324/402 319/403
+lemmaClearV 100 363/403 291/401 355/402 401/400 346/401 376/399 311/399 359/398 349/402
+lemmaClearV 110 329/399 368/397 347/390 334/397 342/402 363/399 335/405 322/403 349/404
+lemmaClearV 120 355/404 350/402 367/404 380/398 319/401 375/401 324/405 329/404 333/403
+lemmaClearV 130 307/390 336/391 307/383 346/393 332/395 317/398 305/397 341/394 310/397
+lemmaClearV 200 335/394 335/396 348/398 386/399 358/407 363/398 366/401 367/398 378/402
+lemmaClearV 210 361/398 339/401 385/400 390/400 345/407 362/400 384/403 350/403 385/405
+lemmaClearV 220 321/410 338/410 376/407 389/395 362/397 386/392 344/412 360/412 364/413
+lemmaClearV 230 352/402 375/401 344/404 352/403 347/404 374/402 357/407 382/405 346/408
+dctClearV 000 361/399 305/401 332/399 308/400 391/400 359/400 326/408 344/408 314/407
+dctClearV 010 340/405 314/398 327/397 394/372 323/402 345/395 339/394 403/395 329/404
+dctClearV 020 358/397 341/397 355/387 294/391 358/389 313/389 327/398 348/392 312/400
+dctClearV 030 332/409 351/402 353/402 313/405 321/403 363/402 389/405 306/398 307/405
+dctClearV 100 333/409 340/399 356/409 322/411 351/408 318/411 371/405 304/403 347/407
+dctClearV 110 356/403 336/404 364/402 378/406 333/407 348/406 368/411 315/408 365/407
+dctClearV 120 292/401 322/400 339/400 322/407 357/411 351/406 328/409 335/403 315/407
+dctClearV 130 327/407 366/408 379/407 358/417 369/409 359/414 368/414 336/411 350/416
+dctClearV 200 336/388 329/397 369/398 354/393 361/398 386/394 346/397 344/397 361/395
+dctClearV 210 354/413 353/414 353/409 394/401 376/411 365/411 384/411 383/408 374/412
+dctClearV 220 369/412 392/413 365/412 377/407 401/407 405/402 356/410 394/408 377/410
+dctClearV 230 361/405 389/410 374/405 396/399 390/408 374/403 397/407 390/406 380/409
+ailiV 000 331/401 344/402 365/403 329/402 352/402 379/398 331/392 323/393 334/402
+ailiV 010 351/390 355/368 346/389 355/391 379/393 340/390 343/388 317/387 355/391
+ailiV 020 315/401 323/398 353/392 375/392 315/396 369/393 345/391 383/388 324/389
+ailiV 030 364/402 371/396 356/402 344/394 378/400 381/397 301/399 342/400 391/390
+ailiV 100 293/405 299/406 336/407 389/409 333/406 407/407 354/411 386/406 363/408
+ailiV 110 406/404 341/404 391/403 350/402 390/406 380/397 348/401 384/401 373/395
+ailiV 120 337/415 367/406 417/406 414/409 378/412 406/411 404/415 346/413 371/411
+ailiV 130 345/407 330/392 397/407 404/411 387/411 415/410 356/403 412/407 372/408
+ailiV 200 346/398 352/388 389/399 388/391 369/390 404/385 360/413 403/410 393/415
+ailiV 210 362/417 334/415 402/415 368/410 399/410 404/410 320/416 362/415 341/419
+ailiV 220 346/385 349/382 314/383 394/371 374/373 376/378 362/378 318/374 379/379
+ailiV 230 410/412 353/413 413/410 417/408 412/408 413/404 398/409 401/409 400/412
+fishV 000 294/387 259/385 405/358 316/398 313/381 298/396 319/381 297/395 342/363
+fishV 010 355/336 305/357 333/315 300/376 348/372 343/375 336/343 408/287 401/350
+fishV 020 321/389 313/339 317/346 322/365 305/379 350/361 328/361 287/363 324/368
+fishV 030 244/373 317/389 378/321 347/396 318/397 326/396 290/404 336/366 314/392
+fishV 100 287/397 239/382 347/397 332/398 335/401 338/395 348/364 346/351 353/376
+fishV 110 276/381 320/340 293/381 311/381 351/395 286/387 304/384 327/378 313/363
+fishV 120 332/391 276/396 415/332 346/385 363/316 335/404 282/406 280/407 400/346
+fishV 130 310/378 334/353 350/386 323/400 302/398 330/393 324/388 293/396 317/413
+fishV 200 250/396 247/413 309/385 285/403 372/396 310/377 315/398 289/391 298/397
+fishV 210 360/411 234/393 335/387 343/395 338/401 388/330 296/374 322/408 307/364
+fishV 220 335/403 271/397 312/406 295/410 243/413 297/407 337/352 239/408 445/286
+fishV 230 237/403 290/347 374/285 267/407 328/421 282/411 350/414 277/396 320/402
+koiStudyV 000 301/404 270/404 277/393 303/399 328/404 341/401 292/409 335/404 374/408
+koiStudyV 010 306/405 280/401 284/403 327/400 307/405 340/394 328/407 329/408 349/403
+koiStudyV 020 346/407 338/405 323/405 348/402 361/406 387/401 359/412 291/406 289/415
+koiStudyV 030 319/398 287/398 323/404 327/403 344/399 320/403 307/400 302/396 304/398
+koiStudyV 100 349/409 291/408 328/404 372/404 364/403 353/401 307/422 313/421 327/425
+koiStudyV 110 367/409 290/409 352/408 353/413 335/411 345/413 366/411 290/408 419/411
+koiStudyV 120 330/412 359/413 378/385 347/407 365/410 361/411 315/413 320/409 376/410
+koiStudyV 130 325/403 261/405 360/396 371/407 285/407 337/406 329/408 301/407 363/403
+koiStudyV 200 293/413 248/408 326/413 387/405 370/410 306/409 319/413 328/411 331/414
+koiStudyV 210 377/422 331/408 323/409 354/402 355/412 395/410 383/418 350/416 353/415
+koiStudyV 220 395/411 332/410 370/413 386/411 338/409 374/412 362/408 335/407 341/411
+koiStudyV 230 368/407 299/408 368/406 338/407 383/406 379/408 339/410 357/406 320/411
+dreamStudyV 000 329/376 310/375 335/368 328/377 347/376 379/362 335/370 297/378 240/377
+dreamStudyV 010 309/377 331/378 321/373 317/380 312/383 347/381 331/378 320/375 333/378
+dreamStudyV 020 328/387 303/381 379/358 323/391 398/391 394/379 350/388 311/384 355/385
+dreamStudyV 030 363/388 311/386 380/388 382/382 393/383 335/383 353/387 393/387 322/390
+dreamStudyV 100 367/410 276/395 341/396 359/401 384/397 353/398 348/396 286/393 360/396
+dreamStudyV 110 280/387 329/386 361/383 338/385 322/383 379/385 361/385 358/384 351/384
+dreamStudyV 120 318/403 332/356 346/392 403/372 371/396 382/387 342/394 291/390 371/384
+dreamStudyV 130 358/387 370/391 331/393 350/391 388/393 378/393 372/387 346/388 349/390
+dreamStudyV 200 334/398 281/400 348/396 384/395 351/401 359/400 379/402 357/394 279/401
+dreamStudyV 210 399/395 388/391 364/396 392/394 368/402 396/393 322/399 413/388 382/400
+dreamStudyV 220 380/401 368/403 396/391 372/405 402/405 390/406 402/405 408/394 372/405
+dreamStudyV 230 378/397 382/395 379/388 359/398 371/398 373/396 330/398 376/398 364/398
+wizardV 000 341/405 275/399 326/406 337/402 336/403 331/399 328/409 263/405 308/409
+wizardV 010 307/400 248/401 333/385 303/403 337/403 361/393 293/407 276/407 338/409
+wizardV 020 302/406 241/407 307/397 280/403 323/406 364/392 221/408 385/408 267/406
+wizardV 030 318/406 225/406 294/404 338/401 306/403 315/405 281/408 314/401 327/405
+wizardV 100 270/412 312/410 315/409 361/396 311/403 321/405 352/417 328/417 368/417
+wizardV 110 351/407 342/405 343/403 322/404 400/400 302/393 355/409 303/409 353/407
+wizardV 120 349/407 287/409 371/410 314/410 353/410 337/410 305/408 252/406 340/408
+wizardV 130 377/414 310/414 296/412 389/389 360/393 333/386 321/425 318/419 360/420
+wizardV 200 295/403 278/404 367/402 352/407 350/405 366/405 329/411 280/404 395/407
+wizardV 210 297/408 280/405 333/397 349/404 304/407 388/371 331/408 343/408 321/410
+wizardV 220 327/413 308/406 323/406 337/412 347/411 359/411 296/412 292/410 380/410
+wizardV 230 338/411 256/408 325/411 368/409 358/411 339/404 335/412 341/411 366/412
+maoV 000 404/402 328/403 400/397 361/401 395/404 363/393 392/404 333/407 390/404
+maoV 010 354/408 343/407 347/406 391/396 345/405 381/403 320/410 384/406 331/407
+maoV 020 346/405 326/403 395/405 375/406 335/407 347/402 302/406 378/402 381/404
+maoV 030 394/397 351/398 391/399 398/383 377/389 395/384 379/411 394/403 373/404
+maoV 100 389/411 394/410 406/410 386/415 408/414 414/414 353/411 382/406 410/407
+maoV 110 352/412 331/411 373/410 381/412 362/406 374/408 392/410 378/409 392/411
+maoV 120 400/407 349/407 395/408 376/403 400/407 405/404 388/409 421/408 382/407
+maoV 130 377/403 370/402 386/401 374/405 397/409 380/409 345/410 405/410 400/409
+maoV 200 417/403 348/400 398/400 390/402 408/398 406/403 371/409 414/407 389/409
+maoV 210 413/408 329/407 390/399 417/406 415/410 412/399 404/414 398/414 395/415
+maoV 220 393/403 354/407 422/386 389/403 391/404 416/403 347/411 400/417 411/415
+maoV 230 373/408 392/400 392/404 408/400 405/413 408/405 354/411 407/413 389/417
+snoozeV 000 370/410 356/412 320/412 368/414 361/414 363/413 396/415 375/414 381/411
+snoozeV 010 325/407 349/407 332/408 348/410 358/405 350/410 356/409 352/403 394/348
+snoozeV 020 389/397 369/399 383/385 435/396 404/401 370/401 365/408 365/401 389/408
+snoozeV 030 369/412 370/410 381/407 387/412 372/415 399/415 385/414 367/415 390/402
+snoozeV 100 391/411 349/407 382/411 396/405 375/409 387/409 386/408 383/404 391/409
+snoozeV 110 359/415 357/412 371/413 388/409 374/418 400/410 395/417 373/414 400/420
+snoozeV 120 383/410 383/409 380/408 405/407 384/412 365/412 370/413 376/410 357/412
+snoozeV 130 392/411 375/409 378/412 390/418 387/422 401/414 393/414 386/413 387/412
+snoozeV 200 364/413 357/406 369/411 384/404 380/405 396/400 330/417 402/416 382/413
+snoozeV 210 392/413 336/411 377/411 369/414 367/414 382/409 390/418 355/415 398/417
+snoozeV 220 388/406 381/405 383/407 409/408 387/409 383/411 384/414 397/415 381/411
+snoozeV 230 380/411 395/409 372/413 370/407 408/411 395/410 398/409 414/413 391/415
+lanV 000 327/404 304/404 341/404 340/406 320/409 324/408 309/406 310/403 304/404
+lanV 010 312/402 352/402 335/405 334/401 363/405 349/403 377/408 321/406 331/406
+lanV 020 316/408 271/406 299/406 343/399 338/395 343/394 303/412 311/408 288/411
+lanV 030 336/407 338/407 316/408 347/398 350/402 350/399 362/409 351/404 317/406
+lanV 100 329/409 335/405 375/406 371/413 363/404 397/404 404/412 386/411 410/408
+lanV 110 367/396 318/394 358/396 395/389 341/395 376/392 375/409 336/408 383/409
+lanV 120 351/409 307/407 348/407 355/408 364/412 394/407 365/409 350/410 375/410
+lanV 130 332/402 365/397 355/400 365/408 390/407 376/401 322/402 358/400 371/403
+lanV 200 335/410 335/405 383/403 397/396 382/400 387/398 397/410 380/410 419/403
+lanV 210 342/404 325/403 360/401 390/403 388/403 369/398 378/410 380/412 404/412
+lanV 220 333/408 377/403 367/408 356/411 395/405 408/405 382/413 333/409 390/411
+lanV 230 380/406 372/409 399/409 408/403 380/406 409/404 393/415 363/414 397/416
+goldV 000 291/367 252/354 262/369 286/375 317/378 256/393 281/362 283/358 354/298
+goldV 010 288/366 319/364 317/364 310/367 372/372 272/368 311/404 351/387 283/384
+goldV 020 266/353 297/362 321/344 358/312 309/370 322/372 364/365 296/358 300/372
+goldV 030 294/404 343/355 339/391 314/396 351/391 269/389 336/398 282/398 322/362
+goldV 100 293/388 303/392 352/395 313/380 386/388 313/380 360/373 260/394 340/394
+goldV 110 320/398 343/396 300/385 352/392 286/401 318/388 328/402 319/396 347/397
+goldV 120 274/407 323/406 333/406 324/383 311/403 305/389 319/398 306/377 313/401
+goldV 130 323/404 279/380 267/376 327/390 321/389 279/391 342/385 296/385 333/384
+goldV 200 327/400 288/400 288/378 339/382 377/371 267/375 271/411 321/387 353/422
+goldV 210 317/395 268/390 370/361 334/385 353/387 240/383 319/390 333/397 228/407
+goldV 220 225/388 297/392 347/337 336/392 302/401 269/397 315/376 339/383 347/386
+goldV 230 314/400 298/391 278/390 316/398 324/399 299/394 346/396 339/387 288/402
+peerAV 000 354/405 263/407 330/406 304/405 336/406 298/407 296/408 335/405 288/407
+peerAV 010 319/410 316/402 302/409 346/408 384/408 332/408 333/405 353/369 309/403
+peerAV 020 313/394 320/394 300/394 316/396 383/397 350/398 339/399 303/395 335/398
+peerAV 030 307/401 306/396 321/399 363/397 377/399 304/400 322/403 300/396 300/399
+peerAV 100 334/404 302/401 343/403 343/397 383/398 361/399 301/405 330/406 337/405
+peerAV 110 362/408 392/390 334/405 323/406 372/410 328/401 375/404 311/409 321/409
+peerAV 120 355/410 354/405 352/406 374/391 388/393 369/389 343/415 380/408 363/415
+peerAV 130 321/400 291/399 323/399 332/404 319/404 353/402 315/403 390/399 330/396
+peerAV 200 353/396 285/394 337/395 357/399 356/388 308/400 305/391 304/396 297/399
+peerAV 210 360/397 304/400 292/401 353/407 321/407 354/406 396/411 298/417 335/415
+peerAV 220 300/405 300/403 317/404 376/396 359/398 352/400 316/407 332/407 335/404
+peerAV 230 353/407 314/408 325/408 356/401 403/401 329/401 327/414 329/415 336/411
+peerBV 000 266/398 275/398 289/393 296/393 294/393 300/392 268/407 288/405 291/406
+peerBV 010 326/414 259/412 315/413 354/410 310/411 342/401 333/410 262/409 310/411
+peerBV 020 328/392 291/392 327/386 317/400 356/400 339/397 317/415 378/407 310/407
+peerBV 030 374/387 339/385 308/389 309/391 346/389 345/392 304/401 312/403 294/400
+peerBV 100 341/410 260/410 303/407 325/399 345/401 376/401 304/414 341/413 350/413
+peerBV 110 319/399 320/398 321/401 362/397 334/403 345/404 263/410 314/409 306/410
+peerBV 120 298/406 260/408 293/406 334/399 292/401 310/398 297/401 309/404 317/404
+peerBV 130 379/400 332/400 331/397 331/399 320/394 340/397 301/402 331/401 313/396
+peerBV 200 358/412 272/402 347/400 369/391 339/401 342/394 374/407 298/402 370/394
+peerBV 210 322/403 306/404 360/404 348/402 332/404 388/381 298/411 390/406 372/410
+peerBV 220 319/406 302/404 325/406 389/403 385/402 397/399 336/412 305/409 359/411
+peerBV 230 363/399 346/393 374/398 368/406 364/399 382/402 377/405 342/404 318/404
+peerCV 000 327/398 350/374 344/399 321/401 342/401 349/403 323/397 303/399 391/397
+peerCV 010 306/394 334/398 338/399 358/397 364/396 312/400 345/392 317/397 377/388
+peerCV 020 293/393 299/385 315/393 325/382 340/385 319/390 334/391 354/390 363/379
+peerCV 030 344/403 315/401 343/413 390/403 347/402 377/404 339/402 324/402 330/401
+peerCV 100 297/402 305/401 305/403 307/400 338/401 359/399 326/401 305/399 290/399
+peerCV 110 328/409 316/406 304/410 331/407 348/407 363/408 344/407 345/403 356/406
+peerCV 120 293/405 309/405 342/405 365/401 346/399 378/404 310/400 312/399 339/400
+peerCV 130 312/405 330/403 359/404 347/408 375/407 348/408 310/405 321/405 327/405
+peerCV 200 327/400 299/398 317/403 364/399 361/398 307/397 328/392 332/397 317/400
+peerCV 210 354/405 344/394 348/404 325/404 362/404 371/402 300/399 308/390 362/399
+peerCV 220 317/407 307/405 306/408 380/403 327/403 360/405 342/403 288/403 365/403
+peerCV 230 310/398 303/398 305/398 331/402 363/401 337/400 299/399 274/397 323/397
+teachAV 000 374/410 322/412 391/408 391/411 358/412 328/410 340/411 336/410 326/414
+teachAV 010 369/408 362/408 376/405 365/409 358/411 377/413 366/411 345/407 373/408
+teachAV 020 407/403 337/403 398/402 411/398 389/405 359/408 305/405 353/406 358/405
+teachAV 030 397/410 391/407 420/410 395/412 377/412 393/410 391/410 363/412 354/414
+teachAV 100 394/409 335/401 378/402 369/411 358/408 385/416 316/411 376/402 352/407
+teachAV 110 388/413 374/413 385/413 384/412 380/414 228/413 311/414 376/409 343/410
+teachAV 120 394/408 381/407 401/404 354/401 352/399 409/405 406/403 394/401 393/411
+teachAV 130 403/407 398/402 395/399 396/409 407/412 401/406 336/411 392/412 366/407
+teachAV 200 355/407 346/411 379/407 399/408 359/405 373/406 323/416 368/414 356/413
+teachAV 210 372/409 335/405 387/407 399/403 343/405 381/407 406/410 341/411 357/413
+teachAV 220 411/413 316/411 386/409 420/412 373/409 414/411 333/412 368/408 363/413
+teachAV 230 359/409 349/406 403/405 407/404 376/407 399/412 351/410 368/408 373/409
+teachBV 000 400/407 388/406 410/400 409/412 403/412 412/413 400/404 380/407 403/407
+teachBV 010 400/414 384/410 407/415 408/416 416/415 408/421 350/415 406/416 408/416
+teachBV 020 416/406 369/410 417/410 402/409 392/414 376/412 367/418 414/420 396/418
+teachBV 030 387/405 387/406 395/404 399/408 388/411 384/411 408/409 389/403 389/410
+teachBV 100 385/406 339/407 400/406 391/406 387/406 306/406 412/413 361/412 356/412
+teachBV 110 390/413 399/402 382/414 399/416 414/411 373/417 410/416 367/416 411/418
+teachBV 120 403/403 374/399 396/403 402/395 392/391 405/395 408/412 357/410 411/411
+teachBV 130 384/410 402/410 409/409 411/406 418/408 408/408 412/417 400/415 389/415
+teachBV 200 330/406 395/403 402/406 416/415 408/413 405/415 381/411 407/413 408/414
+teachBV 210 413/408 365/407 357/406 393/409 396/408 397/408 415/412 382/414 384/418
+teachBV 220 396/414 373/405 402/412 415/412 389/417 414/412 377/424 400/423 414/420
+teachBV 230 418/418 407/418 421/418 416/417 419/417 403/416 431/417 384/418 358/417
+teachCV 000 403/406 312/405 361/406 366/412 353/412 400/411 361/405 384/407 345/409
+teachCV 010 356/411 344/407 352/410 341/409 381/409 344/410 314/412 386/411 356/414
+teachCV 020 318/404 347/402 386/396 373/398 359/397 345/397 320/395 321/398 323/402
+teachCV 030 336/402 366/402 375/402 354/406 373/408 373/408 357/408 362/409 349/410
+teachCV 100 386/408 318/409 351/406 396/412 361/414 359/413 378/412 402/408 344/411
+teachCV 110 342/409 342/408 378/410 381/409 361/412 333/414 294/416 343/411 333/415
+teachCV 120 393/406 295/411 318/409 351/411 358/413 370/412 324/411 400/409 336/410
+teachCV 130 371/411 352/412 360/411 369/406 394/407 341/409 349/411 396/406 359/410
+teachCV 200 323/409 303/408 377/406 365/415 383/416 379/414 309/411 338/413 349/410
+teachCV 210 295/409 359/407 325/409 358/411 353/412 342/413 347/409 342/406 332/406
+teachCV 220 321/408 323/407 366/404 373/408 395/409 379/410 336/410 384/409 340/411
+teachCV 230 376/411 394/409 405/410 401/415 354/415 343/415 381/414 341/415 346/414
+taishiGoldV 000 340/398 255/397 290/399 325/398 344/398 326/390 299/397 342/394 265/391
+taishiGoldV 010 315/403 283/405 303/404 319/396 359/394 363/393 354/411 306/412 375/410
+taishiGoldV 020 319/399 395/395 342/398 343/398 370/401 353/399 373/410 347/408 408/408
+taishiGoldV 030 386/405 278/399 342/399 353/402 350/399 339/402 339/400 369/406 342/403
+taishiGoldV 100 327/401 303/401 335/394 356/402 338/402 336/403 294/405 369/396 359/399
+taishiGoldV 110 357/404 327/404 339/403 342/399 359/394 345/400 341/406 413/406 331/402
+taishiGoldV 120 349/396 330/392 366/390 372/404 341/411 386/399 340/401 391/398 386/401
+taishiGoldV 130 350/406 334/405 344/406 349/406 372/405 391/405 346/408 332/405 350/407
+taishiGoldV 200 400/404 319/401 363/403 394/397 402/400 384/394 395/410 397/411 376/410
+taishiGoldV 210 330/397 378/378 388/384 376/408 392/402 402/385 391/400 377/408 395/400
+taishiGoldV 220 346/407 397/401 362/406 367/407 362/409 380/408 346/407 352/404 394/407
+taishiGoldV 230 402/403 366/402 382/403 392/400 409/404 381/404 371/408 417/403 390/407
+panel-heroF- 1 1254 /623
+panel-heroF- 4 1254 /625
+panel-heroF- 7 1254 /624
+panel-heroF- 10 1254 /624
+cg-heroF- 4 1254/623 1254/625 1254/624 1254/624 1254/623 1254/625
+cg-heroF- 10 1254/624 1254/624 1254/624 1254/624 1774/887 1254/624 1254/624
+cg-heroF- 18 1254 /623
+panel-heroM- 1 1254 /624
+panel-heroM- 4 1254 /624
+panel-heroM- 7 1254 /624
+panel-heroM- 10 1254 /624
+cg-heroM- 4 1254/623 1254/625 1254/624 1254/624 1254/623 1254/625
+cg-heroM- 10 1254/624 1254/624 1254/624 1254/624 1774/887
+cg-heroM- 18 1254 /625
+panel-lemmaClear- 1 1254 /624
+panel-lemmaClear- 4 1254 /624
+panel-lemmaClear- 7 1254 /624
+panel-lemmaClear- 10 1254 /624
+cg-lemmaClear- 4 1254/625 1254/623 1254/624 1254/624 1254/624 1254/624
+cg-lemmaClear- 10 1254/624 1254/624 1254/623 1254/625 1774/887 1254/624 1254/624
+cg-lemmaClear- 18 1254 /623
+panel-dctClear- 1 1254 /679
+panel-dctClear- 4 1254 /569
+panel-dctClear- 7 1254 /623
+panel-dctClear- 10 1254 /625
+cg-dctClear- 4 1254/623 1254/625 1254/624 1254/624 1254/624 1254/624
+cg-dctClear- 10 1254/624 1254/624 1254/623 1254/625 1774/887
+cg-dctClear- 16 1254 /625
+cg-dctClear- 18 1254/623 1774/887
+panel-aili- 1 1254 /624
+panel-aili- 4 1254 /624
+panel-aili- 7 1254 /623
+panel-aili- 10 1254 /625
+cg-aili- 4 1254/622 1254/626 1254/624 1254/624 1254/623 1254/625
+cg-aili- 10 1254/624 1254/624 1254/624 1254/624 1774/887
+cg-aili- 18 1254 /624
+panel-fish- 1 1254 /625
+panel-fish- 4 1254 /623
+panel-fish- 7 1254 /624
+panel-fish- 10 1254 /624
+cg-fish- 4 1254/623 1254/625 1254/623 1254/625 1254/623 1254/625
+cg-fish- 10 1254/624 1254/624 1254/623 1254/625 1774/887
+cg-fish- 18 1254 /623
+panel-koiStudy- 1 1254 /623
+panel-koiStudy- 4 1254 /625
+panel-koiStudy- 7 1254 /623
+panel-koiStudy- 10 1254 /625
+cg-koiStudy- 4 1254/624 1254/624 1254/625 1254/623 1254/624 1254/624
+cg-koiStudy- 10 1254/624 1254/624 1254/624 1254/624 1774/887 1254/624 1254/624 1774/887 1254/623
+panel-dreamStudy- 1 1254 /623
+panel-dreamStudy- 4 1254 /625
+panel-dreamStudy- 7 1254 /622
+panel-dreamStudy- 10 1254 /626
+cg-dreamStudy- 4 1254/623 1254/625 1254/624 1254/624 1254/623 1254/625
+cg-dreamStudy- 10 1254/624 1254/624 1254/624 1254/624 1774/887
+cg-dreamStudy- 18 1774 /887
+panel-wizard- 1 1254 /624
+panel-wizard- 4 1254 /624
+panel-wizard- 7 1254 /624
+panel-wizard- 10 1254 /624
+cg-wizard- 4 1254/625 1254/623 1254/624 1254/624 1254/624 1254/624
+cg-wizard- 10 1254/624 1254/624 1254/624 1254/624 1774/887
+cg-wizard- 18 1254 /623
+panel-mao- 1 1254 /622
+panel-mao- 4 1254 /626
+panel-mao- 7 1254 /624
+panel-mao- 10 1254 /624
+cg-mao- 4 1254/624 1254/624 1254/623 1254/625 1254/624 1254/624
+cg-mao- 10 1254/625 1254/623 1254/624 1254/624 1774/887
+cg-mao- 18 1254 /625
+panel-snooze- 1 1254 /624
+panel-snooze- 4 1254 /624
+panel-snooze- 7 1254 /623
+panel-snooze- 10 1254 /625
+cg-snooze- 4 1254/623 1254/625 1254/624 1254/624 1254/624 1254/624
+cg-snooze- 10 1254/624 1254/624 1254/623 1254/625 1774/887 1254/624 1254/624
+cg-snooze- 18 1254 /625
+panel-lan- 1 1254 /624
+panel-lan- 4 1254 /624
+panel-lan- 7 1254 /623
+panel-lan- 10 1254 /625
+cg-lan- 4 1254/623 1254/625 1254/624 1254/624 1254/624 1254/624
+cg-lan- 10 1254/624 1254/624 1254/624 1254/624 1774/887
+cg-lan- 18 1254 /625
+panel-gold- 1 1254 /624
+panel-gold- 4 1254 /624
+panel-gold- 7 1254 /624
+panel-gold- 10 1254 /624
+cg-gold- 4 1254 1254 1254 1254 1254 1254 /624
+cg-gold- 10 1254/624 1254/624 1254/624 1254/624 1774/887
+cg-gold- 18 1254 /625
+cg-peerA- 0 1254 1254 1254 1254 1254 1254 1254 1254 1254 1254 /624
+cg-peerB- 0 1254/624 1254/624 1254/623 1254/625 1254/624 1254/624 1254/624 1254/624 1254/624 1254/624
+cg-peerC- 0 1254/623 1254/625 1254/624 1254/624 1254/624 1254/624 1254/623 1254/625 1254/624 1254/624
+cg-teachA- 0 1254/623 1254/625 1254/624 1254/624 1254/624 1254/624 1254/623 1254/625 1254/624 1254/624
+cg-teachB- 0 1254/623 1254/625 1254/623 1254/625 1254/624 1254/624 1254/623 1254/625 1254/624 1254/624
+cg-teachC- 0 1254/622 1254/626 1254/624 1254/624 1254/624 1254/624 1254/624 1254/624 1254/624 1254/624
+panel-taishiGold- 1 1254 /622
+panel-taishiGold- 4 1254 /626
+panel-taishiGold- 7 1254 /624
+panel-taishiGold- 10 1254 /624
+cg-taishiGold- 4 1254 1254 1254 1254 1254 1254 /624
+cg-taishiGold- 10 1254/625 1254/623 1254/625 1254/623 1774/887
+cg-taishiGold- 17 1774/887 1254/625
+`.trim().split('\n').flatMap(row=>{
+ const [name,first,...sizes]=row.split(' ');
+ if(!sizes.length)return [[name,first.split('/')]];
+ const same=sizes.at(-1)[0]==='/'?sizes.pop().slice(1):'';
+ return sizes.map((s,i)=>{const [w,h=same]=s.split('/');return [name+String(+first+i).padStart(first.length,'0'),[w,h]]})
+}));
+const ART_IDS=new Set(ART_SIZES.keys());
+// 比例写进样式表，图还没下载完也能先占好位置。
+if(typeof document!=='undefined'&&document.head)document.head.append(Object.assign(document.createElement('style'),{textContent:'@layer old{'+[...ART_SIZES].map(([n,[w,h]])=>`.vn-${n}{--ratio:${w} / ${h}}`).join('')+'}'}));

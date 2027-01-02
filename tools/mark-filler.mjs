@@ -15,7 +15,7 @@ const flags=Buffer.alloc(Math.ceil(catalog.length/8)),count={};
 const packs=fs.readdirSync(dir).sort().map(f=>JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(dir,f)))));
 const stepsOf=c=>c.zh.routes.flatMap(r=>r.steps).filter(s=>!s.method);
 for(const p of packs)for(const c of p)for(const a of new Set(stepsOf(c).map(s=>mask(s.ask))))seen.set(a,(seen.get(a)||0)+1);
-const stock=s=>{const a=mask(s.ask);return seen.get(a)>=15&&!carried.test(a)};
+const stock=s=>{if(s.order)return false;const a=mask(s.ask);return seen.get(a)>=15&&!carried.test(a)};
 catalog.forEach((m,i)=>{
  const card=packs[m.b][m.j];if(card?.id!==m.id)throw Error('题包和目录对不上 '+m.id);
  const steps=stepsOf(card),bad=steps.filter(filler).length;

@@ -1,37 +1,16 @@
 /* Calendar, progress and the chapter stage. */
-.novel .legacyActions{margin:-2px 0 10px;padding:6px 14px;display:flex;align-items:center;gap:8px;border-radius:0;border:1px solid #e1d6b4;background:#fff5d6;min-height:33px;font-size:13px}
-.novel .legacyActions button{padding:4px 12px;font-size:13px;min-height:31px}
 .storyShade{background:linear-gradient(90deg,#111b3910,#111b3900 40%,#04143280 89%),linear-gradient(0deg,#061333ac,transparent 34%,transparent 69%,#1c2b5326)}
-.novel .changes{gap:4px 9px;margin:4px 0 0;display:flex;flex-flow:row wrap}
-.novel :is(.pickLine,.practiceAct) .changes .pill,.reaction .changes .pill{background:none;padding:0;min-height:0;border:0;line-height:1.42;font-size:12px;font-weight:600}
-.novel :is(.pickLine,.practiceAct) .changes .ok{color:#11654f}
-.novel :is(.pickLine,.practiceAct) .changes .warn{color:#9a3715}
 .spoken{position:relative;align-self:end;z-index:2;color:#fff;margin:clamp(242px,34vh,430px) -2% 25px 4%;grid-column:1;grid-row:1;isolation:isolate;background:#0a183bf7;border-bottom:3px solid var(--foil);padding:24px 30px 18px;box-shadow:4px 6px 0 #040c2690}
 .spoken h3{position:absolute;background:var(--verm);color:white;top:-22px;left:21px;line-height:1.2;font-weight:900;font-style:italic;padding:7px 27px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);font-size:19px;margin:0}
 .spoken :is(p,.says){margin:3px 0;line-height:1.65;letter-spacing:.015em;white-space:pre-line}
 .spoken .says{color:#fff9de;font-weight:700;font-size:clamp(17px,1.24vw,23px);margin-top:8px}
-.reaction{position:relative;margin:0 24px 24px;grid-row:2;padding:18px 24px;background:#0b1a3cf5;border-left:6px solid var(--foil);box-shadow:5px 5px #0002;color:white}
-.reaction p{font-weight:500;line-height:1.62;font-size:clamp(15px,1.14vw,20px);margin:0 0 4px}
-.reaction .changes .pill{color:#9dffde;font-size:14px}
-.reaction .changes .warn{color:#ffe093}
 .slots{color:var(--ink);font-weight:900;white-space:nowrap}
 .slots i{display:inline-block;vertical-align:middle;transform:skew(-12deg);height:14px;width:24px;background:#d6d8db;margin:0 2px 3px}
 .actionGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1}
-.novel button.practiceAct{display:flex;align-items:flex-start;justify-content:center;gap:4px;flex-flow:column;text-align:left;border:1px solid #c9cedb;border-left:4px solid #29416a;border-radius:2px;box-shadow:0 3px 0 #14224512;margin:0;min-width:0;background:white;color:#152441;padding:13px clamp(10px,1.2vw,18px);font-size:clamp(16px,1.27vw,22px);line-height:1.31;min-height:90px}
 .practiceAct strong{font-weight:900}
 .novel button.practiceAct:hover:not(:disabled){background:#fff5d1;border-color:#d99516;box-shadow:0 3px 0 #ecb746}
-.novel button.practiceAct:disabled{opacity:.69;background:#edece7}
 .practiceAct .changes{margin-top:3px}
-.upcoming{display:flex;flex-direction:column-reverse;gap:6px;text-align:center;max-width:50%}
-.upcoming small{line-height:1.35;color:#3f4e68;font-size:12px}
-.novel .panel{border-radius:var(--radius);background:#fffefa;border-color:#ced3dd;box-shadow:var(--shadow)}
-.novel .tile,.novel .opt{border-radius:4px}
-.novel .pill{border-radius:3px}
-.novel .panel h3{color:var(--navy)}
-.novel .callout{border-radius:3px}
-.novel .tabs button.active,dialog .tabs button.active{background:var(--navy);color:white}
-.novel .page .grid>.aside{top:12px}
-.novel .foot{font-size:12px;padding:14px 0;color:var(--faint);margin-top:0}
+dialog .tabs button.active{background:var(--navy);color:white}
 .targetNotice{margin-top:10px;border-left:3px solid var(--foil);padding:6px 0 6px 13px;font-weight:700;line-height:1.45;font-size:14px}
 .targetNotice{background:#fff3cc;padding:9px 12px}
 .placeCard,.playback{height:clamp(235px,40vh,480px);display:flex;isolation:isolate;position:relative;align-items:flex-end;justify-content:center;overflow:hidden}
@@ -52,7 +31,6 @@ dialog#modal::backdrop{background:#0b123b9a;backdrop-filter:blur(4px)}
 #modal .modalBody{color:var(--ink);line-height:1.67}
 #modal .modalBody .panel{border-radius:4px}
 #modal .guideTabs{background:var(--paper)}
-.novel :is(.entryTile,.optionCard,.pathTile,.tile){border-radius:5px}
 #toast.show{background:#11244b;color:#fffaf1;border-left:4px solid var(--foil);border-radius:4px}
 @media(max-height:790px) and (min-width:950px){
  :root{--navh:51px}
@@ -60,17 +38,8 @@ dialog#modal::backdrop{background:#0b123b9a;backdrop-filter:blur(4px)}
  .spoken{margin:230px -1% 16px 3%;padding:20px 23px 10px}
  .spoken .says{font-size:16px}
  .spoken h3{font-size:16px;top:-19px}
- .novel button.practiceAct{min-height:79px;padding-block:10px}
- .novel .practiceAct .changes{gap:0 7px}
-}
-@media(max-width:1140px){
- .novel .page{width:95%}
 }
 @media(max-width:950px){
- .novel button.practiceAct{padding:11px}
- .upcoming small{text-align:left;font-size:11px}
- .reaction{margin:0 12px 15px;padding:12px 13px}
- .reaction p{font-size:14px}
  .spoken{margin:240px -2% 14px 3%;padding:18px 16px 8px}.spoken .says{font-size:16px}
 }
 

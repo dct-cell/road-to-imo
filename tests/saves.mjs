@@ -27,7 +27,21 @@ const queue=[
   const was=await page.evaluate(()=>{persist();const all=JSON.parse(readLocal(saveName(0))),p=all.player,q=p.ex.papers[0].qs[0],flow=q.flow;q.flow=35;storeLocal(saveName(0),JSON.stringify(all));return {flow,left:p.left,energy:p.energy,logs:p.logs.length}});
   await page.reload();await up(page);await act(page,'resume');await page.waitForFunction(()=>ui==='life');
   const r=await page.evaluate(()=>({phase:game.phase,ex:game.ex,energy:game.energy,logs:game.logs.length,said:$('toast').textContent}));
-  check(was.flow===36&&r.phase==='plan'&&!r.ex&&r.energy===was.energy&&r.logs===was.logs&&/重新考/.test(r.said),'旧存档停在换过步骤的题 '+id+'：这一题重来，生涯不动');
+  check(was.flow>35&&r.phase==='plan'&&!r.ex&&r.energy===was.energy&&r.logs===was.logs&&/重新考/.test(r.said),'旧存档停在换过步骤的题 '+id+'：这一题重来，生涯不动');
+  check(!page.errors.length,'没有报错 '+page.errors);await page.context().close()
+ },
+ async()=>{ // 考到一半，有一题换过步骤：只有这一题重做，用掉的时间退回；换过的题在已经交了的卷子里，整场重考
+  const page=await open();await career(page,10);
+  const was=await page.evaluate(async()=>{const nap=ms=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<40&&game.phase!=='event';i++){if(game.phase==='year'){nextGrade();continue}if(game.pending){decide(0);continue}game.left=0;progressTime()}
+   await control('play');for(let i=0;i<100&&game.phase!=='exam';i++)await nap(50);
+   for(const i of [0,1]){await control('jump:'+i);const a=currentQ();await control('route:'+currentText(a).routes.findIndex(r=>!r.dead));for(let s;(s=nextItem(a));){paperDraft=s.multi?[...s.ok]:[layoutStep(a,s,a.path,written(a).length).find(k=>s.ok.includes(k))];Sheet.commit()}}
+   persist();const all=JSON.parse(readLocal(saveName(0))),b=all.player.ex.papers[0];b.qs[1].flow++;storeLocal(saveName(0),JSON.stringify(all));return {papers:all.player.ex.papers.length,qs:b.qs,spent:b.spent}});
+  await page.reload();await up(page);await act(page,'resume');await page.waitForFunction(()=>ui==='life');
+  const r=await page.evaluate(()=>{const b=game.ex?.papers[0];return {phase:game.phase,qs:b?.qs,spent:b?.spent,said:$('toast').textContent}});
+  check(r.phase==='exam'&&JSON.stringify(r.qs[0].answers)===JSON.stringify(was.qs[0].answers)&&r.qs[1].path===-1&&!r.qs[1].paid&&was.qs[1].paid>0&&r.spent===was.spent-was.qs[1].paid&&/重新做/.test(r.said),'考到一半有题换了步骤：只重做那一题，时间退回 '+[was.spent,r.spent,was.qs[1].paid]);
+  const again=await page.evaluate(async()=>{const nap=ms=>new Promise(r=>setTimeout(r,ms));await control('seal');await control('nextPaper');for(let i=0;i<100&&game.phase!=='exam';i++)await nap(50);persist();const all=JSON.parse(readLocal(saveName(0)));if(all.player.ex?.pi!==1)return 'pi '+all.player.ex?.pi;all.player.ex.papers[0].qs[0].flow++;storeLocal(saveName(0),JSON.stringify(all));return ''});
+  await page.reload();await up(page);await act(page,'resume');await page.waitForFunction(()=>ui==='life');
+  check(!again&&await page.evaluate(()=>game.phase==='event'&&!game.ex&&/重新考/.test($('toast').textContent)),'换过的题在已经交了的卷子里：整场重考 '+again);
   check(!page.errors.length,'没有报错 '+page.errors);await page.context().close()
  },
  async()=>{ // 导出再读入

@@ -2,29 +2,15 @@
 @media(max-width:760px){
  :root{--navh:54px;--gap:11px}
  body{font-size:14px}
- .novel .page{width:94%;padding:14px 0}
- .enroll{display:block}
- .novel .field{gap:4px;font-size:13px}
- .novel :is(select,input){padding:6px;font-size:15px;min-height:36px}
- .novel .legacyActions{padding:4px;flex-wrap:wrap;gap:2px}
- .novel .legacyActions button{font-size:12px;padding:5px 6px;min-height:27px}
  .spoken{order:2;margin:-24px 0 0;padding:15px 15px 10px;background:#0d1936f7;box-shadow:none}
  .spoken h3{font-size:15px;padding:5px 18px;top:-17px;left:12px}
  .spoken .says{font-size:14px;line-height:1.59;margin:4px 0}
  .spoken .says{font-size:16px}
- .reaction{margin:0;padding:10px 12px}
- .reaction p{font-size:13px}
- .novel button.practiceAct{font-size:15px;padding:10px 9px;min-height:78px}
  .actionGrid{gap:8px}
- .albumGrid{grid-template-columns:repeat(2,1fr)}.novel .foot{font-size:11px}
+ .albumGrid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:404px){
  .traitRows{gap:5px}.traitRows span{font-size:12px}
- .latin .novel .slot{gap:2px}
-}
-@media(prefers-reduced-motion:no-preference){
- @keyframes introArt{0%{opacity:.2;transform:translateY(5px)}100%{opacity:1;transform:translateY(0)}}
- @keyframes lensIn{from{opacity:.3}to{opacity:1}}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .lookTabs{background:var(--navy);display:flex;align-items:stretch;margin:0 0 14px}

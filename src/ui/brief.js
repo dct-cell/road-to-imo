@@ -1,4 +1,4 @@
-// 赛前：比什么、考多久、开始。考纲、计分说明收在「详情」。
+// 赛前：一张准考证，写着比什么、考多久、坐哪里。考纲、计分说明收在「详情」。
 const Brief=(()=>{
  const mode=e=>e.side==='camp'?'camp':e.side==='girls'&&e.from?.length?'list':'paper';
  function scene(p,e){
@@ -12,10 +12,13 @@ const Brief=(()=>{
   const papers=k==='paper'?paperRows(e):'';
   const camp=k==='camp'?`<h3>${t('集训练哪一科？','Which subject will you train?')}</h3><div class="subjects">${FIELDS.map(f=>btn('campSubject:'+f,`${topicName(f)}${Kit.num(p[f])}`,p.subject===f?'on':'',false,`aria-pressed="${p.subject===f}"`)).join('')}</div>`:'';
   const from=k==='list'?`<div class="papers">${e.from.map(n=>{const a=cohort(e).marks.find(x=>x.n===n);return `<div><strong>${esc(EN?a?.enName||R(n)||'Previous test':n)}</strong><em>${a?Kit.num(dec(a.pct)+'%'):t('缺成绩','Missing')}</em></div>`}).join('')}</div>`:'';
-  return `<h1>${esc(titleOf(e))}</h1>${host(p,e)}${papers}${camp}${from}
+  const seat=seedRand((e.seed^0x3d21)|0),room=1+Math.floor(seat()*24),chair=1+Math.floor(seat()*30),with_=k==='paper'&&Rival.plays(p,e);
+  const ticket=k==='paper'?`<div class="ticket"><div class="photo">${Theatre.avatar(Theatre.portrait(p))}</div>
+    <dl><div><dt>${t('姓名','Name')}</dt><dd>${esc(displayName(p))}</dd></div><div><dt>${t('考场','Room')}</dt><dd>${room}</dd></div><div><dt>${t('座位','Seat')}</dt><dd>${chair}</dd></div>${with_?`<div class="beside"><dt>${t('邻座','Beside you')}</dt><dd>${esc(Rival.name(p))}</dd></div>`:''}</dl></div>`:'';
+  return `<h1>${esc(titleOf(e))}</h1>${host(p,e)}${ticket}${papers}${camp}${from}
    ${line?`<p>${esc(line)}</p>`:''}${skip?`<p>${t('可以不参加。总分到 70% 有奖励。','Optional. Score 70% or more for a reward.')}</p>`:''}
    <div class="minor">${Kit.side('briefInfo',t('详情','Details'))}${Kit.side('toPlan',t('先回去','Not yet'))}${skip?Kit.side('skipEvent',t('不参加','Skip it')):''}</div>
-   ${Kit.main(k==='camp'?'camp':k==='list'?'selectGirls':'play',k==='camp'?t('参加集训','Attend camp'):k==='list'?t('看名单','See the list'):t('开始答题','Start'))}`
+   ${Kit.main(k==='camp'?'camp':k==='list'?'selectGirls':'play',k==='camp'?t('参加集训','Attend camp'):k==='list'?t('看名单','See the list'):t('进考场','Go in'))}`
  }
  const host=(p,e)=>HomeCourt.eligible(p,e)?HomeCourt.marker(p,e):'';
  const view=()=>{const p=game,e=curr();return {top:Day.top(p),scene:scene(p,e),panel:panel(p,e)}};

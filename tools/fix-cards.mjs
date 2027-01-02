@@ -4,7 +4,9 @@
 // 一行一题，凡是文字都写成 ["中文","English"]，纯公式的选项可以只写一个字符串：
 //   {"id":"…", "text":[中,英], "derivation":[中,英], "options":[选项…],   // 改题面、改解答、改末步的选项（个数和次序不变），可省
 //    "title":[中,英], "idea":[中,英], "traps":[[[思路],[为什么不行]],…],  // 换思路，可省，要写就写全
+//    "drop":true,   // 只留第一条路线，可省
 //    "at":[0], "steps":[{"ask":…,"ok":…,"why":…,"no":[[选项,[错在哪]],…]}]} // 拿掉第几步、换上哪几步，可省
+// 排证明的步骤不写 ok、no，写 "order":[第一段,第二段,…]，按正确次序，每段 [中,英]。
 import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';import zlib from 'node:zlib';import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('..',import.meta.url)),dir=path.join(root,'problems/packs'),src=f=>fs.readFileSync(path.join(root,'src',f),'utf8');
 const args=process.argv.slice(2),dry=args[0]==='--check',files=dry?args.slice(1):args;
@@ -29,6 +31,12 @@ function words(id,at,x,{same=false}={}){
   }
   if(math(x[0]).sort().join('|')!==math(x[1]).sort().join('|'))say(id,`${at} 中英文的公式不一样：${math(x[0]).join(' ; ').slice(0,90)} ／ ${math(x[1]).join(' ; ').slice(0,90)}`,false)
 }
+function order(id,at,x){
+  if(!Array.isArray(x)||x.length<4||x.length>6)return say(id,at+'.order 要 4 到 6 段');
+  x.forEach((s,i)=>words(id,`${at}.order[${i}]`,s));
+  for(const l of [0,1])if(new Set(x.map(s=>String(both(s)[l]).replace(/\s/g,''))).size<x.length)say(id,at+' 有重复的段');
+  x.forEach((s,i)=>{const n=String(s[0]).replace(/\\[a-zA-Z]+|[{}$\s]/g,'').length;if(n>90)say(id,`${at}.order[${i}] 太长（${n} 字）`);if(/^(?:第?[一二三四五六]步|[（(]?\d[)）.、]|首先|最后)/.test(s[0]))say(id,`${at}.order[${i}] 开头泄露了次序`)})
+}
 const list=files.flatMap(f=>fs.readFileSync(f,'utf8').split('\n').filter(s=>s.trim()).map((s,n)=>{try{return JSON.parse(s)}catch(e){say(path.basename(f)+' 第 '+(n+1)+' 行','不是合法的 JSON，'+e.message);return null}})).filter(Boolean),seen=new Set(),touched=new Set(),revised=new Set();
 for(const p of list){
   const m=where.get(p.id);if(!m){say(p.id,'没有这道题');continue}
@@ -46,7 +54,7 @@ for(const p of list){
     if(!Array.isArray(p.at)||!p.at.length||p.at.some(k=>!Number.isInteger(k)||k<0||k>=old.length||old[k].final))say(p.id,'at 要写拿掉的步号，末步不能拿掉');
     if(p.steps.length<1||p.steps.length>5)say(p.id,'steps 要 1 到 5 步');
     p.steps.forEach((s,k)=>{
-      const at=`steps[${k}]`;words(p.id,at+'.ask',s.ask);words(p.id,at+'.ok',s.ok,{same:true});words(p.id,at+'.why',s.why);
+      const at=`steps[${k}]`;words(p.id,at+'.ask',s.ask);if(s.order)return words(p.id,at+'.why',s.why),order(p.id,at,s.order);words(p.id,at+'.ok',s.ok,{same:true});words(p.id,at+'.why',s.why);
       if(!Array.isArray(s.no)||s.no.length<2||s.no.length>4||s.no.some(x=>x?.length!==2))return say(p.id,at+'.no 要 2 到 4 个，写成 [选项, [错在哪]]');
       s.no.forEach((x,i)=>{words(p.id,`${at}.no[${i}]`,x[0],{same:true});words(p.id,`${at}.no[${i}] 理由`,x[1])});
       for(const l of [0,1]){
@@ -64,7 +72,8 @@ for(const p of list){
     if(p.title){r.title=pick(p.title);c.hint=pick(p.idea)}
     if(p.options)r.steps.at(-1).options=p.options.map(pick);
     if(p.steps){
-      const fresh=p.steps.map(s=>({ask:pick(s.ask),options:[s.ok,...s.no.map(x=>x[0])].map(pick),ok:[0],decision:true,multi:false,why:pick(s.why),feedback:['',...s.no.map(x=>pick(x[1]))]}));
+      const fresh=p.steps.map(s=>s.order?{ask:pick(s.ask),options:s.order.map(pick),ok:s.order.map((_,i)=>i),multi:true,order:true,why:pick(s.why)}:({ask:pick(s.ask),options:[s.ok,...s.no.map(x=>x[0])].map(pick),ok:[0],decision:true,multi:false,why:pick(s.why),feedback:['',...s.no.map(x=>pick(x[1]))]}));
+      if(p.drop)c.routes.length=1;
       r.steps=r.steps.flatMap((s,k)=>k===p.at[0]?fresh:p.at.includes(k)?[]:[s])
     }
   });
@@ -75,8 +84,9 @@ console.log(`${list.length} 题，${bad} 处要改，${soft} 处提醒`);
 if(bad)process.exit(1);
 if(!dry){
   for(const b of touched)fs.writeFileSync(path.join(dir,name(b)),zlib.gzipSync(JSON.stringify(pack(b)),{level:9}));
-  const out=path.join(root,'src/data/revised.js'),had=fs.existsSync(out)&&fs.readFileSync(out,'utf8').match(/"([^"]+)"/)?.[1],bits=had?Buffer.from(had,'base64'):Buffer.alloc(Math.ceil(box.rows.length/8));
-  for(const i of revised)bits[i>>3]|=1<<(i&7);
-  fs.writeFileSync(out,`// 由 tools/fix-cards.mjs 生成：按 CATALOG 顺序，每题一位，1 表示 3.5.0 换过步骤。旧存档里没考完的这种题要重考。\nconst REVISED_BITS=atob("${bits.toString('base64')}");\n`);
+  // 每一版换过步骤的题各记一张表，新卷子的编号跟着变，旧存档里没考完的这种题就会重做。
+  const out=path.join(root,'src/data/revised.js'),ver=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8')).version,waves=new Map([...(fs.existsSync(out)?fs.readFileSync(out,'utf8'):'').matchAll(/\["([\d.]+)","([^"]+)"\]/g)].map(m=>[m[1],Buffer.from(m[2],'base64')]));
+  if(revised.size){const bits=waves.get(ver)||Buffer.alloc(Math.ceil(box.rows.length/8));for(const i of revised)bits[i>>3]|=1<<(i&7);waves.set(ver,bits)}
+  fs.writeFileSync(out,`// 由 tools/fix-cards.mjs 生成：每一版换过步骤的题，按 CATALOG 顺序，每题一位。只能往后加，不能改前面的。\nconst REVISED=[\n${[...waves].map(([v,b])=>` ["${v}","${b.toString('base64')}"]`).join(',\n')}\n];\n`);
   console.log(`写了 ${touched.size} 个题包，换过步骤的有 ${revised.size} 题`)
 }

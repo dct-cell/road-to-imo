@@ -1,5 +1,5 @@
 /* 内容较多的弹窗（图鉴、存档、玩法、赛历、同窗等）共用的排版。 */
-.v4 :is(.small,.faint,.hint){font-size:15px;color:var(--v-soft);line-height:1.6}
+.v4 :is(.small,.faint,.hint){font-size:16px;color:var(--v-soft);line-height:1.6}
 .v4 .callout{margin:0;padding:12px 16px;border:0;border-radius:var(--v-r);background:var(--v-page);color:var(--v-ink);font-size:16px;line-height:1.65}
 .v4 .pill{display:inline-flex;align-items:center;min-height:28px;margin:0;padding:2px 10px;border:0;border-radius:8px;background:var(--v-tint);color:#24406f;font-size:14px;font-weight:500;letter-spacing:0;transform:none}
 .v4 .pill.ok{background:var(--v-ok-bg);color:var(--v-ok)}.v4 .pill.warn{background:#fff3d1;color:#7d5200}.v4 .pill.gray{background:#eef2f8;color:var(--v-soft)}
@@ -16,13 +16,13 @@
 .v4 button:is(.active,.current){border-color:var(--v-sky);background:var(--v-sky);color:#fff}
 .v4 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .v4 .stat{padding:12px 16px;border:0;border-radius:var(--v-r);background:var(--v-page)}
-.v4 .stat small{display:block;color:var(--v-soft)}.v4 .stat b{font:400 30px/1.2 KaTeX_Main,Georgia,serif}
+.v4 .stat small{display:block;color:var(--v-soft)}.v4 .stat b{font:400 28px/1.2 KaTeX_Main,Georgia,serif}
 .v4 .scoreline{padding:12px 0;border:0;border-bottom:1px solid #e6ecf5;font-size:16px}
-.v4 .scoreline b{font-size:17px}
+.v4 .scoreline b{font-size:16px}
 .v4 .rule{height:1px;margin:18px 0;border:0;background:#e6ecf5}
 .v4 .progress{height:10px;border:0;border-radius:5px;background:var(--v-tint);overflow:hidden;box-shadow:none}.v4 .progress i{display:block;height:100%;border-radius:5px;background:var(--v-sky)}
 .v4 .tl{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;margin:0;padding:12px 0;border:0;border-bottom:1px solid #e6ecf5;font-size:16px}
-.v4 .tl .date{color:var(--v-soft);font-size:15px}
+.v4 .tl .date{color:var(--v-soft);font-size:16px}
 .v4 .syll{margin:0;padding:14px 0;border:0;border-top:1px solid #e6ecf5;background:none;font-size:16px}
 .v4 .plain .modalBody{color:var(--v-ink);background:none}
 .v4.plain .modalBody>*+*{margin-top:14px}
@@ -33,11 +33,11 @@
 .v4 :is(.cgHead,.szmRibbon,.legacyRibbon,.paintedLine,.playbackNote,.memoryChoice,.awardTop,.palCard,.awardTile,.cupCard,.legacyList,.tile,.photoPrint,.cgBlank,.cgLocked,.cgNote,.reviewCoach,.szmThread,.programSource){border-image:none;box-shadow:none;transform:none;clip-path:none;font-style:normal;text-shadow:none}
 .v4 :is(.cgHead,.szmRibbon,.legacyRibbon){display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 0 8px;border:0;border-bottom:1px solid var(--v-line);background:none;color:var(--v-ink);font-size:18px;font-weight:700}
 .v4 :is(.cgHead,.szmRibbon) :is(b,span,strong){color:inherit;background:none;font-style:normal;font-size:16px}
-.v4 :is(.cgHeading,.cgGrid h4){padding:0;border:0;color:var(--v-ink);font-size:17px}.v4 .cgHeading::before{display:none}
+.v4 :is(.cgHeading,.cgGrid h4){padding:0;border:0;color:var(--v-ink);font-size:16px}.v4 .cgHeading::before{display:none}
 .v4 :is(.paintedLine,.playbackNote,.memoryChoice){margin-top:12px;padding:12px 16px;border:0;border-radius:var(--v-r);background:var(--v-page);color:var(--v-ink);font-size:16px}
 .v4 :is(.paintedLine,.playbackNote) :is(b,p){color:inherit;font-size:16px;background:none}
 .v4 .awardTop{display:flex;align-items:center;gap:28px;padding:16px 20px;border:0;border-radius:var(--v-r);background:var(--v-page);color:var(--v-ink)}
-.v4 .awardTop :is(div,strong,small){color:inherit;font-size:15px}.v4 .awardTop strong{font:400 32px/1.2 KaTeX_Main,Georgia,serif}.v4 .awardTop strong small{font-size:18px}
+.v4 .awardTop :is(div,strong,small){color:inherit;font-size:16px}.v4 .awardTop strong{font:400 28px/1.2 KaTeX_Main,Georgia,serif}.v4 .awardTop strong small{font-size:18px}
 .v4 :is(.awardTile,.cupCard,.legacyList,.palCard,.photoPrint,.tile){border:1.5px solid var(--v-line);border-radius:var(--v-r);background:#fff}
 .v4 .palCard{overflow:hidden}
 .v4 :is(.awardTile,.cupCard,.legacyList,.tile) :is(p,span,small,div){font-size:14px}.v4 :is(.awardTile,.cupCard,.legacyList,.tile) :is(b,strong){font-size:16px}
@@ -45,7 +45,7 @@
 .v4 .legacySkills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .v4 :is(.szmThread){max-width:none;padding:0;border:0;background:none}
 .v4 :is(.palActs button){min-height:44px;padding:6px 14px;font-size:16px}
-.v4 :is(.links,.guideChapter~* span,.cgGrid :is(span,em),.palWords,.palWords *,.palCard :is(small,span),.szmPost,.szmPost *,.szmHint,.szmHistory button,.memoryHeader,.memoryHeader *,.photoPrint span,.picHours){font-size:15px;font-style:normal}
+.v4 :is(.links,.guideChapter~* span,.cgGrid :is(span,em),.palWords,.palWords *,.palCard :is(small,span),.szmPost,.szmPost *,.szmHint,.szmHistory button,.memoryHeader,.memoryHeader *,.photoPrint span,.picHours){font-size:16px;font-style:normal}
 .v4 .photoPrint{flex-direction:column;align-items:stretch;padding:6px;font-weight:500}.v4 .photoPrint span{text-align:center}
 .v4 .photoPrint .illustration{width:100%;aspect-ratio:16/10;height:auto;border-radius:8px}
 .v4 .albumGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}

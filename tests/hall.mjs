@@ -6,7 +6,7 @@ const setup=()=>{
  globalThis.fill=(a,right)=>{const c=currentText(a);if(right){const r=c.routes.findIndex(r=>!r.dead);a.path=r;if(!a.easy)a.answers[r]=c.routes[r].steps.map(s=>s.multi?[...s.ok]:[s.ok[0]])}};
  globalThis.sit=async(year,solved)=>{await control('hallSit:'+year);await until(()=>game?.phase==='exam');let i=0;
   for(;;){for(const a of currentPaper().qs)fill(a,i++<solved);await control('seal');await until(()=>game.phase==='report');if(game.ex.result)break;await control('nextPaper');await until(()=>game.phase==='exam')}
-  const r={score:game.ex.score,max:game.ex.max,n:i,text:document.querySelector('.s-report .score').innerText};await control('hallBack');return r};
+  const r={score:game.ex.score,max:game.ex.max,n:i,text:document.querySelector('.s-report .r-panel').innerText};await control('hallBack');return r};
 };
 await Promise.all([[false,1440,900],[true,390,844]].map(async([en,w,h])=>{
  const p=await open({w,h,en}),who=en?'英文手机':'中文电脑';await p.evaluate(setup);

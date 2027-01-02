@@ -23,8 +23,7 @@
    "src/styles/old/19-memories.css",
    "src/styles/old/20-result-stories.css",
    "src/styles/old/21-score-column.css",
-   "src/styles/old/22-track-lost.css",
-   "src/styles/old/24-art-ratios.css"
+   "src/styles/old/22-track-lost.css"
   ],
   "new": [
    "src/styles/new/base.css",
@@ -112,6 +111,9 @@
   "src/data/keepsakes.js",
   "src/story/quest-lines.js",
   "src/core/quests.js",
+  "src/story/rival-lines.js",
+  "src/core/rival.js",
+  "src/core/goals.js",
   "src/core/paper.js",
   "src/core/easy.js",
   "src/core/openings.js",
@@ -144,10 +146,12 @@
   "src/ui/sound.js",
   "src/ui/daily.js",
   "src/ui/rush.js",
+  "src/ui/proofs.js",
   "src/ui/hall.js",
   "src/ui/poster.js",
   "src/ui/home.js",
   "src/ui/day.js",
+  "src/ui/arrange.js",
   "src/ui/question.js",
   "src/ui/result.js",
   "src/ui/brief.js",

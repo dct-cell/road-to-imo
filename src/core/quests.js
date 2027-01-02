@@ -24,6 +24,8 @@ const Quests=(()=>{
   const id=choose(p);if(!id)return;
   Object.assign(p.stats??={},{questId:id,questYear:p.grade,questStep:0,questRight:0,questSeen:get(p,'questSeen')|1<<id})
  }
+ // 今年有没有人来找，或者已经来了。
+ const canCome=p=>get(p,'questYear')===p.grade||choose(p)>0;
  // 现在能做的一段。第一段从第二学段起，后两段各晚一个学段。落下的可以在这一学年里补。
  function live(p){
   if(!p||p.lab||p.phase!=='plan'||p.pending||p.ex||get(p,'questYear')!==p.grade)return null;
@@ -78,5 +80,5 @@ const Quests=(()=>{
  }
  const packet=()=>shelf();
  function accept(x){if(x&&typeof x==='object')for(const id of Object.keys(QUEST_LINES)){const v=x[id];if(v===1||v===2)keep(+id,v)}}
- return {is,term,live,invite,open,go,settle,reply,banner,button,room,kept,packet,accept,count:()=>Object.keys(shelf()).length}
+ return {is,canCome,term,live,invite,open,go,settle,reply,banner,button,room,kept,packet,accept,count:()=>Object.keys(shelf()).length}
 })();

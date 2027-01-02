@@ -26,11 +26,15 @@ const Sound=(()=>{
   ok:(n=1)=>{note(pitch(n-1),0,.22,.14);note(pitch(n+1),.08,.34,.15)}, // 连对越多，音越高
   no:()=>{note(233,0,.2,.13,'triangle');note(196,.1,.3,.12,'triangle')},
   page:()=>note(392,0,.16,.07),
+  pen:at=>{ // 笔尖划过纸：一小段滤过的噪声
+   const n=Math.floor(c.sampleRate*.07),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+   const s=c.createBufferSource(),f=c.createBiquadFilter(),e=c.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=3200;f.Q.value=.8;e.gain.value=.22;s.connect(f).connect(e).connect(out);s.start(c.currentTime+at)
+  },
   win:()=>[0,2,3,5,7].forEach((k,i)=>note(pitch(k),i*.09,i===4?.9:.34,.13))
  };
  const run=(name,x)=>{if(!document.hidden&&ready())try{play[name](x)}catch{}};
  const toggle=()=>{storeLocal(key,on()?'0':'1');run('ok',1)};
  // 普通按钮轻轻一声；判对错时由 Streak 接着出声。
  document.addEventListener('click',e=>{const b=e.target.closest?.('button,[data-act]');if(b&&!b.disabled)run('tap')},true);
- return {on,toggle,ok:n=>run('ok',n),no:()=>run('no'),win:()=>run('win'),page:()=>run('page')}
+ return {on,toggle,ok:n=>run('ok',n),no:()=>run('no'),win:()=>run('win'),page:()=>run('page'),pen:at=>run('pen',at)}
 })();
